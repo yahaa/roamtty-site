@@ -10,9 +10,10 @@
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/docs/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/docs/">
 <link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/docs/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=26efdfb286">
+<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -21,7 +22,13 @@
 <meta property="og:description" content="Concise Roamtty documentation: server setup, hosts, AI agents and live voice, terminal gestures, SFTP and port preview, remote desktop, and Tailscale / Headscale networking.">
 <meta property="og:url" content="https://roamtty.com/en/docs/">
 <meta property="og:image" content="https://roamtty.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentation · Roamtty">
+<meta name="twitter:description" content="Concise Roamtty documentation: server setup, hosts, AI agents and live voice, terminal gestures, SFTP and port preview, remote desktop, and Tailscale / Headscale networking.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://roamtty.com/en/docs/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -101,7 +108,7 @@
 <li><strong>YOLO</strong>: skips confirmations; use only in trusted environments.</li>
 </ul>
 <p><strong>Usage &amp; quotas</strong>: tap the terminal context ring for model info and 5h/weekly quotas; host details also show a live AI usage summary.</p>
-<p><strong>Live voice (Antigravity)</strong>: start full-duplex voice directly inside <code>agy</code> sessions (<code>agy /voice</code>) over encrypted UDP/SSH with Opus — direct to your host, no relay, no recordings stored.</p>
+<p><strong>Live voice (Antigravity)</strong>: start full-duplex voice directly inside <code>agy</code> sessions (<code>agy /voice</code>) over encrypted UDP/SSH with Opus — direct to your host, no relay, no recordings stored. See <a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone</a>.</p>
 </div>
 <figure><img src="/assets/screens/agent-en.webp?v=8c9cfb480c" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
 </div>
@@ -142,7 +149,7 @@
 <ul>
 <li><strong>SFTP files</strong>: syntax-highlighted code, Markdown and image previews, in-file search, rename, delete, batch downloads, and launching terminal/agent in the current folder. Upload via the system share sheet (iOS also supports files/text via Share Extension and integrates with Files › On My iPhone › Roamtty).</li>
 <li><strong>Host monitor</strong>: tap a host for live CPU, memory, disk, network, GPU, top processes, listening ports and AI quotas.</li>
-<li><strong>Port preview</strong>: tap any <code>localhost</code> URL in terminal output or a listening port in Host details to preview remote dev servers through an on-demand SSH tunnel.</li>
+<li><strong>Port preview</strong>: tap any <code>localhost</code> URL in terminal output or a listening port in Host details to preview remote dev servers through an on-demand SSH tunnel (<a href="/en/blog/preview-remote-localhost-on-phone/">4 ways compared</a>).</li>
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/files-en.webp?v=42c94d7ae2" width="720" height="1600" loading="lazy" alt="File browser"><figcaption>File browser</figcaption></figure>

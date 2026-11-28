@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote desktop over SSH on your phone: comparing options for AI coding · Roamtty</title>
+<meta name="description" content="Need to inspect a browser, OAuth popup or GUI app while coding remotely from your phone? Compare VNC/RDP, RustDesk, Moonlight and SSH-bootstrapped remote desktop.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/en/blog/remote-desktop-for-ai-coding-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/remote-desktop-for-ai-coding-on-phone/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/remote-desktop-for-ai-coding-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Remote desktop over SSH on your phone: comparing options for AI coding · Roamtty">
+<meta property="og:description" content="Need to inspect a browser, OAuth popup or GUI app while coding remotely from your phone? Compare VNC/RDP, RustDesk, Moonlight and SSH-bootstrapped remote desktop.">
+<meta property="og:url" content="https://roamtty.com/en/blog/remote-desktop-for-ai-coding-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remote desktop over SSH on your phone: comparing options for AI coding · Roamtty">
+<meta name="twitter:description" content="Need to inspect a browser, OAuth popup or GUI app while coding remotely from your phone? Compare VNC/RDP, RustDesk, Moonlight and SSH-bootstrapped remote desktop.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Remote desktop over SSH on your phone: comparing options for AI coding", "item": "https://roamtty.com/en/blog/remote-desktop-for-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Remote desktop over SSH on your phone: comparing options for AI coding", "description": "Need to inspect a browser, OAuth popup or GUI app while coding remotely from your phone? Compare VNC/RDP, RustDesk, Moonlight and SSH-bootstrapped remote desktop.", "url": "https://roamtty.com/en/blog/remote-desktop-for-ai-coding-on-phone/", "wordCount": 385, "datePublished": "2026-11-28", "dateModified": "2026-11-28", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/remote-desktop-for-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://github.com/yahaa/roamtty", "https://github.com/yahaa/roamtty-ios", "https://github.com/yahaa/roamtty-desktop"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="opt" href="https://github.com/yahaa/roamtty">GitHub</a><a class="lang" href="/blog/remote-desktop-for-ai-coding-on-phone/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#compare">Mobile remote desktop options compared</a></li><li><a href="#ssh-desktop">Why SSH-bootstrapped desktop fits developers</a></li><li><a href="#platforms">Host OS support</a></li><li><a href="#roamtty">How Roamtty combines terminal and desktop</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/en/blog/">← All posts</a></p>
+<h1>Remote desktop over SSH on your phone: comparing options for AI coding</h1>
+<p class="meta"><time datetime="2026-11-28">November 28, 2026</time></p>
+<p>Remote AI coding happens mostly in the terminal, until you hit a visual step: checking a desktop browser layout, clicking an OAuth consent dialog, or switching GUI windows. With an SSH-only app, you are stuck until you get back to your desk.</p>
+
+<h2 id="compare">Mobile remote desktop options compared</h2>
+<table>
+<tr><th>Option</th><th>Host setup</th><th>Ports / relay</th><th>Auth</th><th>Best fit</th></tr>
+<tr><td>VNC / RDP</td><td>Manual server setup</td><td>Exposes 5900 / 3389</td><td>Separate password</td><td>Classic LAN admin</td></tr>
+<tr><td>RustDesk / AnyDesk</td><td>Manual desktop app</td><td>Third-party or self-hosted relay</td><td>Device ID + password</td><td>Remote support</td></tr>
+<tr><td>Sunshine + Moonlight</td><td>Manual streaming host</td><td>Multiple UDP/TCP ports</td><td>PIN pairing</td><td>High-FPS streaming / gaming</td></tr>
+<tr><td>Roamtty Remote Desktop</td><td>Auto-installed over SSH</td><td>Zero TCP ports, no relay</td><td>Reuses SSH auth</td><td>Paired with SSH &amp; AI agents</td></tr>
+</table>
+
+<h2 id="ssh-desktop">Why SSH-bootstrapped desktop fits developers</h2>
+<ul>
+<li><strong>No extra accounts or relays</strong>: reuses your existing SSH host keys and credentials directly between phone and computer.</li>
+<li><strong>No listening TCP ports</strong>: starts on demand over your SSH session, upgrades to encrypted UDP (60000–61000) with Reed-Solomon FEC, and falls back to SSH within 3 seconds if blocked.</li>
+<li><strong>One app for terminal + GUI</strong>: switch from diffs to the desktop without juggling two remote clients.</li>
+</ul>
+
+<h2 id="platforms">Host OS support</h2>
+<table>
+<tr><th>Host OS</th><th>Requirements</th></tr>
+<tr><td>Linux</td><td>X11 and wlroots Wayland (sway, Hyprland, labwc, river); GNOME/KDE Wayland not yet supported</td></tr>
+<tr><td>macOS 13+</td><td>ScreenCaptureKit + VideoToolbox; grant Screen &amp; System Audio Recording and Accessibility once</td></tr>
+<tr><td>Windows 10/11</td><td>DXGI + H.264; run <code>roamtty-desktop.exe install</code> as admin to reach lock and sign-in screens</td></tr>
+</table>
+
+<h2 id="roamtty">How Roamtty combines terminal and desktop</h2>
+<ul>
+<li><strong>Picture-in-Picture over terminal</strong>: float a live resizable desktop window right over your terminal so you can watch agent output and click GUI controls together.</li>
+<li><strong>Touch &amp; trackpad gestures</strong>: switch between direct touch and pointer mode, three-finger swipe for All Windows / Show Desktop, with 48 kHz Opus audio and on-demand clipboard sync.</li>
+<li><strong>Fast web checks</strong>: for plain dev-server pages, use <a href="/en/blog/preview-remote-localhost-on-phone/">one-tap <code>localhost</code> Port Preview</a> first to save bandwidth.</li>
+</ul>
+<p>The host daemon <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a> is open source (Apache-2.0). Roamtty is live on <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> and the <a href="https://apps.apple.com/app/id6826986771">App Store</a> (not yet in mainland China), with public source for <a href="https://github.com/yahaa/roamtty">Android</a> and <a href="https://github.com/yahaa/roamtty-ios">iOS</a>. See <a href="/en/docs/#desktop">Remote desktop docs</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Does it work on headless Linux servers?</td><td>Remote desktop requires an active graphical session; headless servers simply omit the desktop button.</td></tr>
+<tr><td>How do I reach my home desktop on cellular?</td><td>Use <a href="/en/docs/#tailscale">Tailscale</a> (plus a <a href="/en/blog/self-hosted-derp/">self-hosted DERP</a> if relayed latency is high); UDP flows inside the tunnel.</td></tr>
+</table>
+
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone: hands-free remote agent workflows</a></li><li><a href="/en/blog/preview-remote-localhost-on-phone/">Preview a remote localhost dev server on your phone: 4 ways</a></li><li><a href="/en/blog/mosh-tmux-phone/">SSH on your phone without disconnects: a mosh and tmux guide</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="https://github.com/yahaa/roamtty">Android source</a><a href="https://github.com/yahaa/roamtty-ios">iOS source</a><a href="https://github.com/yahaa/roamtty-desktop">Desktop plugin</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

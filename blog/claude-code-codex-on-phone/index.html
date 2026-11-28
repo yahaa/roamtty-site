@@ -10,9 +10,10 @@
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/claude-code-codex-on-phone/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/claude-code-codex-on-phone/">
 <link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/claude-code-codex-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=26efdfb286">
+<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,8 +22,13 @@
 <meta property="og:description" content="手机远程使用 Claude Code 或 Codex 的三种方案对比：官方远程控制、云端任务与 SSH + tmux，附精简配置步骤。">
 <meta property="og:url" content="https://roamtty.com/blog/claude-code-codex-on-phone/">
 <meta property="og:image" content="https://roamtty.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "在手机上用 Claude Code 和 Codex：三种方式对比", "description": "手机远程使用 Claude Code 或 Codex 的三种方案对比：官方远程控制、云端任务与 SSH + tmux，附精简配置步骤。", "datePublished": "2026-10-18", "dateModified": "2026-11-28", "inLanguage": "zh-CN", "mainEntityOfPage": "https://roamtty.com/blog/claude-code-codex-on-phone/", "image": "https://roamtty.com/assets/og.png", "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}</script>
+<meta name="twitter:title" content="在手机上用 Claude Code 和 Codex：三种方式对比 · Roamtty">
+<meta name="twitter:description" content="手机远程使用 Claude Code 或 Codex 的三种方案对比：官方远程控制、云端任务与 SSH + tmux，附精简配置步骤。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "在手机上用 Claude Code 和 Codex：三种方式对比", "item": "https://roamtty.com/blog/claude-code-codex-on-phone/"}]}, {"@type": "BlogPosting", "headline": "在手机上用 Claude Code 和 Codex：三种方式对比", "description": "手机远程使用 Claude Code 或 Codex 的三种方案对比：官方远程控制、云端任务与 SSH + tmux，附精简配置步骤。", "url": "https://roamtty.com/blog/claude-code-codex-on-phone/", "wordCount": 1115, "datePublished": "2026-10-18", "dateModified": "2026-11-28", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/claude-code-codex-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://github.com/yahaa/roamtty", "https://github.com/yahaa/roamtty-ios", "https://github.com/yahaa/roamtty-desktop"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -113,7 +119,8 @@ claude --permission-mode plan   # Codex 可用 codex --sandbox read-only</code><
 <tr><td>Remote Control 提示需要订阅？</td><td>当前使用了 API Key 或第三方网关，改用 <code>/login</code> 登录订阅账号，或切到 SSH 方式。</td></tr>
 <tr><td>SSH 断开后 Agent 退出了？</td><td>没有放进 tmux，先运行 <code>tmux new -A -s 名称</code> 再启动。</td></tr>
 </table>
-</div>
+
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/voice-ai-coding-on-phone/">手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</a></li><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：SSH 与图形方案对比</a></li><li><a href="/blog/preview-remote-localhost-on-phone/">手机预览远程服务器 localhost 网页：四种方法对比</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

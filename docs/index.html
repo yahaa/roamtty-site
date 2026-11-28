@@ -10,9 +10,10 @@
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/docs/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/docs/">
 <link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/docs/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=26efdfb286">
+<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,7 +22,13 @@
 <meta property="og:description" content="Roamtty 简明使用文档：服务器准备、添加主机、AI Agent 与实时语音、终端手势、SFTP 与端口预览、远程桌面及 Tailscale / Headscale 组网。">
 <meta property="og:url" content="https://roamtty.com/docs/">
 <meta property="og:image" content="https://roamtty.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用文档 · Roamtty">
+<meta name="twitter:description" content="Roamtty 简明使用文档：服务器准备、添加主机、AI Agent 与实时语音、终端手势、SFTP 与端口预览、远程桌面及 Tailscale / Headscale 组网。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "使用文档", "item": "https://roamtty.com/docs/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -101,7 +108,7 @@
 <li><strong>YOLO</strong>：跳过所有确认，仅在可信环境使用。</li>
 </ul>
 <p><strong>上下文与配额</strong>：终端边缘显示上下文用量环，点开可查看模型、5 小时 / 每周配额；主机详情页顶部也会汇总 AI 用量。</p>
-<p><strong>实时语音（Antigravity）</strong>：在 <code>agy</code> 会话中可一键开启 <code>agy /voice</code> 全双工语音对话（Opus + 加密 UDP/SSH 直连主机，不经中继、不存录音）。</p>
+<p><strong>实时语音（Antigravity）</strong>：在 <code>agy</code> 会话中可一键开启 <code>agy /voice</code> 全双工语音对话（Opus + 加密 UDP/SSH 直连主机，不经中继、不存录音）。详见<a href="/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>。</p>
 </div>
 <figure><img src="/assets/screens/agent-zh.webp?v=faf4ed667d" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
@@ -142,7 +149,7 @@
 <ul>
 <li><strong>SFTP 文件</strong>：代码语法高亮、Markdown 与图片预览、文件内搜索、重命名、删除、单/批量下载，以及在当前目录直开终端或 Agent。支持从系统分享上传图片（iOS 分享扩展还支持文件与文本，下载文件在“文件”App 的“我的 iPhone › Roamtty”中查看）。</li>
 <li><strong>主机监控</strong>：点主机卡片实时查看 CPU、内存、磁盘、网络、GPU、高占用进程、监听端口与 AI 用量。</li>
-<li><strong>端口预览</strong>：点击终端里的 <code>localhost</code> 链接或主机详情中的监听端口，经按需 SSH 隧道直接在手机上预览远端本地 Web 服务。</li>
+<li><strong>端口预览</strong>：点击终端里的 <code>localhost</code> 链接或主机详情中的监听端口，经按需 SSH 隧道直接在手机上预览远端本地 Web 服务（见<a href="/blog/preview-remote-localhost-on-phone/">四种方式对比</a>）。</li>
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/files-zh.webp?v=9a460e8909" width="720" height="1600" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>

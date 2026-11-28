@@ -10,9 +10,10 @@
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/how-mosh-works/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/how-mosh-works/">
 <link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/how-mosh-works/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=26efdfb286">
+<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,8 +22,13 @@
 <meta property="og:description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
 <meta property="og:url" content="https://roamtty.com/blog/how-mosh-works/">
 <meta property="og:image" content="https://roamtty.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "description": "七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。", "datePublished": "2026-10-18", "dateModified": "2026-11-28", "inLanguage": "zh-CN", "mainEntityOfPage": "https://roamtty.com/blog/how-mosh-works/", "image": "https://roamtty.com/assets/og.png", "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}</script>
+<meta name="twitter:title" content="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty">
+<meta name="twitter:description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "item": "https://roamtty.com/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "description": "七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。", "url": "https://roamtty.com/blog/how-mosh-works/", "wordCount": 2585, "datePublished": "2026-10-18", "dateModified": "2026-11-28", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://github.com/yahaa/roamtty", "https://github.com/yahaa/roamtty-ios", "https://github.com/yahaa/roamtty-desktop"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -552,7 +558,8 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 <li>Keith Winstein、Hari Balakrishnan，<a href="https://mosh.org/mosh-paper.pdf">Mosh: An Interactive Remote Shell for Mobile Clients</a>（USENIX ATC 2012）</li>
 <li><a href="https://mosh.org/">mosh 官网</a>与<a href="https://github.com/mobile-shell/mosh">源码</a></li>
 </ul>
-</div>
+
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/voice-ai-coding-on-phone/">手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</a></li><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：SSH 与图形方案对比</a></li><li><a href="/blog/preview-remote-localhost-on-phone/">手机预览远程服务器 localhost 网页：四种方法对比</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

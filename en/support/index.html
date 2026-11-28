@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support &amp; contact · Roamtty</title>
-<meta name="description" content="Help, frequently asked questions and contact details for Roamtty on Android and iPhone.">
+<meta name="description" content="Help, public GitHub repositories, FAQ and contact details for Roamtty on Android and iPhone.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/support/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/support/">
@@ -18,94 +18,87 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Support &amp; contact · Roamtty">
-<meta property="og:description" content="Help, frequently asked questions and contact details for Roamtty on Android and iPhone.">
+<meta property="og:description" content="Help, public GitHub repositories, FAQ and contact details for Roamtty on Android and iPhone.">
 <meta property="og:url" content="https://roamtty.com/en/support/">
 <meta property="og:image" content="https://roamtty.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why use Roamtty if I already use Claude's remote workflow?", "acceptedAnswer": {"@type": "Answer", "text": "If that workflow already meets your needs, you may not need another app. Roamtty brings a regular SSH terminal, Claude Code or Codex sessions, SFTP files and the same host's remote desktop into one app. For example, review terminal output, inspect a file, then switch to the desktop to check a browser preview. Your AI tools run on your own computer; model access is not included."}}, {"@type": "Question", "name": "Why does a terminal app need remote desktop?", "acceptedAnswer": {"@type": "Answer", "text": "Some checks are visual: inspecting a web page, using a graphical app or switching windows on the host. Remote desktop complements the terminal for those steps. It requires a graphical desktop and the host-side desktop component; SSH alone does not provide it. See the desktop setup guide."}}, {"@type": "Question", "name": "Which source code is public?", "acceptedAnswer": {"@type": "Answer", "text": "The iOS client source snapshot is published under Apache-2.0, with data-handling notes. You can inspect it or build it with your own development and signing setup. Android source is not public. Source availability is not a security certification."}}, {"@type": "Question", "name": "What do I need to use Roamtty?", "acceptedAnswer": {"@type": "Answer", "text": "A server you can log in to over SSH, and its password or private key (Ed25519 and RSA keys in OpenSSH or PEM format are supported, including encrypted keys). Tap + on the Hosts page to add it."}}, {"@type": "Question", "name": "Does Roamtty include an AI model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty is an SSH client. Command-line AI tools such as Claude Code, Codex and Grok must be installed and signed in on your server; Roamtty starts them and connects you to them from your phone."}}, {"@type": "Question", "name": "Does my work keep running if I disconnect or close the app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in tmux mode. Choose Install plugins in the host menu to detect and install tmux; each session then gets its own remote tmux session that is reattached when you reconnect. A plain SSH session without tmux ends when it disconnects."}}, {"@type": "Question", "name": "How do I reach my home or office computer from another network?", "acceptedAnswer": {"@type": "Answer", "text": "We recommend Tailscale: install it and sign in on both the phone and the server, then add the server in Roamtty by its 100.x.y.z address, with no public IP or port forwarding. You can also self-host Headscale and DERP relays. See Documentation: Remote access."}}, {"@type": "Question", "name": "mosh does not connect. What should I check?", "acceptedAnswer": {"@type": "Answer", "text": "mosh uses UDP ports 60000–61000. Allow them in the server firewall and your cloud provider's security group; over Tailscale the UDP traffic goes through the tunnel and usually needs nothing opened. If mosh does not answer within 8 seconds, Roamtty falls back to SSH."}}, {"@type": "Question", "name": "The app says the host fingerprint changed and blocks the connection.", "acceptedAnswer": {"@type": "Answer", "text": "The server may have been reinstalled or its key replaced, or someone may be intercepting the connection. Confirm the new fingerprint with the server's administrator first, then choose Verify again… in the host menu."}}, {"@type": "Question", "name": "The connection drops when the screen locks or the app goes to the background.", "acceptedAnswer": {"@type": "Answer", "text": "Android: allow background running in the app's settings and turn off battery optimization for Roamtty; on OPPO, OnePlus and realme (ColorOS), also choose “Allow full background activity” in App info → Battery usage. iOS: the system suspends an app's network connections some time after it goes to the background. Use tmux mode so work keeps running on the server; Roamtty reconnects when you return."}}, {"@type": "Question", "name": "Where are my passwords and keys stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only on your phone: encrypted with the Android Keystore on Android, and in this-device-only Keychain storage on iOS. Passwords are stored only when you tick “Encrypt and save password on this device”, and key passphrases are never saved. See the privacy policy."}}, {"@type": "Question", "name": "How do I delete my data?", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty has no accounts, and the developers hold none of your data. Deleting a host in the app removes its configuration, credentials and session records; uninstalling removes all local data (on iOS, delete your hosts before uninstalling to remove their Keychain credentials). Status files written to a server when you start an AI agent from the app live in ~/.roamtty and can be deleted at any time."}}, {"@type": "Question", "name": "How much does Roamtty cost?", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty is a paid app you buy once, at the price shown on Google Play or the App Store. After that there are no in-app purchases, subscriptions or ads. The Android and iOS apps are sold separately in their own stores and are purchased separately."}}, {"@type": "Question", "name": "How do I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Payments and refunds are handled by the stores, so we cannot refund you directly. On Google Play, follow the Google Play refund policy; on the App Store, request one at reportaproblem.apple.com."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why use Roamtty if I already use Claude’s remote workflow?", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty combines an SSH terminal, multiple CLI agents (Claude Code, Codex, Grok, Antigravity), SFTP files, localhost port preview, live voice and remote desktop in one local app, with no account or API restrictions. Your tools run on your own machine; model access is not included."}}, {"@type": "Question", "name": "Why does a terminal app include remote desktop?", "acceptedAnswer": {"@type": "Answer", "text": "When you need to inspect a web page, operate a GUI app or switch host windows, you can open the same host’s desktop or a floating PiP window without switching apps. Requires a graphical desktop and the auto-installed host plugin; see Remote desktop."}}, {"@type": "Question", "name": "Is the source code public?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All core repositories are public on GitHub: the Android and iOS clients are source-available under PolyForm Shield 1.0.0 (free to inspect and build within permitted terms, no competing products), and the desktop plugin is Apache-2.0. See ARCHITECTURE.md for architecture and security details."}}, {"@type": "Question", "name": "What do I need to use Roamtty?", "acceptedAnswer": {"@type": "Answer", "text": "Any Linux, macOS or Windows host reachable over SSH, plus your password or private key (Ed25519 / RSA, encrypted keys supported)."}}, {"@type": "Question", "name": "Does Roamtty include an AI model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Install and sign in to claude, codex, grok or agy on your own server first."}}, {"@type": "Question", "name": "Do tasks keep running after a disconnect?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in tmux / psmux mode. Sessions stay alive on your host and reattach automatically; plain SSH sessions end on disconnect."}}, {"@type": "Question", "name": "How do I connect from outside my LAN?", "acceptedAnswer": {"@type": "Answer", "text": "Use Tailscale (or self-hosted Headscale / DERP) and add the host’s 100.x.y.z IP — no public IP or open ports needed. See Remote access."}}, {"@type": "Question", "name": "Why won’t mosh connect?", "acceptedAnswer": {"@type": "Answer", "text": "Allow UDP 60000–61000 in your host firewall and cloud security group (usually unnecessary over Tailscale). Roamtty falls back to SSH after 8 seconds."}}, {"@type": "Question", "name": "Why is a connection blocked for a changed host fingerprint?", "acceptedAnswer": {"@type": "Answer", "text": "The host was reinstalled, rekeyed, switched to Tailscale SSH, or intercepted. Confirm the new fingerprint first, then use “Verify again…” in the host menu."}}, {"@type": "Question", "name": "Connections drop on lock screen or background?", "acceptedAnswer": {"@type": "Answer", "text": "On Android, allow background activity and exempt battery optimization (on ColorOS choose “Allow full background activity”). On iOS, the OS suspends background networking; tmux keeps work running and Roamtty reattaches on return."}}, {"@type": "Question", "name": "Where is my data stored and how do I delete it?", "acceptedAnswer": {"@type": "Answer", "text": "Only on your device (Android Keystore / this-device-only iOS Keychain); key passphrases are never saved. Deleting a host clears its config and credentials; server status files live in ~/.roamtty. See the privacy policy."}}, {"@type": "Question", "name": "Pricing and refunds?", "acceptedAnswer": {"@type": "Answer", "text": "One-time purchase with no in-app purchases, subscriptions or ads. Android and iOS are sold separately on Google Play and the App Store. Refunds are handled by the stores: Google Play / App Store."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/">Blog</a><a class="opt" href="/en/support/" aria-current="page">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/support/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/">Blog</a><a class="opt" href="/en/support/" aria-current="page">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="opt" href="https://github.com/yahaa/roamtty">GitHub</a><a class="lang" href="/support/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc"><div class="wrap narrow">
 <h1>Support &amp; contact</h1>
-<p class="meta">Help for Roamtty on Android and iOS. For step-by-step instructions see the <a href="/en/docs/">documentation</a>.</p>
+<p class="meta">For Android and iOS. Step-by-step setup is in the <a href="/en/docs/">documentation</a>.</p>
 
 <div class="contact-box">
-<p style="margin:0 0 4px">For problems, bug reports or feature ideas, email us at:</p>
+<p style="margin:0 0 4px">Questions, bug reports or feature ideas:</p>
 <p class="mail" style="margin:0"><a href="mailto:support@roamtty.com?subject=Roamtty%20feedback">support@roamtty.com</a></p>
-<p style="margin:8px 0 0;color:var(--muted);font-size:14px">We reply as soon as we can, in English or Chinese.</p>
+<p style="margin:8px 0 0;color:var(--muted);font-size:14px">English or Chinese; you can also open an issue on GitHub.</p>
 </div>
 
-<h2>When reporting a problem, please include</h2>
+<h2>When reporting an issue, include</h2>
 <ul>
-<li>Your device and OS version (for example Pixel 8 · Android 15, or iPhone 15 · iOS 18)</li>
-<li>The Roamtty version (shown under Help in the app)</li>
-<li>The server's OS (for example Ubuntu 24.04, macOS or Windows) and whether you use tmux / mosh</li>
-<li>The steps, what you expected and what happened, with screenshots if possible</li>
+<li>Device, OS version and Roamtty version (under Help in the app)</li>
+<li>Host OS (Ubuntu / macOS / Windows) and whether tmux / mosh is enabled</li>
+<li>Steps to reproduce and screenshots (<strong>never send passwords, private keys or real server addresses</strong>)</li>
 </ul>
-<p><strong>Never send passwords, private keys or real server addresses.</strong> Cover sensitive details before taking screenshots.</p>
 
-<h2>Requirements</h2>
+<h2>Requirements &amp; source</h2>
 <table>
-<tr><th>Platform</th><th>Requirement</th></tr>
-<tr><td>Android</td><td>Android 8.0 (API 26) or later</td></tr>
-<tr><td>iPhone</td><td>iOS 16 or later</td></tr>
-<tr><td>Server</td><td>A Linux, macOS or Windows (OpenSSH) host you can log in to over SSH; tmux and mosh are optional</td></tr>
+<tr><th>Component</th><th>Details &amp; links</th></tr>
+<tr><td>Android</td><td>Android 8.0+ · <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> · <a href="https://github.com/yahaa/roamtty">GitHub</a> (PolyForm Shield 1.0.0)</td></tr>
+<tr><td>iPhone</td><td>iOS 16+ · <a href="https://apps.apple.com/app/id6826986771">App Store</a> · <a href="https://github.com/yahaa/roamtty-ios">GitHub</a> (PolyForm Shield 1.0.0)</td></tr>
+<tr><td>Desktop plugin</td><td>Linux / macOS 13+ / Windows 10/11 · <a href="https://github.com/yahaa/roamtty-desktop">GitHub</a> (Apache-2.0)</td></tr>
 </table>
 
 <h2 id="before-you-buy">Before you buy</h2>
-<details><summary>Why use Roamtty if I already use Claude's remote workflow?</summary>
-<p>If that workflow already meets your needs, you may not need another app. Roamtty brings a regular SSH terminal, Claude Code or Codex sessions, SFTP files and the same host's remote desktop into one app. For example, review terminal output, inspect a file, then switch to the desktop to check a browser preview. Your AI tools run on your own computer; model access is not included.</p></details>
-<details><summary>Why does a terminal app need remote desktop?</summary>
-<p>Some checks are visual: inspecting a web page, using a graphical app or switching windows on the host. Remote desktop complements the terminal for those steps. It requires a graphical desktop and the host-side desktop component; SSH alone does not provide it. See <a href="/en/docs/#desktop">the desktop setup guide</a>.</p></details>
-<details><summary>Which source code is public?</summary>
-<p>The <a href="https://github.com/yahaa/roamtty-ios-source">iOS client source snapshot</a> is published under Apache-2.0, with <a href="https://github.com/yahaa/roamtty-ios-source/blob/main/PRIVACY-ARCHITECTURE.md">data-handling notes</a>. You can inspect it or build it with your own development and signing setup. Android source is not public. Source availability is not a security certification.</p></details>
+<details><summary>Why use Roamtty if I already use Claude’s remote workflow?</summary>
+<p>Roamtty combines an SSH terminal, multiple CLI agents (Claude Code, Codex, Grok, Antigravity), SFTP files, <code>localhost</code> port preview, live voice and remote desktop in one local app, with no account or API restrictions. Your tools run on your own machine; model access is not included.</p></details>
+<details><summary>Why does a terminal app include remote desktop?</summary>
+<p>When you need to inspect a web page, operate a GUI app or switch host windows, you can open the same host’s desktop or a floating PiP window without switching apps. Requires a graphical desktop and the auto-installed host plugin; see <a href="/en/docs/#desktop">Remote desktop</a>.</p></details>
+<details><summary>Is the source code public?</summary>
+<p>Yes. All core repositories are public on GitHub: the <a href="https://github.com/yahaa/roamtty">Android</a> and <a href="https://github.com/yahaa/roamtty-ios">iOS</a> clients are source-available under PolyForm Shield 1.0.0 (free to inspect and build within permitted terms, no competing products), and the <a href="https://github.com/yahaa/roamtty-desktop">desktop plugin</a> is Apache-2.0. See <a href="https://github.com/yahaa/roamtty/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> for architecture and security details.</p></details>
 
-<h2>Frequently asked questions</h2>
+<h2>FAQ</h2>
 <details><summary>What do I need to use Roamtty?</summary>
-<p>A server you can log in to over SSH, and its password or private key (Ed25519 and RSA keys in OpenSSH or PEM format are supported, including encrypted keys). Tap + on the Hosts page to add it.</p></details>
+<p>Any Linux, macOS or Windows host reachable over SSH, plus your password or private key (Ed25519 / RSA, encrypted keys supported).</p></details>
 <details><summary>Does Roamtty include an AI model?</summary>
-<p>No. Roamtty is an SSH client. Command-line AI tools such as Claude Code, Codex and Grok must be installed and signed in on your server; Roamtty starts them and connects you to them from your phone.</p></details>
-<details><summary>Does my work keep running if I disconnect or close the app?</summary>
-<p>Yes, in tmux mode. Choose Install plugins in the host menu to detect and install tmux; each session then gets its own remote tmux session that is reattached when you reconnect. A plain SSH session without tmux ends when it disconnects.</p></details>
-<details><summary>How do I reach my home or office computer from another network?</summary>
-<p>We recommend Tailscale: install it and sign in on both the phone and the server, then add the server in Roamtty by its <code>100.x.y.z</code> address, with no public IP or port forwarding. You can also self-host Headscale and DERP relays. See <a href="/en/docs/#tailscale">Documentation: Remote access</a>.</p></details>
-<details><summary>mosh does not connect. What should I check?</summary>
-<p>mosh uses UDP ports 60000–61000. Allow them in the server firewall and your cloud provider's security group; over Tailscale the UDP traffic goes through the tunnel and usually needs nothing opened. If mosh does not answer within 8 seconds, Roamtty falls back to SSH.</p></details>
-<details><summary>The app says the host fingerprint changed and blocks the connection.</summary>
-<p>The server may have been reinstalled or its key replaced, or someone may be intercepting the connection. Confirm the new fingerprint with the server's administrator first, then choose Verify again… in the host menu.</p></details>
-<details><summary>The connection drops when the screen locks or the app goes to the background.</summary>
-<p>Android: allow background running in the app's settings and turn off battery optimization for Roamtty; on OPPO, OnePlus and realme (ColorOS), also choose “Allow full background activity” in App info → Battery usage. iOS: the system suspends an app's network connections some time after it goes to the background. Use tmux mode so work keeps running on the server; Roamtty reconnects when you return.</p></details>
-<details><summary>Where are my passwords and keys stored?</summary>
-<p>Only on your phone: encrypted with the Android Keystore on Android, and in this-device-only Keychain storage on iOS. Passwords are stored only when you tick “Encrypt and save password on this device”, and key passphrases are never saved. See the <a href="/en/privacy/">privacy policy</a>.</p></details>
-<details><summary>How do I delete my data?</summary>
-<p>Roamtty has no accounts, and the developers hold none of your data. Deleting a host in the app removes its configuration, credentials and session records; uninstalling removes all local data (on iOS, delete your hosts before uninstalling to remove their Keychain credentials). Status files written to a server when you start an AI agent from the app live in <code>~/.roamtty</code> and can be deleted at any time.</p></details>
-<details><summary>How much does Roamtty cost?</summary>
-<p>Roamtty is a paid app you buy once, at the price shown on Google Play or the App Store. After that there are no in-app purchases, subscriptions or ads. The Android and iOS apps are sold separately in their own stores and are purchased separately.</p></details>
-<details><summary>How do I get a refund?</summary>
-<p>Payments and refunds are handled by the stores, so we cannot refund you directly. On Google Play, follow the <a href="https://support.google.com/googleplay/answer/2479637?hl=en">Google Play refund policy</a>; on the App Store, request one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p></details>
+<p>No. Install and sign in to <code>claude</code>, <code>codex</code>, <code>grok</code> or <code>agy</code> on your own server first.</p></details>
+<details><summary>Do tasks keep running after a disconnect?</summary>
+<p>Yes, in tmux / psmux mode. Sessions stay alive on your host and reattach automatically; plain SSH sessions end on disconnect.</p></details>
+<details><summary>How do I connect from outside my LAN?</summary>
+<p>Use Tailscale (or self-hosted Headscale / DERP) and add the host’s <code>100.x.y.z</code> IP — no public IP or open ports needed. See <a href="/en/docs/#tailscale">Remote access</a>.</p></details>
+<details><summary>Why won’t mosh connect?</summary>
+<p>Allow UDP 60000–61000 in your host firewall and cloud security group (usually unnecessary over Tailscale). Roamtty falls back to SSH after 8 seconds.</p></details>
+<details><summary>Why is a connection blocked for a changed host fingerprint?</summary>
+<p>The host was reinstalled, rekeyed, switched to Tailscale SSH, or intercepted. Confirm the new fingerprint first, then use “Verify again…” in the host menu.</p></details>
+<details><summary>Connections drop on lock screen or background?</summary>
+<p>On Android, allow background activity and exempt battery optimization (on ColorOS choose “Allow full background activity”). On iOS, the OS suspends background networking; tmux keeps work running and Roamtty reattaches on return.</p></details>
+<details><summary>Where is my data stored and how do I delete it?</summary>
+<p>Only on your device (Android Keystore / this-device-only iOS Keychain); key passphrases are never saved. Deleting a host clears its config and credentials; server status files live in <code>~/.roamtty</code>. See the <a href="/en/privacy/">privacy policy</a>.</p></details>
+<details><summary>Pricing and refunds?</summary>
+<p>One-time purchase with no in-app purchases, subscriptions or ads. Android and iOS are sold separately on Google Play and the App Store. Refunds are handled by the stores: <a href="https://support.google.com/googleplay/answer/2479637?hl=en">Google Play</a> / <a href="https://reportaproblem.apple.com/">App Store</a>.</p></details>
 
 <h2 id="security">Reporting security issues</h2>
-<p>If you find a security vulnerability, email <a href="mailto:support@roamtty.com?subject=Security">support@roamtty.com</a> with “Security” in the subject and steps to reproduce it. Please do not disclose it publicly until it is fixed. We will acknowledge your report and keep you updated.</p>
+<p>Email <a href="mailto:support@roamtty.com?subject=Security">support@roamtty.com</a> with “Security” in the subject and reproduction steps. Please avoid public disclosure until fixed.</p>
 
-<h2>Related</h2>
+<h2>Links</h2>
 <ul>
-<li><a href="/en/docs/">Documentation</a></li>
-<li><a href="/en/privacy/">Privacy policy</a></li>
-<li><a href="/en/terms/">Terms of use</a></li>
+<li><a href="/en/docs/">Documentation</a> · <a href="/en/blog/">Blog</a> · <a href="/en/privacy/">Privacy policy</a> · <a href="/en/terms/">Terms of use</a></li>
+<li>GitHub: <a href="https://github.com/yahaa/roamtty">roamtty (Android)</a> · <a href="https://github.com/yahaa/roamtty-ios">roamtty-ios (iOS)</a> · <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a></li>
 </ul>
 </div></article>
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="https://github.com/yahaa/roamtty">Android source</a><a href="https://github.com/yahaa/roamtty-ios">iOS source</a><a href="https://github.com/yahaa/roamtty-desktop">Desktop plugin</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code, Codex and Grok are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
 </body>
 </html>

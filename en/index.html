@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roamtty: SSH for remote AI coding, in your pocket</title>
-<meta name="description" content="Roamtty is an SSH client for remote AI coding on Android and iPhone, with tmux session persistence, mosh roaming, SFTP, remote desktop and AI agent session status. No accounts, ads or telemetry.">
+<meta name="description" content="Native SSH, terminal and remote desktop client for Android and iPhone built for Claude Code, Codex, Grok and Antigravity, with tmux, mosh, SFTP, port preview and live voice. No accounts, ads or telemetry.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/">
@@ -18,17 +18,17 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Roamtty: SSH for remote AI coding, in your pocket">
-<meta property="og:description" content="Roamtty is an SSH client for remote AI coding on Android and iPhone, with tmux session persistence, mosh roaming, SFTP, remote desktop and AI agent session status. No accounts, ads or telemetry.">
+<meta property="og:description" content="Native SSH, terminal and remote desktop client for Android and iPhone built for Claude Code, Codex, Grok and Antigravity, with tmux, mosh, SFTP, port preview and live voice. No accounts, ads or telemetry.">
 <meta property="og:url" content="https://roamtty.com/en/">
 <meta property="og:image" content="https://roamtty.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, {"@type": "WebSite", "@id": "https://roamtty.com/#website", "name": "Roamtty", "url": "https://roamtty.com/", "inLanguage": ["zh-CN", "en"], "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "MobileApplication", "name": "Roamtty", "url": "https://roamtty.com/en/", "description": "Roamtty is an SSH client for remote AI coding on Android and iPhone, with tmux session persistence, mosh roaming, SFTP, remote desktop and AI agent session status. No accounts, ads or telemetry.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android 8.0+, iOS 16+", "inLanguage": ["zh-CN", "en"], "image": "https://roamtty.com/assets/icon-512.png", "screenshot": "https://roamtty.com/assets/screens/sessions-en.webp", "publisher": {"@id": "https://roamtty.com/#organization"}, "sameAs": ["https://apps.apple.com/app/id6826986771"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, {"@type": "WebSite", "@id": "https://roamtty.com/#website", "name": "Roamtty", "url": "https://roamtty.com/", "inLanguage": ["zh-CN", "en"], "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "MobileApplication", "name": "Roamtty", "url": "https://roamtty.com/en/", "description": "Native SSH, terminal and remote desktop client for Android and iPhone built for Claude Code, Codex, Grok and Antigravity, with tmux, mosh, SFTP, port preview and live voice. No accounts, ads or telemetry.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android 8.0+, iOS 16+", "inLanguage": ["zh-CN", "en"], "image": "https://roamtty.com/assets/icon-512.png", "screenshot": "https://roamtty.com/assets/screens/sessions-en.webp", "publisher": {"@id": "https://roamtty.com/#organization"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771", "https://github.com/yahaa/roamtty", "https://github.com/yahaa/roamtty-ios", "https://github.com/yahaa/roamtty-desktop"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="opt" href="https://github.com/yahaa/roamtty">GitHub</a><a class="lang" href="/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -36,14 +36,13 @@
 <div>
 <span class="eyebrow">Android · iPhone</span>
 <h1>Leave your desk. <em>Keep your AI workspace.</em></h1>
-<p class="lede">Claude Code or Codex runs on your own computer. Roamtty lets you connect from your iPhone, continue a terminal session and check the files it changed. Need a graphical interface? Open that same computer’s remote desktop without leaving the app.</p>
-<div class="stores"><span class="store soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Coming soon</small><strong>Google Play</strong></span></span><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div>
-<p class="hero-note"><strong>US$1.99 on the US App Store · One-time purchase · No subscription</strong><br>Local prices vary. Bring your own SSH-accessible computer and AI tools; model access is not included. <a href="/en/docs/#server">Check the setup requirements →</a></p>
-<p class="hero-note"><a href="https://github.com/yahaa/roamtty-ios-source">Inspect the iOS source · Apache-2.0</a> · <a href="https://github.com/yahaa/roamtty-ios-source/blob/main/PRIVACY-ARCHITECTURE.md">How your data is handled</a><br>Connect over your existing Tailscale network, with Tailscale and host SSH configured separately.</p>
-<p class="hero-note"><a href="/en/support/#before-you-buy">Is Roamtty right for your workflow?</a></p>
-<p class="hero-note">Android 8.0+ · iOS 16+ (not yet on the App Store in mainland China) · No accounts, ads or telemetry</p>
+<p class="lede">Claude Code, Codex, Grok and Antigravity run on your own computer. Connect from Android or iPhone to continue sessions, inspect files, talk over live voice, or open the same machine’s remote desktop.</p>
+<div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div>
+<p class="hero-note"><strong>Live on Google Play &amp; App Store · US$0.99 one-time · No subscription</strong><br>Local prices vary (not yet on the App Store in mainland China). Bring your own SSH host and AI tools; model quotas are not included. <a href="/en/docs/#server">Setup requirements →</a></p>
+<p class="hero-note">Public source: <a href="https://github.com/yahaa/roamtty">Android</a> · <a href="https://github.com/yahaa/roamtty-ios">iOS</a> (PolyForm Shield 1.0.0) · <a href="https://github.com/yahaa/roamtty-desktop">Desktop plugin</a> (Apache-2.0) · <a href="https://github.com/yahaa/roamtty/blob/main/docs/ARCHITECTURE.md">Architecture</a></p>
+<p class="hero-note">Android 8.0+ · iOS 16+ · No accounts, ads or telemetry · <a href="/en/support/#before-you-buy">Before you buy →</a></p>
 </div>
-<figure class="device"><img src="/assets/screens/sessions-en.webp?v=4e2f3c71b7" width="720" height="1600" alt="Screenshot of the Roamtty session list: a Claude Code session waiting for approval with an Allow button, one running tests, and a finished one showing a summary of its result" fetchpriority="high"></figure>
+<figure class="device"><img src="/assets/screens/sessions-en.webp?v=4e2f3c71b7" width="720" height="1600" alt="Roamtty session list grouped into needs you, running and done" fetchpriority="high"></figure>
 </div>
 </section>
 
@@ -51,33 +50,33 @@
 <div class="wrap">
 <div class="section-head">
 <h2>Built for remote development on a phone</h2>
-<p>Your AI tools run on your servers. Roamtty lets you reach them from anywhere.</p>
+<p>Your AI tools stay on your servers. Roamtty brings terminal, files, live voice and remote desktop into one app.</p>
 </div>
 <div class="grid">
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></span>
-<h3>AI agent sessions</h3><p>Pick an agent, a host and a start folder, with read-only, standard or YOLO permissions. Sessions are grouped into needs you, running and done; cards show the task, the command being run and a summary of the answer, with Allow and Reply right on the card.</p></div>
+<h3>AI agent sessions &amp; quotas</h3><p>Launch Claude Code, Codex, Grok or Antigravity CLI with Plan/Read-only, Standard or YOLO permissions. Cards group by needs you / running / done with quick Allow, Reply and live context/quota tracking.</p></div>
+<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
+<h3>Live voice for Antigravity</h3><p>One-tap full-duplex voice inside <code>agy</code> sessions (<code>agy /voice</code>) over encrypted UDP/SSH with Opus — direct to your host, no relay, no recordings saved.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-<h3>Remote desktop</h3><p>Open the desktop of a Linux, macOS or Windows computer on your phone. The app installs its plugin for you, with nothing to configure. Swipe to scroll, switch windows or show the desktop in one tap, and hear the computer’s sound. <a href="/en/docs/#desktop">Learn more</a></p></div>
-<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
-<h3>Notifications</h3><p>Claude Code tells you when it needs you or finishes a turn; one tap opens that session. Put the phone away and still catch it.</p></div>
-<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9a9 9 0 0 0 0 6M21 9a9 9 0 0 1 0 6"/></svg></span>
-<h3>Landscape and portrait</h3><p>Turn the phone whenever you like: the terminal, desktop and session list all rearrange, with far more room in landscape.</p></div>
-<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg></span>
-<h3>tmux persistence</h3><p>Each session gets its own remote tmux session. Work keeps running when the network drops, the screen locks or the app closes, and reattaches when you come back.</p></div>
-<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
-<h3>mosh roaming</h3><p>When the host has mosh, the terminal uses UDP and survives switching between Wi-Fi and cellular, falling back to SSH if mosh doesn't answer. Install tmux and mosh from inside the app.</p></div>
+<h3>Remote desktop &amp; PiP</h3><p>Linux (X11 / wlroots Wayland), macOS 13+ and Windows 10/11 with one-tap plugin setup, H.264 video, Opus audio and a floating Picture-in-Picture window right over the terminal. <a href="/en/docs/#desktop">Guide</a></p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M9 11V6a3 3 0 0 1 6 0v8"/><path d="M15 11.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L5 15a1.8 1.8 0 0 1 3-2l1 1.5"/></svg></span>
-<h3>A terminal made for touch</h3><p>Double-tap for Tab and swipe for arrow keys. Hold the little ghost for a ring of shortcuts tailored to the program in front: Claude Code, Codex, Grok and Gemini CLI each get their own. Pinch to zoom; hold to select text or drag the cursor.</p></div>
+<h3>Touch-first terminal</h3><p>Double-tap for Tab, triple-tap to paste, swipe for arrows, pinch to zoom. Hold the ghost for an agent-aware shortcut ring; includes narrow Iosevka Fixed and custom font import.</p></div>
+<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg></span>
+<h3>tmux / psmux persistence</h3><p>Up to 8 independent remote sessions per host. Tasks survive screen locks and network drops, then reattach automatically.</p></div>
+<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
+<h3>mosh roaming</h3><p>Uses encrypted UDP across Wi-Fi and cellular switches and falls back to SSH after 8 seconds. Install tmux and mosh in one tap.</p></div>
+<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+<h3>Task notifications</h3><p>Get alerted when an agent waits for approval or finishes a turn; tap to jump straight into its session.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"/><path d="M12 11v5M9.5 13.5L12 16l2.5-2.5"/></svg></span>
-<h3>SFTP files</h3><p>Browse server files and preview code with syntax highlighting, Markdown and images. Upload, download, rename and delete, or insert a photo's remote path into the terminal for the agent.</p></div>
+<h3>SFTP &amp; port preview</h3><p>Syntax-highlighted code, Markdown and image previews plus batch transfers. Tap any <code>localhost</code> link in the terminal to preview remote dev servers over SSH.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
-<h3>Host monitoring</h3><p>Live CPU, memory, disk, network, GPU and top processes, to see whether an agent's tests or build are stuck.</p></div>
+<h3>Host monitor</h3><p>Live CPU, memory, disk, network, GPU, top processes, listening ports and AI usage quotas.</p></div>
+<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9a9 9 0 0 0 0 6M21 9a9 9 0 0 1 0 6"/></svg></span>
+<h3>Landscape &amp; portrait</h3><p>Rotate anytime for wider terminal lines, side-by-side session cards and a dedicated landscape hide-keyboard button.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-<h3>Reach home from any network</h3><p>With Tailscale, or a self-hosted Headscale and DERP relays, reach your home or office machine over cellular without exposing it to the internet. <a href="/en/docs/#tailscale">See the guide</a></p></div>
+<h3>Reach home safely</h3><p>Pair with Tailscale or self-hosted Headscale / DERP to connect over cellular without exposing SSH to the internet. <a href="/en/docs/#tailscale">Guide</a></p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-<h3>Secure by default</h3><p>Verify the SHA-256 host fingerprint on first connection; a changed fingerprint blocks the connection. Passwords are saved encrypted only if you choose, and key passphrases never are.</p></div>
-<div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-<h3>Linux, macOS and Windows</h3><p>Works with Linux, macOS, BSD and Windows hosts running OpenSSH and detects the system for you; on Windows, psmux keeps sessions alive and PowerShell powers folders and monitoring.</p></div>
+<h3>Secure by default</h3><p>Strict TOFU SHA-256 fingerprint pinning blocks changed host keys. Credentials live in hardware-backed local storage; key passphrases are never saved.</p></div>
 </div>
 </div>
 </section>
@@ -86,24 +85,24 @@
 <div class="wrap">
 <div class="section-head">
 <h2>See it in action</h2>
-<p>Real screens from the Android app, connected to two demo virtual machines (Ubuntu and Windows) and sample projects.</p>
+<p>Real app recordings and screenshots connected to Ubuntu and Windows demo hosts.</p>
 </div>
-<figure class="demo-video"><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/video/site-demo-en.webp?v=212eec734c" aria-label="Demo video: check the session list, give Claude Code a task, approve it from the card after a notification, open the computer’s desktop to scroll, switch windows and show the desktop, turn the phone, and open a Windows desktop"><source src="/assets/video/site-demo-en.mp4?v=a422bb7b2f" type="video/mp4"></video></figure>
+<figure class="demo-video"><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/video/site-demo-en.webp?v=212eec734c" aria-label="Roamtty demo video showing sessions, Claude Code approval and Linux/Windows remote desktop"><source src="/assets/video/site-demo-en.mp4?v=a422bb7b2f" type="video/mp4"></video></figure>
 <div class="shots">
-<figure class="shot"><img src="/assets/screens/terminal-en.webp?v=7136e949b1" width="720" height="1600" loading="lazy" alt="Agent terminal: Claude Code shows you the change before it edits a file"><figcaption>Agent terminal: Claude Code shows you the change before it edits a file</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/notification-en.webp?v=52550e79cf" width="720" height="1600" loading="lazy" alt="Notifications: Claude tells you when it needs you; tap to open the session"><figcaption>Notifications: Claude tells you when it needs you; tap to open the session</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/desktop-en.webp?v=772d73b727" width="720" height="1600" loading="lazy" alt="Remote desktop: readable even in portrait"><figcaption>Remote desktop: readable even in portrait</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/desktop-windows-en.webp?v=efb854572f" width="720" height="1600" loading="lazy" alt="All windows: one tap to reach the window you need"><figcaption>All windows: one tap to reach the window you need</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/ring-en.webp?v=00cb919d54" width="720" height="1600" loading="lazy" alt="Hold the ghost: a shortcut ring made for Claude Code"><figcaption>Hold the ghost: a shortcut ring made for Claude Code</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/monitor-en.webp?v=587a5c0d12" width="720" height="1600" loading="lazy" alt="Host details: live CPU, memory, disk and network"><figcaption>Host details: live CPU, memory, disk and network</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/markdown-en.webp?v=61fcb1dc9a" width="720" height="1600" loading="lazy" alt="Markdown preview: headings, lists and code blocks"><figcaption>Markdown preview: headings, lists and code blocks</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/code-en.webp?v=0c47c7dadf" width="720" height="1600" loading="lazy" alt="Code preview: syntax highlighting and line numbers"><figcaption>Code preview: syntax highlighting and line numbers</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/terminal-en.webp?v=7136e949b1" width="720" height="1600" loading="lazy" alt="Agent terminal diff"><figcaption>Agent terminal: review diffs</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/notification-en.webp?v=52550e79cf" width="720" height="1600" loading="lazy" alt="Task notification"><figcaption>Notifications: tap to open session</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/desktop-en.webp?v=772d73b727" width="720" height="1600" loading="lazy" alt="Remote desktop in portrait"><figcaption>Remote desktop in portrait</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/desktop-windows-en.webp?v=efb854572f" width="720" height="1600" loading="lazy" alt="All windows picker"><figcaption>All windows switcher</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/ring-en.webp?v=00cb919d54" width="720" height="1600" loading="lazy" alt="Ghost shortcut ring"><figcaption>Hold the ghost: shortcut ring</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/monitor-en.webp?v=587a5c0d12" width="720" height="1600" loading="lazy" alt="Host monitor"><figcaption>Host monitor: live metrics</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/markdown-en.webp?v=61fcb1dc9a" width="720" height="1600" loading="lazy" alt="Markdown preview"><figcaption>Markdown preview</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/code-en.webp?v=0c47c7dadf" width="720" height="1600" loading="lazy" alt="Syntax-highlighted code preview"><figcaption>Code preview with line numbers</figcaption></figure>
 </div>
 <div class="shots wide">
-<figure class="shot"><img src="/assets/screens/desktop-landscape-en.webp?v=0ec1d11569" width="1600" height="720" loading="lazy" alt="Landscape desktop: Firefox on Ubuntu"><figcaption>Landscape desktop: Firefox on Ubuntu</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Windows desktop: the same controls"><figcaption>Windows desktop: the same controls</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/terminal-landscape-en.webp?v=2bcf05ef23" width="1600" height="720" loading="lazy" alt="Landscape terminal: more on every line"><figcaption>Landscape terminal: more on every line</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/sessions-landscape-en.webp?v=f424b7612d" width="1600" height="720" loading="lazy" alt="Landscape session list: cards side by side"><figcaption>Landscape session list: cards side by side</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/desktop-landscape-en.webp?v=0ec1d11569" width="1600" height="720" loading="lazy" alt="Landscape Ubuntu desktop"><figcaption>Landscape desktop: Ubuntu</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Landscape Windows desktop"><figcaption>Landscape desktop: Windows</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/terminal-landscape-en.webp?v=2bcf05ef23" width="1600" height="720" loading="lazy" alt="Landscape terminal"><figcaption>Landscape terminal</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/sessions-landscape-en.webp?v=f424b7612d" width="1600" height="720" loading="lazy" alt="Landscape session list"><figcaption>Landscape session list</figcaption></figure>
 </div>
 </div>
 </section>
@@ -112,13 +111,13 @@
 <div class="wrap">
 <div class="section-head">
 <h2>One experience on Android and iPhone</h2>
-<p>Both apps share the same features, in English or Simplified Chinese.</p>
+<p>Native Kotlin and Swift apps with feature parity, in English and Simplified Chinese.</p>
 </div>
 <div class="platforms">
-<div class="platform"><h3>Android</h3><p class="req">Requires Android 8.0 or later</p>
-<ul><li>Credentials encrypted with the Android Keystore</li><li>A foreground service keeps your open connections alive and stops when the last one closes</li><li>Upload images straight from the share sheet</li></ul></div>
-<div class="platform"><h3>iPhone</h3><p class="req">Requires iOS 16 or later</p>
-<ul><li>Credentials kept in this-device-only Keychain storage</li><li>Downloaded files show up in the Files app</li><li>Send photos, files and text to Roamtty from the share sheet to upload them</li></ul></div>
+<div class="platform"><h3>Android</h3><p class="req">Android 8.0+ · <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> · <a href="https://github.com/yahaa/roamtty">GitHub</a></p>
+<ul><li>Credentials encrypted via Android Keystore (AES-256-GCM)</li><li>Foreground service keeps active connections alive and stops when closed</li><li>Upload images straight from the share sheet</li></ul></div>
+<div class="platform"><h3>iPhone</h3><p class="req">iOS 16+ · <a href="https://apps.apple.com/app/id6826986771">App Store</a> · <a href="https://github.com/yahaa/roamtty-ios">GitHub</a></p>
+<ul><li>Credentials stored in this-device-only Keychain, excluded from backups</li><li>Downloaded files appear in the Files app (On My iPhone › Roamtty)</li><li>Share photos, files and text directly via the Share Extension</li></ul></div>
 </div>
 </div>
 </section>
@@ -126,34 +125,34 @@
 <section class="block" id="privacy">
 <div class="wrap">
 <div class="section-head">
-<h2>Your servers stay yours</h2>
-<p>Roamtty has no backend. Hosts, credentials and settings stay on your device, and connections go only to the servers you add.</p>
+<h2>Local-only, source available</h2>
+<p>No backend server and no accounts. Traffic goes only to your hosts, and the source code is public on GitHub.</p>
 </div>
 <ul class="checks">
 <li>No account needed</li>
-<li>No ads, analytics or crash reporting</li>
-<li>SHA-256 fingerprint check on first connect; a changed key blocks the connection</li>
-<li>Passwords saved, encrypted, only when you choose; key passphrases never saved</li>
-<li>Terminal content lives in memory only</li>
-<li>Pay once: no in-app purchases or subscriptions</li>
+<li>No ads, analytics or telemetry</li>
+<li>Strict SHA-256 host fingerprint pinning</li>
+<li>Optional encrypted passwords; passphrases never saved</li>
+<li>Terminal buffers stay in memory only</li>
+<li>One-time purchase; no subscriptions</li>
 </ul>
-<p style="margin-top:24px"><a href="/en/privacy/">Read the full privacy policy →</a></p>
+<p style="margin-top:24px"><a href="/en/privacy/">Read the privacy policy →</a> · <a href="https://github.com/yahaa/roamtty">Android source</a> · <a href="https://github.com/yahaa/roamtty-ios">iOS source</a> · <a href="https://github.com/yahaa/roamtty-desktop">Desktop plugin</a></p>
 </div>
 </section>
 
 <section class="block alt cta">
 <div class="wrap narrow">
 <h2>Get started</h2>
-<p>The documentation covers everything from preparing a server and adding hosts to reaching your home machine from any network with Tailscale, or a self-hosted Headscale and DERP.</p>
-<p><a href="/en/docs/">Read the documentation</a> · <a href="/en/support/">Support &amp; FAQ</a> · <a href="mailto:support@roamtty.com">support@roamtty.com</a></p>
+<p>Server setup, AI agents, remote desktop and Tailscale / Headscale networking are all in the docs.</p>
+<p><a href="/en/docs/">Documentation</a> · <a href="/en/blog/">Blog</a> · <a href="/en/support/">Support &amp; FAQ</a> · <a href="mailto:support@roamtty.com">support@roamtty.com</a></p>
 </div>
 </section>
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="https://github.com/yahaa/roamtty">Android source</a><a href="https://github.com/yahaa/roamtty-ios">iOS source</a><a href="https://github.com/yahaa/roamtty-desktop">Desktop plugin</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code, Codex and Grok are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
 </body>
 </html>

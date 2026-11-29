@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=d5e25e8617">
+<link rel="stylesheet" href="/assets/style.css?v=e4a733b5fc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,13 +21,13 @@
 <meta property="og:title" content="支持与联系 · Roamtty">
 <meta property="og:description" content="Roamtty 使用帮助、源码仓库、常见问题与联系方式。">
 <meta property="og:url" content="https://roamtty.com/support/">
-<meta property="og:image" content="https://roamtty.com/assets/og.png">
+<meta property="og:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="支持与联系 · Roamtty">
 <meta name="twitter:description" content="Roamtty 使用帮助、源码仓库、常见问题与联系方式。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og.png">
+<meta name="twitter:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "支持与联系", "item": "https://roamtty.com/support/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "已有 Claude 远程功能，为什么还需要 Roamtty？", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty 将 SSH 终端、多种官方命令行 Agent（Claude Code、Codex、Grok、Antigravity）、SFTP 文件、localhost 端口预览、终端实时语音与远程桌面整合在一个纯本地客户端里，全部跑在你自己的主机上。应用不含模型额度。"}}, {"@type": "Question", "name": "终端应用为什么带远程桌面与小窗？", "acceptedAnswer": {"@type": "Answer", "text": "当 Agent 执行 Computer Use / 浏览器操作遇到需要登录账号、OAuth 授权或二次验证时，直接在终端内拉出画中画小窗或切全屏远程桌面即可替 Agent 完成登录，再交回继续执行。需主机有图形界面并自动安装桌面插件，详见远程桌面文档。"}}, {"@type": "Question", "name": "代码开源了吗？", "acceptedAnswer": {"@type": "Answer", "text": "全部核心仓库均已在 GitHub 公开：Android 客户端与 iOS 客户端采用 PolyForm Shield 1.0.0 源码可见许可（可查看、审查和在许可范围内构建，但不得用于竞品），桌面插件采用 Apache-2.0 开源许可。架构与隐私说明见 ARCHITECTURE.md。"}}, {"@type": "Question", "name": "使用 Roamtty 需要准备什么？", "acceptedAnswer": {"@type": "Answer", "text": "一台可 SSH 登录的 Linux / macOS / Windows 主机，以及密码或私钥（Ed25519 / RSA，支持加密私钥）。"}}, {"@type": "Question", "name": "Roamtty 自带 AI 模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "不带。请先在你的主机上安装并登录 claude、codex、grok 或 agy，Roamtty 只负责远程连接与交互。"}}, {"@type": "Question", "name": "断线或关掉应用后任务还在吗？", "acceptedAnswer": {"@type": "Answer", "text": "使用 tmux / psmux 模式时任务留在服务器上继续运行，回来自动重附着；普通 SSH 会话断开即结束。"}}, {"@type": "Question", "name": "在外网怎么连回家里或公司的电脑？", "acceptedAnswer": {"@type": "Answer", "text": "使用 Tailscale（或自建 Headscale / DERP），添加主机的 100.x.y.z 地址即可，无需公网 IP。详见组网文档。"}}, {"@type": "Question", "name": "mosh 连不上怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "检查服务器防火墙与安全组是否放行 UDP 60000–61000（Tailscale 隧道内通常无需放行）。8 秒无回应会自动回退 SSH。"}}, {"@type": "Question", "name": "提示“主机指纹已变化”被阻止？", "acceptedAnswer": {"@type": "Answer", "text": "可能是重装、换密钥或开启了 Tailscale SSH，也可能是中间人攻击。核实新指纹后再在主机菜单选“重新核验…”。"}}, {"@type": "Question", "name": "锁屏或切后台连接断开？", "acceptedAnswer": {"@type": "Answer", "text": "Android 请允许后台运行并关闭电池优化（ColorOS 需选“完全允许后台行为”）；iOS 后台会暂停网络，依赖 tmux 保活，返回应用自动重连。"}}, {"@type": "Question", "name": "密码、私钥和本地数据存在哪里？如何删除？", "acceptedAnswer": {"@type": "Answer", "text": "仅保存在你的设备（Android Keystore / 仅限本机的 iOS Keychain），私钥口令永不落盘。删除主机即清除其配置与凭据；服务器上的状态文件位于 ~/.roamtty，可随时删除。详见隐私政策。"}}, {"@type": "Question", "name": "收费方式与退款？", "acceptedAnswer": {"@type": "Answer", "text": "一次性买断，无内购、订阅或广告；Android 与 iOS 在 Google Play 和 App Store 分别销售，价格以商店为准。退款由商店处理：Google Play / App Store。"}}]}]}</script>
 </head>
 <body>

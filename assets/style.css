@@ -77,10 +77,12 @@ section.block.demo-block .section-head { margin-bottom: 22px; }
 /* Real app screenshots, shown in a simple device frame. */
 .device { margin: 0 auto; width: min(320px, 100%); padding: 8px; border-radius: 40px; background: #111214;
   box-shadow: 0 30px 60px -20px rgba(20, 16, 30, 0.45); }
-.device img, .shot img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 20; border-radius: 32px; background: var(--term-bg); }
+.device img, .shot img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 20; object-fit: cover; object-position: top center; border-radius: 32px; background: var(--term-bg); }
 .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 18px; overflow-x: auto;
   scroll-snap-type: x mandatory; padding-bottom: 12px; overscroll-behavior-x: contain; }
-.shots.wide { grid-auto-columns: minmax(420px, 1fr); margin-top: 20px; }
+.shots.posters { grid-auto-columns: minmax(236px, 260px); gap: 18px; }
+.shots.posters .shot img { aspect-ratio: 720 / 1565; border-radius: 18px; border: 1px solid var(--rule); box-shadow: 0 18px 36px -18px rgba(10, 10, 18, 0.55); }
+.shots.wide { grid-auto-columns: minmax(420px, 1fr); margin-top: 22px; }
 .shots.wide .shot img { aspect-ratio: 20 / 9; }
 .shot { margin: 0; scroll-snap-align: start; }
 .shot img { border-radius: 22px; border: 6px solid #111214; box-shadow: 0 16px 32px -18px rgba(20, 16, 30, 0.5); }
@@ -127,6 +129,7 @@ section.block.alt { background: var(--surface-2); }
 }
 @media (max-width: 600px) {
   .shots { grid-auto-columns: 62%; }
+  .shots.posters { grid-auto-columns: 74%; }
   .shots.wide { grid-auto-columns: 88%; }
   .hero { padding-top: 40px; }
   .grid, .platforms, .checks { grid-template-columns: 1fr; }
@@ -176,7 +179,7 @@ details p, details ul { margin: 6px 0; }
 .pair > div > :first-child { margin-top: 0; }
 .figs { display: grid; grid-template-columns: repeat(auto-fill, 190px); gap: 20px; margin: 16px 0 8px; }
 .pair figure, .figs figure { margin: 0; }
-.pair figure img, .figs img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 20; border-radius: 18px;
+.pair figure img, .figs img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 20; object-fit: cover; object-position: top center; border-radius: 18px;
   border: 5px solid #111214; background: var(--term-bg); box-shadow: 0 14px 28px -18px rgba(20, 16, 30, 0.5); }
 .figs.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .figs.wide img { aspect-ratio: 20 / 9; }

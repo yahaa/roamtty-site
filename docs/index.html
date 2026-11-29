@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=e4a733b5fc">
+<link rel="stylesheet" href="/assets/style.css?v=580188e446">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -81,7 +81,7 @@
 <p>按官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code> 或 <code>agy</code>，并<strong>先在主机上登录一次</strong>。Roamtty 不经手你的账号或 API Key。</p>
 <p>tmux 与 mosh 可直接在主机菜单<strong>“安装插件”</strong>里一键安装（Linux 用包管理器，macOS 用 Homebrew，Windows 用 winget 安装 psmux）。</p>
 </div>
-<figure><img src="/assets/screens/hosts-zh.webp?v=7453b6cf9e" width="720" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
+<figure><img src="/assets/screens/hosts-zh.webp?v=be833fc8dc" width="900" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
 </div>
 
 <h2 id="hosts">添加主机</h2>
@@ -113,9 +113,9 @@
 <figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-zh.webp?v=41d7a9ae4f" width="720" height="1561" loading="lazy" alt="新建会话选择 Claude、Codex、Grok、Antigravity 官方 CLI"><figcaption>新建会话 · 官方 CLI</figcaption></figure>
-<figure><img src="/assets/screens/voice-zh.webp?v=310f44d0e3" width="720" height="1561" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
-<figure><img src="/assets/screens/usage-zh.webp?v=9c3f200d92" width="720" height="1561" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
+<figure><img src="/assets/screens/launch-zh.webp?v=2f6f20e96b" width="900" height="2000" loading="lazy" alt="新建会话选择 Claude、Codex、Grok、Antigravity 官方 CLI"><figcaption>新建会话 · 官方 CLI</figcaption></figure>
+<figure><img src="/assets/screens/voice-zh.webp?v=29e4bd87a9" width="900" height="1951" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
+<figure><img src="/assets/screens/usage-zh.webp?v=13e0eaa1b4" width="900" height="1951" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
@@ -127,7 +127,7 @@
 <li>装有 mosh 时终端优先走 UDP，8 秒无回应自动回退 SSH。</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-zh.webp?v=049fe09a7f" width="720" height="1600" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
+<figure><img src="/assets/screens/sessions-zh.webp?v=c9c0fdf920" width="900" height="2000" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
 </div>
 
 <h2 id="terminal">终端操作</h2>
@@ -158,9 +158,9 @@
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/port-preview-zh.webp?v=22c6112d6b" width="720" height="1600" loading="lazy" alt="localhost 端口预览"><figcaption>localhost 端口预览</figcaption></figure>
-<figure><img src="/assets/screens/files-zh.webp?v=8eb56cc9a1" width="720" height="1600" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
+<figure><img src="/assets/screens/files-zh.webp?v=98007196a5" width="900" height="2000" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
 <figure><img src="/assets/screens/markdown-zh.webp?v=5661309fb6" width="720" height="1600" loading="lazy" alt="Markdown 预览"><figcaption>Markdown 预览</figcaption></figure>
-<figure><img src="/assets/screens/monitor-zh.webp?v=c1f1de2ddc" width="720" height="1600" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
+<figure><img src="/assets/screens/monitor-zh.webp?v=b64cb471b2" width="900" height="1600" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
 <figure><img src="/assets/screens/plugins-zh.webp?v=defd6e4276" width="720" height="1600" loading="lazy" alt="安装插件"><figcaption>一键安装插件</figcaption></figure>
 </div>
 
@@ -182,7 +182,7 @@
 </ul>
 <p>传输优先走加密 UDP（60000–61000）+ FEC 纠错，被拦时 3 秒自动回退 SSH；同一主机同时仅限一台手机控制。</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-zh.webp?v=37118a2acf" width="720" height="1600" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
+<figure><img src="/assets/screens/pip-zh.webp?v=87ff581185" width="900" height="2000" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
 <figure><img src="/assets/screens/desktop-zh.webp?v=dafb1afd0c" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
 </div>

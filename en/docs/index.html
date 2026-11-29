@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
+<link rel="stylesheet" href="/assets/style.css?v=d5e25e8617">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -60,7 +60,7 @@
 <h1>Documentation</h1>
 <p class="meta">For Android and iOS. More help on the <a href="/en/support/">support page</a> or at <a href="mailto:support@roamtty.com">support@roamtty.com</a>.</p>
 
-<p>Roamtty is a local-only SSH and remote desktop client. AI tools (Claude Code, Codex, Grok, Antigravity CLI) run on your own hosts; there is no backend or account.</p>
+<p>Roamtty is a local-only SSH and remote desktop client. Official AI CLIs (Claude Code, Codex, Grok, Antigravity <code>agy</code>) keep running natively on your own computer, IP and login session—no backend, no proxy, zero token access—so you can code away from your laptop without worrying about account bans.</p>
 
 <h2 id="quickstart">Quick start</h2>
 <ol class="steps">
@@ -81,7 +81,7 @@
 <p>Install <code>claude</code>, <code>codex</code>, <code>grok</code> or <code>agy</code> and <strong>sign in once on the host</strong>. Roamtty never touches your accounts or API keys.</p>
 <p>Use <strong>Install plugins</strong> in the host menu to install tmux/psmux and mosh automatically (package manager on Linux, Homebrew on macOS, winget on Windows).</p>
 </div>
-<figure><img src="/assets/screens/hosts-en.webp?v=6332dbcca7" width="720" height="1600" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
+<figure><img src="/assets/screens/hosts-en.webp?v=8f852d95c1" width="720" height="1600" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
 </div>
 
 <h2 id="hosts">Add a host</h2>
@@ -96,7 +96,7 @@
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
 </details>
 </div>
-<figure><img src="/assets/screens/add-host-en.webp?v=d113467a15" width="720" height="1600" loading="lazy" alt="Add host"><figcaption>Add host</figcaption></figure>
+<figure><img src="/assets/screens/add-host-en.webp?v=aa5b0c873b" width="720" height="1600" loading="lazy" alt="Add host"><figcaption>Add host</figcaption></figure>
 </div>
 
 <h2 id="agent">AI agents &amp; voice</h2>
@@ -107,10 +107,10 @@
 <li><strong>Standard</strong>: asks before editing files or running commands.</li>
 <li><strong>YOLO</strong>: skips confirmations; use only in trusted environments.</li>
 </ul>
-<p><strong>Usage &amp; quotas</strong>: tap the terminal context ring for model info and 5h/weekly quotas; host details also show a live AI usage summary.</p>
-<p><strong>Live voice (Antigravity)</strong>: start full-duplex voice directly inside <code>agy</code> sessions (<code>agy /voice</code>) over encrypted UDP/SSH with Opus — direct to your host, no relay, no recordings stored. See <a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone</a>.</p>
+<p><strong>Usage &amp; quotas</strong>: the top-right indicator in the terminal shows current session context usage progress—tap to inspect detailed usage plus 5-hour and weekly quotas; host details also show a live AI usage summary.</p>
+<p><strong>Live voice (Antigravity &amp; Codex)</strong>: inside an <code>agy</code> or Codex CLI terminal, tap the ghost on the right edge to open the vertical dock, then hit the phone icon for one-tap full-duplex voice over encrypted UDP/SSH with Opus + RED — direct to your host, no relay, no recordings stored. See <a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone</a>.</p>
 </div>
-<figure><img src="/assets/screens/agent-en.webp?v=8c9cfb480c" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
+<figure><img src="/assets/screens/agent-en.webp?v=d0b894b1c3" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
 </div>
 
 <h2 id="sessions">Sessions</h2>
@@ -122,7 +122,7 @@
 <li>When mosh is installed, sessions prefer UDP and fall back to SSH after 8 seconds.</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-en.webp?v=4e2f3c71b7" width="720" height="1600" loading="lazy" alt="Session list"><figcaption>Session states &amp; actions</figcaption></figure>
+<figure><img src="/assets/screens/sessions-en.webp?v=12030ad2fa" width="720" height="1600" loading="lazy" alt="Session list"><figcaption>Session states &amp; actions</figcaption></figure>
 </div>
 
 <h2 id="terminal">Terminal</h2>
@@ -139,10 +139,10 @@
 <p>An <strong>Esc</strong> key sits at the end of the cursor line and turns into <strong>Enter</strong> when idle; landscape adds a dedicated hide-keyboard key.</p>
 <p>Edge <strong>ghost</strong>: <strong>hold</strong> for an agent-aware shortcut ring (Claude Code, Codex, Grok, Antigravity, Gemini); <strong>tap</strong> for the action bar (session menu, upload/download, insert up to 9 images, common commands, draft editor, PiP desktop and font size).</p>
 <div class="figs">
-<figure><img src="/assets/screens/terminal-en.webp?v=7136e949b1" width="720" height="1600" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
-<figure><img src="/assets/screens/ring-en.webp?v=00cb919d54" width="720" height="1600" loading="lazy" alt="Shortcut ring"><figcaption>Hold ghost: shortcut ring</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-en.webp?v=e86a38d103" width="720" height="1600" loading="lazy" alt="Action bar"><figcaption>Tap ghost: action bar</figcaption></figure>
-<figure><img src="/assets/screens/commands-en.webp?v=9fb2446a4f" width="720" height="1600" loading="lazy" alt="Common commands"><figcaption>Common commands</figcaption></figure>
+<figure><img src="/assets/screens/terminal-en.webp?v=ecffe2b23a" width="720" height="1600" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
+<figure><img src="/assets/screens/ring-en.webp?v=d5a3434428" width="720" height="1600" loading="lazy" alt="Shortcut ring"><figcaption>Hold ghost: shortcut ring</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-en.webp?v=d8e203ecd5" width="720" height="1600" loading="lazy" alt="Action bar"><figcaption>Tap ghost: action bar</figcaption></figure>
+<figure><img src="/assets/screens/commands-en.webp?v=e364ca1525" width="720" height="1600" loading="lazy" alt="Common commands"><figcaption>Common commands</figcaption></figure>
 </div>
 
 <h2 id="files">Files, monitor &amp; ports</h2>
@@ -152,14 +152,15 @@
 <li><strong>Port preview</strong>: tap any <code>localhost</code> URL in terminal output or a listening port in Host details to preview remote dev servers through an on-demand SSH tunnel (<a href="/en/blog/preview-remote-localhost-on-phone/">4 ways compared</a>).</li>
 </ul>
 <div class="figs">
-<figure><img src="/assets/screens/files-en.webp?v=42c94d7ae2" width="720" height="1600" loading="lazy" alt="File browser"><figcaption>File browser</figcaption></figure>
-<figure><img src="/assets/screens/markdown-en.webp?v=61fcb1dc9a" width="720" height="1600" loading="lazy" alt="Markdown preview"><figcaption>Markdown preview</figcaption></figure>
-<figure><img src="/assets/screens/monitor-en.webp?v=587a5c0d12" width="720" height="1600" loading="lazy" alt="Host monitor"><figcaption>Host monitor</figcaption></figure>
-<figure><img src="/assets/screens/plugins-en.webp?v=dd6562ec0d" width="720" height="1600" loading="lazy" alt="Install plugins"><figcaption>Install plugins</figcaption></figure>
+<figure><img src="/assets/screens/port-preview-en.webp?v=8f95256469" width="720" height="1600" loading="lazy" alt="Localhost port preview"><figcaption>Port preview</figcaption></figure>
+<figure><img src="/assets/screens/files-en.webp?v=3b39007e81" width="720" height="1600" loading="lazy" alt="File browser"><figcaption>File browser</figcaption></figure>
+<figure><img src="/assets/screens/markdown-en.webp?v=7ee13567a0" width="720" height="1600" loading="lazy" alt="Markdown preview"><figcaption>Markdown preview</figcaption></figure>
+<figure><img src="/assets/screens/monitor-en.webp?v=4a41dd5890" width="720" height="1600" loading="lazy" alt="Host monitor"><figcaption>Host monitor</figcaption></figure>
+<figure><img src="/assets/screens/plugins-en.webp?v=afacf3c8af" width="720" height="1600" loading="lazy" alt="Install plugins"><figcaption>Install plugins</figcaption></figure>
 </div>
 
 <h2 id="desktop">Remote desktop</h2>
-<p>Hosts with a desktop show a <strong>Desktop</strong> button on session cards and host details, and you can also open a <strong>Picture-in-Picture window</strong> right over the terminal. First launch auto-installs <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a>. Connections stay alive in the background (10 min default) and resume in ~1 second.</p>
+<p>When a Computer Use agent hits an account login, OAuth consent or 2FA prompt, pop a <strong>Picture-in-Picture window</strong> right over the terminal or tap <strong>Desktop</strong> on a session card / host page to sign in full screen, then hand control right back. First launch auto-installs <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a>. Connections stay alive in the background (10 min default) and resume in ~1 second.</p>
 <table>
 <tr><th>Gesture</th><th>Result</th></tr>
 <tr><td>Tap / double tap</td><td>Left click / double click</td></tr>
@@ -176,11 +177,12 @@
 </ul>
 <p>Prefers encrypted UDP (60000–61000) with FEC and falls back to SSH within 3 seconds. One phone controls a host at a time.</p>
 <div class="figs">
-<figure><img src="/assets/screens/desktop-en.webp?v=772d73b727" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
-<figure><img src="/assets/screens/desktop-windows-en.webp?v=efb854572f" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
+<figure><img src="/assets/screens/pip-en.webp?v=1be88d9304" width="720" height="1600" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
+<figure><img src="/assets/screens/desktop-en.webp?v=3479ef8139" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
+<figure><img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
 </div>
 <div class="figs wide">
-<figure><img src="/assets/screens/desktop-landscape-en.webp?v=0ec1d11569" width="1600" height="720" loading="lazy" alt="Landscape desktop"><figcaption>Landscape desktop</figcaption></figure>
+<figure><img src="/assets/screens/desktop-landscape-en.webp?v=59a311ad23" width="1600" height="720" loading="lazy" alt="Landscape desktop"><figcaption>Landscape desktop</figcaption></figure>
 <figure><img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Windows desktop"><figcaption>Windows desktop</figcaption></figure>
 </div>
 
@@ -188,7 +190,7 @@
 <div class="pair"><div>
 <p>Top-left menu → <strong>Settings</strong>: appearance (system / dark / light), terminal fonts (including narrow Iosevka Fixed and custom TTF/OTF import with Nerd Font fallback), language (English / Simplified Chinese), download folder, notifications and desktop keep-alive. <strong>Help</strong> includes a gesture cheat sheet.</p>
 </div>
-<figure><img src="/assets/screens/settings-en.webp?v=7d6e6bc268" width="720" height="1600" loading="lazy" alt="Settings"><figcaption>Settings</figcaption></figure>
+<figure><img src="/assets/screens/settings-en.webp?v=458cf9196f" width="720" height="1600" loading="lazy" alt="Settings"><figcaption>Settings</figcaption></figure>
 </div>
 
 <h2 id="background">Background &amp; lock screen</h2>
@@ -196,7 +198,7 @@
 <li><strong>Android</strong>: enable background activity and disable battery optimization (on Xiaomi, Huawei, OPPO, vivo, also allow auto-start and lock in Recents; on ColorOS choose “Allow full background activity” under App info → Battery usage). The ongoing connection notification can be hidden in Settings → Notifications without dropping connections.</li>
 <li><strong>iPhone</strong>: iOS suspends networking ~30 s after leaving the app; tmux keeps remote work alive and Roamtty reattaches on return.</li>
 </ul>
-<div class="figs"><figure><img src="/assets/screens/notification-en.webp?v=52550e79cf" width="720" height="1600" loading="lazy" alt="Notifications"><figcaption>Task notifications</figcaption></figure></div>
+<div class="figs"><figure><img src="/assets/screens/notification-en.webp?v=a7357dd850" width="720" height="1600" loading="lazy" alt="Notifications"><figcaption>Task notifications</figcaption></figure></div>
 <p class="note">tmux on the server keeps tasks alive, not your phone staying awake.</p>
 
 <h2 id="tailscale">Connecting from anywhere: Tailscale</h2>

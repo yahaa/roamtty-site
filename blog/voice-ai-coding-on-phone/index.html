@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
+<link rel="stylesheet" href="/assets/style.css?v=d5e25e8617">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent · Roamtty">
 <meta name="twitter:description" content="不想在手机小键盘上打长提示词？对比系统听写、官方聊天 App 与全双工语音通道（agy /voice），附安全操控远程 AI Agent 的实用建议。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent", "item": "https://roamtty.com/blog/voice-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent", "description": "不想在手机小键盘上打长提示词？对比系统听写、官方聊天 App 与全双工语音通道（agy /voice），附安全操控远程 AI Agent 的实用建议。", "url": "https://roamtty.com/blog/voice-ai-coding-on-phone/", "wordCount": 739, "datePublished": "2026-11-28", "dateModified": "2026-11-28", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/voice-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://github.com/yahaa/roamtty", "https://github.com/yahaa/roamtty-ios", "https://github.com/yahaa/roamtty-desktop"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent", "item": "https://roamtty.com/blog/voice-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent", "description": "不想在手机小键盘上打长提示词？对比系统听写、官方聊天 App 与全双工语音通道（agy /voice），附安全操控远程 AI Agent 的实用建议。", "url": "https://roamtty.com/blog/voice-ai-coding-on-phone/", "wordCount": 760, "datePublished": "2026-11-28", "dateModified": "2026-11-29", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/voice-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://github.com/yahaa/roamtty", "https://github.com/yahaa/roamtty-ios", "https://github.com/yahaa/roamtty-desktop"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -50,7 +50,7 @@
 <tr><th>方式</th><th>交互形态</th><th>适用 Agent</th><th>延迟与限制</th></tr>
 <tr><td>手机输入法听写 + 终端</td><td>说完转文字再发送（半双工）</td><td>Claude Code、Codex、Grok、Antigravity</td><td>通用，但需手动发送且听不到语音回复</td></tr>
 <tr><td>官方 App 语音输入</td><td>聊天界面语音转文字 / 语音模式</td><td>仅各自厂商</td><td>受限于订阅方案、系统或云端沙箱</td></tr>
-<tr><td>全双工实时语音（如 <code>agy /voice</code>）</td><td>边说边听、随时打断（全双工）</td><td>Antigravity CLI（<code>agy</code>）</td><td>低延迟 Opus + 加密 UDP/SSH 直连主机</td></tr>
+<tr><td>全双工实时语音（<code>agy</code> &amp; Codex CLI）</td><td>边说边听、随时打断（全双工）</td><td>Antigravity CLI（<code>agy</code>）、Codex CLI</td><td>低延迟 Opus + 加密 UDP/SSH 直连主机</td></tr>
 </table>
 
 <h2 id="dictation">方式一：手机听写配合长文本草稿</h2>
@@ -78,7 +78,7 @@
 <table>
 <tr><th>问题</th><th>回答</th></tr>
 <tr><td>语音通话会上传到 Roamtty 服务器吗？</td><td>不会。Roamtty 没有后端服务器，语音音频经 SSH 或加密 UDP 直连你自己的主机，详见<a href="/privacy/">隐私政策</a>。</td></tr>
-<tr><td>Claude Code 或 Codex 能用语音吗？</td><td>可以用手机输入法听写配合 Roamtty 的草稿编辑框；原生全双工 <code>/voice</code> 通道目前面向 Antigravity CLI（<code>agy</code>）。</td></tr>
+<tr><td>Claude Code 或 Codex 能用语音吗？</td><td>Codex CLI 与 Antigravity CLI（<code>agy</code>）均支持在终端操作栏点击电话图标一键发起全双工实时语音；Claude Code 与 Grok 可配合手机输入法听写和 Roamtty 草稿框使用。</td></tr>
 </table>
 
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：SSH 与图形方案对比</a></li><li><a href="/blog/preview-remote-localhost-on-phone/">手机预览远程服务器 localhost 网页：四种方法对比</a></li><li><a href="/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li></ul></section></div>

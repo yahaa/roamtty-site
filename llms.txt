@@ -1,8 +1,8 @@
 # Roamtty
 
-> Native SSH, terminal and remote desktop client for Android and iPhone built for Claude Code, Codex, Grok and Antigravity, with tmux, mosh, SFTP, port preview and live voice. No accounts, ads or telemetry.
+> Local-only SSH, terminal and remote desktop client for Android and iPhone. Official Claude Code, Codex, Antigravity (agy) and Grok CLIs keep running on your own machine, IP and login session — no proxy or cloud relay ban risk. Live voice, floating desktop PiP for Computer Use logins, tmux/mosh, SFTP and localhost preview.
 
-Roamtty is a mobile SSH, terminal and remote desktop client for Android and iOS, built for remote AI coding (Claude Code, Codex, Grok, Antigravity CLI). AI tools run on the user's own servers; Roamtty has no accounts or backend. Highlights: tmux/psmux persistence, mosh roaming, AI usage/quota tracking, optional Antigravity live voice (`agy /voice`), SFTP & localhost port preview, and remote desktop with Picture-in-Picture.
+Roamtty is a local-only mobile SSH, terminal and remote desktop client for Android and iOS, built so developers can keep using official Claude Code, Codex, Antigravity (`agy`) and Grok CLIs away from their laptop without cloud-relay or proxy account-ban risks. Official CLIs stay on the user's own computer, IP and login session; Roamtty has no backend, accounts or token access. Highlights: tmux/psmux persistence, mosh roaming, live context usage and 5h/weekly quotas, one-tap in-terminal live voice for Antigravity & Codex, SFTP & localhost port preview, and remote desktop with floating terminal PiP for Computer Use logins.
 
 - Google Play: https://play.google.com/store/apps/details?id=com.roamtty.app
 - App Store: https://apps.apple.com/app/id6826986771
@@ -13,7 +13,7 @@ Roamtty is a mobile SSH, terminal and remote desktop client for Android and iOS,
 
 ## English
 
-- [Roamtty: SSH for remote AI coding, in your pocket](https://roamtty.com/en/): Native SSH, terminal and remote desktop client for Android and iPhone built for Claude Code, Codex, Grok and Antigravity, with tmux, mosh, SFTP, port preview and live voice. No accounts, ads or telemetry.
+- [Roamtty: Use official Claude, Codex & agy CLIs away from your laptop — no ban risk](https://roamtty.com/en/): Local-only SSH, terminal and remote desktop client for Android and iPhone. Official Claude Code, Codex, Antigravity (agy) and Grok CLIs keep running on your own machine, IP and login session — no proxy or cloud relay ban risk. Live voice, floating desktop PiP for Computer Use logins, tmux/mosh, SFTP and localhost preview.
 - [Documentation · Roamtty](https://roamtty.com/en/docs/): Concise Roamtty documentation: server setup, hosts, AI agents and live voice, terminal gestures, SFTP and port preview, remote desktop, and Tailscale / Headscale networking.
 - [Support & contact · Roamtty](https://roamtty.com/en/support/): Help, public GitHub repositories, FAQ and contact details for Roamtty on Android and iPhone.
 - [Terms of Use · Roamtty](https://roamtty.com/en/terms/): Roamtty terms of use.
@@ -29,7 +29,7 @@ Roamtty is a mobile SSH, terminal and remote desktop client for Android and iOS,
 
 ## 中文 (Simplified Chinese)
 
-- [Roamtty：随身的远程 AI 编程终端](https://roamtty.com/): 面向远程 AI 编程的 Android 与 iPhone SSH、终端与远程桌面客户端，原生支持 Claude Code、Codex、Grok、Antigravity，支持 tmux、mosh、SFTP、端口预览与实时语音。无账号、无广告、无遥测。
+- [Roamtty：外出不带电脑，放心用 Claude / Codex / agy 官方 CLI](https://roamtty.com/): 纯本地直连的 Android 与 iPhone SSH、终端与远程桌面客户端。官方 Claude Code、Codex、Antigravity（agy）、Grok CLI 始终运行在你自己的电脑、原 IP 与原登录态下，无中转无代理不担心封号；支持终端实时语音、远程桌面小窗接管 Computer Use 登录、tmux/mosh、SFTP 与端口预览。
 - [使用文档 · Roamtty](https://roamtty.com/docs/): Roamtty 简明使用文档：服务器准备、添加主机、AI Agent 与实时语音、终端手势、SFTP 与端口预览、远程桌面及 Tailscale / Headscale 组网。
 - [支持与联系 · Roamtty](https://roamtty.com/support/): Roamtty 使用帮助、源码仓库、常见问题与联系方式。
 - [使用条款 · Roamtty](https://roamtty.com/terms/): Roamtty 使用条款。

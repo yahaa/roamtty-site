@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=7fed40447e">
+<link rel="stylesheet" href="/assets/style.css?v=d5e25e8617">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -60,7 +60,7 @@
 <h1>使用文档</h1>
 <p class="meta">适用于 Android 与 iOS。更多问题见<a href="/support/">支持页面</a>，或发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>。</p>
 
-<p>Roamtty 是纯本地 SSH 与远程桌面客户端：AI 工具（Claude Code、Codex、Grok、Antigravity CLI）运行在你自己的主机上，无后端、无账号。</p>
+<p>Roamtty 是纯本地 SSH 与远程桌面客户端：官方 AI CLI（Claude Code、Codex、Grok、Antigravity <code>agy</code>）始终运行在你自己的电脑、原 IP 与原登录态下，无后端、无中转、不接手账号 Token，外出不带电脑也能放心使用，不必担心封号。</p>
 
 <h2 id="quickstart">快速开始</h2>
 <ol class="steps">
@@ -81,7 +81,7 @@
 <p>按官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code> 或 <code>agy</code>，并<strong>先在主机上登录一次</strong>。Roamtty 不经手你的账号或 API Key。</p>
 <p>tmux 与 mosh 可直接在主机菜单<strong>“安装插件”</strong>里一键安装（Linux 用包管理器，macOS 用 Homebrew，Windows 用 winget 安装 psmux）。</p>
 </div>
-<figure><img src="/assets/screens/hosts-zh.webp?v=c34e59c7e0" width="720" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
+<figure><img src="/assets/screens/hosts-zh.webp?v=7f848d0917" width="720" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
 </div>
 
 <h2 id="hosts">添加主机</h2>
@@ -96,7 +96,7 @@
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
 </details>
 </div>
-<figure><img src="/assets/screens/add-host-zh.webp?v=7c393a77c7" width="720" height="1600" loading="lazy" alt="添加主机"><figcaption>添加主机</figcaption></figure>
+<figure><img src="/assets/screens/add-host-zh.webp?v=63eb7a9de6" width="720" height="1600" loading="lazy" alt="添加主机"><figcaption>添加主机</figcaption></figure>
 </div>
 
 <h2 id="agent">AI Agent 与语音</h2>
@@ -107,10 +107,10 @@
 <li><strong>普通</strong>：改文件或执行命令前先确认。</li>
 <li><strong>YOLO</strong>：跳过所有确认，仅在可信环境使用。</li>
 </ul>
-<p><strong>上下文与配额</strong>：终端边缘显示上下文用量环，点开可查看模型、5 小时 / 每周配额；主机详情页顶部也会汇总 AI 用量。</p>
-<p><strong>实时语音（Antigravity）</strong>：在 <code>agy</code> 会话中可一键开启 <code>agy /voice</code> 全双工语音对话（Opus + 加密 UDP/SSH 直连主机，不经中继、不存录音）。详见<a href="/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>。</p>
+<p><strong>上下文与配额</strong>：终端右上角实时显示当前会话的上下文使用进度，点击进去可查看详细使用情况以及 5 小时或周额度；主机详情页顶部也会汇总 AI 用量。</p>
+<p><strong>实时语音（Antigravity &amp; Codex）</strong>：在 <code>agy</code> 与 Codex CLI 终端中，轻点右侧小幽灵展开竖排操作栏，点击电话图标即可一键开启全双工语音对话（Opus + RED 纠错经加密 UDP/SSH 直连主机，不经中继、不存录音）。详见<a href="/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>。</p>
 </div>
-<figure><img src="/assets/screens/agent-zh.webp?v=faf4ed667d" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
+<figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
@@ -122,7 +122,7 @@
 <li>装有 mosh 时终端优先走 UDP，8 秒无回应自动回退 SSH。</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-zh.webp?v=7d85966dd9" width="720" height="1600" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
+<figure><img src="/assets/screens/sessions-zh.webp?v=049fe09a7f" width="720" height="1600" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
 </div>
 
 <h2 id="terminal">终端操作</h2>
@@ -139,10 +139,10 @@
 <p>光标行末尾常驻 <strong>Esc</strong>，停止输入后切换为<strong>回车</strong>；横屏左侧提供一键隐藏键盘按钮。</p>
 <p>屏幕边缘<strong>小幽灵</strong>：<strong>按住</strong>弹出随前台程序（Claude Code、Codex、Grok、Antigravity、Gemini）切换的快捷键环；<strong>点按</strong>展开操作栏（会话菜单、上传/下载、插入最多 9 张图片、常用命令、长文本草稿、画中画桌面与字号）。</p>
 <div class="figs">
-<figure><img src="/assets/screens/terminal-zh.webp?v=942c9e4729" width="720" height="1600" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
-<figure><img src="/assets/screens/ring-zh.webp?v=f6e2527051" width="720" height="1600" loading="lazy" alt="快捷键环"><figcaption>按住小幽灵：快捷键环</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-zh.webp?v=06c195a389" width="720" height="1600" loading="lazy" alt="操作栏"><figcaption>点按小幽灵：操作栏</figcaption></figure>
-<figure><img src="/assets/screens/commands-zh.webp?v=e58c19357d" width="720" height="1600" loading="lazy" alt="常用命令"><figcaption>常用命令</figcaption></figure>
+<figure><img src="/assets/screens/terminal-zh.webp?v=0a3c4efe54" width="720" height="1600" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
+<figure><img src="/assets/screens/ring-zh.webp?v=232e54b30e" width="720" height="1600" loading="lazy" alt="快捷键环"><figcaption>按住小幽灵：快捷键环</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-zh.webp?v=b3a97fa51d" width="720" height="1600" loading="lazy" alt="操作栏"><figcaption>点按小幽灵：操作栏</figcaption></figure>
+<figure><img src="/assets/screens/commands-zh.webp?v=ab9b3c194e" width="720" height="1600" loading="lazy" alt="常用命令"><figcaption>常用命令</figcaption></figure>
 </div>
 
 <h2 id="files">文件、监控与端口预览</h2>
@@ -152,14 +152,15 @@
 <li><strong>端口预览</strong>：点击终端里的 <code>localhost</code> 链接或主机详情中的监听端口，经按需 SSH 隧道直接在手机上预览远端本地 Web 服务（见<a href="/blog/preview-remote-localhost-on-phone/">四种方式对比</a>）。</li>
 </ul>
 <div class="figs">
-<figure><img src="/assets/screens/files-zh.webp?v=9a460e8909" width="720" height="1600" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
-<figure><img src="/assets/screens/markdown-zh.webp?v=0e9d76bf37" width="720" height="1600" loading="lazy" alt="Markdown 预览"><figcaption>Markdown 预览</figcaption></figure>
-<figure><img src="/assets/screens/monitor-zh.webp?v=caafcf7dc3" width="720" height="1600" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
-<figure><img src="/assets/screens/plugins-zh.webp?v=eff949269a" width="720" height="1600" loading="lazy" alt="安装插件"><figcaption>一键安装插件</figcaption></figure>
+<figure><img src="/assets/screens/port-preview-zh.webp?v=22c6112d6b" width="720" height="1600" loading="lazy" alt="localhost 端口预览"><figcaption>localhost 端口预览</figcaption></figure>
+<figure><img src="/assets/screens/files-zh.webp?v=969362a081" width="720" height="1600" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
+<figure><img src="/assets/screens/markdown-zh.webp?v=5661309fb6" width="720" height="1600" loading="lazy" alt="Markdown 预览"><figcaption>Markdown 预览</figcaption></figure>
+<figure><img src="/assets/screens/monitor-zh.webp?v=309e0fa616" width="720" height="1600" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
+<figure><img src="/assets/screens/plugins-zh.webp?v=defd6e4276" width="720" height="1600" loading="lazy" alt="安装插件"><figcaption>一键安装插件</figcaption></figure>
 </div>
 
 <h2 id="desktop">远程桌面</h2>
-<p>有图形界面的主机在会话卡片和主机详情页显示<strong>“桌面”</strong>按钮，在终端内也可打开<strong>画中画浮窗</strong>。首次点击自动安装 <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a>，无需手动配置；退出后后台保活（默认 10 分钟），再次进入约 1 秒恢复画面。</p>
+<p>当 Agent 执行 Computer Use 遇到账号登录、OAuth 授权、二次验证或需要验收页面时，可在终端内直接开启<strong>画中画小窗</strong>，或从会话卡片 / 主机详情页点<strong>“桌面”</strong>切全屏接管，完成后交回 Agent 继续运行。首次点击自动安装 <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a>，无需手动配置；退出后后台保活（默认 10 分钟），再次进入约 1 秒恢复画面。</p>
 <table>
 <tr><th>手势</th><th>效果</th></tr>
 <tr><td>轻点 / 双击</td><td>左键单击 / 双击</td></tr>
@@ -176,11 +177,12 @@
 </ul>
 <p>传输优先走加密 UDP（60000–61000）+ FEC 纠错，被拦时 3 秒自动回退 SSH；同一主机同时仅限一台手机控制。</p>
 <div class="figs">
-<figure><img src="/assets/screens/desktop-zh.webp?v=a59e939b88" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
-<figure><img src="/assets/screens/desktop-windows-zh.webp?v=7385f48872" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
+<figure><img src="/assets/screens/pip-zh.webp?v=37118a2acf" width="720" height="1600" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
+<figure><img src="/assets/screens/desktop-zh.webp?v=dafb1afd0c" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
+<figure><img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
 </div>
 <div class="figs wide">
-<figure><img src="/assets/screens/desktop-landscape-zh.webp?v=61a5402dae" width="1600" height="720" loading="lazy" alt="横屏 Ubuntu 桌面"><figcaption>横屏桌面</figcaption></figure>
+<figure><img src="/assets/screens/desktop-landscape-zh.webp?v=5819f4632d" width="1600" height="720" loading="lazy" alt="横屏 Ubuntu 桌面"><figcaption>横屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/windows-landscape-zh.webp?v=a039ade2d2" width="1600" height="720" loading="lazy" alt="横屏 Windows 桌面"><figcaption>Windows 桌面</figcaption></figure>
 </div>
 
@@ -188,7 +190,7 @@
 <div class="pair"><div>
 <p>左上角菜单 →<strong>“设置”</strong>：外观（跟随系统 / 深色 / 浅色）、终端字体（含窄体 Iosevka Fixed 与自定义 TTF/OTF 导入，附 Nerd Font 回退）、语言（简体中文 / English）、下载目录、通知策略与远程桌面保活时长。同菜单的<strong>“帮助”</strong>内置手势速查。</p>
 </div>
-<figure><img src="/assets/screens/settings-zh.webp?v=ccc32b32a1" width="720" height="1600" loading="lazy" alt="设置"><figcaption>设置</figcaption></figure>
+<figure><img src="/assets/screens/settings-zh.webp?v=cf7b6a1675" width="720" height="1600" loading="lazy" alt="设置"><figcaption>设置</figcaption></figure>
 </div>
 
 <h2 id="background">后台与锁屏</h2>
@@ -196,7 +198,7 @@
 <li><strong>Android</strong>：开启“允许后台运行”并关闭电池优化；小米、华为、OPPO、vivo 等需允许自启动与锁定最近任务；ColorOS（OPPO / 一加 / realme）请在 应用详情 → 耗电管理 选“完全允许后台行为”。常驻连接通知可在“设置 → 通知”隐藏，不影响保活。</li>
 <li><strong>iPhone</strong>：iOS 会在退到后台约半分钟后暂停网络，远端任务由 tmux 继续执行，回到应用自动重连。</li>
 </ul>
-<div class="figs"><figure><img src="/assets/screens/notification-zh.webp?v=82669c7383" width="720" height="1600" loading="lazy" alt="任务通知"><figcaption>任务通知</figcaption></figure></div>
+<div class="figs"><figure><img src="/assets/screens/notification-zh.webp?v=1c616c7b76" width="720" height="1600" loading="lazy" alt="任务通知"><figcaption>任务通知</figcaption></figure></div>
 <p class="note">保住任务的是服务器上的 tmux，不是手机一直在线。</p>
 
 <h2 id="tailscale">从外网连接：Tailscale</h2>

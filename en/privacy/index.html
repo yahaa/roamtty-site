@@ -38,7 +38,7 @@
 </div></header>
 <main id="main">
 <article class="doc"><div class="wrap narrow"><div class="policy"><div class="markdown-heading"><h1 class="heading-element">Roamtty Privacy Policy</h1><a id="user-content-roamtty-privacy-policy" class="anchor" aria-label="Permalink: Roamtty Privacy Policy" href="#roamtty-privacy-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Effective date: 2026-11-26</p>
+<p>Effective date: 2026-11-29</p>
 <p>Roamtty is an SSH terminal client for Android and iOS (together, “the app”). We, the Roamtty developers, run no app backend servers and require no account. We do not automatically collect or upload your personal data, and we do not sell it. When you contact support or share a report, the selected content goes to the recipient you choose. This policy covers Roamtty obtained from Google Play or the App Store, and the website roamtty.com.</p>
 <div class="markdown-heading"><h2 class="heading-element">Summary</h2><a id="user-content-summary" class="anchor" aria-label="Permalink: Summary" href="#summary"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
@@ -74,7 +74,8 @@
 <p>Except for the agent previews described above, terminal output, input and text drafts are kept in memory only and never written to disk. The Android app disables system backup and device transfer. The iOS app excludes its host database from iCloud and computer backups, and Keychain credentials never enter backups. Files you download into the iOS Documents folder may be included in your own device backups, like your other files.</p>
 <div class="markdown-heading"><h3 class="heading-element">Remote desktop &amp; voice bridge</h3><a id="user-content-remote-desktop--voice-bridge" class="anchor" aria-label="Permalink: Remote desktop &amp; voice bridge" href="#remote-desktop--voice-bridge"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>When remote desktop is enabled, screen frames, remote sound and keyboard/pointer actions travel between your device and the selected host over SSH or authenticated encrypted UDP, without a Roamtty relay. Remote desktop sound is playback-only and does not record your phone microphone. Both Android and iOS save the latest desktop frame for each host as a local JPEG thumbnail in app-private storage for host/session cards. It may contain sensitive screen content, remains after disconnection, and is removed when you delete the host or uninstall the app. Android disables system backup and device transfer; on iOS these thumbnails may be included in your own device backups. Display, sound, quality and control preferences stay on your device.</p>
-<p>Only when you explicitly start an optional <code>agy /voice</code> voice conversation or dictation inside an Antigravity CLI (<code>agy</code>) terminal session does the Android app request microphone permission, capture microphone audio, and run a foreground microphone service while the voice session is active. Voice audio travels directly between your phone and your own host over encrypted SSH or authenticated encrypted UDP (via the headless <code>roamtty-desktop voice</code> plugin on your host), with no Roamtty relay and no local recording storage; capture and the microphone foreground service stop as soon as the voice session ends.</p>
+<p>When you start an optional voice call or dictation in an Antigravity CLI (<code>agy</code>) or Codex CLI terminal on Android or iOS, the app asks for microphone permission and captures audio only if you grant it. Your phone exchanges audio with the host you selected over SSH or authenticated encrypted UDP. The Roamtty plugin on that host passes audio to the voice service used by your terminal, which handles it under its own policies. The Roamtty developers' servers do not receive that audio, and the mobile app does not save audio recordings.</p>
+<p>An active call can continue while you switch apps or lock the screen. Android uses a microphone foreground service and iOS uses system background audio. The app stops capturing and releases the microphone resources when you hang up or the call ends. You can revoke microphone access in system settings.</p>
 <p>Text is copied between the phone system clipboard and remote clipboard only when you tap the send or get clipboard action; the app does not continuously synchronize clipboards. The remote system and other apps with clipboard access may read their respective system clipboard.</p>
 <p>When you choose to install or update the desktop plugin, the phone or remote computer may download the Roamtty desktop plugin from GitHub Releases and OpenH264 from Cisco over HTTPS. Those providers receive the requesting IP address and ordinary network request information under their own policies. The plugin is installed on your selected remote computer; downloaded executable code is not installed into the iOS app.</p>
 <div class="markdown-heading"><h2 class="heading-element">Network connections</h2><a id="user-content-network-connections" class="anchor" aria-label="Permalink: Network connections" href="#network-connections"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -104,12 +105,12 @@
 <tr>
 <td>Android</td>
 <td>Foreground service, wake lock</td>
-<td>Keep user-opened terminal and remote desktop connections, and user-started <code>agy /voice</code> calls (foreground microphone service), alive in the background; released when the last connection or call ends</td>
+<td>Keep user-opened terminal and remote desktop connections and voice calls active in the background. The microphone foreground service runs during active calls</td>
 </tr>
 <tr>
-<td>Android</td>
-<td>Microphone, audio settings (optional)</td>
-<td>Capture microphone audio and switch between speaker, earpiece and Bluetooth only during user-started <code>agy /voice</code> calls or dictation; audio travels directly to your own host over encrypted SSH/UDP, with no Roamtty relay or recording storage</td>
+<td>Android, iOS</td>
+<td>Microphone, audio controls (optional)</td>
+<td>With permission, capture audio for voice calls or dictation you start and control system audio output</td>
 </tr>
 <tr>
 <td>Android</td>
@@ -123,9 +124,9 @@
 </tr>
 </tbody>
 </table>
-<p>Uploads, downloads and importing keys or fonts go through the system file picker or the system share sheet, so the app can access only the files you pick. Photos are likewise read only after you pick them, and only uploaded to the server you choose. The app does not access contacts, location, camera or the advertising identifier; the microphone is accessed only during user-started <code>agy /voice</code> voice sessions after you grant permission.</p>
+<p>Uploads, downloads and importing keys or fonts go through the system file picker or the system share sheet, so the app can access only the files you pick. Photos are likewise read only after you pick them, and only uploaded to the server you choose. The app does not access contacts, location, camera or the advertising identifier.</p>
 <div class="markdown-heading"><h2 class="heading-element">Third-party services</h2><a id="user-content-third-party-services" class="anchor" aria-label="Permalink: Third-party services" href="#third-party-services"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Other than the plugin downloads described above and external links you choose to open, the app uses no third-party services. If you install it from Google Play or the App Store, Google or Apple handles installation, purchase, payment and store data (such as download counts, order details and crash reports you choose to share) under its own privacy policy, which this policy does not cover. The servers you connect to are controlled by you or their administrators, who are responsible for how they handle data.</p>
+<p>The AI tools and voice services you use on your host handle data under their own policies. If you install Roamtty from Google Play or the App Store, Google or Apple handles installation, purchase, payment and store data (such as download counts, order details and crash reports you choose to share) under its own privacy policy, which this policy does not cover. The servers you connect to are controlled by you or their administrators, who are responsible for how they handle data.</p>
 <div class="markdown-heading"><h2 class="heading-element">Website</h2><a id="user-content-website" class="anchor" aria-label="Permalink: Website" href="#website"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>roamtty.com is a static website hosted on GitHub Pages and delivered through Cloudflare. It uses no cookies, analytics or tracking scripts. As hosting and network providers, GitHub and Cloudflare may process technical logs such as visitors' IP addresses for security and operations, under their own privacy policies.</p>
 <div class="markdown-heading"><h2 class="heading-element">Data retention and deletion</h2><a id="user-content-data-retention-and-deletion" class="anchor" aria-label="Permalink: Data retention and deletion" href="#data-retention-and-deletion"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>

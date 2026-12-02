@@ -5,14 +5,14 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
   <entry>
     <title>手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</title>
     <link href="https://roamtty.com/blog/voice-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/voice-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>不想在手机小键盘上打长提示词？对比系统听写、官方聊天 App 与全双工语音通道（agy /voice），附安全操控远程 AI Agent 的实用建议。</summary>
   </entry>
   <entry>
@@ -20,7 +20,7 @@
     <link href="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>手机远程写代码遇到浏览器预览、OAuth 弹窗或图形界面怎么办？对比 VNC/RDP、RustDesk/Moonlight 与基于 SSH 引导的远程桌面方案。</summary>
   </entry>
   <entry>
@@ -28,7 +28,7 @@
     <link href="https://roamtty.com/blog/preview-remote-localhost-on-phone/"/>
     <id>https://roamtty.com/blog/preview-remote-localhost-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>远程服务器上的开发服务只监听 127.0.0.1？对比 0.0.0.0 绑定、SSH 端口转发、Tailscale Serve 与 Roamtty 一键端口预览，附命令与适用场景。</summary>
   </entry>
   <entry>
@@ -36,7 +36,7 @@
     <link href="https://roamtty.com/blog/mosh-tmux-phone/"/>
     <id>https://roamtty.com/blog/mosh-tmux-phone/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。</summary>
   </entry>
   <entry>
@@ -44,7 +44,7 @@
     <link href="https://roamtty.com/blog/mobile-ssh-clients-compared/"/>
     <id>https://roamtty.com/blog/mobile-ssh-clients-compared/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>手机 SSH 客户端精简对比：Termius、Blink Shell、ConnectBot、Termux 与 Roamtty，按平台、收费、mosh、SFTP、源码与适用场景速查。</summary>
   </entry>
   <entry>
@@ -52,7 +52,7 @@
     <link href="https://roamtty.com/blog/how-mosh-works/"/>
     <id>https://roamtty.com/blog/how-mosh-works/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。</summary>
   </entry>
   <entry>
@@ -60,7 +60,7 @@
     <link href="https://roamtty.com/blog/claude-code-codex-on-phone/"/>
     <id>https://roamtty.com/blog/claude-code-codex-on-phone/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>手机远程使用 Claude Code 或 Codex 的三种方案对比：官方远程控制、云端任务与 SSH + tmux，附精简配置步骤。</summary>
   </entry>
   <entry>

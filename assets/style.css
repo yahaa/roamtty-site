@@ -65,6 +65,13 @@ code { font-family: var(--mono); background: var(--code); padding: 1px 5px; bord
 .store small { display: block; font-size: 12px; opacity: 0.75; }
 .store strong { font-size: 17px; }
 .store.soon { background: var(--surface-2); color: var(--muted); cursor: default; border: 1px dashed var(--rule); }
+.beta-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 13.5px; }
+.beta-label { color: var(--muted); font-weight: 600; }
+.beta-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--rule)); background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent); font-weight: 600; text-decoration: none; transition: border-color 0.15s ease, background 0.15s ease; }
+.beta-pill:hover { color: var(--accent-strong); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.beta-pill.soon { color: var(--muted); background: var(--surface-2); border: 1px dashed var(--rule); font-weight: 500; cursor: default; }
 .hero-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
 
 /* Demo video section directly below hero. */
@@ -74,10 +81,12 @@ section.block.demo-block .section-head { margin-bottom: 22px; }
 .demo-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #17181a;
   border: 1px solid var(--rule); box-shadow: 0 20px 50px -24px rgba(10, 10, 14, 0.55); }
 
-/* Real app screenshots, shown in a simple device frame. */
-.device { margin: 0 auto; width: min(320px, 100%); padding: 8px; border-radius: 40px; background: #111214;
-  box-shadow: 0 30px 60px -20px rgba(20, 16, 30, 0.45); }
-.device img, .shot img { display: block; width: 100%; height: auto; border-radius: 32px; background: var(--term-bg); }
+/* Real app screenshots, shown in an iPhone-style rounded titanium device frame. */
+.device { margin: 0 auto; width: min(326px, 100%); padding: 10px; border-radius: 50px;
+  background: linear-gradient(150deg, #4b4f5a 0%, #23252c 35%, #121317 70%, #2f323b 100%);
+  box-shadow: 0 34px 68px -20px rgba(14, 12, 24, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.device img { display: block; width: 100%; height: auto; border-radius: 40px; background: var(--term-bg); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 26px; background: var(--term-bg); }
 .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 18px; overflow-x: auto;
   scroll-snap-type: x mandatory; padding-bottom: 12px; overscroll-behavior-x: contain; }
 .shots.posters { grid-auto-columns: minmax(272px, 300px); gap: 18px; }

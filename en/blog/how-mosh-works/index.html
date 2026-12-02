@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=580188e446">
+<link rel="stylesheet" href="/assets/style.css?v=ad02044586">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -28,13 +28,13 @@
 <meta name="twitter:title" content="How mosh works: the client, the server and the protocols between them · Roamtty">
 <meta name="twitter:description" content="Seven diagrams explaining mosh: SSH bootstrap to encrypted UDP, roaming datagrams, SSP screen-state diffs and local echo prediction.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How mosh works: the client, the server and the protocols between them", "item": "https://roamtty.com/en/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "How mosh works: the client, the server and the protocols between them", "description": "Seven diagrams explaining mosh: SSH bootstrap to encrypted UDP, roaming datagrams, SSP screen-state diffs and local echo prediction.", "url": "https://roamtty.com/en/blog/how-mosh-works/", "wordCount": 1563, "datePublished": "2026-10-18", "dateModified": "2026-11-28", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://github.com/yahaa/roamtty", "https://github.com/yahaa/roamtty-ios", "https://github.com/yahaa/roamtty-desktop"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How mosh works: the client, the server and the protocols between them", "item": "https://roamtty.com/en/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "How mosh works: the client, the server and the protocols between them", "description": "Seven diagrams explaining mosh: SSH bootstrap to encrypted UDP, roaming datagrams, SSP screen-state diffs and local echo prediction.", "url": "https://roamtty.com/en/blog/how-mosh-works/", "wordCount": 1563, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="opt" href="https://github.com/yahaa/roamtty">GitHub</a><a class="lang" href="/blog/how-mosh-works/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/how-mosh-works/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
@@ -551,7 +551,7 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 <p>For setup and error fixes, see <a href="/en/blog/mosh-tmux-phone/">mosh and tmux guide</a>.</p>
 
 <h2 id="roamtty">mosh in Roamtty</h2>
-<p>Roamtty implements mosh client v2 natively on <a href="https://github.com/yahaa/roamtty">Android (Kotlin)</a> and <a href="https://github.com/yahaa/roamtty-ios">iOS (Swift)</a> against standard <code>mosh-server</code>, pairing automatically with tmux for scrollback and falling back to SSH after 8 seconds (local echo prediction is omitted for now). See <a href="/en/blog/mosh-tmux-phone/#roamtty">how Roamtty handles it</a>.</p>
+<p>Roamtty implements mosh client v2 natively on Android (Kotlin) and iOS (Swift) against standard <code>mosh-server</code>, pairing automatically with tmux for scrollback and falling back to SSH after 8 seconds (local echo prediction is omitted for now). See <a href="/en/blog/mosh-tmux-phone/#roamtty">how Roamtty handles it</a>.</p>
 
 <h2 id="references">References</h2>
 <ul>
@@ -563,7 +563,7 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="https://github.com/yahaa/roamtty">Android source</a><a href="https://github.com/yahaa/roamtty-ios">iOS source</a><a href="https://github.com/yahaa/roamtty-desktop">Desktop plugin</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>

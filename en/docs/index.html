@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=580188e446">
+<link rel="stylesheet" href="/assets/style.css?v=ad02044586">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -34,7 +34,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/" aria-current="page">Docs</a><a class="opt keep" href="/en/blog/">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="opt" href="https://github.com/yahaa/roamtty">GitHub</a><a class="lang" href="/docs/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/" aria-current="page">Docs</a><a class="opt keep" href="/en/blog/">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/docs/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs"><div class="wrap docs-layout">
@@ -81,7 +81,7 @@
 <p>Install <code>claude</code>, <code>codex</code>, <code>grok</code> or <code>agy</code> and <strong>sign in once on the host</strong>. Roamtty never touches your accounts or API keys.</p>
 <p>Use <strong>Install plugins</strong> in the host menu to install tmux/psmux and mosh automatically (package manager on Linux, Homebrew on macOS, winget on Windows).</p>
 </div>
-<figure><img src="/assets/screens/hosts-en.webp?v=6473c90b2e" width="900" height="1600" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
+<figure><img src="/assets/screens/hosts-en.webp?v=ffe8058d93" width="900" height="1600" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
 </div>
 
 <h2 id="hosts">Add a host</h2>
@@ -113,9 +113,9 @@
 <figure><img src="/assets/screens/agent-en.webp?v=d0b894b1c3" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-en.webp?v=fb6fb41fc3" width="900" height="2000" loading="lazy" alt="New session picker for Claude, Codex, Grok and Antigravity CLIs"><figcaption>New session · official CLIs</figcaption></figure>
-<figure><img src="/assets/screens/voice-en.webp?v=bde4d9f775" width="900" height="2000" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
-<figure><img src="/assets/screens/usage-en.webp?v=c659f94a71" width="900" height="2000" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
+<figure><img src="/assets/screens/launch-en.webp?v=58acf38ec5" width="900" height="2000" loading="lazy" alt="New session picker for Claude, Codex, Grok and Antigravity CLIs"><figcaption>New session · official CLIs</figcaption></figure>
+<figure><img src="/assets/screens/voice-en.webp?v=145c0167aa" width="900" height="2000" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
+<figure><img src="/assets/screens/usage-en.webp?v=50cd93cd5e" width="900" height="2000" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
 </div>
 
 <h2 id="sessions">Sessions</h2>
@@ -127,7 +127,7 @@
 <li>When mosh is installed, sessions prefer UDP and fall back to SSH after 8 seconds.</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-en.webp?v=172b1b0ec0" width="900" height="2000" loading="lazy" alt="Session list"><figcaption>Session states &amp; actions</figcaption></figure>
+<figure><img src="/assets/screens/sessions-en.webp?v=778e28dfe1" width="900" height="2000" loading="lazy" alt="Session list"><figcaption>Session states &amp; actions</figcaption></figure>
 </div>
 
 <h2 id="terminal">Terminal</h2>
@@ -142,11 +142,19 @@
 <tr><td>Tap link</td><td>Open in browser; <code>localhost</code> links open Port Preview</td></tr>
 </table>
 <p>An <strong>Esc</strong> key sits at the end of the cursor line and turns into <strong>Enter</strong> when idle; landscape adds a dedicated hide-keyboard key.</p>
-<p>Edge <strong>ghost</strong>: <strong>hold</strong> for an agent-aware shortcut ring (Claude Code, Codex, Grok, Antigravity, Gemini); <strong>tap</strong> for the action bar (session menu, upload/download, insert up to 9 images, common commands, draft editor, PiP desktop and font size).</p>
+<p>Edge <strong>ghost</strong>: <strong>hold</strong> for an agent-aware shortcut ring (Claude Code, Codex, Grok, Antigravity, Gemini); <strong>tap</strong> to expand the redesigned vertical <strong>Terminal Action Bar</strong>:</p>
+<ul>
+<li><strong>Session switcher popover</strong>: jump across all active sessions in one tap, open host details, restart, or disconnect.</li>
+<li><strong>Remote desktop</strong>: tap for a movable PiP desktop window over the terminal; long-press to go full screen.</li>
+<li><strong>Live voice</strong>: one-tap full-duplex voice directly inside <code>agy</code> and Codex terminals.</li>
+<li><strong>Unified files</strong>: tap to browse, upload, and batch download in one sheet; long-press to quick-upload with live progress in the top capsule.</li>
+<li><strong>Photo &amp; any-file attachment</strong>: tap to insert photos; long-press to attach any local file and paste its remote path straight into the CLI.</li>
+<li><strong>Terminal settings</strong>: long-text draft editor, pin/unpin action bar, hide dock, paste, and font size (shell sessions also include common commands).</li>
+</ul>
 <div class="figs">
-<figure><img src="/assets/screens/terminal-en.webp?v=ecffe2b23a" width="720" height="1600" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
-<figure><img src="/assets/screens/ring-en.webp?v=d5a3434428" width="720" height="1600" loading="lazy" alt="Shortcut ring"><figcaption>Hold ghost: shortcut ring</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-en.webp?v=d8e203ecd5" width="720" height="1600" loading="lazy" alt="Action bar"><figcaption>Tap ghost: action bar</figcaption></figure>
+<figure><img src="/assets/screens/terminal-en.webp?v=235b287c6e" width="900" height="2000" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
+<figure><img src="/assets/screens/ring-en.webp?v=9a221ac158" width="900" height="2000" loading="lazy" alt="Shortcut ring"><figcaption>Hold ghost: shortcut ring</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-en.webp?v=f069ebbeea" width="900" height="2000" loading="lazy" alt="New Terminal Action Bar"><figcaption>Tap ghost: action bar</figcaption></figure>
 <figure><img src="/assets/screens/commands-en.webp?v=e364ca1525" width="720" height="1600" loading="lazy" alt="Common commands"><figcaption>Common commands</figcaption></figure>
 </div>
 
@@ -158,14 +166,14 @@
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/port-preview-en.webp?v=8f95256469" width="720" height="1600" loading="lazy" alt="Localhost port preview"><figcaption>Port preview</figcaption></figure>
-<figure><img src="/assets/screens/files-en.webp?v=89b22b0d1f" width="900" height="2000" loading="lazy" alt="File browser"><figcaption>File browser</figcaption></figure>
+<figure><img src="/assets/screens/files-en.webp?v=8468729e75" width="900" height="2000" loading="lazy" alt="File browser"><figcaption>File browser</figcaption></figure>
 <figure><img src="/assets/screens/markdown-en.webp?v=7ee13567a0" width="720" height="1600" loading="lazy" alt="Markdown preview"><figcaption>Markdown preview</figcaption></figure>
-<figure><img src="/assets/screens/monitor-en.webp?v=6dc33a99ce" width="900" height="1600" loading="lazy" alt="Host monitor"><figcaption>Host monitor</figcaption></figure>
+<figure><img src="/assets/screens/monitor-en.webp?v=2ba2a9a31d" width="900" height="2000" loading="lazy" alt="Host monitor"><figcaption>Host monitor</figcaption></figure>
 <figure><img src="/assets/screens/plugins-en.webp?v=afacf3c8af" width="720" height="1600" loading="lazy" alt="Install plugins"><figcaption>Install plugins</figcaption></figure>
 </div>
 
 <h2 id="desktop">Remote desktop</h2>
-<p>When a Computer Use agent hits an account login, OAuth consent or 2FA prompt, pop a <strong>Picture-in-Picture window</strong> right over the terminal or tap <strong>Desktop</strong> on a session card / host page to sign in full screen, then hand control right back. First launch auto-installs <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a>. Connections stay alive in the background (10 min default) and resume in ~1 second.</p>
+<p>When a Computer Use agent hits an account login, OAuth consent or 2FA prompt, pop a <strong>Picture-in-Picture window</strong> right over the terminal or tap <strong>Desktop</strong> on a session card / host page to sign in full screen, then hand control right back. First launch auto-installs <code>roamtty-desktop</code>. Connections stay alive in the background (10 min default) and resume in ~1 second.</p>
 <table>
 <tr><th>Gesture</th><th>Result</th></tr>
 <tr><td>Tap / double tap</td><td>Left click / double click</td></tr>
@@ -182,12 +190,12 @@
 </ul>
 <p>Prefers encrypted UDP (60000–61000) with FEC and falls back to SSH within 3 seconds. One phone controls a host at a time.</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-en.webp?v=ecb349a7ad" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
+<figure><img src="/assets/screens/pip-en.webp?v=b5410c863a" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
 <figure><img src="/assets/screens/desktop-en.webp?v=3479ef8139" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
 </div>
 <div class="figs wide">
-<figure><img src="/assets/screens/desktop-landscape-en.webp?v=59a311ad23" width="1600" height="720" loading="lazy" alt="Landscape desktop"><figcaption>Landscape desktop</figcaption></figure>
+<figure><img src="/assets/screens/desktop-landscape-en.webp?v=2c50f1c879" width="1600" height="720" loading="lazy" alt="Landscape desktop"><figcaption>Landscape desktop</figcaption></figure>
 <figure><img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Windows desktop"><figcaption>Windows desktop</figcaption></figure>
 </div>
 
@@ -278,7 +286,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="https://github.com/yahaa/roamtty">Android source</a><a href="https://github.com/yahaa/roamtty-ios">iOS source</a><a href="https://github.com/yahaa/roamtty-desktop">Desktop plugin</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>

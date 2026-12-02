@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>支持与联系 · Roamtty</title>
-<meta name="description" content="Roamtty 使用帮助、源码仓库、常见问题与联系方式。">
+<meta name="description" content="Roamtty 使用帮助、系统要求、常见问题与联系方式。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/support/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/support/">
@@ -13,28 +13,28 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=580188e446">
+<link rel="stylesheet" href="/assets/style.css?v=ad02044586">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="支持与联系 · Roamtty">
-<meta property="og:description" content="Roamtty 使用帮助、源码仓库、常见问题与联系方式。">
+<meta property="og:description" content="Roamtty 使用帮助、系统要求、常见问题与联系方式。">
 <meta property="og:url" content="https://roamtty.com/support/">
 <meta property="og:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="支持与联系 · Roamtty">
-<meta name="twitter:description" content="Roamtty 使用帮助、源码仓库、常见问题与联系方式。">
+<meta name="twitter:description" content="Roamtty 使用帮助、系统要求、常见问题与联系方式。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "支持与联系", "item": "https://roamtty.com/support/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "已有 Claude 远程功能，为什么还需要 Roamtty？", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty 将 SSH 终端、多种官方命令行 Agent（Claude Code、Codex、Grok、Antigravity）、SFTP 文件、localhost 端口预览、终端实时语音与远程桌面整合在一个纯本地客户端里，全部跑在你自己的主机上。应用不含模型额度。"}}, {"@type": "Question", "name": "终端应用为什么带远程桌面与小窗？", "acceptedAnswer": {"@type": "Answer", "text": "当 Agent 执行 Computer Use / 浏览器操作遇到需要登录账号、OAuth 授权或二次验证时，直接在终端内拉出画中画小窗或切全屏远程桌面即可替 Agent 完成登录，再交回继续执行。需主机有图形界面并自动安装桌面插件，详见远程桌面文档。"}}, {"@type": "Question", "name": "代码开源了吗？", "acceptedAnswer": {"@type": "Answer", "text": "全部核心仓库均已在 GitHub 公开：Android 客户端与 iOS 客户端采用 PolyForm Shield 1.0.0 源码可见许可（可查看、审查和在许可范围内构建，但不得用于竞品），桌面插件采用 Apache-2.0 开源许可。架构与隐私说明见 ARCHITECTURE.md。"}}, {"@type": "Question", "name": "使用 Roamtty 需要准备什么？", "acceptedAnswer": {"@type": "Answer", "text": "一台可 SSH 登录的 Linux / macOS / Windows 主机，以及密码或私钥（Ed25519 / RSA，支持加密私钥）。"}}, {"@type": "Question", "name": "Roamtty 自带 AI 模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "不带。请先在你的主机上安装并登录 claude、codex、grok 或 agy，Roamtty 只负责远程连接与交互。"}}, {"@type": "Question", "name": "断线或关掉应用后任务还在吗？", "acceptedAnswer": {"@type": "Answer", "text": "使用 tmux / psmux 模式时任务留在服务器上继续运行，回来自动重附着；普通 SSH 会话断开即结束。"}}, {"@type": "Question", "name": "在外网怎么连回家里或公司的电脑？", "acceptedAnswer": {"@type": "Answer", "text": "使用 Tailscale（或自建 Headscale / DERP），添加主机的 100.x.y.z 地址即可，无需公网 IP。详见组网文档。"}}, {"@type": "Question", "name": "mosh 连不上怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "检查服务器防火墙与安全组是否放行 UDP 60000–61000（Tailscale 隧道内通常无需放行）。8 秒无回应会自动回退 SSH。"}}, {"@type": "Question", "name": "提示“主机指纹已变化”被阻止？", "acceptedAnswer": {"@type": "Answer", "text": "可能是重装、换密钥或开启了 Tailscale SSH，也可能是中间人攻击。核实新指纹后再在主机菜单选“重新核验…”。"}}, {"@type": "Question", "name": "锁屏或切后台连接断开？", "acceptedAnswer": {"@type": "Answer", "text": "Android 请允许后台运行并关闭电池优化（ColorOS 需选“完全允许后台行为”）；iOS 后台会暂停网络，依赖 tmux 保活，返回应用自动重连。"}}, {"@type": "Question", "name": "密码、私钥和本地数据存在哪里？如何删除？", "acceptedAnswer": {"@type": "Answer", "text": "仅保存在你的设备（Android Keystore / 仅限本机的 iOS Keychain），私钥口令永不落盘。删除主机即清除其配置与凭据；服务器上的状态文件位于 ~/.roamtty，可随时删除。详见隐私政策。"}}, {"@type": "Question", "name": "收费方式与退款？", "acceptedAnswer": {"@type": "Answer", "text": "一次性买断，无内购、订阅或广告；Android 与 iOS 在 Google Play 和 App Store 分别销售，价格以商店为准。退款由商店处理：Google Play / App Store。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "支持与联系", "item": "https://roamtty.com/support/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "已有 Claude 远程功能，为什么还需要 Roamtty？", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty 将 SSH 终端、多种官方命令行 Agent（Claude Code、Codex、Grok、Antigravity）、SFTP 文件、localhost 端口预览、终端实时语音与远程桌面整合在一个纯本地客户端里，全部跑在你自己的主机上。应用不含模型额度。"}}, {"@type": "Question", "name": "终端应用为什么带远程桌面与小窗？", "acceptedAnswer": {"@type": "Answer", "text": "当 Agent 执行 Computer Use / 浏览器操作遇到需要登录账号、OAuth 授权或二次验证时，直接在终端内拉出画中画小窗或切全屏远程桌面即可替 Agent 完成登录，再交回继续执行。需主机有图形界面并自动安装桌面插件，详见远程桌面文档。"}}, {"@type": "Question", "name": "使用 Roamtty 需要准备什么？", "acceptedAnswer": {"@type": "Answer", "text": "一台可 SSH 登录的 Linux / macOS / Windows 主机，以及密码或私钥（Ed25519 / RSA，支持加密私钥）。"}}, {"@type": "Question", "name": "Roamtty 自带 AI 模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "不带。请先在你的主机上安装并登录 claude、codex、grok 或 agy，Roamtty 只负责远程连接与交互。"}}, {"@type": "Question", "name": "断线或关掉应用后任务还在吗？", "acceptedAnswer": {"@type": "Answer", "text": "使用 tmux / psmux 模式时任务留在服务器上继续运行，回来自动重附着；普通 SSH 会话断开即结束。"}}, {"@type": "Question", "name": "在外网怎么连回家里或公司的电脑？", "acceptedAnswer": {"@type": "Answer", "text": "使用 Tailscale（或自建 Headscale / DERP），添加主机的 100.x.y.z 地址即可，无需公网 IP。详见组网文档。"}}, {"@type": "Question", "name": "mosh 连不上怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "检查服务器防火墙与安全组是否放行 UDP 60000–61000（Tailscale 隧道内通常无需放行）。8 秒无回应会自动回退 SSH。"}}, {"@type": "Question", "name": "提示“主机指纹已变化”被阻止？", "acceptedAnswer": {"@type": "Answer", "text": "可能是重装、换密钥或开启了 Tailscale SSH，也可能是中间人攻击。核实新指纹后再在主机菜单选“重新核验…”。"}}, {"@type": "Question", "name": "锁屏或切后台连接断开？", "acceptedAnswer": {"@type": "Answer", "text": "Android 请允许后台运行并关闭电池优化（ColorOS 需选“完全允许后台行为”）；iOS 后台会暂停网络，依赖 tmux 保活，返回应用自动重连。"}}, {"@type": "Question", "name": "密码、私钥和本地数据存在哪里？如何删除？", "acceptedAnswer": {"@type": "Answer", "text": "仅保存在你的设备（Android Keystore / 仅限本机的 iOS Keychain），私钥口令永不落盘。删除主机即清除其配置与凭据；服务器上的状态文件位于 ~/.roamtty，可随时删除。详见隐私政策。"}}, {"@type": "Question", "name": "收费方式与退款？", "acceptedAnswer": {"@type": "Answer", "text": "一次性买断，无内购、订阅或广告；Android 与 iOS 在 Google Play 和 App Store 分别销售，价格以商店为准。退款由商店处理：Google Play / App Store。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/">博客</a><a class="opt" href="/support/" aria-current="page">支持</a><a class="opt" href="/privacy/">隐私</a><a class="opt" href="https://github.com/yahaa/roamtty">GitHub</a><a class="lang" href="/en/support/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/">博客</a><a class="opt" href="/support/" aria-current="page">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/support/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 <main id="main">
 <article class="doc"><div class="wrap narrow">
@@ -44,7 +44,7 @@
 <div class="contact-box">
 <p style="margin:0 0 4px">遇到问题或有建议，请发邮件：</p>
 <p class="mail" style="margin:0"><a href="mailto:support@roamtty.com?subject=Roamtty%20%E5%8F%8D%E9%A6%88">support@roamtty.com</a></p>
-<p style="margin:8px 0 0;color:var(--muted);font-size:14px">支持中文或英文，也可在对应 GitHub 仓库提交 Issue。</p>
+<p style="margin:8px 0 0;color:var(--muted);font-size:14px">支持中文或英文。</p>
 </div>
 
 <h2>反馈请附上</h2>
@@ -54,12 +54,12 @@
 <li>复现步骤与截图（<strong>切勿发送密码、私钥或真实服务器地址</strong>）</li>
 </ul>
 
-<h2>系统要求与源码</h2>
+<h2>系统要求与下载</h2>
 <table>
 <tr><th>组件</th><th>要求 / 链接</th></tr>
-<tr><td>Android</td><td>Android 8.0+ · <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> · <a href="https://github.com/yahaa/roamtty">GitHub</a>（PolyForm Shield 1.0.0）</td></tr>
-<tr><td>iPhone</td><td>iOS 16+ · <a href="https://apps.apple.com/app/id6826986771">App Store</a> · <a href="https://github.com/yahaa/roamtty-ios">GitHub</a>（PolyForm Shield 1.0.0）</td></tr>
-<tr><td>桌面插件</td><td>Linux / macOS 13+ / Windows 10/11 · <a href="https://github.com/yahaa/roamtty-desktop">GitHub</a>（Apache-2.0）</td></tr>
+<tr><td>Android</td><td>Android 8.0+ · <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> · <a href="https://play.google.com/apps/testing/com.roamtty.app">公开测试版</a></td></tr>
+<tr><td>iPhone</td><td>iOS 16+ · <a href="https://apps.apple.com/app/id6826986771">App Store</a></td></tr>
+<tr><td>桌面插件</td><td>Linux / macOS 13+ / Windows 10/11（应用内一键自动安装）</td></tr>
 </table>
 
 <h2 id="before-you-buy">购买前了解</h2>
@@ -69,8 +69,6 @@
 <p>Roamtty 将 SSH 终端、多种官方命令行 Agent（Claude Code、Codex、Grok、Antigravity）、SFTP 文件、<code>localhost</code> 端口预览、终端实时语音与远程桌面整合在一个纯本地客户端里，全部跑在你自己的主机上。应用不含模型额度。</p></details>
 <details><summary>终端应用为什么带远程桌面与小窗？</summary>
 <p>当 Agent 执行 Computer Use / 浏览器操作遇到需要登录账号、OAuth 授权或二次验证时，直接在终端内拉出画中画小窗或切全屏远程桌面即可替 Agent 完成登录，再交回继续执行。需主机有图形界面并自动安装桌面插件，详见<a href="/docs/#desktop">远程桌面文档</a>。</p></details>
-<details><summary>代码开源了吗？</summary>
-<p>全部核心仓库均已在 GitHub 公开：<a href="https://github.com/yahaa/roamtty">Android 客户端</a>与 <a href="https://github.com/yahaa/roamtty-ios">iOS 客户端</a>采用 PolyForm Shield 1.0.0 源码可见许可（可查看、审查和在许可范围内构建，但不得用于竞品），<a href="https://github.com/yahaa/roamtty-desktop">桌面插件</a>采用 Apache-2.0 开源许可。架构与隐私说明见 <a href="https://github.com/yahaa/roamtty/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a>。</p></details>
 
 <h2>常见问题</h2>
 <details><summary>使用 Roamtty 需要准备什么？</summary>
@@ -98,13 +96,12 @@
 <h2>相关链接</h2>
 <ul>
 <li><a href="/docs/">使用文档</a> · <a href="/blog/">博客</a> · <a href="/privacy/">隐私政策</a> · <a href="/terms/">使用条款</a></li>
-<li>GitHub：<a href="https://github.com/yahaa/roamtty">roamtty (Android)</a> · <a href="https://github.com/yahaa/roamtty-ios">roamtty-ios (iOS)</a> · <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a></li>
 </ul>
 </div></article>
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/yahaa/roamtty">Android 源码</a><a href="https://github.com/yahaa/roamtty-ios">iOS 源码</a><a href="https://github.com/yahaa/roamtty-desktop">桌面插件</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>

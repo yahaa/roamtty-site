@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=580188e446">
+<link rel="stylesheet" href="/assets/style.css?v=ad02044586">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -34,7 +34,7 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/" aria-current="page">文档</a><a class="opt keep" href="/blog/">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="opt" href="https://github.com/yahaa/roamtty">GitHub</a><a class="lang" href="/en/docs/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/" aria-current="page">文档</a><a class="opt keep" href="/blog/">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/docs/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs"><div class="wrap docs-layout">
@@ -81,7 +81,7 @@
 <p>按官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code> 或 <code>agy</code>，并<strong>先在主机上登录一次</strong>。Roamtty 不经手你的账号或 API Key。</p>
 <p>tmux 与 mosh 可直接在主机菜单<strong>“安装插件”</strong>里一键安装（Linux 用包管理器，macOS 用 Homebrew，Windows 用 winget 安装 psmux）。</p>
 </div>
-<figure><img src="/assets/screens/hosts-zh.webp?v=be833fc8dc" width="900" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
+<figure><img src="/assets/screens/hosts-zh.webp?v=bb75aae58a" width="900" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
 </div>
 
 <h2 id="hosts">添加主机</h2>
@@ -113,9 +113,9 @@
 <figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-zh.webp?v=2f6f20e96b" width="900" height="2000" loading="lazy" alt="新建会话选择 Claude、Codex、Grok、Antigravity 官方 CLI"><figcaption>新建会话 · 官方 CLI</figcaption></figure>
-<figure><img src="/assets/screens/voice-zh.webp?v=ced2539b17" width="900" height="2000" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
-<figure><img src="/assets/screens/usage-zh.webp?v=62c5291bc1" width="900" height="2000" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
+<figure><img src="/assets/screens/launch-zh.webp?v=79263f0b93" width="900" height="2000" loading="lazy" alt="新建会话选择 Claude、Codex、Grok、Antigravity 官方 CLI"><figcaption>新建会话 · 官方 CLI</figcaption></figure>
+<figure><img src="/assets/screens/voice-zh.webp?v=49d7b68e0e" width="900" height="2000" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
+<figure><img src="/assets/screens/usage-zh.webp?v=3be8299db5" width="900" height="2000" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
@@ -127,7 +127,7 @@
 <li>装有 mosh 时终端优先走 UDP，8 秒无回应自动回退 SSH。</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-zh.webp?v=c9c0fdf920" width="900" height="2000" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
+<figure><img src="/assets/screens/sessions-zh.webp?v=98b8bdf5d5" width="900" height="2000" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
 </div>
 
 <h2 id="terminal">终端操作</h2>
@@ -142,11 +142,19 @@
 <tr><td>点击链接</td><td>浏览器打开；<code>localhost</code> 链接直接进入端口预览</td></tr>
 </table>
 <p>光标行末尾常驻 <strong>Esc</strong>，停止输入后切换为<strong>回车</strong>；横屏左侧提供一键隐藏键盘按钮。</p>
-<p>屏幕边缘<strong>小幽灵</strong>：<strong>按住</strong>弹出随前台程序（Claude Code、Codex、Grok、Antigravity、Gemini）切换的快捷键环；<strong>点按</strong>展开操作栏（会话菜单、上传/下载、插入最多 9 张图片、常用命令、长文本草稿、画中画桌面与字号）。</p>
+<p>屏幕边缘<strong>小幽灵</strong>：<strong>按住</strong>弹出随前台程序（Claude Code、Codex、Grok、Antigravity、Gemini）切换的快捷键环；<strong>点按</strong>展开新版竖排<strong>终端操作栏</strong>：</p>
+<ul>
+<li><strong>活动会话浮窗</strong>：一览并一键切换跨主机全部活动会话，支持直达主机详情、重启或断开连接。</li>
+<li><strong>远程桌面</strong>：轻点拉出可拖动桌面画中画小窗，长按直接进入全屏远程桌面。</li>
+<li><strong>实时语音</strong>：在 <code>agy</code> 与 Codex 终端中一键开启全双工语音对话。</li>
+<li><strong>统一文件面板</strong>：轻点打开文件浏览器（合并浏览、上传与批量下载），长按直接快捷上传，传输进度实时显示在顶部胶囊中。</li>
+<li><strong>图片与通用附件</strong>：轻点插入相册图片，长按选择任意本地文件上传并自动把远端路径填入终端命令行。</li>
+<li><strong>终端设置</strong>：长文本草稿编辑器、固定/取消固定操作栏、隐藏操作栏、粘贴与字号调节（普通 Shell 会话下还带常用命令入口）。</li>
+</ul>
 <div class="figs">
-<figure><img src="/assets/screens/terminal-zh.webp?v=0a3c4efe54" width="720" height="1600" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
-<figure><img src="/assets/screens/ring-zh.webp?v=232e54b30e" width="720" height="1600" loading="lazy" alt="快捷键环"><figcaption>按住小幽灵：快捷键环</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-zh.webp?v=b3a97fa51d" width="720" height="1600" loading="lazy" alt="操作栏"><figcaption>点按小幽灵：操作栏</figcaption></figure>
+<figure><img src="/assets/screens/terminal-zh.webp?v=3194bdd2b5" width="900" height="2000" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
+<figure><img src="/assets/screens/ring-zh.webp?v=dad59c8e1d" width="900" height="2000" loading="lazy" alt="快捷键环"><figcaption>按住小幽灵：快捷键环</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-zh.webp?v=8497a0ceff" width="900" height="2000" loading="lazy" alt="全新终端操作栏"><figcaption>点按小幽灵：终端操作栏</figcaption></figure>
 <figure><img src="/assets/screens/commands-zh.webp?v=ab9b3c194e" width="720" height="1600" loading="lazy" alt="常用命令"><figcaption>常用命令</figcaption></figure>
 </div>
 
@@ -158,14 +166,14 @@
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/port-preview-zh.webp?v=22c6112d6b" width="720" height="1600" loading="lazy" alt="localhost 端口预览"><figcaption>localhost 端口预览</figcaption></figure>
-<figure><img src="/assets/screens/files-zh.webp?v=98007196a5" width="900" height="2000" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
+<figure><img src="/assets/screens/files-zh.webp?v=4648e12db2" width="900" height="2000" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
 <figure><img src="/assets/screens/markdown-zh.webp?v=5661309fb6" width="720" height="1600" loading="lazy" alt="Markdown 预览"><figcaption>Markdown 预览</figcaption></figure>
-<figure><img src="/assets/screens/monitor-zh.webp?v=b64cb471b2" width="900" height="1600" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
+<figure><img src="/assets/screens/monitor-zh.webp?v=f61bc174db" width="900" height="2000" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
 <figure><img src="/assets/screens/plugins-zh.webp?v=defd6e4276" width="720" height="1600" loading="lazy" alt="安装插件"><figcaption>一键安装插件</figcaption></figure>
 </div>
 
 <h2 id="desktop">远程桌面</h2>
-<p>当 Agent 执行 Computer Use 遇到账号登录、OAuth 授权、二次验证或需要验收页面时，可在终端内直接开启<strong>画中画小窗</strong>，或从会话卡片 / 主机详情页点<strong>“桌面”</strong>切全屏接管，完成后交回 Agent 继续运行。首次点击自动安装 <a href="https://github.com/yahaa/roamtty-desktop">roamtty-desktop</a>，无需手动配置；退出后后台保活（默认 10 分钟），再次进入约 1 秒恢复画面。</p>
+<p>当 Agent 执行 Computer Use 遇到账号登录、OAuth 授权、二次验证或需要验收页面时，可在终端内直接开启<strong>画中画小窗</strong>，或从会话卡片 / 主机详情页点<strong>“桌面”</strong>切全屏接管，完成后交回 Agent 继续运行。首次点击自动安装 <code>roamtty-desktop</code>，无需手动配置；退出后后台保活（默认 10 分钟），再次进入约 1 秒恢复画面。</p>
 <table>
 <tr><th>手势</th><th>效果</th></tr>
 <tr><td>轻点 / 双击</td><td>左键单击 / 双击</td></tr>
@@ -182,12 +190,12 @@
 </ul>
 <p>传输优先走加密 UDP（60000–61000）+ FEC 纠错，被拦时 3 秒自动回退 SSH；同一主机同时仅限一台手机控制。</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-zh.webp?v=87ff581185" width="900" height="2000" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
+<figure><img src="/assets/screens/pip-zh.webp?v=1222525ecc" width="900" height="2000" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
 <figure><img src="/assets/screens/desktop-zh.webp?v=dafb1afd0c" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
 </div>
 <div class="figs wide">
-<figure><img src="/assets/screens/desktop-landscape-zh.webp?v=5819f4632d" width="1600" height="720" loading="lazy" alt="横屏 Ubuntu 桌面"><figcaption>横屏桌面</figcaption></figure>
+<figure><img src="/assets/screens/desktop-landscape-zh.webp?v=6462fd9aa6" width="1600" height="720" loading="lazy" alt="横屏 Ubuntu 桌面"><figcaption>横屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/windows-landscape-zh.webp?v=a039ade2d2" width="1600" height="720" loading="lazy" alt="横屏 Windows 桌面"><figcaption>Windows 桌面</figcaption></figure>
 </div>
 
@@ -278,7 +286,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="https://github.com/yahaa/roamtty">Android 源码</a><a href="https://github.com/yahaa/roamtty-ios">iOS 源码</a><a href="https://github.com/yahaa/roamtty-desktop">桌面插件</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>

@@ -7,6 +7,7 @@ Roamtty is a local-only mobile SSH, terminal and remote desktop client for Andro
 - Google Play: https://play.google.com/store/apps/details?id=com.roamtty.app
 - Google Play Testing (Beta): https://play.google.com/apps/testing/com.roamtty.app
 - App Store: https://apps.apple.com/app/id6826986771
+- iOS TestFlight (Beta): https://testflight.apple.com/join/RcxqAPJq
 - Contact: support@roamtty.com
 
 ## English

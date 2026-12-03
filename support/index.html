@@ -64,7 +64,7 @@
 
 <h2 id="before-you-buy">购买前了解</h2>
 <details open><summary>外出用 Roamtty 操作 Claude / Codex / agy 官方 CLI，会导致封号吗？</summary>
-<p>Roamtty 是纯本地 SSH 与远程桌面客户端，没有后端服务器、不提供代理或 API 中转，也不会读取或转发你的账号 Token。Claude Code、Codex、Antigravity（<code>agy</code>）、Grok 等官方 CLI 始终运行在你自己的原电脑、原 IP 与原登录态下，避免第三方套壳、API 中转与共享 IP 带来的风控封号风险。</p></details>
+<p>Roamtty 是纯本地 SSH 与远程桌面客户端，没有后端服务器、不提供代理或 API 中转，也不会读取或转发你的账号 Token。Claude Code、Codex、Antigravity（<code>agy</code>）、Grok 等官方 CLI 始终运行在你自己的原电脑、原 IP 与原登录态下，避免第三方套壳、API 中转与共享 IP 带来的风控封号风险。底层机制详见<a href="/blog/roamtty-architecture/">架构与实现原理</a>。</p></details>
 <details><summary>已有 Claude 远程功能，为什么还需要 Roamtty？</summary>
 <p>Roamtty 将 SSH 终端、多种官方命令行 Agent（Claude Code、Codex、Grok、Antigravity）、SFTP 文件、<code>localhost</code> 端口预览、终端实时语音与远程桌面整合在一个纯本地客户端里，全部跑在你自己的主机上。应用不含模型额度。</p></details>
 <details><summary>终端应用为什么带远程桌面与小窗？</summary>

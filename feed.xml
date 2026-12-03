@@ -5,8 +5,16 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</title>
+    <link href="https://roamtty.com/blog/roamtty-architecture/"/>
+    <id>https://roamtty.com/blog/roamtty-architecture/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>拆解 Roamtty 纯本地无后端架构：双端原生客户端分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 实时语音管线，以及不监听公网端口的远程桌面流媒体协议。</summary>
+  </entry>
   <entry>
     <title>手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</title>
     <link href="https://roamtty.com/blog/voice-ai-coding-on-phone/"/>

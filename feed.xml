@@ -40,6 +40,14 @@
     <summary>手机远程驱动 Claude Code、Codex 与 Antigravity（agy）的三种方式对比：官方远程控制、云端沙箱与 SSH + tmux + mosh，附语音与 2FA 实战指南。</summary>
   </entry>
   <entry>
+    <title>只带一部手机，如何开发和迭代手机 App</title>
+    <link href="https://roamtty.com/blog/build-mobile-apps-on-phone/"/>
+    <id>https://roamtty.com/blog/build-mobile-apps-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。</summary>
+  </entry>
+  <entry>
     <title>手机用 Antigravity CLI（agy）与实时语音完整指南</title>
     <link href="https://roamtty.com/blog/antigravity-cli-on-phone/"/>
     <id>https://roamtty.com/blog/antigravity-cli-on-phone/</id>

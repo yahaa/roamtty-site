@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只带一部手机，如何开发和迭代手机 App · Roamtty</title>
+<meta name="description" content="家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="只带一部手机，如何开发和迭代手机 App · Roamtty">
+<meta property="og:description" content="家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。">
+<meta property="og:url" content="https://roamtty.com/blog/build-mobile-apps-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="只带一部手机，如何开发和迭代手机 App · Roamtty">
+<meta name="twitter:description" content="家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "只带一部手机，如何开发和迭代手机 App", "item": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}]}, {"@type": "BlogPosting", "headline": "只带一部手机，如何开发和迭代手机 App", "description": "家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。", "url": "https://roamtty.com/blog/build-mobile-apps-on-phone/", "wordCount": 2624, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iOS 没有企业开发者账号，也能内网直接装 IPA 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。普通 $99 个人开发者账号就能导出 Ad Hoc 或 Development 签名的 IPA，只要把你自己测试机的 UDID 加进 Provisioning Profile，再通过 HTTPS 提供 manifest.plist，Safari 点 itms-services:// 就能直接装，不需要企业证书。"}}, {"@type": "Question", "name": "手头只有 Linux 服务器、没有 Mac，能跑这套流程吗？", "acceptedAnswer": {"@type": "Answer", "text": "开发 Android（Kotlin / Java / Flutter Android）完全可以只用 Linux 构建机；涉及 iOS 编译、Xcode 模拟器和签名就绕不开 macOS，双端迭代的话家里放一台常开的 Mac mini 最省事。"}}, {"@type": "Question", "name": "在外面用手机改完代码，回家坐到电脑前还要同步吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 tmux attach，看到的和手机刚才关掉时的现场一模一样。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/" aria-current="page">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/blog/build-mobile-apps-on-phone/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#architecture">整体架构：四块拼齐，各干各的</a></li><li><a href="#loop">一次迭代的 5 步流水线</a></li><li><a href="#prompt-and-screenshot">第一步：用语音和截图下需求，别跟手机键盘较劲</a></li><li><a href="#parallel-build">第二步：多会话并行改码、编译，切后台不盯屏</a></li><li><a href="#ota-install">第三步：自建内网 OTA，几秒把测试包装回当前手机</a></li><li><a href="#desktop-pip">第四步：遇到模拟器、Xcode 弹窗或商店后台，拉出桌面画中画</a></li><li><a href="#gotchas">几个踩过才记住的细节</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/blog/">← 全部文章</a></p>
+<h1>只带一部手机，如何开发和迭代手机 App</h1>
+<p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
+<p>在手机上改 Web 项目不难，连上服务器起个 dev server、开个端口预览就能验完一轮。改手机 App 麻烦得多：Gradle 和 Xcode 离不开电脑，界面错位靠小键盘打字讲不清楚，编完得装回手头真机点一遍，偶尔还得处理钥匙串授权、模拟器或商店后台。</p>
+
+<p>这篇文章记录我每天出门只带手机，用 Roamtty 迭代 Android 和 iOS App 的实际做法。架构很直白，四块拼齐就能跑通“改代码 → 编译 → 装回真机 → 发现问题继续改”的循环。</p>
+
+<h2 id="architecture">整体架构：四块拼齐，各干各的</h2>
+
+<p>核心思路只有一条：<strong>重活全留在电脑上，手机只负责下指令、传截图、看画面和真机装包</strong>。源码不落手机，也不用折腾任何云端 IDE。</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 350" role="img" aria-label="手机开发迭代手机 App 的整体架构：手机端 Roamtty 经私有内网直连 Mac 构建机，编出签名测试包后通过内网 OTA 装回真机">
+<defs>
+<marker id="ma-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="ma-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="group" x="10" y="10" width="234" height="328" rx="14"/>
+<text class="bold" x="127" y="34" text-anchor="middle">随身手机（控制 + 真机测试）</text>
+<text class="muted" x="127" y="52" text-anchor="middle">Android / iPhone</text>
+
+<rect class="hl" x="24" y="68" width="206" height="114" rx="10"/>
+<text class="bold" x="127" y="92" text-anchor="middle">Roamtty 终端</text>
+<text class="muted" x="127" y="114" text-anchor="middle">mosh / tmux 多会话切换</text>
+<text class="muted" x="127" y="134" text-anchor="middle">实时语音 · 截屏直传</text>
+<text class="muted" x="127" y="154" text-anchor="middle">远程桌面画中画（PiP）</text>
+<text class="muted" x="127" y="172" text-anchor="middle">切后台不断编译与会话</text>
+
+<rect class="box" x="24" y="200" width="206" height="110" rx="10"/>
+<text class="bold" x="127" y="226" text-anchor="middle">被测 App（真机覆盖安装）</text>
+<text class="muted" x="127" y="248" text-anchor="middle">Android：浏览器点 APK 装</text>
+<text class="muted" x="127" y="268" text-anchor="middle">iOS：Safari 点 OTA 链接装</text>
+<text class="muted" x="127" y="290" text-anchor="middle">发现问题直接截屏回传</text>
+
+<rect class="group" x="506" y="10" width="244" height="328" rx="14"/>
+<text class="bold" x="628" y="34" text-anchor="middle">常开构建机（家里 / 工位）</text>
+<text class="muted" x="628" y="52" text-anchor="middle">Mac mini / Linux（插电不休眠）</text>
+
+<rect class="box" x="520" y="68" width="216" height="72" rx="10"/>
+<text class="bold" x="628" y="92" text-anchor="middle">官方 AI CLI（原地改仓库）</text>
+<text class="muted" x="628" y="112" text-anchor="middle">Claude Code · Codex · agy</text>
+<text class="muted" x="628" y="129" text-anchor="middle">独立 git worktree 隔开分支</text>
+
+<rect class="box" x="520" y="154" width="216" height="76" rx="10"/>
+<text class="bold" x="628" y="178" text-anchor="middle">构建、单测与模拟器</text>
+<text class="muted" x="628" y="198" text-anchor="middle">Gradle · xcodebuild · Simulator</text>
+<text class="muted" x="628" y="216" text-anchor="middle">roamtty-desktop 按需推桌面</text>
+
+<rect class="hl" x="520" y="244" width="216" height="66" rx="10"/>
+<text class="bold" x="628" y="268" text-anchor="middle">内网 OTA 分发目录</text>
+<text class="muted" x="628" y="288" text-anchor="middle">签名 APK · Ad Hoc IPA + plist</text>
+
+<line class="line" x1="234" y1="104" x2="514" y2="104" marker-start="url(#ma-h)" marker-end="url(#ma-h)"/>
+<text class="bold" x="374" y="88" text-anchor="middle">SSH / mosh / SFTP / 语音</text>
+<text class="muted" x="374" y="122" text-anchor="middle">下需求 · 传 UI 截图 · 看日志</text>
+
+<line class="line-acc" x1="234" y1="184" x2="514" y2="184" marker-start="url(#ma-a)" marker-end="url(#ma-a)"/>
+<text class="acc bold" x="374" y="168" text-anchor="middle">远程桌面画中画（加密 UDP）</text>
+<text class="muted" x="374" y="202" text-anchor="middle">看模拟器 · 点 Xcode 弹窗</text>
+
+<line class="line-acc" x1="514" y1="276" x2="234" y2="276" marker-end="url(#ma-a)"/>
+<text class="acc bold" x="374" y="260" text-anchor="middle">HTTPS 内网 OTA 装包</text>
+<text class="muted" x="374" y="294" text-anchor="middle">不经公网 · 几秒装回当前手机</text>
+
+<rect class="box" x="266" y="310" width="216" height="28" rx="14"/>
+<text class="muted" x="374" y="328" text-anchor="middle">底层：Tailscale 私有内网直连</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 360 540" role="img" aria-label="手机开发迭代手机 App 的整体架构：手机端 Roamtty 经私有内网直连 Mac 构建机，编出签名测试包后通过内网 OTA 装回真机">
+<defs>
+<marker id="mam-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="mam-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="group" x="10" y="10" width="340" height="162" rx="14"/>
+<text class="bold" x="180" y="34" text-anchor="middle">随身手机（控制 + 真机测试）</text>
+<rect class="hl" x="22" y="46" width="152" height="114" rx="10"/>
+<text class="bold" x="98" y="72" text-anchor="middle">Roamtty 终端</text>
+<text class="muted" x="98" y="94" text-anchor="middle">mosh / tmux 会话</text>
+<text class="muted" x="98" y="114" text-anchor="middle">语音 · 截屏直传</text>
+<text class="muted" x="98" y="134" text-anchor="middle">远程桌面画中画</text>
+<rect class="box" x="186" y="46" width="152" height="114" rx="10"/>
+<text class="bold" x="262" y="72" text-anchor="middle">被测 App 真机</text>
+<text class="muted" x="262" y="94" text-anchor="middle">APK 直接覆盖装</text>
+<text class="muted" x="262" y="114" text-anchor="middle">iOS Safari OTA 装</text>
+<text class="muted" x="262" y="134" text-anchor="middle">截屏回传继续改</text>
+
+<line class="line" x1="88" y1="176" x2="88" y2="290" marker-start="url(#mam-h)" marker-end="url(#mam-h)"/>
+<line class="line-acc" x1="272" y1="290" x2="272" y2="176" marker-end="url(#mam-a)"/>
+<rect class="box" x="108" y="196" width="144" height="74" rx="10"/>
+<text class="bold" x="180" y="220" text-anchor="middle">Tailscale 私有内网</text>
+<text class="muted" x="180" y="240" text-anchor="middle">左：SSH/mosh/桌面</text>
+<text class="muted" x="180" y="258" text-anchor="middle">右：HTTPS OTA 装包</text>
+
+<rect class="group" x="10" y="296" width="340" height="234" rx="14"/>
+<text class="bold" x="180" y="320" text-anchor="middle">常开构建机（Mac mini / Linux）</text>
+<rect class="box" x="22" y="334" width="316" height="56" rx="10"/>
+<text class="bold" x="180" y="357" text-anchor="middle">官方 AI CLI（原地改仓库）</text>
+<text class="muted" x="180" y="377" text-anchor="middle">Claude Code · Codex · agy · worktree</text>
+<rect class="box" x="22" y="400" width="316" height="56" rx="10"/>
+<text class="bold" x="180" y="423" text-anchor="middle">编译、单测与模拟器</text>
+<text class="muted" x="180" y="443" text-anchor="middle">Gradle · xcodebuild · roamtty-desktop</text>
+<rect class="hl" x="22" y="466" width="316" height="52" rx="10"/>
+<text class="bold" x="180" y="489" text-anchor="middle">内网 OTA 目录（APK / Ad Hoc IPA）</text>
+<text class="muted" x="180" y="507" text-anchor="middle">无需等商店审核，秒装回手机</text>
+</svg>
+<figcaption>图 1：手机端只做交互与真机验收，编译、测试与签名全留在构建机，经私有内网 OTA 闭环装回手机。</figcaption>
+</figure>
+
+<p>落地前只需要准备好三样东西：</p>
+<ul>
+<li><strong>一台不休眠的构建机</strong>：只做 Android 用 Linux 或 Mac 都行；要做 iOS 必须用 macOS（提前配好 Xcode 签名和命令行工具），插电运行 <code>caffeinate -dims</code> 或关闭接通电源休眠。</li>
+<li><strong>一条私有内网</strong>：手机和构建机登录同一个 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a>（或自建 Headscale），用固定 <code>100.x.y.z</code> 地址互连，不用往公网开任何端口。</li>
+<li><strong>Roamtty 开启 mosh + tmux</strong>：装包测试时要反复把终端切到后台、甚至在地铁里换基站，<code>tmux</code> 保住构建进程，<code>mosh</code> 保证切回来不重连。</li>
+</ul>
+
+<h2 id="loop">一次迭代的 5 步流水线</h2>
+
+<p>日常修一个 bug 或加一个小功能，基本都在下面这条短循环里转，一轮通常 3 到 8 分钟：</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 176" role="img" aria-label="手机端单次迭代的 5 步流水线：口述或传图、Agent 改码、编译单测、推送 OTA、真机验收并循环">
+<defs>
+<marker id="lp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="lp-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="hl" x="10" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="74" y="50" text-anchor="middle">1. 提需求 / 传图</text>
+<text class="muted" x="74" y="72" text-anchor="middle">语音口述需求</text>
+<text class="muted" x="74" y="90" text-anchor="middle">或直接传 UI 截屏</text>
+
+<line class="line-acc" x1="138" y1="66" x2="160" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="box" x="163" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="227" y="50" text-anchor="middle">2. Agent 改代码</text>
+<text class="muted" x="227" y="72" text-anchor="middle">远端改 Kotlin / Swift</text>
+<text class="muted" x="227" y="90" text-anchor="middle">切出去干别的不中断</text>
+
+<line class="line-acc" x1="291" y1="66" x2="313" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="box" x="316" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="380" y="50" text-anchor="middle">3. 编译 + 单测</text>
+<text class="muted" x="380" y="72" text-anchor="middle">Gradle / xcodebuild</text>
+<text class="muted" x="380" y="90" text-anchor="middle">先过模拟器测试</text>
+
+<line class="line-acc" x1="444" y1="66" x2="466" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="box" x="469" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="533" y="50" text-anchor="middle">4. 推内网 OTA</text>
+<text class="muted" x="533" y="72" text-anchor="middle">产出签名 APK / IPA</text>
+<text class="muted" x="533" y="90" text-anchor="middle">更新安装页与清单</text>
+
+<line class="line-acc" x1="597" y1="66" x2="619" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="hl" x="622" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="686" y="50" text-anchor="middle">5. 真机装包测</text>
+<text class="muted" x="686" y="72" text-anchor="middle">点链接几秒覆盖装</text>
+<text class="muted" x="686" y="90" text-anchor="middle">桌面 PiP 补点弹窗</text>
+
+<path class="line dash" d="M 686 108 L 686 146 L 74 146 L 74 112" marker-end="url(#lp-h)"/>
+<text class="muted" x="380" y="164" text-anchor="middle">真机测出新问题 → 直接截屏传回第 1 步继续改</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 360 390" role="img" aria-label="手机端单次迭代的 5 步流水线：口述或传图、Agent 改码、编译单测、推送 OTA、真机验收并循环">
+<defs>
+<marker id="lpm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="lpm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="hl" x="28" y="12" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="34" text-anchor="middle">1. 语音提需求 / 传 UI 截图</text>
+<text class="muted" x="156" y="52" text-anchor="middle">不靠手机键盘硬敲长描述</text>
+<line class="line-acc" x1="156" y1="66" x2="156" y2="82" marker-end="url(#lpm-a)"/>
+
+<rect class="box" x="28" y="86" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="108" text-anchor="middle">2. 远端 Agent 原地改代码</text>
+<text class="muted" x="156" y="126" text-anchor="middle">Claude Code / Codex / agy 读写仓库</text>
+<line class="line-acc" x1="156" y1="140" x2="156" y2="156" marker-end="url(#lpm-a)"/>
+
+<rect class="box" x="28" y="160" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="182" text-anchor="middle">3. 构建机编译 + 模拟器单测</text>
+<text class="muted" x="156" y="200" text-anchor="middle">锁屏等结果，先拦掉低级崩溃</text>
+<line class="line-acc" x1="156" y1="214" x2="156" y2="230" marker-end="url(#lpm-a)"/>
+
+<rect class="box" x="28" y="234" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="256" text-anchor="middle">4. 打出签名 APK / IPA 放进 OTA</text>
+<text class="muted" x="156" y="274" text-anchor="middle">内网静态目录直接下发</text>
+<line class="line-acc" x1="156" y1="288" x2="156" y2="304" marker-end="url(#lpm-a)"/>
+
+<rect class="hl" x="28" y="308" width="256" height="56" rx="10"/>
+<text class="bold" x="156" y="331" text-anchor="middle">5. 手机点链接覆盖装包验收</text>
+<text class="muted" x="156" y="350" text-anchor="middle">需看模拟器/弹窗时拉出画中画</text>
+
+<path class="line dash" d="M 284 336 L 330 336 L 330 39 L 288 39" marker-end="url(#lpm-h)"/>
+<text class="muted" x="342" y="190" text-anchor="middle" transform="rotate(90 342 190)">截屏回传继续改</text>
+</svg>
+<figcaption>图 2：一次完整的移动端迭代循环，核心是把“传图描述问题”和“OTA 真机装包”压缩到几秒内完成。</figcaption>
+</figure>
+
+<h2 id="prompt-and-screenshot">第一步：用语音和截图下需求，别跟手机键盘较劲</h2>
+
+<div class="pair">
+<div>
+<p>在手机上改 App，最耗时间的是对着小键盘敲两百字去形容“设置页第二行开关往右偏了一点，暗色模式下文字看不清”。换成两样工具顺手得多：</p>
+<ul>
+<li><strong>逻辑改动直接口述</strong>：在 <code>agy</code> 或 <code>codex</code> 里点右侧操作栏的语音按钮，边走边把边界条件和要改的模块讲清楚，AI 会边听边拆任务。</li>
+<li><strong>界面问题直接截屏传图</strong>：在被测 App 里顺手截张图，切回 Roamtty，点操作栏的附件按钮把图直接传到构建机目录并把路径填进输入框，补一句“修一下底部栏遮挡”就行，比文字形容准十倍。</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/voice-zh.webp?v=49d7b68e0e" alt="Roamtty 终端内实时语音悬浮控制条与右侧操作栏" loading="lazy">
+<figcaption>侧边操作栏一键进语音或直传截图到远端目录。</figcaption>
+</figure>
+</div>
+
+<h2 id="parallel-build">第二步：多会话并行改码、编译，切后台不盯屏</h2>
+
+<div class="pair">
+<div>
+<p>同时维护 Android、iOS 甚至配套后端时，没必要串行等。我在 Roamtty 里通常常驻三四个 <code>tmux</code> 会话：一个跑 iOS 仓库，一个跑 Android 仓库，一个留给通用 shell 看构建输出或跑接口检查。</p>
+<p>改动发出去后直接锁屏或切去回消息。Roamtty 的会话卡片会自动区分哪个 Agent 正在跑、哪个已经改完或卡在确认，看到状态变了再点进去看 diff、放行编译命令。</p>
+<p>顺手给 Agent 立一条规矩：<strong>改完代码先跑一遍本地单测（Android 跑 JVM unit test，iOS 跑 Simulator test），全绿再打包</strong>。这一步多花一分钟，能挡掉大半闪退，省得反复装包。</p>
+</div>
+<figure>
+<img src="/assets/screens/sessions-zh.webp?v=98b8bdf5d5" alt="Roamtty 会话总览页：同时查看多个远端 AI Agent 状态与上下文进度" loading="lazy">
+<figcaption>一个列表同时盯双端仓库和接口会话，不丢编译现场。</figcaption>
+</figure>
+</div>
+
+<h2 id="ota-install">第三步：自建内网 OTA，几秒把测试包装回当前手机</h2>
+
+<p>这一步是决定“手机上能不能真改 App”的分水岭。写 Web 改完刷新浏览器就行，写 App 必须装进真机点一遍才知道动画、手势、软键盘和权限到底对不对。</p>
+
+<p>如果每次改几行代码都传 TestFlight 或 Google Play 内测轨道，光等构建处理就要十几分钟，节奏全断了。日常迭代直接在构建机（或内网一台 Linux 小主机）挂一个静态目录就够：</p>
+
+<ul>
+<li><strong>Android</strong>：Gradle 编出带签名的测试 APK，拷进静态 HTTP 目录。手机浏览器打开内网页点一下下载安装，几秒钟覆盖完毕。</li>
+<li><strong>iOS</strong>：用个人开发者账号签 Ad Hoc（或 Development）包导出 IPA，配一份极短的 <code>manifest.plist</code>，通过 Tailscale Serve 或自签证书提供 HTTPS 访问。手机 Safari 点一下 <code>itms-services://</code> 链接，iOS 原生弹窗确认安装，完全不走苹果审核。</li>
+</ul>
+
+<pre><code># 1. Android：打出测试包放进内网目录
+./gradlew assembleDebug
+cp app/build/outputs/apk/debug/app-debug.apk ~/ota/www/myapp-latest.apk
+
+# 2. iOS：命令行归档并导出 Ad Hoc IPA（提前把真机 UDID 加进 Profile）
+xcodebuild archive -scheme MyApp -archivePath build/MyApp.xcarchive
+xcodebuild -exportArchive -archivePath build/MyApp.xcarchive \
+  -exportOptionsPlist ExportOptions-AdHoc.plist -exportPath ~/ota/www/ios/
+
+# 3. 手机 Safari 打开的 iOS 一键安装链接格式
+itms-services://?action=download-manifest&amp;url=https://mac-mini.tailnet.ts.net/ios/manifest.plist</code></pre>
+
+<p>这套内网页我一般直接让 Agent 顺手写个极简 <code>index.html</code> 放同目录，每次打包完自动把版本号、构建时间和按钮更新好。真机点开书签就能装最新版，等整个功能验收稳了，再统一推 TestFlight 或 Google Play 公开测试。</p>
+
+<h2 id="desktop-pip">第四步：遇到模拟器、Xcode 弹窗或商店后台，拉出桌面画中画</h2>
+
+<div class="pair">
+<div>
+<p>纯终端能干完 90% 的活，剩下 10% 躲不开图形界面：</p>
+<ul>
+<li>改了一点 iOS 布局，懒得打 IPA，想直接在 Mac 的 iOS Simulator 里扫一眼效果；</li>
+<li>首次签名时 macOS 弹出钥匙串访问授权框，命令行卡死等你点“始终允许”；</li>
+<li>准备提审时，要在浏览器里看 App Store Connect 或 Google Play Console 的状态、补截图。</li>
+</ul>
+<p>这时点一下操作栏的桌面图标，把构建机屏幕以画中画悬浮在终端上面。点完弹窗、看一眼模拟器就收起，全程不离同一个会话。</p>
+</div>
+<figure>
+<img src="/assets/screens/pip-zh.webp?v=1222525ecc" alt="Roamtty 终端上方悬浮远程桌面画中画，边看代码修改边操作桌面窗口" loading="lazy">
+<figcaption>画中画随开随关，顺手处理模拟器、签名弹窗与网页后台。</figcaption>
+</figure>
+</div>
+
+<h2 id="gotchas">几个踩过才记住的细节</h2>
+
+<ul>
+<li><strong>改自己正在用的终端 App 时，测试包务必换包名</strong>：比如给测试构建加上 <code>applicationIdSuffix ".debug"</code> 或独立的 Bundle ID，让测试版和日常主力版并存。直接覆盖安装会把当前连着 SSH 的进程杀掉，自己把自己踢下线。</li>
+<li><strong>构建机一定禁休眠，尽量插网线</strong>：Mac 一旦休眠，SSH、mosh、OTA 全断。插电配好防休眠，再补一条网线，传几百兆 IPA 和看远程桌面画中画都会稳很多。</li>
+<li><strong>打包和日常开发拆开 git worktree</strong>：正在改大功能时临时要出热修包，让 Agent 新建一个干净的 <code>git worktree</code> 切分支编包，别拿脏工作区直接签名。</li>
+<li><strong>把 OTA 交付写进项目指令</strong>：在仓库的 <code>CLAUDE.md</code> 或 <code>AGENTS.md</code> 里写明“改完 App 代码后自动跑单测、编测试包并更新内网 OTA 目录”，之后每次只需要说一句“修完打个包给我测”，剩下的步骤 Agent 会一口气跑完。</li>
+</ul>
+
+<h2 id="faq">常见问题</h2>
+
+<details><summary>iOS 没有企业开发者账号，也能内网直接装 IPA 吗？</summary><p>可以。普通 $99 个人开发者账号就能导出 Ad Hoc 或 Development 签名的 IPA，只要把你自己测试机的 UDID 加进 Provisioning Profile，再通过 HTTPS 提供 <code>manifest.plist</code>，Safari 点 <code>itms-services://</code> 就能直接装，不需要企业证书。</p></details>
+
+<details><summary>手头只有 Linux 服务器、没有 Mac，能跑这套流程吗？</summary><p>开发 Android（Kotlin / Java / Flutter Android）完全可以只用 Linux 构建机；涉及 iOS 编译、Xcode 模拟器和签名就绕不开 macOS，双端迭代的话家里放一台常开的 Mac mini 最省事。</p></details>
+
+<details><summary>在外面用手机改完代码，回家坐到电脑前还要同步吗？</summary><p>不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 <code>tmux attach</code>，看到的和手机刚才关掉时的现场一模一样。</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种方案对比</a></li><li><a href="/blog/mobile-computer-use-2fa-login/">手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+</body>
+</html>

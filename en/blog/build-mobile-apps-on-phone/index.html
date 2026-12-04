@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building and Shipping Mobile Apps From Your Phone · Roamtty</title>
+<meta name="description" content="Iterate on iOS and Android apps away from your desk with Roamtty: send UI screenshots to remote AI CLIs, build on your Mac, install via local OTA, and check simulators in PiP.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/en/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/build-mobile-apps-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Building and Shipping Mobile Apps From Your Phone · Roamtty">
+<meta property="og:description" content="Iterate on iOS and Android apps away from your desk with Roamtty: send UI screenshots to remote AI CLIs, build on your Mac, install via local OTA, and check simulators in PiP.">
+<meta property="og:url" content="https://roamtty.com/en/blog/build-mobile-apps-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building and Shipping Mobile Apps From Your Phone · Roamtty">
+<meta name="twitter:description" content="Iterate on iOS and Android apps away from your desk with Roamtty: send UI screenshots to remote AI CLIs, build on your Mac, install via local OTA, and check simulators in PiP.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Building and Shipping Mobile Apps From Your Phone", "item": "https://roamtty.com/en/blog/build-mobile-apps-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Building and Shipping Mobile Apps From Your Phone", "description": "Iterate on iOS and Android apps away from your desk with Roamtty: send UI screenshots to remote AI CLIs, build on your Mac, install via local OTA, and check simulators in PiP.", "url": "https://roamtty.com/en/blog/build-mobile-apps-on-phone/", "wordCount": 1628, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/build-mobile-apps-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an Apple Enterprise account for private iOS OTA installs?", "acceptedAnswer": {"@type": "Answer", "text": "No. A standard US$99 personal Apple Developer account supports Ad Hoc and Development IPAs. Register your own phone’s UDID in the provisioning profile, host the IPA and manifest.plist over HTTPS on your tailnet, and Safari’s itms-services:// link installs it directly."}}, {"@type": "Question", "name": "Can I run this loop with only a Linux server and no Mac?", "acceptedAnswer": {"@type": "Answer", "text": "For Android (Kotlin, Java, or Flutter Android), a Linux box is all you need. For iOS compilation, signing, and Simulator tests, macOS is required—an always-on Mac mini at home is the simplest option."}}, {"@type": "Question", "name": "How do I sync changes back when I return to my desk?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing to sync. The repo, git history, and build outputs never left your host machine. Sit down at your desk, open your IDE or run tmux attach, and pick up right where you stopped on your phone."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/build-mobile-apps-on-phone/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#architecture">Architecture: Four Pieces, One Loop</a></li><li><a href="#loop">The 5-Step Iteration Loop</a></li><li><a href="#prompt-and-screenshot">Step 1: Use Voice and Screenshots Instead of Fighting the Keyboard</a></li><li><a href="#parallel-build">Step 2: Run Parallel Sessions and Pocket the Phone During Builds</a></li><li><a href="#ota-install">Step 3: Install Over Local OTA Instead of Waiting on TestFlight</a></li><li><a href="#desktop-pip">Step 4: Pop Open Desktop PiP for the Unavoidable GUI 10%</a></li><li><a href="#gotchas">Four Things Learned the Hard Way</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/en/blog/">← All posts</a></p>
+<h1>Building and Shipping Mobile Apps From Your Phone</h1>
+<p class="meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+<p>Editing a web app from a phone is easy: SSH in, start the dev server, open a localhost tunnel, refresh. Iterating on a native mobile app is much harder. Gradle and Xcode still need a real machine, describing layout bugs on a phone keyboard takes forever, every build has to land back on the phone in your hand, and sooner or later macOS throws a keychain dialog you cannot click from a shell.</p>
+
+<p>This is the exact setup I use when I leave my laptop at home and keep shipping Android and iOS changes with Roamtty—including builds of Roamtty itself. Four pieces, no cloud IDE, and a fast edit-build-install loop.</p>
+
+<h2 id="architecture">Architecture: Four Pieces, One Loop</h2>
+
+<p>The split is simple: <strong>the computer keeps all the heavy lifting, and the phone only handles prompts, screenshots, quick desktop clicks, and on-device testing</strong>. No source tree lives on the phone.</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 350" role="img" aria-label="Architecture for building mobile apps from your phone: Roamtty connects over Tailscale to an always-on Mac/Linux build host and installs signed test builds back via local OTA">
+<defs>
+<marker id="ma-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="ma-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="group" x="10" y="10" width="234" height="328" rx="14"/>
+<text class="bold" x="127" y="34" text-anchor="middle">Phone (Control + Real Device)</text>
+<text class="muted" x="127" y="52" text-anchor="middle">Android / iPhone</text>
+
+<rect class="hl" x="24" y="68" width="206" height="114" rx="10"/>
+<text class="bold" x="127" y="92" text-anchor="middle">Roamtty Terminal</text>
+<text class="muted" x="127" y="114" text-anchor="middle">mosh / tmux multi-sessions</text>
+<text class="muted" x="127" y="134" text-anchor="middle">Live voice · screenshot upload</text>
+<text class="muted" x="127" y="154" text-anchor="middle">Floating Desktop PiP</text>
+<text class="muted" x="127" y="172" text-anchor="middle">Survives lock &amp; app switch</text>
+
+<rect class="box" x="24" y="200" width="206" height="110" rx="10"/>
+<text class="bold" x="127" y="226" text-anchor="middle">App Under Test</text>
+<text class="muted" x="127" y="248" text-anchor="middle">Android: tap APK to install</text>
+<text class="muted" x="127" y="268" text-anchor="middle">iOS: Safari OTA manifest</text>
+<text class="muted" x="127" y="290" text-anchor="middle">Screenshot bugs back to CLI</text>
+
+<rect class="group" x="506" y="10" width="244" height="328" rx="14"/>
+<text class="bold" x="628" y="34" text-anchor="middle">Always-On Build Host</text>
+<text class="muted" x="628" y="52" text-anchor="middle">Mac mini / Linux (no sleep)</text>
+
+<rect class="box" x="520" y="68" width="216" height="72" rx="10"/>
+<text class="bold" x="628" y="92" text-anchor="middle">Official AI CLIs</text>
+<text class="muted" x="628" y="112" text-anchor="middle">Claude Code · Codex · agy</text>
+<text class="muted" x="628" y="129" text-anchor="middle">Clean git worktree per build</text>
+
+<rect class="box" x="520" y="154" width="216" height="76" rx="10"/>
+<text class="bold" x="628" y="178" text-anchor="middle">Build, Tests &amp; Simulators</text>
+<text class="muted" x="628" y="198" text-anchor="middle">Gradle · xcodebuild · Simulator</text>
+<text class="muted" x="628" y="216" text-anchor="middle">roamtty-desktop on demand</text>
+
+<rect class="hl" x="520" y="244" width="216" height="66" rx="10"/>
+<text class="bold" x="628" y="268" text-anchor="middle">Private OTA Directory</text>
+<text class="muted" x="628" y="288" text-anchor="middle">Signed APK · Ad Hoc IPA + plist</text>
+
+<line class="line" x1="234" y1="104" x2="514" y2="104" marker-start="url(#ma-h)" marker-end="url(#ma-h)"/>
+<text class="bold" x="374" y="88" text-anchor="middle">SSH / mosh / SFTP / Voice</text>
+<text class="muted" x="374" y="122" text-anchor="middle">Prompts · UI screenshots · logs</text>
+
+<line class="line-acc" x1="234" y1="184" x2="514" y2="184" marker-start="url(#ma-a)" marker-end="url(#ma-a)"/>
+<text class="acc bold" x="374" y="168" text-anchor="middle">Desktop PiP (Encrypted UDP)</text>
+<text class="muted" x="374" y="202" text-anchor="middle">Simulators · Xcode dialogs</text>
+
+<line class="line-acc" x1="514" y1="276" x2="234" y2="276" marker-end="url(#ma-a)"/>
+<text class="acc bold" x="374" y="260" text-anchor="middle">Private HTTPS OTA Install</text>
+<text class="muted" x="374" y="294" text-anchor="middle">Seconds to install, no review wait</text>
+
+<rect class="box" x="262" y="310" width="224" height="28" rx="14"/>
+<text class="muted" x="374" y="328" text-anchor="middle">Transport: Tailscale private mesh</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 360 540" role="img" aria-label="Architecture for building mobile apps from your phone: Roamtty connects over Tailscale to an always-on Mac/Linux build host and installs signed test builds back via local OTA">
+<defs>
+<marker id="mam-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="mam-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="group" x="10" y="10" width="340" height="162" rx="14"/>
+<text class="bold" x="180" y="34" text-anchor="middle">Phone (Control + Real Device)</text>
+<rect class="hl" x="22" y="46" width="152" height="114" rx="10"/>
+<text class="bold" x="98" y="72" text-anchor="middle">Roamtty</text>
+<text class="muted" x="98" y="94" text-anchor="middle">mosh / tmux sessions</text>
+<text class="muted" x="98" y="114" text-anchor="middle">Voice &amp; screenshot</text>
+<text class="muted" x="98" y="134" text-anchor="middle">Desktop PiP</text>
+<rect class="box" x="186" y="46" width="152" height="114" rx="10"/>
+<text class="bold" x="262" y="72" text-anchor="middle">App Under Test</text>
+<text class="muted" x="262" y="94" text-anchor="middle">Android APK tap</text>
+<text class="muted" x="262" y="114" text-anchor="middle">iOS Safari OTA</text>
+<text class="muted" x="262" y="134" text-anchor="middle">Snap &amp; send bugs</text>
+
+<line class="line" x1="88" y1="176" x2="88" y2="290" marker-start="url(#mam-h)" marker-end="url(#mam-h)"/>
+<line class="line-acc" x1="272" y1="290" x2="272" y2="176" marker-end="url(#mam-a)"/>
+<rect class="box" x="108" y="196" width="144" height="74" rx="10"/>
+<text class="bold" x="180" y="220" text-anchor="middle">Tailscale Mesh</text>
+<text class="muted" x="180" y="240" text-anchor="middle">L: SSH/mosh/PiP</text>
+<text class="muted" x="180" y="258" text-anchor="middle">R: HTTPS OTA</text>
+
+<rect class="group" x="10" y="296" width="340" height="234" rx="14"/>
+<text class="bold" x="180" y="320" text-anchor="middle">Always-On Host (Mac mini / Linux)</text>
+<rect class="box" x="22" y="334" width="316" height="56" rx="10"/>
+<text class="bold" x="180" y="357" text-anchor="middle">Official AI CLIs on Your Repo</text>
+<text class="muted" x="180" y="377" text-anchor="middle">Claude Code · Codex · agy · worktrees</text>
+<rect class="box" x="22" y="400" width="316" height="56" rx="10"/>
+<text class="bold" x="180" y="423" text-anchor="middle">Build, Unit Tests &amp; Simulators</text>
+<text class="muted" x="180" y="443" text-anchor="middle">Gradle · xcodebuild · roamtty-desktop</text>
+<rect class="hl" x="22" y="466" width="316" height="52" rx="10"/>
+<text class="bold" x="180" y="489" text-anchor="middle">Private OTA Folder (APK / Ad Hoc IPA)</text>
+<text class="muted" x="180" y="507" text-anchor="middle">Install on-device without TestFlight wait</text>
+</svg>
+<figcaption>Figure 1: Heavy compilation stays on your build host; the phone handles prompts, screenshots, PiP clicks, and on-device testing over private OTA.</figcaption>
+</figure>
+
+<p>Three prerequisites before you start:</p>
+<ul>
+<li><strong>An always-awake build host</strong>: Linux or macOS works for Android; iOS needs macOS with Xcode signing already configured. Plug it in and run <code>caffeinate -dims</code> (or disable AC sleep).</li>
+<li><strong>A private network</strong>: put both phone and host on the same <a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> (or self-hosted Headscale) tailnet so you reach a stable <code>100.x.y.z</code> IP with zero public ports exposed.</li>
+<li><strong>mosh + tmux enabled in Roamtty</strong>: testing builds means constantly switching apps and locking your screen. <code>tmux</code> keeps builds alive; <code>mosh</code> drops you straight back in when you return.</li>
+</ul>
+
+<h2 id="loop">The 5-Step Iteration Loop</h2>
+
+<p>Fixing a bug or polishing a screen usually runs through this short loop in 3 to 8 minutes:</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 176" role="img" aria-label="Five-step mobile iteration loop: prompt or screenshot, agent edits code, compile and test, publish to local OTA, install and verify on phone">
+<defs>
+<marker id="lp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="lp-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="hl" x="10" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="74" y="50" text-anchor="middle">1. Prompt / Snap</text>
+<text class="muted" x="74" y="72" text-anchor="middle">Speak the change</text>
+<text class="muted" x="74" y="90" text-anchor="middle">or attach a screenshot</text>
+
+<line class="line-acc" x1="138" y1="66" x2="160" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="box" x="163" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="227" y="50" text-anchor="middle">2. Agent Edits</text>
+<text class="muted" x="227" y="72" text-anchor="middle">Kotlin / Swift on host</text>
+<text class="muted" x="227" y="90" text-anchor="middle">Runs while pocketed</text>
+
+<line class="line-acc" x1="291" y1="66" x2="313" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="box" x="316" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="380" y="50" text-anchor="middle">3. Build &amp; Test</text>
+<text class="muted" x="380" y="72" text-anchor="middle">Gradle / xcodebuild</text>
+<text class="muted" x="380" y="90" text-anchor="middle">Unit + simulator pass</text>
+
+<line class="line-acc" x1="444" y1="66" x2="466" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="box" x="469" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="533" y="50" text-anchor="middle">4. Drop to OTA</text>
+<text class="muted" x="533" y="72" text-anchor="middle">Signed APK / IPA</text>
+<text class="muted" x="533" y="90" text-anchor="middle">Update local page</text>
+
+<line class="line-acc" x1="597" y1="66" x2="619" y2="66" marker-end="url(#lp-a)"/>
+
+<rect class="hl" x="622" y="24" width="128" height="84" rx="10"/>
+<text class="bold" x="686" y="50" text-anchor="middle">5. Test on Phone</text>
+<text class="muted" x="686" y="72" text-anchor="middle">Tap link to install</text>
+<text class="muted" x="686" y="90" text-anchor="middle">PiP for desktop edges</text>
+
+<path class="line dash" d="M 686 108 L 686 146 L 74 146 L 74 112" marker-end="url(#lp-h)"/>
+<text class="muted" x="380" y="164" text-anchor="middle">Spot a bug on device → screenshot and drop straight back into step 1</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 360 390" role="img" aria-label="Five-step mobile iteration loop: prompt or screenshot, agent edits code, compile and test, publish to local OTA, install and verify on phone">
+<defs>
+<marker id="lpm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="lpm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+
+<rect class="hl" x="28" y="12" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="34" text-anchor="middle">1. Voice Prompt or UI Screenshot</text>
+<text class="muted" x="156" y="52" text-anchor="middle">Skip typing long descriptions</text>
+<line class="line-acc" x1="156" y1="66" x2="156" y2="82" marker-end="url(#lpm-a)"/>
+
+<rect class="box" x="28" y="86" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="108" text-anchor="middle">2. Agent Edits Repo on Host</text>
+<text class="muted" x="156" y="126" text-anchor="middle">Claude Code / Codex / agy in place</text>
+<line class="line-acc" x1="156" y1="140" x2="156" y2="156" marker-end="url(#lpm-a)"/>
+
+<rect class="box" x="28" y="160" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="182" text-anchor="middle">3. Build + Simulator Unit Tests</text>
+<text class="muted" x="156" y="200" text-anchor="middle">Catch crashes before packaging</text>
+<line class="line-acc" x1="156" y1="214" x2="156" y2="230" marker-end="url(#lpm-a)"/>
+
+<rect class="box" x="28" y="234" width="256" height="54" rx="10"/>
+<text class="bold" x="156" y="256" text-anchor="middle">4. Copy Signed APK / IPA to OTA</text>
+<text class="muted" x="156" y="274" text-anchor="middle">Served over private HTTPS</text>
+<line class="line-acc" x1="156" y1="288" x2="156" y2="304" marker-end="url(#lpm-a)"/>
+
+<rect class="hl" x="28" y="308" width="256" height="56" rx="10"/>
+<text class="bold" x="156" y="331" text-anchor="middle">5. Tap Link &amp; Verify on Device</text>
+<text class="muted" x="156" y="350" text-anchor="middle">Open PiP only when GUI is needed</text>
+
+<path class="line dash" d="M 284 336 L 330 336 L 330 39 L 288 39" marker-end="url(#lpm-h)"/>
+<text class="muted" x="342" y="190" text-anchor="middle" transform="rotate(90 342 190)">Screenshot back to step 1</text>
+</svg>
+<figcaption>Figure 2: Keep screenshot handoff and OTA installation down to a few seconds, and mobile iteration starts feeling surprisingly normal.</figcaption>
+</figure>
+
+<h2 id="prompt-and-screenshot">Step 1: Use Voice and Screenshots Instead of Fighting the Keyboard</h2>
+
+<div class="pair">
+<div>
+<p>The fastest way to give up on mobile coding is trying to type two hundred words describing why a toggle on the settings screen looks off in dark mode. Two habits avoid that completely:</p>
+<ul>
+<li><strong>Speak behavior changes</strong>: inside <code>agy</code> or <code>codex</code>, tap the voice icon on the action bar and explain the requirement out loud, just like talking to a teammate.</li>
+<li><strong>Send screenshots for UI bugs</strong>: take a screenshot inside your test app, jump back to Roamtty, and hit the attach button on the side bar to upload it straight to your host and drop its path into the prompt. One screenshot plus “fix the bottom bar overlap” beats three paragraphs of prose.</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/voice-en.webp?v=145c0167aa" alt="Roamtty live voice overlay and right-side terminal action bar" loading="lazy">
+<figcaption>Trigger live voice or attach a fresh device screenshot from the side bar.</figcaption>
+</figure>
+</div>
+
+<h2 id="parallel-build">Step 2: Run Parallel Sessions and Pocket the Phone During Builds</h2>
+
+<div class="pair">
+<div>
+<p>When you maintain Android, iOS, and a backend together, there is no reason to wait serially. I usually keep three or four <code>tmux</code> sessions open in Roamtty: Android repo, iOS repo, and a plain shell for build logs or API checks.</p>
+<p>Once an agent starts editing or compiling, lock the phone and do something else. Roamtty’s session cards group what is still running versus what needs approval, so you only jump back in to review diffs or confirm commands.</p>
+<p>One rule that saves a lot of wasted installs: <strong>tell the agent to run unit and simulator tests before packaging</strong>. Spending an extra minute on <code>gradlew test</code> or <code>xcodebuild test</code> catches most dumb crashes before you ever download a build.</p>
+</div>
+<figure>
+<img src="/assets/screens/sessions-en.webp?v=778e28dfe1" alt="Roamtty session list showing multiple parallel AI agent tasks across hosts" loading="lazy">
+<figcaption>Track Android, iOS, and backend sessions from one list without losing compile state.</figcaption>
+</figure>
+</div>
+
+<h2 id="ota-install">Step 3: Install Over Local OTA Instead of Waiting on TestFlight</h2>
+
+<p>Green tests are not enough for a mobile app—you only notice awkward gestures, keyboard inset bugs, or frame drops when you tap through it on real hardware.</p>
+
+<p>Pushing every tiny tweak through TestFlight or Play internal testing kills momentum because build processing alone eats ten minutes. For day-to-day iteration, serve a tiny static folder on your build host (or a small home Linux box on your tailnet):</p>
+
+<ul>
+<li><strong>Android</strong>: build a signed test APK and copy it into your static HTTP folder. Open the page in Chrome on your phone and install over the existing app in seconds.</li>
+<li><strong>iOS</strong>: export an Ad Hoc (or Development) signed IPA with <code>xcodebuild</code>, put a 15-line <code>manifest.plist</code> next to it, and serve it over HTTPS (Tailscale Serve gives you valid TLS in one command). Tapping an <code>itms-services://</code> link in Safari triggers iOS’s native install prompt with zero App Store processing wait.</li>
+</ul>
+
+<pre><code># 1. Android: build test APK and publish to your local OTA folder
+./gradlew assembleDebug
+cp app/build/outputs/apk/debug/app-debug.apk ~/ota/www/myapp-latest.apk
+
+# 2. iOS: archive and export an Ad Hoc IPA (device UDID registered in profile)
+xcodebuild archive -scheme MyApp -archivePath build/MyApp.xcarchive
+xcodebuild -exportArchive -archivePath build/MyApp.xcarchive \
+  -exportOptionsPlist ExportOptions-AdHoc.plist -exportPath ~/ota/www/ios/
+
+# 3. iOS one-tap Safari install URL
+itms-services://?action=download-manifest&amp;url=https://mac-mini.tailnet.ts.net/ios/manifest.plist</code></pre>
+
+<p>Have the agent generate a tiny <code>index.html</code> in that same folder showing the latest build timestamp and install buttons. Bookmark it on your phone. Once a milestone actually feels solid, push that build to TestFlight or Google Play testing.</p>
+
+<h2 id="desktop-pip">Step 4: Pop Open Desktop PiP for the Unavoidable GUI 10%</h2>
+
+<div class="pair">
+<div>
+<p>The shell covers 90% of mobile app work, and the remaining 10% always needs a GUI:</p>
+<ul>
+<li>glancing at an iOS Simulator or Android Emulator screen on your Mac before bothering with a signed build;</li>
+<li>clicking “Always Allow” on a macOS keychain prompt that blocked headless code signing;</li>
+<li>checking App Store Connect or Google Play Console forms and uploading release screenshots.</li>
+</ul>
+<p>Tap the desktop icon on Roamtty’s action bar to float your host screen as Picture-in-Picture right above the terminal. Click what needs clicking, dismiss it, and stay in the same session.</p>
+</div>
+<figure>
+<img src="/assets/screens/pip-en.webp?v=b5410c863a" alt="Roamtty floating remote desktop Picture-in-Picture over an active terminal session" loading="lazy">
+<figcaption>Float your Mac desktop over the terminal for simulators, signing dialogs, or store consoles.</figcaption>
+</figure>
+</div>
+
+<h2 id="gotchas">Four Things Learned the Hard Way</h2>
+
+<ul>
+<li><strong>Use a separate package ID when editing your own terminal app</strong>: if you are iterating on Roamtty from inside Roamtty (or any tool you depend on), give debug builds an <code>applicationIdSuffix ".debug"</code> or distinct Bundle ID. Overwriting the running client kills your own SSH session mid-install.</li>
+<li><strong>Keep the build host awake and wired if possible</strong>: once a Mac sleeps, SSH, mosh, and OTA all vanish. Disable AC sleep (or run <code>caffeinate -dims</code>), and plug in Ethernet if you can—large IPA downloads and desktop PiP feel noticeably snappier.</li>
+<li><strong>Use <code>git worktree</code> for release or hotfix builds</strong>: if you are halfway through a feature and need a clean build right now, tell the agent to spin up a fresh worktree instead of stashing and risking a dirty archive.</li>
+<li><strong>Write your OTA command into <code>CLAUDE.md</code> / <code>AGENTS.md</code></strong>: document the exact test, archive, and copy commands once. After that, “fix this and drop a build on OTA” handles the entire pipeline without repeating flags.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+
+<details><summary>Do I need an Apple Enterprise account for private iOS OTA installs?</summary><p>No. A standard US$99 personal Apple Developer account supports Ad Hoc and Development IPAs. Register your own phone’s UDID in the provisioning profile, host the IPA and <code>manifest.plist</code> over HTTPS on your tailnet, and Safari’s <code>itms-services://</code> link installs it directly.</p></details>
+
+<details><summary>Can I run this loop with only a Linux server and no Mac?</summary><p>For Android (Kotlin, Java, or Flutter Android), a Linux box is all you need. For iOS compilation, signing, and Simulator tests, macOS is required—an always-on Mac mini at home is the simplest option.</p></details>
+
+<details><summary>How do I sync changes back when I return to my desk?</summary><p>Nothing to sync. The repo, git history, and build outputs never left your host machine. Sit down at your desk, open your IDE or run <code>tmux attach</code>, and pick up right where you stopped on your phone.</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/roamtty-architecture/">How Roamtty Works: Local-Only Mobile AI Terminal</a></li><li><a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</a></li><li><a href="/en/blog/mobile-computer-use-2fa-login/">Handling OAuth &amp; 2FA Logins for Mobile AI Agents</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

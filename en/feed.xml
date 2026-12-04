@@ -40,6 +40,14 @@
     <summary>Compare official remote control, cloud sandboxes, and SSH + tmux + mosh for running Claude Code, Codex, and Antigravity (agy) from your phone.</summary>
   </entry>
   <entry>
+    <title>Building and Shipping Mobile Apps From Your Phone</title>
+    <link href="https://roamtty.com/en/blog/build-mobile-apps-on-phone/"/>
+    <id>https://roamtty.com/en/blog/build-mobile-apps-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Iterate on iOS and Android apps away from your desk with Roamtty: send UI screenshots to remote AI CLIs, build on your Mac, install via local OTA, and check simulators in PiP.</summary>
+  </entry>
+  <entry>
     <title>Antigravity CLI (agy) on Your Phone with Live Voice</title>
     <link href="https://roamtty.com/en/blog/antigravity-cli-on-phone/"/>
     <id>https://roamtty.com/en/blog/antigravity-cli-on-phone/</id>

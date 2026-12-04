@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty Docs: SSH, Mosh, tmux, Live Voice &amp; Desktop</title>
 <meta name="description" content="Concise Roamtty docs: host setup, AI agents, live voice, terminal gestures, SFTP and port preview, remote desktop PiP, and Tailscale networking.">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -39,7 +39,8 @@
 <main id="main">
 <article class="doc docs"><div class="wrap docs-layout">
 <nav class="docs-toc" aria-label="Contents">
-<p class="toc-title">Contents</p>
+<details class="toc-fold">
+<summary class="toc-title">Contents</summary>
 <ol>
 <li><a href="#quickstart">Quick start</a></li>
 <li><a href="#server">Prepare a server</a></li>
@@ -54,6 +55,7 @@
 <li><a href="#tailscale">Connecting from anywhere</a></li>
 <li><a href="#troubleshooting">Common errors</a></li>
 </ol>
+</details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script>
 </nav>
 
 <div class="docs-body">
@@ -131,7 +133,7 @@
 </div>
 
 <h2 id="terminal">Terminal</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Gesture</th><th>Action</th></tr>
 <tr><td>Tap cursor line</td><td>Toggle keyboard (taps elsewhere don’t)</td></tr>
 <tr><td>Double / triple tap</td><td>Tab completion / paste clipboard</td></tr>
@@ -140,7 +142,7 @@
 <tr><td>Pinch</td><td>Zoom font size</td></tr>
 <tr><td>Long-press</td><td>Cursor magnifier on input line; select &amp; copy on output</td></tr>
 <tr><td>Tap link</td><td>Open in browser; <code>localhost</code> links open Port Preview</td></tr>
-</table>
+</table></div>
 <p>An <strong>Esc</strong> key sits at the end of the cursor line and turns into <strong>Enter</strong> when idle; landscape adds a dedicated hide-keyboard key.</p>
 <p>Edge <strong>ghost</strong>: <strong>hold</strong> for an agent-aware shortcut ring (Claude Code, Codex, Grok, Antigravity, Gemini); <strong>tap</strong> to expand the redesigned vertical <strong>Terminal Action Bar</strong>:</p>
 <ul>
@@ -174,14 +176,14 @@
 
 <h2 id="desktop">Remote desktop</h2>
 <p>When a Computer Use agent hits an account login, OAuth consent or 2FA prompt, pop a <strong>Picture-in-Picture window</strong> right over the terminal or tap <strong>Desktop</strong> on a session card / host page to sign in full screen, then hand control right back. First launch auto-installs <code>roamtty-desktop</code>. Connections stay alive in the background (10 min default) and resume in ~1 second.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Gesture</th><th>Result</th></tr>
 <tr><td>Tap / double tap</td><td>Left click / double click</td></tr>
 <tr><td>Two-finger tap, or press &amp; release</td><td>Right click</td></tr>
 <tr><td>Press &amp; move / swipe up-down</td><td>Drag / inertial scroll</td></tr>
 <tr><td>Pinch</td><td>Zoom</td></tr>
 <tr><td>Three-finger up / down / left-right</td><td>All windows / Show desktop / Switch desktops</td></tr>
-</table>
+</table></div>
 <p>Toolbar: <strong>Actions</strong> (touch vs pointer mode, files, clipboard, audio, quality/FPS), <strong>Keyboard</strong> (IME + physical keys), <strong>Show desktop</strong> and <strong>All windows</strong>.</p>
 <ul>
 <li><strong>Linux</strong>: X11 and wlroots Wayland (sway, Hyprland, labwc, river). GNOME/KDE Wayland not supported yet.</li>
@@ -271,7 +273,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 </details>
 
 <h2 id="troubleshooting">Common errors</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Message</th><th>Fix</th></tr>
 <tr><td>Connection timed out</td><td>Check address, port, sshd and Tailscale connection</td></tr>
 <tr><td>Authentication failed</td><td>Check username, password or key (public key must be in <code>~/.ssh/authorized_keys</code>)</td></tr>
@@ -279,7 +281,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <tr><td>Neither tmux nor psmux found</td><td>Run Install plugins from the host menu</td></tr>
 <tr><td>Up to 8 sessions per host</td><td>Close unused sessions on that host</td></tr>
 <tr><td>Agent not signed in / not found</td><td>Confirm <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> runs and is signed in via a plain shell</td></tr>
-</table>
+</table></div>
 <p>Still stuck? Email <a href="mailto:support@roamtty.com">support@roamtty.com</a> (never include passwords, keys or real server addresses).</p>
 </div>
 </div></article>
@@ -290,5 +292,6 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

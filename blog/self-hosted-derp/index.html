@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>自建 DERP 中继：Tailscale 与 Headscale 教程 · Roamtty</title>
 <meta name="description" content="精简实操教程：部署自有 derper 或开启 Headscale 内置 DERP，接入 Tailscale / Headscale 并限制仅自己的设备可用，含国内高位端口与无域名 IP 方案。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="自建 DERP 中继：Tailscale 与 Headscale 教程 · Roamtty">
 <meta property="og:description" content="精简实操教程：部署自有 derper 或开启 Headscale 内置 DERP，接入 Tailscale / Headscale 并限制仅自己的设备可用，含国内高位端口与无域名 IP 方案。">
 <meta property="og:url" content="https://roamtty.com/blog/self-hosted-derp/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="自建 DERP 中继：Tailscale 与 Headscale 教程 · Roamtty">
 <meta name="twitter:description" content="精简实操教程：部署自有 derper 或开启 Headscale 内置 DERP，接入 Tailscale / Headscale 并限制仅自己的设备可用，含国内高位端口与无域名 IP 方案。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "自建 DERP 中继：Tailscale 与 Headscale 教程", "item": "https://roamtty.com/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "自建 DERP 中继：Tailscale 与 Headscale 教程", "description": "精简实操教程：部署自有 derper 或开启 Headscale 内置 DERP，接入 Tailscale / Headscale 并限制仅自己的设备可用，含国内高位端口与无域名 IP 方案。", "url": "https://roamtty.com/blog/self-hosted-derp/", "wordCount": 1100, "datePublished": "2026-10-16", "dateModified": "2026-11-28", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "自建 DERP 中继：Tailscale 与 Headscale 教程", "item": "https://roamtty.com/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "自建 DERP 中继：Tailscale 与 Headscale 教程", "description": "精简实操教程：部署自有 derper 或开启 Headscale 内置 DERP，接入 Tailscale / Headscale 并限制仅自己的设备可用，含国内高位端口与无域名 IP 方案。", "url": "https://roamtty.com/blog/self-hosted-derp/", "wordCount": 1100, "datePublished": "2026-10-16", "dateModified": "2026-11-28", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,21 +38,22 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#choose">方案选择</a></li><li><a href="#prepare">准备工作</a></li><li><a href="#derper">部署 derper（Ubuntu / Debian）</a></li><li><a href="#tailscale">接入 Tailscale 官方服务</a></li><li><a href="#headscale-embedded">Headscale：内置 DERP</a></li><li><a href="#headscale-derper">Headscale：独立 derper</a></li><li><a href="#check">验证</a></li><li><a href="#china">国内服务器与无域名方案</a></li><li><a href="#faq">排查速查</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#choose">方案选择</a></li><li><a href="#prepare">准备工作</a></li><li><a href="#derper">部署 derper（Ubuntu / Debian）</a></li><li><a href="#tailscale">接入 Tailscale 官方服务</a></li><li><a href="#headscale-embedded">Headscale：内置 DERP</a></li><li><a href="#headscale-derper">Headscale：独立 derper</a></li><li><a href="#check">验证</a></li><li><a href="#china">国内服务器与无域名方案</a></li><li><a href="#faq">排查速查</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>自建 DERP 中继：Tailscale 与 Headscale 教程</h1>
 <p class="meta"><time datetime="2026-10-16">2026 年 10 月 16 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f" width="1200" height="630" fetchpriority="high" alt="自建 DERP 中继：Tailscale 与 Headscale 教程"></figure>
 <p>Tailscale 优先尝试 UDP 打洞直连，失败时走 DERP 中继（全程 WireGuard 端到端加密，中继看不到内容）。官方节点在海外，国内延迟常达 200–500 ms；在就近服务器上自建 DERP 可降到几十毫秒。</p>
 <p>运行 <code>tailscale status</code> 可查路径：显示 <code>relay "tok"</code> 为经中继，<code>direct ...</code> 为直连。</p>
 
 <h2 id="choose">方案选择</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>当前架构</th><th>做法</th></tr>
 <tr><td>Tailscale 官方服务</td><td><a href="#derper">部署 derper</a> → <a href="#tailscale">在策略文件添加 derpMap</a></td></tr>
 <tr><td>Headscale（同机部署）</td><td><a href="#headscale-embedded">开启 Headscale 内置 DERP</a></td></tr>
 <tr><td>Headscale（独立中继）</td><td><a href="#derper">部署 derper</a> → <a href="#headscale-derper">写入 derp.yaml</a></td></tr>
-</table>
+</table></div>
 
 <h2 id="prepare">准备工作</h2>
 <ul>
@@ -176,14 +177,14 @@ mkdir -p /etc/derper/certs
 sudo journalctl -u derper | grep CertName   # 将输出的 CertName 填入节点配置，HostName 填 IP</code></pre>
 
 <h2 id="faq">排查速查</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>现象</th><th>排查</th></tr>
 <tr><td><code>netcheck</code> 无自建节点</td><td>确认策略已保存 / Headscale 已重启，<code>tailscale debug derp-map</code> 与 <code>derp.yaml</code> 小写键名</td></tr>
 <tr><td>有节点但无延迟</td><td>检查端口安全组或证书：<code>curl -v https://derp.example.com:33445</code></td></tr>
 <tr><td>Let's Encrypt 失败</td><td>检查 DNS 解析、80/443 连通，且勿开 Cloudflare 橙色云代理</td></tr>
 <tr><td>开启 <code>-verify-clients</code> 全断</td><td>检查中继机 <code>tailscale status</code> 是否在线、未过期且同属一个 tailnet</td></tr>
 <tr><td>Headscale 报 DERPMap 错误</td><td>VPS 无法连官方列表时将 <code>urls</code> 改为 <code>[]</code></td></tr>
-</table>
+</table></div>
 <p>基础组网见<a href="/docs/#tailscale">使用文档：从外网连接</a>。</p>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
@@ -195,5 +196,6 @@ sudo journalctl -u derper | grep CertName   # 将输出的 CertName 填入节点
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

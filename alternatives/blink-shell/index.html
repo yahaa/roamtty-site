@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）</title>
 <meta name="description" content="对比 Roamtty 与 Blink Shell：支持 iPhone 与 Android 双端原生、美区 US$0.99 一次买断替代年度订阅，同样原生支持 mosh，并内置 AI Agent 与远程桌面画中画。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,13 +21,13 @@
 <meta property="og:title" content="Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）">
 <meta property="og:description" content="对比 Roamtty 与 Blink Shell：支持 iPhone 与 Android 双端原生、美区 US$0.99 一次买断替代年度订阅，同样原生支持 mosh，并内置 AI Agent 与远程桌面画中画。">
 <meta property="og:url" content="https://roamtty.com/alternatives/blink-shell/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/alt-blink-shell-zh.jpg?v=3f9712b320">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）">
 <meta name="twitter:description" content="对比 Roamtty 与 Blink Shell：支持 iPhone 与 Android 双端原生、美区 US$0.99 一次买断替代年度订阅，同样原生支持 mosh，并内置 AI Agent 与远程桌面画中画。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/alt-blink-shell-zh.jpg?v=3f9712b320">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH 与 AI 终端替代方案", "item": "https://roamtty.com/alternatives/"}, {"@type": "ListItem", "position": 3, "name": "Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）", "item": "https://roamtty.com/alternatives/blink-shell/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 的 mosh 体验和 Blink 相比怎么样？", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty 在 Android（Kotlin）和 iOS（Swift）都原生实现了 mosh v2 协议，直接对接主机官方 mosh-server，并在 tmux 模式下自动补齐滚动历史，UDP 不可达时 8 秒自动回退 SSH（详见图解 mosh 原理）。"}}, {"@type": "Question", "name": "可以在安装买断版之前先体验 iOS 版吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，iOS 现已开放 TestFlight 公开测试（Android 同步开放 Google Play 公开测试）。"}}, {"@type": "Question", "name": "想看更多客户端对比？", "acceptedAnswer": {"@type": "Answer", "text": "继续看 Roamtty vs Termius、Roamtty vs Moshi，或用SSH 一键配置生成器快速配好主机。"}}]}]}</script>
 </head>
 <body>
@@ -38,14 +38,15 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#compare">Roamtty vs Blink Shell 核心对比</a></li><li><a href="#when-blink">什么时候 Blink Shell 更适合你？</a></li><li><a href="#when-roamtty">什么时候选 Roamtty 更顺手？</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">Roamtty vs Blink Shell 核心对比</a></li><li><a href="#when-blink">什么时候 Blink Shell 更适合你？</a></li><li><a href="#when-roamtty">什么时候选 Roamtty 更顺手？</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/alternatives/">← 全部对比</a></p>
 <h1>Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）</h1>
+<figure class="post-cover"><img src="/assets/og/alt-blink-shell-zh.jpg?v=3f9712b320" width="1200" height="630" fetchpriority="high" alt="Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）"></figure>
 <p>Blink Shell 一直是 iOS / iPadOS 上极受极客喜爱的 mosh 终端。但如果你同时使用 Android 与 iPhone、不想每年续订，或者主要是在手机小屏上靠触控和语音操控远程 AI Agent，<strong>Roamtty</strong> 提供了另一条更适合“单手手机开发”的路线。</p>
 
 <h2 id="compare">Roamtty vs Blink Shell 核心对比</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr><th>对比维度</th><th>Roamtty</th><th>Blink Shell</th></tr>
 </thead>
@@ -58,7 +59,7 @@
 <tr><td>文件与图形辅助</td><td>图形化 SFTP 文件预览 + <code>localhost</code> 隧道 + 远程桌面画中画</td><td>命令行 SFTP / 本地 UNIX 工具</td></tr>
 <tr><td>高级 SSH 特性</td><td>不含 ProxyJump / 通用端口转发规则</td><td>支持 ProxyJump、端口转发、本地 shell 工具</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="when-blink">什么时候 Blink Shell 更适合你？</h2>
 <ul>
@@ -88,5 +89,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

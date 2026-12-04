@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty</title>
 <meta name="description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty">
 <meta property="og:description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
 <meta property="og:url" content="https://roamtty.com/blog/how-mosh-works/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty">
 <meta name="twitter:description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "item": "https://roamtty.com/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "description": "七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。", "url": "https://roamtty.com/blog/how-mosh-works/", "wordCount": 2585, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "item": "https://roamtty.com/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "description": "七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。", "url": "https://roamtty.com/blog/how-mosh-works/", "wordCount": 2585, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,11 +38,12 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#overview">整体结构：两个程序、两条通道</a></li><li><a href="#bootstrap">第一步：借 SSH 登录，拿到端口和密钥</a></li><li><a href="#layers">协议分几层</a></li><li><a href="#datagram">数据报层：加密、序号、测速和漫游</a></li><li><a href="#ssp">状态同步协议 SSP：只追最新的屏幕</a></li><li><a href="#predict">本地预测回显：网慢也能跟手打字</a></li><li><a href="#tradeoffs">这样设计的代价</a></li><li><a href="#roamtty">Roamtty 里的 mosh</a></li><li><a href="#references">参考资料</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#overview">整体结构：两个程序、两条通道</a></li><li><a href="#bootstrap">第一步：借 SSH 登录，拿到端口和密钥</a></li><li><a href="#layers">协议分几层</a></li><li><a href="#datagram">数据报层：加密、序号、测速和漫游</a></li><li><a href="#ssp">状态同步协议 SSP：只追最新的屏幕</a></li><li><a href="#predict">本地预测回显：网慢也能跟手打字</a></li><li><a href="#tradeoffs">这样设计的代价</a></li><li><a href="#roamtty">Roamtty 里的 mosh</a></li><li><a href="#references">参考资料</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</h1>
 <p class="meta"><time datetime="2026-10-18">2026 年 10 月 18 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe" width="1200" height="630" fetchpriority="high" alt="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议"></figure>
 <p>mosh 与 SSH 的核心区别只有一句话：<strong>SSH 传字节流，mosh 同步屏幕状态</strong>。服务器维护真实屏幕，客户端维护副本并持续对齐，因此切网、锁屏、丢包都不会断线。</p>
 
 <h2 id="overview">整体结构：两个程序、两条通道</h2>
@@ -475,13 +476,13 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </figure>
 <p>TCP 必须按序送达所有字节，弱网下旧输出堵死链路会让 Ctrl-C 迟迟无效。SSP 给每次状态编号，只发“你手里的旧版 → 最新版”的差分，丢包直接被下一次差分覆盖。</p>
 <h3>Instruction 字段</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>字段</th><th>含义</th></tr>
 <tr><td><code>old_num</code> / <code>new_num</code></td><td>差分基准版本 / 目标版本</td></tr>
 <tr><td><code>diff</code></td><td>差分载荷（为空时作心跳或 ack）</td></tr>
 <tr><td><code>ack_num</code> / <code>throwaway_num</code></td><td>捎带确认已收版本 / 通知对方丢弃更旧基准</td></tr>
 <tr><td><code>protocol_version</code> / <code>chaff</code></td><td>协议版本（2）/ 随机填充防包长侧信道</td></tr>
-</table>
+</table></div>
 <h3>节奏与两个方向</h3>
 <ul>
 <li>发送间隔为半个 RTT（夹在 <strong>20–250 ms</strong>），自动适配链路速率；空闲每 3 秒心跳。</li>
@@ -541,13 +542,13 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </figure>
 
 <h2 id="tradeoffs">这样设计的代价</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>限制</th><th>原因与对策</th></tr>
 <tr><td>无滚动历史</td><td>只同步当前屏，搭配 tmux 解决</td></tr>
 <tr><td>不支持端口 / X11 / agent 转发</td><td>SSH 引导后退出，协议仅传终端</td></tr>
 <tr><td>需放行 UDP 60000–61000</td><td>终端走 UDP；走 Tailscale 隧道可免</td></tr>
 <tr><td>残余 mosh-server 与 UTF-8 要求</td><td>配 <code>MOSH_SERVER_NETWORK_TMOUT</code> 与 UTF-8 locale</td></tr>
-</table>
+</table></div>
 <p>完整配置与报错排查见<a href="/blog/mosh-tmux-phone/">mosh 与 tmux 配置指南</a>。</p>
 
 <h2 id="roamtty">Roamtty 里的 mosh</h2>
@@ -568,5 +569,6 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

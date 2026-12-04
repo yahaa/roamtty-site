@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复 · Roamtty</title>
 <meta name="description" content="手机 SSH 开启 mosh 报错怎么办？速查 5 个高频故障：mosh-server did not find a UTF-8 locale、UDP 60000-61000 防火墙拦截、PATH 找不到与 tmux 滚动。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复 · Roamtty">
 <meta property="og:description" content="手机 SSH 开启 mosh 报错怎么办？速查 5 个高频故障：mosh-server did not find a UTF-8 locale、UDP 60000-61000 防火墙拦截、PATH 找不到与 tmux 滚动。">
 <meta property="og:url" content="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复 · Roamtty">
 <meta name="twitter:description" content="手机 SSH 开启 mosh 报错怎么办？速查 5 个高频故障：mosh-server did not find a UTF-8 locale、UDP 60000-61000 防火墙拦截、PATH 找不到与 tmux 滚动。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复", "item": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}]}, {"@type": "BlogPosting", "headline": "mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复", "description": "手机 SSH 开启 mosh 报错怎么办？速查 5 个高频故障：mosh-server did not find a UTF-8 locale、UDP 60000-61000 防火墙拦截、PATH 找不到与 tmux 滚动。", "url": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/", "wordCount": 988, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "公司 Wi-Fi 封禁所有外部 UDP 端口，mosh 还能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "直连 UDP 会被拦截，建议二选一：一是走 Tailscale（必要时经 DERP TCP/443 中继，见自建 DERP 教程）；二是使用带自动回退的客户端（如 Roamtty，8 秒无 UDP 回应自动切回 SSH）。"}}, {"@type": "Question", "name": "我需要把 UDP 60000–61000 全放开吗？只开 10 个端口行不行？", "acceptedAnswer": {"@type": "Answer", "text": "可以。每个并发 mosh 会话只占 1 个 UDP 端口，如果单台主机同时最多开 8 个会话，只放行 60000:60020/udp 即可，同时在 mosh-server -p 60000:60020 限定端口范围。"}}, {"@type": "Question", "name": "Windows 主机支持 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "原生 Windows OpenSSH 不带 mosh-server，建议在 Windows 上走 SSH + psmux（Roamtty 原生适配），或者通过 WSL2 安装 Ubuntu 环境来使用 mosh + tmux。"}}]}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复", "item": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}]}, {"@type": "BlogPosting", "headline": "mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复", "description": "手机 SSH 开启 mosh 报错怎么办？速查 5 个高频故障：mosh-server did not find a UTF-8 locale、UDP 60000-61000 防火墙拦截、PATH 找不到与 tmux 滚动。", "url": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/", "wordCount": 988, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "公司 Wi-Fi 封禁所有外部 UDP 端口，mosh 还能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "直连 UDP 会被拦截，建议二选一：一是走 Tailscale（必要时经 DERP TCP/443 中继，见自建 DERP 教程）；二是使用带自动回退的客户端（如 Roamtty，8 秒无 UDP 回应自动切回 SSH）。"}}, {"@type": "Question", "name": "我需要把 UDP 60000–61000 全放开吗？只开 10 个端口行不行？", "acceptedAnswer": {"@type": "Answer", "text": "可以。每个并发 mosh 会话只占 1 个 UDP 端口，如果单台主机同时最多开 8 个会话，只放行 60000:60020/udp 即可，同时在 mosh-server -p 60000:60020 限定端口范围。"}}, {"@type": "Question", "name": "Windows 主机支持 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "原生 Windows OpenSSH 不带 mosh-server，建议在 Windows 上走 SSH + psmux（Roamtty 原生适配），或者通过 WSL2 安装 Ubuntu 环境来使用 mosh + tmux。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,11 +38,12 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#utf8">1. 报错：mosh-server did not find a UTF-8 locale</a></li><li><a href="#udp-firewall">2. SSH 能连但 mosh 卡住：UDP 60000–61000 被拦截</a></li><li><a href="#path">3. macOS / 非标准路径报错：mosh-server: command not found</a></li><li><a href="#tmux-scroll">4. mosh 下滚屏看不到历史输出？</a></li><li><a href="#zombie">5. 残留的 mosh-server 进程怎么清理？</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#utf8">1. 报错：mosh-server did not find a UTF-8 locale</a></li><li><a href="#udp-firewall">2. SSH 能连但 mosh 卡住：UDP 60000–61000 被拦截</a></li><li><a href="#path">3. macOS / 非标准路径报错：mosh-server: command not found</a></li><li><a href="#tmux-scroll">4. mosh 下滚屏看不到历史输出？</a></li><li><a href="#zombie">5. 残留的 mosh-server 进程怎么清理？</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</h1>
 <p class="meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8" width="1200" height="630" fetchpriority="high" alt="mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复"></figure>
 <p>给服务器装好 <code>mosh</code> 后，第一次从手机连接经常会遇到“SSH 能连上，但 mosh 报错或卡住”。其实 95% 的问题都集中在 5 个固定点——按下面顺序排查，通常 2 分钟就能修好。</p>
 
 <h2 id="utf8">1. 报错：mosh-server did not find a UTF-8 locale</h2>
@@ -106,5 +107,6 @@ set -g history-limit 20000</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

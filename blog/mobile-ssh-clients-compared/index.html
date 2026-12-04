@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</title>
 <meta name="description" content="客观对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按买断制、mosh、AI Agent 与远程桌面选出最合适的手机终端。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty">
 <meta property="og:description" content="客观对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按买断制、mosh、AI Agent 与远程桌面选出最合适的手机终端。">
 <meta property="og:url" content="https://roamtty.com/blog/mobile-ssh-clients-compared/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-mobile-ssh-clients-compared.jpg?v=48ef69601a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty">
 <meta name="twitter:description" content="客观对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按买断制、mosh、AI Agent 与远程桌面选出最合适的手机终端。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "item": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}]}, {"@type": "BlogPosting", "headline": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "description": "客观对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按买断制、mosh、AI Agent 与远程桌面选出最合适的手机终端。", "url": "https://roamtty.com/blog/mobile-ssh-clients-compared/", "wordCount": 1325, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "哪个手机 SSH 客户端切 Wi-Fi 和 5G 不断线？", "acceptedAnswer": {"@type": "Answer", "text": "需要客户端支持 mosh（如 Roamtty、Termius、Blink Shell、Moshi、Termux），并配合主机端 tmux 保持后台进程。详细步骤见mosh 与 tmux 配置指南，或直接用一键配置生成器。"}}, {"@type": "Question", "name": "不想付 Termius 月费，有哪些一次买断的替代品？", "acceptedAnswer": {"@type": "Answer", "text": "双端（iOS + Android）支持 mosh 且一次买断可看 Roamtty（美区 US$0.99，专注 AI Agent 与远程桌面）；纯苹果生态买断可看 Prompt 3。详细对比见Termius 替代方案。"}}, {"@type": "Question", "name": "把 SSH 私钥放在手机上安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "优先选择纯本地、不上传云端、使用系统硬件密钥库加密（Android Keystore / 仅限本机 iOS Keychain）的客户端，并单独为手机签发一把 Ed25519 私钥，丢机时直接从服务器 ~/.ssh/authorized_keys 撤销即可。"}}]}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mobile-ssh-clients-compared.jpg?v=48ef69601a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "item": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}]}, {"@type": "BlogPosting", "headline": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "description": "客观对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按买断制、mosh、AI Agent 与远程桌面选出最合适的手机终端。", "url": "https://roamtty.com/blog/mobile-ssh-clients-compared/", "wordCount": 1325, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mobile-ssh-clients-compared.jpg?v=48ef69601a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "哪个手机 SSH 客户端切 Wi-Fi 和 5G 不断线？", "acceptedAnswer": {"@type": "Answer", "text": "需要客户端支持 mosh（如 Roamtty、Termius、Blink Shell、Moshi、Termux），并配合主机端 tmux 保持后台进程。详细步骤见mosh 与 tmux 配置指南，或直接用一键配置生成器。"}}, {"@type": "Question", "name": "不想付 Termius 月费，有哪些一次买断的替代品？", "acceptedAnswer": {"@type": "Answer", "text": "双端（iOS + Android）支持 mosh 且一次买断可看 Roamtty（美区 US$0.99，专注 AI Agent 与远程桌面）；纯苹果生态买断可看 Prompt 3。详细对比见Termius 替代方案。"}}, {"@type": "Question", "name": "把 SSH 私钥放在手机上安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "优先选择纯本地、不上传云端、使用系统硬件密钥库加密（Android Keystore / 仅限本机 iOS Keychain）的客户端，并单独为手机签发一把 Ed25519 私钥，丢机时直接从服务器 ~/.ssh/authorized_keys 撤销即可。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,16 +38,17 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#compare">2026 主流手机 SSH 客户端对比表</a></li><li><a href="#termius">Termius：最全的跨端商业客户端</a></li><li><a href="#blink">Blink Shell：iPad 极客标杆</a></li><li><a href="#moshi">Moshi、TermRover、Prompt 3 与 Echo</a></li><li><a href="#juicessh">ConnectBot、Termux 与 JuiceSSH 现状</a></li><li><a href="#roamtty">Roamtty：专为 AI Agent 打造的纯本地手机终端</a></li><li><a href="#choose">快速选型建议</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">2026 主流手机 SSH 客户端对比表</a></li><li><a href="#termius">Termius：最全的跨端商业客户端</a></li><li><a href="#blink">Blink Shell：iPad 极客标杆</a></li><li><a href="#moshi">Moshi、TermRover、Prompt 3 与 Echo</a></li><li><a href="#juicessh">ConnectBot、Termux 与 JuiceSSH 现状</a></li><li><a href="#roamtty">Roamtty：专为 AI Agent 打造的纯本地手机终端</a></li><li><a href="#choose">快速选型建议</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</h1>
 <p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-mobile-ssh-clients-compared.jpg?v=48ef69601a" width="1200" height="630" fetchpriority="high" alt="2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty"></figure>
 <p>先说结论：<strong>需要全平台云同步与通用运维</strong>选 Termius；<strong>iPad 外接键盘重度命令行</strong>选 Blink Shell；<strong>纯苹果生态买断</strong>看 Prompt 3；<strong>Android 免费开源</strong>选 ConnectBot 或 Termux；如果你主要在手机上照看远程 AI 编程 Agent（Claude Code、Codex、Antigravity <code>agy</code>、Grok），希望<strong>一次买断、纯本地无账号、带实时语音与远程桌面画中画</strong>，直接看 Roamtty。</p>
 <p class="meta">由 Roamtty 开发者于 2026 年 12 月核对整理，收费模式与商店状态可能变动，请以各应用商店页面为准。</p>
 
 <h2 id="compare">2026 主流手机 SSH 客户端对比表</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr><th>应用</th><th>平台</th><th>收费模式</th><th>mosh</th><th>AI Agent 适配</th><th>远程桌面</th><th>数据存储</th></tr>
 </thead>
@@ -60,7 +61,7 @@
 <tr><td>Prompt 3</td><td>iOS / iPadOS / macOS</td><td>一次买断</td><td>偏重 SSH</td><td>通用终端</td><td>无</td><td>iCloud / Panic Sync</td></tr>
 <tr><td>ConnectBot / Termux</td><td>仅 Android</td><td>免费开源</td><td>Termux 命令行</td><td>手动命令行</td><td>无</td><td>纯本地</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>如果你想看更细的一对一替代对比，可直接进入：<a href="/alternatives/termius/">Termius 买断替代方案</a>、<a href="/alternatives/blink-shell/">Blink Shell 双端替代方案</a>、<a href="/alternatives/moshi/">Moshi 对比方案</a>。</p>
 
@@ -116,5 +117,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

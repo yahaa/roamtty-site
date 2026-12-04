@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>只带一部手机，如何开发和迭代手机 App · Roamtty</title>
 <meta name="description" content="家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="只带一部手机，如何开发和迭代手机 App · Roamtty">
 <meta property="og:description" content="家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。">
 <meta property="og:url" content="https://roamtty.com/blog/build-mobile-apps-on-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-build-mobile-apps-on-phone.jpg?v=f1d9751dce">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="只带一部手机，如何开发和迭代手机 App · Roamtty">
 <meta name="twitter:description" content="家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "只带一部手机，如何开发和迭代手机 App", "item": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}]}, {"@type": "BlogPosting", "headline": "只带一部手机，如何开发和迭代手机 App", "description": "家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。", "url": "https://roamtty.com/blog/build-mobile-apps-on-phone/", "wordCount": 2624, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iOS 没有企业开发者账号，也能内网直接装 IPA 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。普通 $99 个人开发者账号就能导出 Ad Hoc 或 Development 签名的 IPA，只要把你自己测试机的 UDID 加进 Provisioning Profile，再通过 HTTPS 提供 manifest.plist，Safari 点 itms-services:// 就能直接装，不需要企业证书。"}}, {"@type": "Question", "name": "手头只有 Linux 服务器、没有 Mac，能跑这套流程吗？", "acceptedAnswer": {"@type": "Answer", "text": "开发 Android（Kotlin / Java / Flutter Android）完全可以只用 Linux 构建机；涉及 iOS 编译、Xcode 模拟器和签名就绕不开 macOS，双端迭代的话家里放一台常开的 Mac mini 最省事。"}}, {"@type": "Question", "name": "在外面用手机改完代码，回家坐到电脑前还要同步吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 tmux attach，看到的和手机刚才关掉时的现场一模一样。"}}]}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-build-mobile-apps-on-phone.jpg?v=f1d9751dce">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "只带一部手机，如何开发和迭代手机 App", "item": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}]}, {"@type": "BlogPosting", "headline": "只带一部手机，如何开发和迭代手机 App", "description": "家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。", "url": "https://roamtty.com/blog/build-mobile-apps-on-phone/", "wordCount": 2624, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-build-mobile-apps-on-phone.jpg?v=f1d9751dce", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iOS 没有企业开发者账号，也能内网直接装 IPA 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。普通 $99 个人开发者账号就能导出 Ad Hoc 或 Development 签名的 IPA，只要把你自己测试机的 UDID 加进 Provisioning Profile，再通过 HTTPS 提供 manifest.plist，Safari 点 itms-services:// 就能直接装，不需要企业证书。"}}, {"@type": "Question", "name": "手头只有 Linux 服务器、没有 Mac，能跑这套流程吗？", "acceptedAnswer": {"@type": "Answer", "text": "开发 Android（Kotlin / Java / Flutter Android）完全可以只用 Linux 构建机；涉及 iOS 编译、Xcode 模拟器和签名就绕不开 macOS，双端迭代的话家里放一台常开的 Mac mini 最省事。"}}, {"@type": "Question", "name": "在外面用手机改完代码，回家坐到电脑前还要同步吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 tmux attach，看到的和手机刚才关掉时的现场一模一样。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,11 +38,12 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#architecture">整体架构：四块拼齐，各干各的</a></li><li><a href="#loop">一次迭代的 5 步流水线</a></li><li><a href="#prompt-and-screenshot">第一步：用语音和截图下需求，别跟手机键盘较劲</a></li><li><a href="#parallel-build">第二步：多会话并行改码、编译，切后台不盯屏</a></li><li><a href="#ota-install">第三步：自建内网 OTA，几秒把测试包装回当前手机</a></li><li><a href="#desktop-pip">第四步：遇到模拟器、Xcode 弹窗或商店后台，拉出桌面画中画</a></li><li><a href="#gotchas">几个踩过才记住的细节</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#architecture">整体架构：四块拼齐，各干各的</a></li><li><a href="#loop">一次迭代的 5 步流水线</a></li><li><a href="#prompt-and-screenshot">第一步：用语音和截图下需求，别跟手机键盘较劲</a></li><li><a href="#parallel-build">第二步：多会话并行改码、编译，切后台不盯屏</a></li><li><a href="#ota-install">第三步：自建内网 OTA，几秒把测试包装回当前手机</a></li><li><a href="#desktop-pip">第四步：遇到模拟器、Xcode 弹窗或商店后台，拉出桌面画中画</a></li><li><a href="#gotchas">几个踩过才记住的细节</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>只带一部手机，如何开发和迭代手机 App</h1>
 <p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-build-mobile-apps-on-phone.jpg?v=f1d9751dce" width="1200" height="630" fetchpriority="high" alt="只带一部手机，如何开发和迭代手机 App"></figure>
 <p>在手机上改 Web 项目不难，连上服务器起个 dev server、开个端口预览就能验完一轮。改手机 App 麻烦得多：Gradle 和 Xcode 离不开电脑，界面错位靠小键盘打字讲不清楚，编完得装回手头真机点一遍，偶尔还得处理钥匙串授权、模拟器或商店后台。</p>
 
 <p>这篇文章记录我每天出门只带手机，用 Roamtty 迭代 Android 和 iOS App 的实际做法。架构很直白，四块拼齐就能跑通“改代码 → 编译 → 装回真机 → 发现问题继续改”的循环。</p>
@@ -340,5 +341,6 @@ itms-services://?action=download-manifest&amp;url=https://mac-mini.tailnet.ts.ne
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

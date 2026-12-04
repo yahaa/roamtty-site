@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty 支持与常见问题：防封号、下载与公测</title>
 <meta name="description" content="Roamtty 帮助中心：原机直连防封号原理、Android 与 iPhone 下载及 TestFlight 公测、mosh/tmux 排错与联系方式。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -55,12 +55,12 @@
 </ul>
 
 <h2>系统要求与下载</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>组件</th><th>要求 / 链接</th></tr>
 <tr><td>Android</td><td>Android 8.0+ · <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> · <a href="https://play.google.com/apps/testing/com.roamtty.app">公开测试版</a></td></tr>
 <tr><td>iPhone</td><td>iOS 16+ · <a href="https://apps.apple.com/app/id6826986771">App Store</a> · <a href="https://testflight.apple.com/join/RcxqAPJq">TestFlight 公测</a></td></tr>
 <tr><td>桌面插件</td><td>Linux / macOS 13+ / Windows 10/11（应用内一键自动安装）</td></tr>
-</table>
+</table></div>
 
 <h2 id="before-you-buy">购买前了解</h2>
 <details open><summary>外出用 Roamtty 操作 Claude / Codex / agy 官方 CLI，会导致封号吗？</summary>
@@ -105,5 +105,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

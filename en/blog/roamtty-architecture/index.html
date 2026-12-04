@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How Roamtty Works: Local-Only Mobile AI Terminal</title>
 <meta name="description" content="Inside Roamtty&#x27;s zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="How Roamtty Works: Local-Only Mobile AI Terminal">
 <meta property="og:description" content="Inside Roamtty&#x27;s zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.">
 <meta property="og:url" content="https://roamtty.com/en/blog/roamtty-architecture/">
-<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=fe8eb5595a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How Roamtty Works: Local-Only Mobile AI Terminal">
 <meta name="twitter:description" content="Inside Roamtty&#x27;s zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Roamtty Works: Local-Only Mobile AI Terminal", "item": "https://roamtty.com/en/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "How Roamtty Works: Local-Only Mobile AI Terminal", "description": "Inside Roamtty's zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.", "url": "https://roamtty.com/en/blog/roamtty-architecture/", "wordCount": 2067, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=fe8eb5595a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Roamtty Works: Local-Only Mobile AI Terminal", "item": "https://roamtty.com/en/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "How Roamtty Works: Local-Only Mobile AI Terminal", "description": "Inside Roamtty's zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.", "url": "https://roamtty.com/en/blog/roamtty-architecture/", "wordCount": 2067, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=fe8eb5595a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,11 +38,12 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#overview">System overview: native clients, one host plugin, zero cloud relay</a></li><li><a href="#client-layers">Client layering: UI-free protocol cores and native rendering</a></li><li><a href="#session-roaming">Session persistence and roaming: SSH + tmux / psmux + mosh</a></li><li><a href="#agent-hooks">AI agent state and quotas: read-only, passive, zero credential access</a></li><li><a href="#live-voice">In-terminal live voice: full-duplex Opus + RED direct to your host</a></li><li><a href="#remote-desktop">Remote desktop &amp; PiP: streaming without any listening TCP port</a></li><li><a href="#security">Security and privacy boundaries</a></li></ol></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#overview">System overview: native clients, one host plugin, zero cloud relay</a></li><li><a href="#client-layers">Client layering: UI-free protocol cores and native rendering</a></li><li><a href="#session-roaming">Session persistence and roaming: SSH + tmux / psmux + mosh</a></li><li><a href="#agent-hooks">AI agent state and quotas: read-only, passive, zero credential access</a></li><li><a href="#live-voice">In-terminal live voice: full-duplex Opus + RED direct to your host</a></li><li><a href="#remote-desktop">Remote desktop &amp; PiP: streaming without any listening TCP port</a></li><li><a href="#security">Security and privacy boundaries</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
 <h1>How Roamtty Works: Local-Only Mobile AI Terminal</h1>
 <p class="meta"><time datetime="2026-12-03">December 3, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-roamtty-architecture.jpg?v=fe8eb5595a" width="1200" height="630" fetchpriority="high" alt="How Roamtty Works: Local-Only Mobile AI Terminal"></figure>
 <p>Developers looking at Roamtty for the first time often ask the same question: <strong>how does a mobile app manage multiple AI coding agents, stream full-duplex voice, and float a remote desktop PiP over a terminal—without any cloud backend, relay server, or user accounts?</strong></p>
 
 <p>This post walks through Roamtty’s actual architecture across transport, AI state parsing, real-time voice, remote desktop streaming, and security boundaries.</p>
@@ -164,7 +165,7 @@
 
 <p>Both Android and iOS are native codebases structured with strict downward dependencies: platform-independent protocol cores have zero UI dependencies and validate wire compatibility against shared binary golden test vectors.</p>
 
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr><th>Layer</th><th>Android (Kotlin)</th><th>iOS (Swift)</th></tr>
 </thead>
@@ -175,7 +176,7 @@
 <tr><td>Hardware Media</td><td><code>MediaCodec</code> H.264 decode to <code>SurfaceView</code> + Opus playback</td><td><code>VideoToolbox</code> (<code>AVSampleBufferDisplayLayer</code>) H.264 decode + Opus playback</td></tr>
 <tr><td>Vault &amp; Storage</td><td>Room + Android Keystore (AES-256-GCM with AAD binding)</td><td>SQLite (backup-excluded) + this-device-only iOS Keychain</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>To stay responsive when an AI agent floods the terminal with diffs or build logs, the terminal pipeline enforces strict backpressure and bounds:</p>
 <ul>
@@ -415,5 +416,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

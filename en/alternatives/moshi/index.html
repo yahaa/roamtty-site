@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moshi Alternative: Roamtty ($0.99 + Desktop PiP)</title>
 <meta name="description" content="Comparing Roamtty vs Moshi for mobile AI coding: US$0.99 one-time pricing, native mosh, full-duplex agy/Codex live voice, and built-in floating desktop PiP.">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -21,13 +21,13 @@
 <meta property="og:title" content="Moshi Alternative: Roamtty ($0.99 + Desktop PiP)">
 <meta property="og:description" content="Comparing Roamtty vs Moshi for mobile AI coding: US$0.99 one-time pricing, native mosh, full-duplex agy/Codex live voice, and built-in floating desktop PiP.">
 <meta property="og:url" content="https://roamtty.com/en/alternatives/moshi/">
-<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image" content="https://roamtty.com/assets/og/alt-moshi-en.jpg?v=768d2335e5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Moshi Alternative: Roamtty ($0.99 + Desktop PiP)">
 <meta name="twitter:description" content="Comparing Roamtty vs Moshi for mobile AI coding: US$0.99 one-time pricing, native mosh, full-duplex agy/Codex live voice, and built-in floating desktop PiP.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/alt-moshi-en.jpg?v=768d2335e5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Mobile SSH & AI Terminal Alternatives", "item": "https://roamtty.com/en/alternatives/"}, {"@type": "ListItem", "position": 3, "name": "Moshi Alternative: Roamtty ($0.99 + Desktop PiP)", "item": "https://roamtty.com/en/alternatives/moshi/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Roamtty’s remote desktop require installing VNC or RDP?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty auto-installs a single SHA-256-verified Rust binary (roamtty-desktop) over SSH with zero public TCP ports on Linux X11/wlroots, macOS 13+, and Windows 10/11."}}, {"@type": "Question", "name": "Does Roamtty support persistent sessions on Windows hosts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Alongside tmux on Linux and macOS, Roamtty supports psmux on Windows so sessions survive disconnects."}}, {"@type": "Question", "name": "Can I test Roamtty before buying?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — public beta builds are open on iOS TestFlight and Google Play Testing."}}]}]}</script>
 </head>
 <body>
@@ -38,14 +38,15 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#compare">Roamtty vs Moshi</a></li><li><a href="#when-moshi">Pick Moshi if…</a></li><li><a href="#when-roamtty">Pick Roamtty if…</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#compare">Roamtty vs Moshi</a></li><li><a href="#when-moshi">Pick Moshi if…</a></li><li><a href="#when-roamtty">Pick Roamtty if…</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/alternatives/">← All comparisons</a></p>
 <h1>Moshi Alternative: Roamtty ($0.99 + Desktop PiP)</h1>
+<figure class="post-cover"><img src="/assets/og/alt-moshi-en.jpg?v=768d2335e5" width="1200" height="630" fetchpriority="high" alt="Moshi Alternative: Roamtty ($0.99 + Desktop PiP)"></figure>
 <p>Both Roamtty and Moshi are modern mobile mosh terminals built around remote AI coding agents. Both solve cellular roaming and background sessions, but they take different paths on <strong>pricing, live voice architecture, and visual remote desktop takeover</strong>.</p>
 
 <h2 id="compare">Roamtty vs Moshi</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr><th>Feature</th><th>Roamtty</th><th>Moshi</th></tr>
 </thead>
@@ -58,7 +59,7 @@
 <tr><td>Files &amp; preview</td><td>Unified SFTP browser, code/Markdown preview, <code>localhost</code> tunnel</td><td>Diff views &amp; image pasting</td></tr>
 <tr><td>Architecture</td><td><strong>Strict zero-backend, zero-account</strong> direct host link</td><td>Mobile SSH/mosh with alerts &amp; sync features</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="when-moshi">Pick Moshi if…</h2>
 <ul>
@@ -88,5 +89,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

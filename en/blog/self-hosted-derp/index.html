@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Self-hosting a DERP relay for Tailscale and Headscale · Roamtty</title>
 <meta name="description" content="Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="Self-hosting a DERP relay for Tailscale and Headscale · Roamtty">
 <meta property="og:description" content="Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.">
 <meta property="og:url" content="https://roamtty.com/en/blog/self-hosted-derp/">
-<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Self-hosting a DERP relay for Tailscale and Headscale · Roamtty">
 <meta name="twitter:description" content="Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Self-hosting a DERP relay for Tailscale and Headscale", "item": "https://roamtty.com/en/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "Self-hosting a DERP relay for Tailscale and Headscale", "description": "Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.", "url": "https://roamtty.com/en/blog/self-hosted-derp/", "wordCount": 829, "datePublished": "2026-10-16", "dateModified": "2026-11-28", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Self-hosting a DERP relay for Tailscale and Headscale", "item": "https://roamtty.com/en/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "Self-hosting a DERP relay for Tailscale and Headscale", "description": "Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.", "url": "https://roamtty.com/en/blog/self-hosted-derp/", "wordCount": 829, "datePublished": "2026-10-16", "dateModified": "2026-11-28", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,21 +38,22 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#choose">Pick a setup</a></li><li><a href="#prepare">Prerequisites</a></li><li><a href="#derper">Deploy derper (Ubuntu / Debian)</a></li><li><a href="#tailscale">Add to Tailscale</a></li><li><a href="#headscale-embedded">Headscale: embedded DERP</a></li><li><a href="#headscale-derper">Headscale: standalone derper</a></li><li><a href="#check">Verify</a></li><li><a href="#china">High ports &amp; IP-only setup</a></li><li><a href="#faq">Troubleshooting</a></li></ol></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#choose">Pick a setup</a></li><li><a href="#prepare">Prerequisites</a></li><li><a href="#derper">Deploy derper (Ubuntu / Debian)</a></li><li><a href="#tailscale">Add to Tailscale</a></li><li><a href="#headscale-embedded">Headscale: embedded DERP</a></li><li><a href="#headscale-derper">Headscale: standalone derper</a></li><li><a href="#check">Verify</a></li><li><a href="#china">High ports &amp; IP-only setup</a></li><li><a href="#faq">Troubleshooting</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
 <h1>Self-hosting a DERP relay for Tailscale and Headscale</h1>
 <p class="meta"><time datetime="2026-10-16">October 16, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f" width="1200" height="630" fetchpriority="high" alt="Self-hosting a DERP relay for Tailscale and Headscale"></figure>
 <p>Tailscale tries direct UDP first and falls back to DERP relays (end-to-end WireGuard encrypted; the relay cannot read traffic). If Tailscale’s hosted relays are far away (200–500 ms), a nearby self-hosted DERP cuts latency to tens of milliseconds.</p>
 <p>Check your path with <code>tailscale status</code>: <code>relay "tok"</code> means relayed; <code>direct ...</code> means direct.</p>
 
 <h2 id="choose">Pick a setup</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Setup</th><th>Steps</th></tr>
 <tr><td>Tailscale hosted</td><td><a href="#derper">Deploy derper</a> → <a href="#tailscale">add derpMap to policy</a></td></tr>
 <tr><td>Headscale (same VPS)</td><td><a href="#headscale-embedded">Enable embedded DERP</a></td></tr>
 <tr><td>Headscale (separate server)</td><td><a href="#derper">Deploy derper</a> → <a href="#headscale-derper">add derp.yaml</a></td></tr>
-</table>
+</table></div>
 
 <h2 id="prepare">Prerequisites</h2>
 <ul>
@@ -176,14 +177,14 @@ mkdir -p /etc/derper/certs
 sudo journalctl -u derper | grep CertName   # copy CertName into your node entry with IP as HostName</code></pre>
 
 <h2 id="faq">Troubleshooting</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Symptom</th><th>Check</th></tr>
 <tr><td>Relay missing in <code>netcheck</code></td><td>Policy saved / Headscale restarted; verify <code>tailscale debug derp-map</code> and lowercase keys in <code>derp.yaml</code></td></tr>
 <tr><td>Listed without latency</td><td>Check firewall/security group and cert: <code>curl -v https://derp.example.com:33445</code></td></tr>
 <tr><td>Let’s Encrypt fails</td><td>Verify DNS, ports 80/443, and Cloudflare grey-cloud (DNS only)</td></tr>
 <tr><td><code>-verify-clients</code> blocks all</td><td>Ensure relay host’s <code>tailscale status</code> is signed in, unexpired and on the same tailnet</td></tr>
 <tr><td>Headscale DERPMap error</td><td>Set <code>urls: []</code> if the VPS cannot reach Tailscale’s default map</td></tr>
-</table>
+</table></div>
 <p>See <a href="/en/docs/#tailscale">Connecting from anywhere</a> for basic Tailscale / Headscale setup.</p>
 
 <aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
@@ -195,5 +196,6 @@ sudo journalctl -u derper | grep CertName   # copy CertName into your node entry
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

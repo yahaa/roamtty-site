@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>手机 SSH / mosh / tmux 一键配置生成器 · Roamtty</title>
 <meta name="description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,13 +21,13 @@
 <meta property="og:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
 <meta property="og:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。">
 <meta property="og:url" content="https://roamtty.com/tools/mobile-ssh-setup/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
 <meta name="twitter:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH / mosh / tmux 一键配置生成器", "item": "https://roamtty.com/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "手机 SSH / mosh / tmux 一键配置生成器", "description": "免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。", "url": "https://roamtty.com/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个配置生成器会把我的 IP 或用户名发送到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。整个页面是纯静态 HTML + 浏览器本地 JavaScript，不发起任何网络请求，不存储、不上传任何配置内容。"}}, {"@type": "Question", "name": "为什么优先推荐 Tailscale 而不是把 SSH 22 端口暴露到公网？", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale 通过 WireGuard 在手机和主机之间建立端到端加密内网，无需映射公网端口即可避开全网暴力破解扫描，同时天然放行 mosh 所需的 UDP 端口。"}}, {"@type": "Question", "name": "macOS 上开启 mosh 后提示找不到 mosh-server 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "Apple Silicon 上 Homebrew 默认把二进制装在 /opt/homebrew/bin，非交互 SSH 默认 PATH 可能不含该目录。按上方生成的 mosh --server=/opt/homebrew/bin/mosh-server 或在 Roamtty / shell 环境补充 PATH 即可解决。"}}, {"@type": "Question", "name": "Windows 原生能直接跑 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "Windows 原生 PowerShell 环境没有官方原生 mosh-server。原生 Windows 推荐使用 OpenSSH + psmux 保持会话，若强需求 mosh 弱网漫游，可在 WSL2 的 Ubuntu 中运行 SSH + mosh + tmux。"}}]}]}</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#generator">参数配置与实时命令</a></li><li><a href="#roamtty-tips">在 Roamtty 中如何填写</a></li><li><a href="#guides">延伸实操指南</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#generator">参数配置与实时命令</a></li><li><a href="#roamtty-tips">在 Roamtty 中如何填写</a></li><li><a href="#guides">延伸实操指南</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/">← 返回首页</a></p>
 <h1>手机 SSH / mosh / tmux 一键配置生成器</h1>

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>手机远程开发为什么还需要远程桌面：SSH 与图形方案对比 · Roamtty</title>
 <meta name="description" content="手机远程写代码遇到浏览器预览、OAuth 弹窗或图形界面怎么办？对比 VNC/RDP、RustDesk/Moonlight 与基于 SSH 引导的远程桌面方案。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="手机远程开发为什么还需要远程桌面：SSH 与图形方案对比 · Roamtty">
 <meta property="og:description" content="手机远程写代码遇到浏览器预览、OAuth 弹窗或图形界面怎么办？对比 VNC/RDP、RustDesk/Moonlight 与基于 SSH 引导的远程桌面方案。">
 <meta property="og:url" content="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b7b69687e9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机远程开发为什么还需要远程桌面：SSH 与图形方案对比 · Roamtty">
 <meta name="twitter:description" content="手机远程写代码遇到浏览器预览、OAuth 弹窗或图形界面怎么办？对比 VNC/RDP、RustDesk/Moonlight 与基于 SSH 引导的远程桌面方案。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机远程开发为什么还需要远程桌面：SSH 与图形方案对比", "item": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机远程开发为什么还需要远程桌面：SSH 与图形方案对比", "description": "手机远程写代码遇到浏览器预览、OAuth 弹窗或图形界面怎么办？对比 VNC/RDP、RustDesk/Moonlight 与基于 SSH 引导的远程桌面方案。", "url": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/", "wordCount": 719, "datePublished": "2026-11-28", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b7b69687e9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机远程开发为什么还需要远程桌面：SSH 与图形方案对比", "item": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机远程开发为什么还需要远程桌面：SSH 与图形方案对比", "description": "手机远程写代码遇到浏览器预览、OAuth 弹窗或图形界面怎么办？对比 VNC/RDP、RustDesk/Moonlight 与基于 SSH 引导的远程桌面方案。", "url": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/", "wordCount": 719, "datePublished": "2026-11-28", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b7b69687e9", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,21 +38,22 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#compare">常见手机远程桌面方案对比</a></li><li><a href="#ssh-desktop">为什么基于 SSH 引导更省心</a></li><li><a href="#platforms">各系统主机支持情况</a></li><li><a href="#roamtty">Roamtty 里的工作流</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">常见手机远程桌面方案对比</a></li><li><a href="#ssh-desktop">为什么基于 SSH 引导更省心</a></li><li><a href="#platforms">各系统主机支持情况</a></li><li><a href="#roamtty">Roamtty 里的工作流</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>手机远程开发为什么还需要远程桌面：SSH 与图形方案对比</h1>
 <p class="meta"><time datetime="2026-11-28">2026 年 11 月 28 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b7b69687e9" width="1200" height="630" fetchpriority="high" alt="手机远程开发为什么还需要远程桌面：SSH 与图形方案对比"></figure>
 <p>远程用 AI 编程 90% 的时间在终端里完成，但剩下 10% 往往卡在图形界面：检查桌面浏览器排版、点掉 OAuth 授权弹窗、看模拟器或切换 IDE 窗口。只装 SSH 客户端，遇到这类操作就只能干等回电脑前。</p>
 
 <h2 id="compare">常见手机远程桌面方案对比</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>方案</th><th>主机部署</th><th>暴露端口 / 中继</th><th>认证方式</th><th>适合场景</th></tr>
 <tr><td>VNC / RDP</td><td>手动装服务与配置</td><td>需放行 5900 / 3389</td><td>独立密码</td><td>传统局域网运维</td></tr>
 <tr><td>RustDesk / AnyDesk</td><td>手动装桌面客户端</td><td>默认走第三方中继（或自建）</td><td>设备 ID + 密码</td><td>远程协助、非开发场景</td></tr>
 <tr><td>Sunshine + Moonlight</td><td>手动配串流服务端</td><td>多端口 UDP/TCP</td><td>配对 PIN</td><td>高帧率串流 / 游戏</td></tr>
 <tr><td>Roamtty 远程桌面</td><td>首次点按经 SSH 自动安装</td><td>零 TCP 监听端口，无中继</td><td>直接复用 SSH</td><td>与 SSH / AI 终端无缝衔接</td></tr>
-</table>
+</table></div>
 
 <h2 id="ssh-desktop">为什么基于 SSH 引导更省心</h2>
 <ul>
@@ -62,12 +63,12 @@
 </ul>
 
 <h2 id="platforms">各系统主机支持情况</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>主机系统</th><th>桌面支持与前提</th></tr>
 <tr><td>Linux</td><td>支持 X11 与 wlroots 系 Wayland（sway、Hyprland、labwc、river）；GNOME / KDE Wayland 暂不支持</td></tr>
 <tr><td>macOS 13+</td><td>ScreenCaptureKit + VideoToolbox 硬解，首次需授权“屏幕与系统音频录制”和“辅助功能”</td></tr>
 <tr><td>Windows 10/11</td><td>DXGI + 硬件/软件 H.264；管理员运行 <code>roamtty-desktop.exe install</code> 可支持锁屏与登录界面</td></tr>
-</table>
+</table></div>
 
 <h2 id="roamtty">Roamtty 里的工作流</h2>
 <ul>
@@ -78,11 +79,11 @@
 <p>主机端插件 <code>roamtty-desktop</code> 可在应用内一键自动安装；客户端已上架 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 与 <a href="https://apps.apple.com/app/id6826986771">App Store</a>（中国大陆 App Store 暂未提供）。手势与配置详见<a href="/docs/#desktop">远程桌面文档</a>。</p>
 
 <h2 id="faq">常见问题</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>问题</th><th>回答</th></tr>
 <tr><td>无界面的云 Linux 服务器能用吗？</td><td>远程桌面需要主机存在图形桌面会话；纯命令行服务器不显示桌面入口。</td></tr>
 <tr><td>在外网怎么连家里电脑的桌面？</td><td>配合 <a href="/docs/#tailscale">Tailscale</a>（或自建 <a href="/blog/self-hosted-derp/">DERP 中继</a>），UDP 流量直接走加密隧道。</td></tr>
-</table>
+</table></div>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/mobile-computer-use-2fa-login/">手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战</a></li><li><a href="/blog/preview-remote-localhost-on-phone/">手机预览远程服务器 localhost 网页：四种方法对比</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
@@ -93,5 +94,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

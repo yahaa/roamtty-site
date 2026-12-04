@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SSH on your phone without disconnects: a mosh and tmux guide · Roamtty</title>
 <meta name="description" content="Keep mobile SSH alive across lock screens and network switches: tmux preserves processes, mosh roams over UDP. Concise setup, fixes and client table.">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="SSH on your phone without disconnects: a mosh and tmux guide · Roamtty">
 <meta property="og:description" content="Keep mobile SSH alive across lock screens and network switches: tmux preserves processes, mosh roams over UDP. Concise setup, fixes and client table.">
 <meta property="og:url" content="https://roamtty.com/en/blog/mosh-tmux-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SSH on your phone without disconnects: a mosh and tmux guide · Roamtty">
 <meta name="twitter:description" content="Keep mobile SSH alive across lock screens and network switches: tmux preserves processes, mosh roams over UDP. Concise setup, fixes and client table.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "SSH on your phone without disconnects: a mosh and tmux guide", "item": "https://roamtty.com/en/blog/mosh-tmux-phone/"}]}, {"@type": "BlogPosting", "headline": "SSH on your phone without disconnects: a mosh and tmux guide", "description": "Keep mobile SSH alive across lock screens and network switches: tmux preserves processes, mosh roams over UDP. Concise setup, fixes and client table.", "url": "https://roamtty.com/en/blog/mosh-tmux-phone/", "wordCount": 548, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/mosh-tmux-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "SSH on your phone without disconnects: a mosh and tmux guide", "item": "https://roamtty.com/en/blog/mosh-tmux-phone/"}]}, {"@type": "BlogPosting", "headline": "SSH on your phone without disconnects: a mosh and tmux guide", "description": "Keep mobile SSH alive across lock screens and network switches: tmux preserves processes, mosh roams over UDP. Concise setup, fixes and client table.", "url": "https://roamtty.com/en/blog/mosh-tmux-phone/", "wordCount": 548, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/mosh-tmux-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,11 +38,12 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#why">Why mobile SSH drops</a></li><li><a href="#tmux">Step 1: keep work alive with tmux</a></li><li><a href="#mosh">Step 2: roam across networks with mosh</a></li><li><a href="#errors">Common errors</a></li><li><a href="#clients">Mobile mosh clients</a></li><li><a href="#roamtty">How Roamtty handles it</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#why">Why mobile SSH drops</a></li><li><a href="#tmux">Step 1: keep work alive with tmux</a></li><li><a href="#mosh">Step 2: roam across networks with mosh</a></li><li><a href="#errors">Common errors</a></li><li><a href="#clients">Mobile mosh clients</a></li><li><a href="#roamtty">How Roamtty handles it</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
 <h1>SSH on your phone without disconnects: a mosh and tmux guide</h1>
 <p class="meta"><time datetime="2026-10-18">October 18, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265" width="1200" height="630" fetchpriority="high" alt="SSH on your phone without disconnects: a mosh and tmux guide"></figure>
 <p>Fixing dropped mobile SSH takes two tools: <strong>tmux</strong> keeps programs alive on the server across disconnects, and <strong>mosh</strong> replaces TCP with encrypted UDP so your session survives IP changes and brief lock screens without re-logging in.</p>
 
 <h2 id="why">Why mobile SSH drops</h2>
@@ -76,23 +77,23 @@ mosh user@server -- tmux new -A -s main</code></pre>
 <pre><code>export MOSH_SERVER_NETWORK_TMOUT=3600   # exit after 1h idle; tmux tasks stay alive</code></pre>
 
 <h2 id="errors">Common errors</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Error / symptom</th><th>Fix</th></tr>
 <tr><td><code>needs a UTF-8 native locale</code></td><td>Run <code>sudo locale-gen en_US.UTF-8</code> or pass <code>LANG=C.UTF-8</code></td></tr>
 <tr><td><code>UDP port 60001 is not firewalled</code></td><td>Check ufw, cloud security group, router or phone VPN/proxy UDP rules</td></tr>
 <tr><td><code>mosh-server: command not found</code></td><td>Common on macOS: pass <code>--server=/opt/homebrew/bin/mosh-server</code></td></tr>
 <tr><td>Can’t scroll back</td><td>Enable <code>set -g mouse on</code> in tmux or use <code>Ctrl+B [</code></td></tr>
 <tr><td>No port / agent forwarding</td><td>mosh doesn’t support forwarding; open plain SSH when needed</td></tr>
-</table>
+</table></div>
 
 <h2 id="clients">Mobile mosh clients</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Client</th><th>Platforms</th><th>Notes</th></tr>
 <tr><td>Blink Shell</td><td>iOS / iPadOS</td><td>Open-source CLI style; ideal with external keyboard</td></tr>
 <tr><td>Termius</td><td>Android / iOS / desktop</td><td>GUI; mosh on free plan, sync needs subscription</td></tr>
 <tr><td>Termux</td><td>Android</td><td>Local Linux shell; <code>pkg install mosh</code></td></tr>
 <tr><td>Roamtty</td><td>Android / iPhone</td><td>Pairs tmux + mosh by default; see below</td></tr>
-</table>
+</table></div>
 
 <h2 id="roamtty">How Roamtty handles it</h2>
 <ul>
@@ -102,13 +103,13 @@ mosh user@server -- tmux new -A -s main</code></pre>
 <p>Live on <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> and the <a href="https://apps.apple.com/app/id6826986771">App Store</a> (not yet in mainland China). For remote access, see <a href="/en/docs/#tailscale">Tailscale</a> and <a href="/en/blog/self-hosted-derp/">self-hosted DERP</a>.</p>
 
 <h2 id="faq">FAQ</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Question</th><th>Answer</th></tr>
 <tr><td>tmux without mosh?</td><td>Works — tasks survive, you just reconnect for a few seconds after IP changes.</td></tr>
 <tr><td>mosh without tmux?</td><td>Processes end if mosh-server exits and there is no scrollback; use both.</td></tr>
 <tr><td>Is mosh secure?</td><td>Auth uses SSH; UDP packets use AES-128-OCB encryption and authentication.</td></tr>
 <tr><td>Does mosh work over Tailscale?</td><td>Yes — connect to the host’s <code>100.x.y.z</code> IP and UDP flows through the tunnel.</td></tr>
-</table>
+</table></div>
 
 <aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
 <section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/mosh-utf8-udp-troubleshooting/">Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH</a></li><li><a href="/en/blog/how-mosh-works/">How mosh works: the client, the server and the protocols between them</a></li><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li></ul></section></div>
@@ -119,5 +120,6 @@ mosh user@server -- tmux new -A -s main</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Termius 买断替代品：Roamtty vs Termius（支持 mosh 与 AI Agent）</title>
 <meta name="description" content="不想为手机 SSH 客户端持续付月费？客观对比 Roamtty 与 Termius：美区 US$0.99 一次买断、纯本地无云端账号、原生 mosh、AI CLI 实时语音与远程桌面画中画。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,13 +21,13 @@
 <meta property="og:title" content="Termius 买断替代品：Roamtty vs Termius（支持 mosh 与 AI Agent）">
 <meta property="og:description" content="不想为手机 SSH 客户端持续付月费？客观对比 Roamtty 与 Termius：美区 US$0.99 一次买断、纯本地无云端账号、原生 mosh、AI CLI 实时语音与远程桌面画中画。">
 <meta property="og:url" content="https://roamtty.com/alternatives/termius/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/alt-termius-zh.jpg?v=935fee0a24">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Termius 买断替代品：Roamtty vs Termius（支持 mosh 与 AI Agent）">
 <meta name="twitter:description" content="不想为手机 SSH 客户端持续付月费？客观对比 Roamtty 与 Termius：美区 US$0.99 一次买断、纯本地无云端账号、原生 mosh、AI CLI 实时语音与远程桌面画中画。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/alt-termius-zh.jpg?v=935fee0a24">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH 与 AI 终端替代方案", "item": "https://roamtty.com/alternatives/"}, {"@type": "ListItem", "position": 3, "name": "Termius 买断替代品：Roamtty vs Termius（支持 mosh 与 AI Agent）", "item": "https://roamtty.com/alternatives/termius/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 的买断费包含哪些功能？后续会变订阅吗？", "acceptedAnswer": {"@type": "Answer", "text": "一次买断即包含全部功能（SSH、mosh、tmux、AI Agent 卡片与额度、实时语音、SFTP、localhost 预览与远程桌面），无任何内购、广告或订阅；Android 与 iOS 分别在 Google Play 与 App Store 销售。"}}, {"@type": "Question", "name": "没有云同步，多台主机怎么管理？", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty 坚持纯本地零后端设计，不把主机和凭据上传任何服务器。大多数独立开发者和工程师日常主力机在 1–5 台之间，搭配 Tailscale 内网 IP 几分钟即可录入完毕。"}}, {"@type": "Question", "name": "还能对比其他手机 SSH 客户端吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以继续查看 Blink Shell 替代方案、Moshi 对比方案，或进入2026 手机 SSH 客户端总对比。"}}]}]}</script>
 </head>
 <body>
@@ -38,14 +38,15 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#compare">Roamtty vs Termius 核心对比</a></li><li><a href="#when-termius">什么时候选 Termius 更合适？</a></li><li><a href="#when-roamtty">什么时候选 Roamtty 更顺手？</a></li><li><a href="#migrate">从 Termius 迁到 Roamtty 只需 3 分钟</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">Roamtty vs Termius 核心对比</a></li><li><a href="#when-termius">什么时候选 Termius 更合适？</a></li><li><a href="#when-roamtty">什么时候选 Roamtty 更顺手？</a></li><li><a href="#migrate">从 Termius 迁到 Roamtty 只需 3 分钟</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/alternatives/">← 全部对比</a></p>
 <h1>Termius 买断替代品：Roamtty vs Termius（支持 mosh 与 AI Agent）</h1>
+<figure class="post-cover"><img src="/assets/og/alt-termius-zh.jpg?v=935fee0a24" width="1200" height="630" fetchpriority="high" alt="Termius 买断替代品：Roamtty vs Termius（支持 mosh 与 AI Agent）"></figure>
 <p>如果你只是想在手机上稳定连接自己的电脑或服务器——尤其是运行 Claude Code、Codex、Antigravity（<code>agy</code>）等 AI Agent——却不想为了同步和高级功能每年支付高额 Termius 订阅费，<strong>Roamtty</strong> 是一个更轻、更专注的买断制替代方案。</p>
 
 <h2 id="compare">Roamtty vs Termius 核心对比</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr><th>对比维度</th><th>Roamtty</th><th>Termius</th></tr>
 </thead>
@@ -60,7 +61,7 @@
 <tr><td>文件与预览</td><td>SFTP 统一文件面板 + 代码/Markdown 预览 + <code>localhost</code> 隧道预览</td><td>SFTP 文件管理 + 完整端口转发规则界面</td></tr>
 <tr><td>跳板机与团队协作</td><td>不支持 ProxyJump / 团队共享库</td><td>完整支持 ProxyJump、团队共享与桌面端同步</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="when-termius">什么时候选 Termius 更合适？</h2>
 <ul>
@@ -98,5 +99,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

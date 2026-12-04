@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南 · Roamtty</title>
 <meta name="description" content="不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南 · Roamtty">
 <meta property="og:description" content="不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。">
 <meta property="og:url" content="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南 · Roamtty">
 <meta name="twitter:description" content="不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南", "item": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}]}, {"@type": "BlogPosting", "headline": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南", "description": "不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。", "url": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/", "wordCount": 934, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "用 Tailscale 连家里电脑还需要给路由器做端口映射或买公网 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全不需要。Tailscale 自动完成 NAT 打洞（WireGuard 点对点直连），两端都在内网或蜂窝网络下也能直接互通。"}}, {"@type": "Question", "name": "开了 Tailscale SSH 后提示“主机指纹已变化”怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "切换传统 sshd 与 Tailscale SSH 会导致服务器主机公钥变化。先在本机核对新指纹确认是预期改动，再在 Roamtty 主机菜单选“重新核验”更新指纹即可。"}}, {"@type": "Question", "name": "如果只用 mosh 遇到 UTF-8 或防火墙报错怎么排查？", "acceptedAnswer": {"@type": "Answer", "text": "详见mosh 连不上排查指南，覆盖 UTF-8 locale、UDP 端口、macOS PATH 与 tmux 滚屏全部常见坑。"}}]}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南", "item": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}]}, {"@type": "BlogPosting", "headline": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南", "description": "不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。", "url": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/", "wordCount": 934, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "用 Tailscale 连家里电脑还需要给路由器做端口映射或买公网 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全不需要。Tailscale 自动完成 NAT 打洞（WireGuard 点对点直连），两端都在内网或蜂窝网络下也能直接互通。"}}, {"@type": "Question", "name": "开了 Tailscale SSH 后提示“主机指纹已变化”怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "切换传统 sshd 与 Tailscale SSH 会导致服务器主机公钥变化。先在本机核对新指纹确认是预期改动，再在 Roamtty 主机菜单选“重新核验”更新指纹即可。"}}, {"@type": "Question", "name": "如果只用 mosh 遇到 UTF-8 或防火墙报错怎么排查？", "acceptedAnswer": {"@type": "Answer", "text": "详见mosh 连不上排查指南，覆盖 UTF-8 locale、UDP 端口、macOS PATH 与 tmux 滚屏全部常见坑。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,16 +38,17 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#stack">为什么需要这 4 件套？各自解决什么问题</a></li><li><a href="#step1">第一步：给主机和手机装好 Tailscale</a></li><li><a href="#step2">第二步：配置主机 SSH、tmux 与 mosh</a></li><li><a href="#step3">第三步：为手机签发独立 Ed25519 私钥</a></li><li><a href="#step4">第四步：防止电脑休眠，开始移动开发</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#stack">为什么需要这 4 件套？各自解决什么问题</a></li><li><a href="#step1">第一步：给主机和手机装好 Tailscale</a></li><li><a href="#step2">第二步：配置主机 SSH、tmux 与 mosh</a></li><li><a href="#step3">第三步：为手机签发独立 Ed25519 私钥</a></li><li><a href="#step4">第四步：防止电脑休眠，开始移动开发</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</h1>
 <p class="meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f" width="1200" height="630" fetchpriority="high" alt="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南"></figure>
 <p>想在外面用手机随时连回家里的 Mac mini、Ubuntu 台式机或公司工作站继续写代码和指挥 AI Agent，行业里最稳、最安全的组合只有一套：<strong>Tailscale（私密内网直连） + SSH（认证与文件） + tmux（断网保活） + mosh（弱网漫游）</strong>。</p>
 <p>整套方案零公网暴露、零第三方 AI 中转，10 分钟即可一次配好长期受益。</p>
 
 <h2 id="stack">为什么需要这 4 件套？各自解决什么问题</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr><th>组件</th><th>解决的问题</th><th>缺了它会怎样</th></tr>
 </thead>
@@ -57,7 +58,7 @@
 <tr><td><strong>tmux / psmux</strong></td><td>让 Claude / Codex / agy 进程脱离手机连接存活</td><td>手机锁屏、切 App 或断网，正在跑的 AI 任务直接被杀</td></tr>
 <tr><td><strong>mosh</strong></td><td>基于加密 UDP 的网络漫游</td><td>Wi-Fi 切 5G 或进电梯后 TCP 僵死，要等超时重连</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="step1">第一步：给主机和手机装好 Tailscale</h2>
 <pre><code># Linux 一键安装并登录
@@ -108,5 +109,6 @@ chmod 600 ~/.ssh/authorized_keys</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

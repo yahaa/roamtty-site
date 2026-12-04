@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>手机 SSH 不断线：mosh 与 tmux 配置指南 · Roamtty</title>
 <meta name="description" content="手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -21,14 +21,14 @@
 <meta property="og:title" content="手机 SSH 不断线：mosh 与 tmux 配置指南 · Roamtty">
 <meta property="og:description" content="手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。">
 <meta property="og:url" content="https://roamtty.com/blog/mosh-tmux-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机 SSH 不断线：mosh 与 tmux 配置指南 · Roamtty">
 <meta name="twitter:description" content="手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机 SSH 不断线：mosh 与 tmux 配置指南", "item": "https://roamtty.com/blog/mosh-tmux-phone/"}]}, {"@type": "BlogPosting", "headline": "手机 SSH 不断线：mosh 与 tmux 配置指南", "description": "手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。", "url": "https://roamtty.com/blog/mosh-tmux-phone/", "wordCount": 824, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-tmux-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机 SSH 不断线：mosh 与 tmux 配置指南", "item": "https://roamtty.com/blog/mosh-tmux-phone/"}]}, {"@type": "BlogPosting", "headline": "手机 SSH 不断线：mosh 与 tmux 配置指南", "description": "手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。", "url": "https://roamtty.com/blog/mosh-tmux-phone/", "wordCount": 824, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-tmux-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,11 +38,12 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#why">为什么手机 SSH 总断</a></li><li><a href="#tmux">第一步：tmux 保住任务</a></li><li><a href="#mosh">第二步：mosh 无感漫游</a></li><li><a href="#errors">常见报错</a></li><li><a href="#clients">手机 mosh 客户端</a></li><li><a href="#roamtty">Roamtty 的默认处理</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why">为什么手机 SSH 总断</a></li><li><a href="#tmux">第一步：tmux 保住任务</a></li><li><a href="#mosh">第二步：mosh 无感漫游</a></li><li><a href="#errors">常见报错</a></li><li><a href="#clients">手机 mosh 客户端</a></li><li><a href="#roamtty">Roamtty 的默认处理</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>手机 SSH 不断线：mosh 与 tmux 配置指南</h1>
 <p class="meta"><time datetime="2026-10-18">2026 年 10 月 18 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265" width="1200" height="630" fetchpriority="high" alt="手机 SSH 不断线：mosh 与 tmux 配置指南"></figure>
 <p>手机 SSH 断线分两层解决：<strong>tmux</strong> 让程序留在服务器上运行，断线重连后原样接回；<strong>mosh</strong> 用加密 UDP 替代 TCP，换 Wi-Fi / 5G 或短时锁屏都不用重新登录。两者配合，体验接近不断线。</p>
 
 <h2 id="why">为什么手机 SSH 总断</h2>
@@ -76,23 +77,23 @@ mosh user@server -- tmux new -A -s main</code></pre>
 <pre><code>export MOSH_SERVER_NETWORK_TMOUT=3600   # 1 小时无通信自动退出，不影响 tmux 内任务</code></pre>
 
 <h2 id="errors">常见报错</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>报错 / 现象</th><th>处理</th></tr>
 <tr><td><code>needs a UTF-8 native locale</code></td><td>运行 <code>sudo locale-gen en_US.UTF-8</code>，或连接时传 <code>LANG=C.UTF-8</code></td></tr>
 <tr><td><code>UDP port 60001 is not firewalled</code></td><td>检查 ufw、云安全组、路由器，或手机代理是否拦截 UDP</td></tr>
 <tr><td><code>mosh-server: command not found</code></td><td>macOS 常见，指定路径 <code>--server=/opt/homebrew/bin/mosh-server</code></td></tr>
 <tr><td>不能上滑看历史</td><td>在 tmux 里开启 <code>set -g mouse on</code>，或用 <code>Ctrl+B [</code></td></tr>
 <tr><td>端口转发 / ssh-agent 不生效</td><td>mosh 不支持，需另开普通 SSH</td></tr>
-</table>
+</table></div>
 
 <h2 id="clients">手机 mosh 客户端</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>客户端</th><th>平台</th><th>说明</th></tr>
 <tr><td>Blink Shell</td><td>iOS / iPadOS</td><td>开源命令行风格，适合外接键盘</td></tr>
 <tr><td>Termius</td><td>Android / iOS / 桌面</td><td>图形界面，免费版支持 mosh，同步需订阅</td></tr>
 <tr><td>Termux</td><td>Android</td><td>本地 Linux 环境，<code>pkg install mosh</code></td></tr>
 <tr><td>Roamtty</td><td>Android / iPhone</td><td>默认集成 tmux + mosh，见下节</td></tr>
-</table>
+</table></div>
 
 <h2 id="roamtty">Roamtty 的默认处理</h2>
 <ul>
@@ -102,13 +103,13 @@ mosh user@server -- tmux new -A -s main</code></pre>
 <p>Roamtty 现已上架 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 与 <a href="https://apps.apple.com/app/id6826986771">App Store</a>（中国大陆 App Store 暂未提供）。外网访问见 <a href="/docs/#tailscale">Tailscale 教程</a>与<a href="/blog/self-hosted-derp/">自建 DERP</a>。</p>
 
 <h2 id="faq">常见问题</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>问题</th><th>回答</th></tr>
 <tr><td>只装 tmux 不装 mosh 行吗？</td><td>可以，任务不丢，只是切网或锁屏后需几秒重连。</td></tr>
 <tr><td>只装 mosh 不装 tmux 呢？</td><td>超时或重启后程序会退出且无滚动历史，建议两个都装。</td></tr>
 <tr><td>mosh 安全吗？</td><td>认证复用 SSH，UDP 全程 AES-128-OCB 加密认证。</td></tr>
 <tr><td>mosh 能走 Tailscale 吗？</td><td>可以，连 <code>100.x.y.z</code> 即可，UDP 直接过隧道。</td></tr>
-</table>
+</table></div>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li><li><a href="/blog/how-mosh-works/">mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</a></li></ul></section></div>
@@ -119,5 +120,6 @@ mosh user@server -- tmux new -A -s main</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

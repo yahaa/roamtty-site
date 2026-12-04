@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blink Shell Alternative for iOS &amp; Android: Roamtty</title>
 <meta name="description" content="Looking for a one-time purchase Blink Shell alternative that works on both iPhone and Android? Compare Roamtty vs Blink across mosh, pricing, touch UX and AI CLIs.">
 <meta name="theme-color" content="#262728">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -21,13 +21,13 @@
 <meta property="og:title" content="Blink Shell Alternative for iOS &amp; Android: Roamtty">
 <meta property="og:description" content="Looking for a one-time purchase Blink Shell alternative that works on both iPhone and Android? Compare Roamtty vs Blink across mosh, pricing, touch UX and AI CLIs.">
 <meta property="og:url" content="https://roamtty.com/en/alternatives/blink-shell/">
-<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image" content="https://roamtty.com/assets/og/alt-blink-shell-en.jpg?v=56bca3bc41">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blink Shell Alternative for iOS &amp; Android: Roamtty">
 <meta name="twitter:description" content="Looking for a one-time purchase Blink Shell alternative that works on both iPhone and Android? Compare Roamtty vs Blink across mosh, pricing, touch UX and AI CLIs.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/alt-blink-shell-en.jpg?v=56bca3bc41">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Mobile SSH & AI Terminal Alternatives", "item": "https://roamtty.com/en/alternatives/"}, {"@type": "ListItem", "position": 3, "name": "Blink Shell Alternative for iOS & Android: Roamtty", "item": "https://roamtty.com/en/alternatives/blink-shell/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Roamtty connect to standard mosh-server like Blink Shell?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Roamtty implements the mosh v2 protocol natively in Swift and Kotlin against standard mosh-server, with automatic SSH fallback after 8 seconds if UDP is blocked (see How mosh works)."}}, {"@type": "Question", "name": "Can I test the iOS build on TestFlight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — public beta is open on iOS TestFlight and Google Play Testing."}}, {"@type": "Question", "name": "Want other comparisons?", "acceptedAnswer": {"@type": "Answer", "text": "Compare Roamtty vs Termius, Roamtty vs Moshi, or build your host setup commands with the SSH Setup Tool."}}]}]}</script>
 </head>
 <body>
@@ -38,14 +38,15 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#compare">Roamtty vs Blink Shell</a></li><li><a href="#when-blink">Pick Blink Shell if…</a></li><li><a href="#when-roamtty">Pick Roamtty if…</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#compare">Roamtty vs Blink Shell</a></li><li><a href="#when-blink">Pick Blink Shell if…</a></li><li><a href="#when-roamtty">Pick Roamtty if…</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/alternatives/">← All comparisons</a></p>
 <h1>Blink Shell Alternative for iOS &amp; Android: Roamtty</h1>
+<figure class="post-cover"><img src="/assets/og/alt-blink-shell-en.jpg?v=56bca3bc41" width="1200" height="630" fetchpriority="high" alt="Blink Shell Alternative for iOS &amp; Android: Roamtty"></figure>
 <p>Blink Shell set the gold standard for mosh on iPadOS with a hardware keyboard. If you want native mosh on <strong>both iPhone and Android</strong>, prefer a <strong>one-time purchase instead of an annual subscription</strong>, or mainly steer remote AI coding agents one-handed on a phone, <strong>Roamtty</strong> is built specifically for that workflow.</p>
 
 <h2 id="compare">Roamtty vs Blink Shell</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr><th>Feature</th><th>Roamtty</th><th>Blink Shell</th></tr>
 </thead>
@@ -58,7 +59,7 @@
 <tr><td>Files &amp; GUI helpers</td><td>Visual SFTP browser, <code>localhost</code> preview, floating remote desktop PiP</td><td>CLI SFTP &amp; local UNIX utilities</td></tr>
 <tr><td>Advanced SSH</td><td>No ProxyJump UI or general port-forward manager</td><td>Full ProxyJump, port forwarding &amp; local shell</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="when-blink">Pick Blink Shell if…</h2>
 <ul>
@@ -88,5 +89,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

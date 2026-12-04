@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）</title>
+<meta name="description" content="对比 Roamtty 与 Blink Shell：支持 iPhone 与 Android 双端原生、美区 US$0.99 一次买断替代年度订阅，同样原生支持 mosh，并内置 AI Agent 与远程桌面画中画。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/alternatives/blink-shell/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/alternatives/blink-shell/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/alternatives/blink-shell/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/alternatives/blink-shell/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）">
+<meta property="og:description" content="对比 Roamtty 与 Blink Shell：支持 iPhone 与 Android 双端原生、美区 US$0.99 一次买断替代年度订阅，同样原生支持 mosh，并内置 AI Agent 与远程桌面画中画。">
+<meta property="og:url" content="https://roamtty.com/alternatives/blink-shell/">
+<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）">
+<meta name="twitter:description" content="对比 Roamtty 与 Blink Shell：支持 iPhone 与 Android 双端原生、美区 US$0.99 一次买断替代年度订阅，同样原生支持 mosh，并内置 AI Agent 与远程桌面画中画。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH 与 AI 终端替代方案", "item": "https://roamtty.com/alternatives/"}, {"@type": "ListItem", "position": 3, "name": "Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）", "item": "https://roamtty.com/alternatives/blink-shell/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 的 mosh 体验和 Blink 相比怎么样？", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty 在 Android（Kotlin）和 iOS（Swift）都原生实现了 mosh v2 协议，直接对接主机官方 mosh-server，并在 tmux 模式下自动补齐滚动历史，UDP 不可达时 8 秒自动回退 SSH（详见图解 mosh 原理）。"}}, {"@type": "Question", "name": "可以在安装买断版之前先体验 iOS 版吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，iOS 现已开放 TestFlight 公开测试（Android 同步开放 Google Play 公开测试）。"}}, {"@type": "Question", "name": "想看更多客户端对比？", "acceptedAnswer": {"@type": "Answer", "text": "继续看 Roamtty vs Termius、Roamtty vs Moshi，或用SSH 一键配置生成器快速配好主机。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/alternatives/blink-shell/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><p class="toc-title">目录</p><ol><li><a href="#compare">Roamtty vs Blink Shell 核心对比</a></li><li><a href="#when-blink">什么时候 Blink Shell 更适合你？</a></li><li><a href="#when-roamtty">什么时候选 Roamtty 更顺手？</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/alternatives/">← 全部对比</a></p>
+<h1>Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）</h1>
+<p>Blink Shell 一直是 iOS / iPadOS 上极受极客喜爱的 mosh 终端。但如果你同时使用 Android 与 iPhone、不想每年续订，或者主要是在手机小屏上靠触控和语音操控远程 AI Agent，<strong>Roamtty</strong> 提供了另一条更适合“单手手机开发”的路线。</p>
+
+<h2 id="compare">Roamtty vs Blink Shell 核心对比</h2>
+<table>
+<thead>
+<tr><th>对比维度</th><th>Roamtty</th><th>Blink Shell</th></tr>
+</thead>
+<tbody>
+<tr><td>平台支持</td><td><strong>iPhone + Android 双端原生</strong>，体验一致</td><td>仅 iOS / iPadOS</td></tr>
+<tr><td>收费模式</td><td><strong>美区 US$0.99 一次买断</strong>，无订阅</td><td>年度订阅（含试用期）</td></tr>
+<tr><td>mosh 漫游</td><td>原生 mosh v2，8 秒无回应自动回退 SSH</td><td>原生一流 mosh 支持</td></tr>
+<tr><td>交互重心</td><td>专为<strong>手机竖/横屏单手触控</strong>：6 项操作栏 + 小幽灵快捷键环 + 语音</td><td>专为 <strong>iPad + 外接实体键盘</strong>与本地 UNIX 命令打磨</td></tr>
+<tr><td>AI Agent 适配</td><td>一键启动 Claude / Codex / agy / Grok、分组卡片、配额与实时语音</td><td>纯通用命令行</td></tr>
+<tr><td>文件与图形辅助</td><td>图形化 SFTP 文件预览 + <code>localhost</code> 隧道 + 远程桌面画中画</td><td>命令行 SFTP / 本地 UNIX 工具</td></tr>
+<tr><td>高级 SSH 特性</td><td>不含 ProxyJump / 通用端口转发规则</td><td>支持 ProxyJump、端口转发、本地 shell 工具</td></tr>
+</tbody>
+</table>
+
+<h2 id="when-blink">什么时候 Blink Shell 更适合你？</h2>
+<ul>
+<li>你的主力移动设备是 <strong>iPad Pro + 妙控键盘</strong>，习惯像在桌面终端里一样用纯键盘操作，并且需要本地 UNIX 命令和复杂 ProxyJump。</li>
+</ul>
+
+<h2 id="when-roamtty">什么时候选 Roamtty 更顺手？</h2>
+<ul>
+<li><strong>你在手机上单手操作</strong>：通勤、散步或外出时没有外接键盘，需要小幽灵快捷键环、长草稿编辑、实时语音和一目了然的 Agent 状态卡片。</li>
+<li><strong>需要 Android 与 iPhone 双端</strong>，或希望以 US$0.99 一次买断拿到原生 mosh、图形化 SFTP 和同主机远程桌面画中画。</li>
+<li><strong>经常需要验证网页或过 2FA 登录</strong>：点击 <code>localhost</code> 链接自动走 SSH 隧道预览，遇到 Computer Use 账号验证直接拉出桌面画中画。</li>
+</ul>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>Roamtty 的 mosh 体验和 Blink 相比怎么样？</summary>
+<p>Roamtty 在 Android（Kotlin）和 iOS（Swift）都原生实现了 mosh v2 协议，直接对接主机官方 <code>mosh-server</code>，并在 <code>tmux</code> 模式下自动补齐滚动历史，UDP 不可达时 8 秒自动回退 SSH（详见<a href="/blog/how-mosh-works/">图解 mosh 原理</a>）。</p></details>
+<details><summary>可以在安装买断版之前先体验 iOS 版吗？</summary>
+<p>可以，iOS 现已开放 <a href="https://testflight.apple.com/join/RcxqAPJq">TestFlight 公开测试</a>（Android 同步开放 <a href="https://play.google.com/apps/testing/com.roamtty.app">Google Play 公开测试</a>）。</p></details>
+<details><summary>想看更多客户端对比？</summary>
+<p>继续看 <a href="/alternatives/termius/">Roamtty vs Termius</a>、<a href="/alternatives/moshi/">Roamtty vs Moshi</a>，或用<a href="/tools/mobile-ssh-setup/">SSH 一键配置生成器</a>快速配好主机。</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+</body>
+</html>

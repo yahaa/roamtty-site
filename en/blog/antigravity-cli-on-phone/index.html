@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity CLI (agy) on Your Phone with Live Voice · Roamtty</title>
+<meta name="description" content="How to drive Antigravity CLI (agy) from iPhone or Android away from your desk — comparing remote control vs direct SSH + tmux + full-duplex agy /voice.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/en/blog/antigravity-cli-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/antigravity-cli-on-phone/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/antigravity-cli-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/antigravity-cli-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Antigravity CLI (agy) on Your Phone with Live Voice · Roamtty">
+<meta property="og:description" content="How to drive Antigravity CLI (agy) from iPhone or Android away from your desk — comparing remote control vs direct SSH + tmux + full-duplex agy /voice.">
+<meta property="og:url" content="https://roamtty.com/en/blog/antigravity-cli-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Antigravity CLI (agy) on Your Phone with Live Voice · Roamtty">
+<meta name="twitter:description" content="How to drive Antigravity CLI (agy) from iPhone or Android away from your desk — comparing remote control vs direct SSH + tmux + full-duplex agy /voice.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Antigravity CLI (agy) on Your Phone with Live Voice", "item": "https://roamtty.com/en/blog/antigravity-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Antigravity CLI (agy) on Your Phone with Live Voice", "description": "How to drive Antigravity CLI (agy) from iPhone or Android away from your desk — comparing remote control vs direct SSH + tmux + full-duplex agy /voice.", "url": "https://roamtty.com/en/blog/antigravity-cli-on-phone/", "wordCount": 580, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/antigravity-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does using agy over Roamtty risk an account ban?", "acceptedAnswer": {"@type": "Answer", "text": "No relay or proxy risk is introduced: agy stays strictly on your own computer, IP address, and official login session. Roamtty has no backend and never touches OAuth tokens."}}, {"@type": "Question", "name": "Are voice conversations recorded or sent through a Roamtty server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Audio streams end-to-end encrypted directly between your phone and your host with zero relay servers and no local recordings stored."}}, {"@type": "Question", "name": "What happens to live voice when switching from Wi-Fi to 5G?", "acceptedAnswer": {"@type": "Answer", "text": "Opus in-packet RED and an adaptive WSOLA jitter buffer smooth out brief cellular loss; UDP roams automatically across IP changes, and detached sessions remain resumable for up to 300 seconds."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/antigravity-cli-on-phone/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#two-ways">Two approaches: Remote Control vs Direct SSH + Voice Bridge</a></li><li><a href="#host-setup">Step 1: Prepare your own host</a></li><li><a href="#voice-flow">Step 2: One-tap full-duplex voice for remote agy</a></li><li><a href="#best-practices">3 tips for hands-free mobile agy workflows</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/en/blog/">← All posts</a></p>
+<h1>Antigravity CLI (agy) on Your Phone with Live Voice</h1>
+<p class="meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+<p>Antigravity CLI (<code>agy</code>) brings multi-step coding agents and <code>/voice</code> conversations directly into your terminal. When you step away from your desk, how do you keep steering <code>agy</code> from your phone—with both persistent terminal sessions and working full-duplex voice?</p>
+
+<h2 id="two-ways">Two approaches: Remote Control vs Direct SSH + Voice Bridge</h2>
+<table>
+<thead>
+<tr><th>Dimension</th><th><code>agy --remote-control</code></th><th>SSH + tmux + mosh (with Roamtty)</th></tr>
+</thead>
+<tbody>
+<tr><td>Setup</td><td>No SSH/VPN setup; pair via browser/PWA</td><td>SSH on host (+ Tailscale behind NAT)</td></tr>
+<tr><td>Full shell &amp; multi-agent</td><td>Focused on single-session approvals</td><td>Full shell alongside Claude Code, Codex, Grok &amp; local scripts</td></tr>
+<tr><td>Full-duplex live voice</td><td>Tied to official companion surface</td><td>One-tap phone icon bridges your phone mic/speaker straight to host <code>agy /voice</code> via Opus + RED</td></tr>
+<tr><td>GUI / 2FA logins</td><td>None</td><td>Pop floating remote desktop PiP over the terminal anytime</td></tr>
+<tr><td>Cellular handoffs</td><td>Reconnects stream</td><td>Native mosh UDP roaming across Wi-Fi &amp; 5G</td></tr>
+</tbody>
+</table>
+
+<h2 id="host-setup">Step 1: Prepare your own host</h2>
+<p>Keep <code>agy</code> installed and signed in on your own computer—never hand tokens to third-party cloud wrappers. Install <code>tmux</code> and <code>mosh</code> on your host (or generate copy-paste commands in our <a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a>):</p>
+<pre><code># Ubuntu / Debian
+sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
+
+# macOS (Homebrew)
+brew install tmux mosh
+
+# Verify agy is signed in locally
+agy --version</code></pre>
+<p>For machines behind home or office NAT, install <a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> and connect to the host’s private <code>100.x.y.z</code> IP with zero exposed ports.</p>
+
+<h2 id="voice-flow">Step 2: One-tap full-duplex voice for remote agy</h2>
+<p>In a standard mobile SSH app, running <code>agy /voice</code> on a remote host fails because <code>agy</code> tries to open the <em>remote machine’s</em> microphone and speakers—not your phone’s.</p>
+<p>Roamtty bridges audio cleanly through its headless <code>roamtty-desktop voice</code> daemon (no GUI permissions required, zero listening public TCP ports):</p>
+<ol class="steps">
+<li>Launch an <strong>Antigravity (<code>agy</code>)</strong> session in Roamtty with your chosen directory and permission mode; Roamtty automatically attaches inside <code>tmux</code> + <code>mosh</code>.</li>
+<li>Tap the ghost on the right edge to open the 6-tool Terminal Action Bar and hit the <strong>phone icon</strong>. Your phone streams 20 ms Opus VOIP frames with adaptive RED directly to your host over AES-128-GCM UDP (falling back to SSH if UDP is blocked).</li>
+<li>Interrupt naturally mid-sentence (instant barge-in flush), combine spoken instructions with typed diffs, and check top-right context progress and 5h/weekly quotas.</li>
+</ol>
+<p>Read the full audio transport specification in <a href="/en/blog/roamtty-architecture/#live-voice">How Roamtty Works: Live Voice</a>.</p>
+
+<h2 id="best-practices">3 tips for hands-free mobile agy workflows</h2>
+<ul>
+<li><strong>Align on a plan first</strong>: Talk through architecture and edge cases in Plan mode while walking, then approve edits once the diff looks clean.</li>
+<li><strong>Use background alerts</strong>: Let long test runs finish with your screen locked; tap the notification when <code>agy</code> pauses for approval.</li>
+<li><strong>Works on headless Linux servers</strong>: Because <code>roamtty-desktop voice</code> needs no display server or screen-recording permission, headless cloud VMs support full-duplex voice too.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Does using agy over Roamtty risk an account ban?</summary>
+<p>No relay or proxy risk is introduced: <code>agy</code> stays strictly on your own computer, IP address, and official login session. Roamtty has no backend and never touches OAuth tokens.</p></details>
+<details><summary>Are voice conversations recorded or sent through a Roamtty server?</summary>
+<p>No. Audio streams end-to-end encrypted directly between your phone and your host with zero relay servers and no local recordings stored.</p></details>
+<details><summary>What happens to live voice when switching from Wi-Fi to 5G?</summary>
+<p>Opus in-packet RED and an adaptive WSOLA jitter buffer smooth out brief cellular loss; UDP roams automatically across IP changes, and detached sessions remain resumable for up to 300 seconds.</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone: hands-free remote agent workflows</a></li><li><a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</a></li><li><a href="/en/blog/roamtty-architecture/">How Roamtty Works: Local-Only Mobile AI Terminal</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

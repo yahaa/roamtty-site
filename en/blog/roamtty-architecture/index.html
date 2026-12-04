@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice &amp; Remote Desktop · Roamtty</title>
-<meta name="description" content="Inside Roamtty&#x27;s zero-backend architecture: native Android/iOS layering, SSH/mosh/tmux persistence, read-only AI agent hooks and quotas, Opus+RED live voice, and a zero-listening-port remote desktop pipeline.">
+<title>How Roamtty Works: Local-Only Mobile AI Terminal</title>
+<meta name="description" content="Inside Roamtty&#x27;s zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/blog/roamtty-architecture/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/roamtty-architecture/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=6a7abc01d5">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice &amp; Remote Desktop · Roamtty">
-<meta property="og:description" content="Inside Roamtty&#x27;s zero-backend architecture: native Android/iOS layering, SSH/mosh/tmux persistence, read-only AI agent hooks and quotas, Opus+RED live voice, and a zero-listening-port remote desktop pipeline.">
+<meta property="og:title" content="How Roamtty Works: Local-Only Mobile AI Terminal">
+<meta property="og:description" content="Inside Roamtty&#x27;s zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.">
 <meta property="og:url" content="https://roamtty.com/en/blog/roamtty-architecture/">
-<meta property="og:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice &amp; Remote Desktop · Roamtty">
-<meta name="twitter:description" content="Inside Roamtty&#x27;s zero-backend architecture: native Android/iOS layering, SSH/mosh/tmux persistence, read-only AI agent hooks and quotas, Opus+RED live voice, and a zero-listening-port remote desktop pipeline.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice & Remote Desktop", "item": "https://roamtty.com/en/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice & Remote Desktop", "description": "Inside Roamtty's zero-backend architecture: native Android/iOS layering, SSH/mosh/tmux persistence, read-only AI agent hooks and quotas, Opus+RED live voice, and a zero-listening-port remote desktop pipeline.", "url": "https://roamtty.com/en/blog/roamtty-architecture/", "wordCount": 2067, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:title" content="How Roamtty Works: Local-Only Mobile AI Terminal">
+<meta name="twitter:description" content="Inside Roamtty&#x27;s zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Roamtty Works: Local-Only Mobile AI Terminal", "item": "https://roamtty.com/en/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "How Roamtty Works: Local-Only Mobile AI Terminal", "description": "Inside Roamtty's zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.", "url": "https://roamtty.com/en/blog/roamtty-architecture/", "wordCount": 2067, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
 <nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#overview">System overview: native clients, one host plugin, zero cloud relay</a></li><li><a href="#client-layers">Client layering: UI-free protocol cores and native rendering</a></li><li><a href="#session-roaming">Session persistence and roaming: SSH + tmux / psmux + mosh</a></li><li><a href="#agent-hooks">AI agent state and quotas: read-only, passive, zero credential access</a></li><li><a href="#live-voice">In-terminal live voice: full-duplex Opus + RED direct to your host</a></li><li><a href="#remote-desktop">Remote desktop &amp; PiP: streaming without any listening TCP port</a></li><li><a href="#security">Security and privacy boundaries</a></li></ol></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
-<h1>How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice &amp; Remote Desktop</h1>
+<h1>How Roamtty Works: Local-Only Mobile AI Terminal</h1>
 <p class="meta"><time datetime="2026-12-03">December 3, 2026</time></p>
 <p>Developers looking at Roamtty for the first time often ask the same question: <strong>how does a mobile app manage multiple AI coding agents, stream full-duplex voice, and float a remote desktop PiP over a terminal—without any cloud backend, relay server, or user accounts?</strong></p>
 
@@ -406,11 +406,12 @@
 
 <p>To see these pieces working together in practice, watch the <a href="/en/#demo">85-second real demo</a> or read the <a href="/en/docs/">documentation</a> and <a href="/en/blog/self-hosted-derp/">self-hosted DERP guide</a>. Roamtty is live on <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> and the <a href="https://apps.apple.com/app/id6826986771">App Store</a> (not yet in mainland China), with public beta open on <a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a> and <a href="https://play.google.com/apps/testing/com.roamtty.app">Google Play Testing</a>.</p>
 
-<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone: hands-free remote agent workflows</a></li><li><a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">Remote desktop over SSH on your phone: comparing options for AI coding</a></li><li><a href="/en/blog/preview-remote-localhost-on-phone/">Preview a remote localhost dev server on your phone: 4 ways</a></li></ul></section></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</a></li><li><a href="/en/blog/how-mosh-works/">How mosh works: the client, the server and the protocols between them</a></li><li><a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">Remote desktop over SSH on your phone: comparing options for AI coding</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>

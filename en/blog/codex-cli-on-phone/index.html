@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Codex CLI on Your Phone: Linux, Mac &amp; Voice · Roamtty</title>
+<meta name="description" content="Run official OpenAI Codex CLI from iPhone or Android on Linux servers, Macs, or Windows PCs with SSH + tmux + mosh and full-duplex live voice.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/en/blog/codex-cli-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/codex-cli-on-phone/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/codex-cli-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/codex-cli-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="OpenAI Codex CLI on Your Phone: Linux, Mac &amp; Voice · Roamtty">
+<meta property="og:description" content="Run official OpenAI Codex CLI from iPhone or Android on Linux servers, Macs, or Windows PCs with SSH + tmux + mosh and full-duplex live voice.">
+<meta property="og:url" content="https://roamtty.com/en/blog/codex-cli-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenAI Codex CLI on Your Phone: Linux, Mac &amp; Voice · Roamtty">
+<meta name="twitter:description" content="Run official OpenAI Codex CLI from iPhone or Android on Linux servers, Macs, or Windows PCs with SSH + tmux + mosh and full-duplex live voice.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "OpenAI Codex CLI on Your Phone: Linux, Mac & Voice", "item": "https://roamtty.com/en/blog/codex-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "OpenAI Codex CLI on Your Phone: Linux, Mac & Voice", "description": "Run official OpenAI Codex CLI from iPhone or Android on Linux servers, Macs, or Windows PCs with SSH + tmux + mosh and full-duplex live voice.", "url": "https://roamtty.com/en/blog/codex-cli-on-phone/", "wordCount": 504, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/codex-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I run Codex CLI and live voice on a headless Linux server with no desktop GUI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Terminal sessions, agent hooks, quota panels, and the Codex voice bridge are 100% headless and require no display server."}}, {"@type": "Question", "name": "Does Roamtty proxy my OpenAI API calls or read my Codex credentials?", "acceptedAnswer": {"@type": "Answer", "text": "No. Codex CLI runs natively on your host with your own network and login; Roamtty has no backend server and never reads auth files."}}, {"@type": "Question", "name": "Can I manage Claude Code, Codex, and agy in the same mobile app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — Roamtty groups all official CLI sessions across your hosts in one list. See our Claude Code, Codex & agy mobile comparison."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/codex-cli-on-phone/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#why-ssh">Why drive Codex CLI over direct SSH?</a></li><li><a href="#setup">2-minute host setup</a></li><li><a href="#codex-voice">Full-duplex live voice with Codex CLI on mobile</a></li><li><a href="#tips">Mobile Codex CLI power tips</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/en/blog/">← All posts</a></p>
+<h1>OpenAI Codex CLI on Your Phone: Linux, Mac &amp; Voice</h1>
+<p class="meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+<p>Many developers keep their real codebases on Ubuntu workstations, home Mac minis, or headless Linux servers. While official desktop pairing works best on Mac and Windows desktops, running official <strong>OpenAI Codex CLI</strong> over <strong>direct SSH + tmux + mosh</strong> works on every OS—and with Roamtty, adds multi-session cards, quotas, and full-duplex live voice.</p>
+
+<h2 id="why-ssh">Why drive Codex CLI over direct SSH?</h2>
+<ul>
+<li><strong>Every host OS works</strong>: Ubuntu, Debian, Arch, WSL2, macOS, and Windows—anything reachable over SSH runs native <code>codex</code>.</li>
+<li><strong>Native local environment &amp; own IP</strong>: Access local Docker containers, private databases, and GPU tooling while keeping your own machine’s IP and official login session untouched.</li>
+<li><strong>Parallel sessions</strong>: Run multiple Codex repos side by side inside persistent <code>tmux</code> sessions.</li>
+</ul>
+
+<h2 id="setup">2-minute host setup</h2>
+<pre><code># 1. Install SSH, tmux &amp; mosh (Ubuntu / Debian)
+sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
+
+# 2. Verify Codex CLI works locally
+codex --version
+
+# 3. Launch inside a persistent tmux session
+tmux new -A -s codex-api
+cd ~/api-server
+codex --sandbox read-only</code></pre>
+<p>Behind NAT? Add <a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> and connect over the private <code>100.x.y.z</code> IP without exposing port 22. Or build custom host commands in seconds with our <a href="/en/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>.</p>
+
+<h2 id="codex-voice">Full-duplex live voice with Codex CLI on mobile</h2>
+<p>Inside a Roamtty Codex session, you get approval cards (Needs you / Running / Done), 5h/weekly quota tracking, and <strong>one-tap live voice</strong>:</p>
+<ol class="steps">
+<li>Tap the ghost on the right edge to open the 6-tool Terminal Action Bar and hit the <strong>phone icon</strong>.</li>
+<li>Roamtty starts its headless daemon (<code>roamtty-desktop voice --backend codex</code>) over SSH and connects directly to your host’s local <code>codex app-server</code> control socket.</li>
+<li>20 ms Opus VOIP audio with adaptive RED streams over AES-128-GCM UDP straight between your phone and host—zero relay servers, instant barge-in interruption, and automatic SSH fallback.</li>
+</ol>
+<p>See <a href="/en/blog/roamtty-architecture/">How Roamtty Works</a> for the complete wire protocol and security boundaries.</p>
+
+<h2 id="tips">Mobile Codex CLI power tips</h2>
+<ul>
+<li><strong>Always wrap in <code>tmux</code></strong>: Running bare <code>codex</code> over plain SSH drops the process on network loss; <code>tmux</code> (or <code>psmux</code> on Windows) keeps it alive across screen locks.</li>
+<li><strong>Use the shortcut ring</strong>: Hold Roamtty’s floating ghost for quick thumb access to <code>Esc</code>, <code>Shift+Tab</code> (Plan mode), arrows, and <code>Ctrl+C</code>.</li>
+<li><strong>Send screenshots or logs directly</strong>: Tap the paperclip button for photos or long-press to attach any file right into Codex’s prompt.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Can I run Codex CLI and live voice on a headless Linux server with no desktop GUI?</summary>
+<p>Yes. Terminal sessions, agent hooks, quota panels, and the Codex voice bridge are 100% headless and require no display server.</p></details>
+<details><summary>Does Roamtty proxy my OpenAI API calls or read my Codex credentials?</summary>
+<p>No. Codex CLI runs natively on your host with your own network and login; Roamtty has no backend server and never reads auth files.</p></details>
+<details><summary>Can I manage Claude Code, Codex, and agy in the same mobile app?</summary>
+<p>Yes — Roamtty groups all official CLI sessions across your hosts in one list. See our <a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy mobile comparison</a>.</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</a></li><li><a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone: hands-free remote agent workflows</a></li><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

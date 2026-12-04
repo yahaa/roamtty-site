@@ -1,19 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Roamtty Blog</title>
-  <subtitle>The Roamtty blog: remote AI coding, mosh and tmux, Tailscale and Headscale networking.</subtitle>
+  <subtitle>The Roamtty blog: mobile Claude Code, Codex and Antigravity workflows, mosh and tmux, Tailscale networking and architecture.</subtitle>
   <link href="https://roamtty.com/en/feed.xml" rel="self"/>
   <link href="https://roamtty.com/en/blog/"/>
   <id>https://roamtty.com/en/blog/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
   <entry>
-    <title>How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice &amp; Remote Desktop</title>
+    <title>2026 Mobile SSH Clients Compared: Termius, Blink, Moshi &amp; Roamtty</title>
+    <link href="https://roamtty.com/en/blog/mobile-ssh-clients-compared/"/>
+    <id>https://roamtty.com/en/blog/mobile-ssh-clients-compared/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Compare Termius, Blink Shell, Moshi, TermRover, Prompt 3, ConnectBot, Termux and Roamtty across one-time pricing, mosh, AI CLI agents and desktop PiP.</summary>
+  </entry>
+  <entry>
+    <title>Handling OAuth &amp; 2FA Logins for Mobile AI Agents</title>
+    <link href="https://roamtty.com/en/blog/mobile-computer-use-2fa-login/"/>
+    <id>https://roamtty.com/en/blog/mobile-computer-use-2fa-login/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Stuck when a mobile Claude Code or Computer Use agent hits a login screen, captcha, or 2FA prompt? Pop a floating remote desktop PiP over SSH in seconds.</summary>
+  </entry>
+  <entry>
+    <title>OpenAI Codex CLI on Your Phone: Linux, Mac &amp; Voice</title>
+    <link href="https://roamtty.com/en/blog/codex-cli-on-phone/"/>
+    <id>https://roamtty.com/en/blog/codex-cli-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Run official OpenAI Codex CLI from iPhone or Android on Linux servers, Macs, or Windows PCs with SSH + tmux + mosh and full-duplex live voice.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</title>
+    <link href="https://roamtty.com/en/blog/claude-code-codex-on-phone/"/>
+    <id>https://roamtty.com/en/blog/claude-code-codex-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Compare official remote control, cloud sandboxes, and SSH + tmux + mosh for running Claude Code, Codex, and Antigravity (agy) from your phone.</summary>
+  </entry>
+  <entry>
+    <title>Antigravity CLI (agy) on Your Phone with Live Voice</title>
+    <link href="https://roamtty.com/en/blog/antigravity-cli-on-phone/"/>
+    <id>https://roamtty.com/en/blog/antigravity-cli-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>How to drive Antigravity CLI (agy) from iPhone or Android away from your desk — comparing remote control vs direct SSH + tmux + full-duplex agy /voice.</summary>
+  </entry>
+  <entry>
+    <title>Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</title>
+    <link href="https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/"/>
+    <id>https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Connect iPhone or Android safely to your home Mac, Linux workstation, or server using Tailscale, SSH, tmux and mosh — zero exposed ports, ready for AI CLIs.</summary>
+  </entry>
+  <entry>
+    <title>How Roamtty Works: Local-Only Mobile AI Terminal</title>
     <link href="https://roamtty.com/en/blog/roamtty-architecture/"/>
     <id>https://roamtty.com/en/blog/roamtty-architecture/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Inside Roamtty&#x27;s zero-backend architecture: native Android/iOS layering, SSH/mosh/tmux persistence, read-only AI agent hooks and quotas, Opus+RED live voice, and a zero-listening-port remote desktop pipeline.</summary>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Inside Roamtty&#x27;s zero-backend architecture: native iOS/Android cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port desktop PiP.</summary>
+  </entry>
+  <entry>
+    <title>Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH</title>
+    <link href="https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/"/>
+    <id>https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Troubleshoot the 5 most common mobile mosh issues: UTF-8 locale missing, UDP 60000-61000 firewall blocks, macOS PATH errors, and tmux scrollback.</summary>
   </entry>
   <entry>
     <title>Voice coding with AI on your phone: hands-free remote agent workflows</title>
@@ -48,28 +104,12 @@
     <summary>Keep mobile SSH alive across lock screens and network switches: tmux preserves processes, mosh roams over UDP. Concise setup, fixes and client table.</summary>
   </entry>
   <entry>
-    <title>Termius, Blink and JuiceSSH alternatives: mobile SSH clients compared</title>
-    <link href="https://roamtty.com/en/blog/mobile-ssh-clients-compared/"/>
-    <id>https://roamtty.com/en/blog/mobile-ssh-clients-compared/</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <summary>Concise comparison of mobile SSH clients — Termius, Blink Shell, ConnectBot, Termux and Roamtty — across platforms, pricing, mosh, SFTP and source availability.</summary>
-  </entry>
-  <entry>
     <title>How mosh works: the client, the server and the protocols between them</title>
     <link href="https://roamtty.com/en/blog/how-mosh-works/"/>
     <id>https://roamtty.com/en/blog/how-mosh-works/</id>
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-12-02T00:00:00Z</updated>
     <summary>Seven diagrams explaining mosh: SSH bootstrap to encrypted UDP, roaming datagrams, SSP screen-state diffs and local echo prediction.</summary>
-  </entry>
-  <entry>
-    <title>Using Claude Code and Codex from your phone: three ways compared</title>
-    <link href="https://roamtty.com/en/blog/claude-code-codex-on-phone/"/>
-    <id>https://roamtty.com/en/blog/claude-code-codex-on-phone/</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <summary>Three ways to drive Claude Code or Codex from a phone — official remote control, cloud tasks and SSH + tmux — compared cleanly with setup commands.</summary>
   </entry>
   <entry>
     <title>Self-hosting a DERP relay for Tailscale and Headscale</title>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Dev Machine: Tailscale + SSH + tmux + Mosh · Roamtty</title>
+<meta name="description" content="Connect iPhone or Android safely to your home Mac, Linux workstation, or server using Tailscale, SSH, tmux and mosh — zero exposed ports, ready for AI CLIs.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Pocket Dev Machine: Tailscale + SSH + tmux + Mosh · Roamtty">
+<meta property="og:description" content="Connect iPhone or Android safely to your home Mac, Linux workstation, or server using Tailscale, SSH, tmux and mosh — zero exposed ports, ready for AI CLIs.">
+<meta property="og:url" content="https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pocket Dev Machine: Tailscale + SSH + tmux + Mosh · Roamtty">
+<meta name="twitter:description" content="Connect iPhone or Android safely to your home Mac, Linux workstation, or server using Tailscale, SSH, tmux and mosh — zero exposed ports, ready for AI CLIs.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Pocket Dev Machine: Tailscale + SSH + tmux + Mosh", "item": "https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/"}]}, {"@type": "BlogPosting", "headline": "Pocket Dev Machine: Tailscale + SSH + tmux + Mosh", "description": "Connect iPhone or Android safely to your home Mac, Linux workstation, or server using Tailscale, SSH, tmux and mosh — zero exposed ports, ready for AI CLIs.", "url": "https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/", "wordCount": 533, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/tailscale-ssh-tmux-phone-guide/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need port forwarding on my home router when using Tailscale?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tailscale establishes encrypted WireGuard tunnels through NAT automatically without opening any public router ports."}}, {"@type": "Question", "name": "Why did I get a “host fingerprint changed” warning after enabling Tailscale SSH?", "acceptedAnswer": {"@type": "Answer", "text": "Switching between standard sshd and Tailscale SSH presents a different host key. Confirm the new fingerprint on your machine first, then use “Verify again…” in Roamtty’s host menu."}}, {"@type": "Question", "name": "Mosh fails with a UTF-8 locale or UDP error — how do I fix it?", "acceptedAnswer": {"@type": "Answer", "text": "Walk through our Mosh troubleshooting checklist covering UTF-8 locales, UDP 60000–61000 rules, macOS PATH, and tmux scrollback."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/tailscale-ssh-tmux-phone-guide/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#stack">Why all four pieces matter</a></li><li><a href="#step1">Step 1: Join your host and phone to Tailscale</a></li><li><a href="#step2">Step 2: Install SSH, tmux &amp; mosh on the host</a></li><li><a href="#step3">Step 3: Create a dedicated Ed25519 key for your phone</a></li><li><a href="#step4">Step 4: Prevent host sleep and connect from mobile</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/en/blog/">← All posts</a></p>
+<h1>Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</h1>
+<p class="meta"><time datetime="2026-12-03">December 3, 2026</time></p>
+<p>If you want to connect from your phone to your home Mac mini, Ubuntu workstation, or office server to keep coding with AI agents, one battle-tested stack beats every cloud workaround: <strong>Tailscale + SSH + tmux + mosh</strong>. Zero exposed public ports, zero third-party AI relays, and about 10 minutes to configure once.</p>
+
+<h2 id="stack">Why all four pieces matter</h2>
+<table>
+<thead>
+<tr><th>Layer</th><th>What it solves</th><th>What breaks without it</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Tailscale</strong></td><td>Encrypted peer-to-peer mesh over NAT</td><td>No safe way to reach home/office machines without exposing port 22</td></tr>
+<tr><td><strong>SSH (Ed25519)</strong></td><td>Strong authentication, SFTP, port tunnels</td><td>Weak password auth and no encrypted file/tunnel channel</td></tr>
+<tr><td><strong>tmux / psmux</strong></td><td>Keeps Claude / Codex / agy alive server-side</td><td>Locking your phone or losing signal kills running agents</td></tr>
+<tr><td><strong>mosh</strong></td><td>Encrypted UDP roaming across networks</td><td>Switching Wi-Fi to 5G stalls TCP until timeout</td></tr>
+</tbody>
+</table>
+
+<h2 id="step1">Step 1: Join your host and phone to Tailscale</h2>
+<pre><code># Install Tailscale on Linux
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+
+# Print your private Tailnet IPv4 (100.x.y.z)
+tailscale ip -4</code></pre>
+<p>Install the official Tailscale app on macOS, Windows, iPhone, and Android using the same account. If relayed latency is high in your region, add your own relay node with our <a href="/en/blog/self-hosted-derp/">self-hosted DERP guide</a>.</p>
+
+<h2 id="step2">Step 2: Install SSH, tmux &amp; mosh on the host</h2>
+<pre><code># Ubuntu / Debian
+sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
+sudo systemctl enable --now ssh
+
+# macOS (enable Remote Login in System Settings → General → Sharing)
+brew install tmux mosh</code></pre>
+<p>Want customized commands for your exact OS, AI CLI, and <code>~/.ssh/config</code>? Generate them instantly in our free <a href="/en/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>.</p>
+
+<h2 id="step3">Step 3: Create a dedicated Ed25519 key for your phone</h2>
+<p>Avoid copying your primary laptop key to your phone. Issue a phone-specific key so you can revoke it in one line if your phone is ever lost:</p>
+<pre><code>ssh-keygen -t ed25519 -C "roamtty-phone" -f ~/.ssh/id_ed25519_phone
+cat ~/.ssh/id_ed25519_phone.pub &gt;&gt; ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys</code></pre>
+<p>Optionally restrict host SSH strictly to the Tailscale interface (<code>sudo ufw allow in on tailscale0 to any port 22</code>) so port 22 stays invisible on LAN/WAN.</p>
+
+<h2 id="step4">Step 4: Prevent host sleep and connect from mobile</h2>
+<ul>
+<li><strong>macOS</strong>: Disable automatic sleep on power adapter in System Settings, or run <code>caffeinate -ims</code> while away.</li>
+<li><strong>Linux</strong>: Run <code>sudo systemctl mask sleep.target suspend.target hibernate.target</code> so desktop idle never suspends the box.</li>
+<li><strong>Connect with Roamtty</strong>: Add your host’s <code>100.x.y.z</code> IP and phone key, verify its SHA-256 fingerprint once, and launch Claude Code, Codex, Antigravity (<code>agy</code>), or Grok with multi-session cards, live voice, SFTP, <code>localhost</code> preview, and floating remote desktop PiP.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Do I need port forwarding on my home router when using Tailscale?</summary>
+<p>No. Tailscale establishes encrypted WireGuard tunnels through NAT automatically without opening any public router ports.</p></details>
+<details><summary>Why did I get a “host fingerprint changed” warning after enabling Tailscale SSH?</summary>
+<p>Switching between standard <code>sshd</code> and Tailscale SSH presents a different host key. Confirm the new fingerprint on your machine first, then use “Verify again…” in Roamtty’s host menu.</p></details>
+<details><summary>Mosh fails with a UTF-8 locale or UDP error — how do I fix it?</summary>
+<p>Walk through our <a href="/en/blog/mosh-utf8-udp-troubleshooting/">Mosh troubleshooting checklist</a> covering UTF-8 locales, UDP 60000–61000 rules, macOS PATH, and tmux scrollback.</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/self-hosted-derp/">Self-hosting a DERP relay for Tailscale and Headscale</a></li><li><a href="/en/blog/mosh-tmux-phone/">SSH on your phone without disconnects: a mosh and tmux guide</a></li><li><a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

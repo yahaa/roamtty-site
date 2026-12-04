@@ -1,12 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Roamtty 博客</title>
-  <subtitle>Roamtty 博客：远程开发、mosh / tmux、Tailscale / Headscale 组网与客户端对比。</subtitle>
+  <subtitle>Roamtty 博客：手机远程 AI 编程、Claude Code / Codex / agy 实操、mosh / tmux、Tailscale / Headscale 组网与客户端对比。</subtitle>
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</title>
+    <link href="https://roamtty.com/blog/mobile-ssh-clients-compared/"/>
+    <id>https://roamtty.com/blog/mobile-ssh-clients-compared/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>客观对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按买断制、mosh、AI Agent 与远程桌面选出最合适的手机终端。</summary>
+  </entry>
+  <entry>
+    <title>手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战</title>
+    <link href="https://roamtty.com/blog/mobile-computer-use-2fa-login/"/>
+    <id>https://roamtty.com/blog/mobile-computer-use-2fa-login/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证怎么办？用终端内置远程桌面画中画小窗 10 秒接管，无需暴露 VNC/RDP 端口。</summary>
+  </entry>
+  <entry>
+    <title>手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南</title>
+    <link href="https://roamtty.com/blog/codex-cli-on-phone/"/>
+    <id>https://roamtty.com/blog/codex-cli-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>如何在 iPhone/Android 远程操作自己电脑或 Linux 服务器上的 OpenAI Codex CLI？对比官方配对与 SSH + tmux + 实时语音方案。</summary>
+  </entry>
+  <entry>
+    <title>在手机上用 Claude Code、Codex 与 agy：三种方案对比</title>
+    <link href="https://roamtty.com/blog/claude-code-codex-on-phone/"/>
+    <id>https://roamtty.com/blog/claude-code-codex-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>手机远程驱动 Claude Code、Codex 与 Antigravity（agy）的三种方式对比：官方远程控制、云端沙箱与 SSH + tmux + mosh，附语音与 2FA 实战指南。</summary>
+  </entry>
+  <entry>
+    <title>手机用 Antigravity CLI（agy）与实时语音完整指南</title>
+    <link href="https://roamtty.com/blog/antigravity-cli-on-phone/"/>
+    <id>https://roamtty.com/blog/antigravity-cli-on-phone/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>外出不带电脑如何从 iPhone/Android 驱动本机 Antigravity CLI（agy）？对比 agy 远程控制与 SSH + tmux + 全双工实时语音方案。</summary>
+  </entry>
+  <entry>
+    <title>手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</title>
+    <link href="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"/>
+    <id>https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。</summary>
+  </entry>
   <entry>
     <title>Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</title>
     <link href="https://roamtty.com/blog/roamtty-architecture/"/>
@@ -14,6 +62,14 @@
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
     <summary>拆解 Roamtty 纯本地无后端架构：双端原生客户端分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 实时语音管线，以及不监听公网端口的远程桌面流媒体协议。</summary>
+  </entry>
+  <entry>
+    <title>mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</title>
+    <link href="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"/>
+    <id>https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>手机 SSH 开启 mosh 报错怎么办？速查 5 个高频故障：mosh-server did not find a UTF-8 locale、UDP 60000-61000 防火墙拦截、PATH 找不到与 tmux 滚动。</summary>
   </entry>
   <entry>
     <title>手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</title>
@@ -48,28 +104,12 @@
     <summary>手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。</summary>
   </entry>
   <entry>
-    <title>Termius、Blink、JuiceSSH 替代品：手机 SSH 客户端对比</title>
-    <link href="https://roamtty.com/blog/mobile-ssh-clients-compared/"/>
-    <id>https://roamtty.com/blog/mobile-ssh-clients-compared/</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <summary>手机 SSH 客户端精简对比：Termius、Blink Shell、ConnectBot、Termux 与 Roamtty，按平台、收费、mosh、SFTP、源码与适用场景速查。</summary>
-  </entry>
-  <entry>
     <title>mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</title>
     <link href="https://roamtty.com/blog/how-mosh-works/"/>
     <id>https://roamtty.com/blog/how-mosh-works/</id>
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-12-02T00:00:00Z</updated>
     <summary>七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。</summary>
-  </entry>
-  <entry>
-    <title>在手机上用 Claude Code 和 Codex：三种方式对比</title>
-    <link href="https://roamtty.com/blog/claude-code-codex-on-phone/"/>
-    <id>https://roamtty.com/blog/claude-code-codex-on-phone/</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <summary>手机远程使用 Claude Code 或 Codex 的三种方案对比：官方远程控制、云端任务与 SSH + tmux，附精简配置步骤。</summary>
   </entry>
   <entry>
     <title>自建 DERP 中继：Tailscale 与 Headscale 教程</title>

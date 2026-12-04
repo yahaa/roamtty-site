@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handling OAuth &amp; 2FA Logins for Mobile AI Agents · Roamtty</title>
+<meta name="description" content="Stuck when a mobile Claude Code or Computer Use agent hits a login screen, captcha, or 2FA prompt? Pop a floating remote desktop PiP over SSH in seconds.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/en/blog/mobile-computer-use-2fa-login/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/mobile-computer-use-2fa-login/">
+<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/mobile-computer-use-2fa-login/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Handling OAuth &amp; 2FA Logins for Mobile AI Agents · Roamtty">
+<meta property="og:description" content="Stuck when a mobile Claude Code or Computer Use agent hits a login screen, captcha, or 2FA prompt? Pop a floating remote desktop PiP over SSH in seconds.">
+<meta property="og:url" content="https://roamtty.com/en/blog/mobile-computer-use-2fa-login/">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Handling OAuth &amp; 2FA Logins for Mobile AI Agents · Roamtty">
+<meta name="twitter:description" content="Stuck when a mobile Claude Code or Computer Use agent hits a login screen, captcha, or 2FA prompt? Pop a floating remote desktop PiP over SSH in seconds.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Handling OAuth & 2FA Logins for Mobile AI Agents", "item": "https://roamtty.com/en/blog/mobile-computer-use-2fa-login/"}]}, {"@type": "BlogPosting", "headline": "Handling OAuth & 2FA Logins for Mobile AI Agents", "description": "Stuck when a mobile Claude Code or Computer Use agent hits a login screen, captcha, or 2FA prompt? Pop a floating remote desktop PiP over SSH in seconds.", "url": "https://roamtty.com/en/blog/mobile-computer-use-2fa-login/", "wordCount": 555, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/mobile-computer-use-2fa-login/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the AI model see passwords typed into the floating remote desktop?", "acceptedAnswer": {"@type": "Answer", "text": "No. Input goes directly to your host’s native OS desktop inside password-masked fields—never into the agent’s prompt history. Video and input stay end-to-end encrypted between your phone and your host."}}, {"@type": "Question", "name": "Does floating desktop PiP work over Tailscale without public ports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anywhere your phone can reach your host over SSH (including Tailscale), remote desktop PiP works with zero public TCP ports opened."}}, {"@type": "Question", "name": "When should I use localhost port preview vs remote desktop PiP?", "acceptedAnswer": {"@type": "Answer", "text": "For inspecting a web app UI directly in your phone browser, tap any localhost link to open an SSH port tunnel (4 ways compared). Pop remote desktop PiP when you need to click inside the host’s own browser or GUI to unblock an agent."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/mobile-computer-use-2fa-login/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#why-pip">Why a floating remote desktop PiP inside the terminal?</a></li><li><a href="#workflow">The 4-step closed loop on your phone</a></li><li><a href="#os-support">Supported host desktops</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/en/blog/">← All posts</a></p>
+<h1>Handling OAuth &amp; 2FA Logins for Mobile AI Agents</h1>
+<p class="meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+<p>When you steer AI coding or Computer Use agents from your phone, the most common dead-end isn’t a compiler error—it’s a browser wall:</p>
+<blockquote>“The browser requires OAuth sign-in, a CAPTCHA, or 2FA verification. Please log in and let me know when to continue.”</blockquote>
+<p>With a text-only mobile SSH app, you’re stuck. You never want to paste passwords or 2FA codes into an LLM prompt, and you shouldn’t have to expose VNC or RDP ports to the public internet just to click two buttons.</p>
+
+<h2 id="why-pip">Why a floating remote desktop PiP inside the terminal?</h2>
+<p>During mobile remote coding, you spend 90% of your time in the terminal and only 10% needing a real GUI. Switching out to a separate VNC/RDP app breaks context and forces duplicate connections.</p>
+<p>Roamtty puts remote desktop directly inside the terminal’s 6-tool Action Bar:</p>
+<ul>
+<li><strong>Tap for floating PiP</strong>: A draggable, live H.264 desktop window floats right above your terminal so you can complete a login without leaving the agent prompt.</li>
+<li><strong>Long-press for full screen</strong>: Need to inspect a full browser window or multi-pane IDE? Hold the desktop icon for full-screen portrait or landscape control; closing it immediately sends <code>PAUSE</code> so your host stops encoding.</li>
+<li><strong>Zero listening TCP ports</strong>: Roamtty’s single-binary Rust plugin (<code>roamtty-desktop</code>) starts on demand over your existing SSH channel (see <a href="/en/blog/roamtty-architecture/#remote-desktop">streaming pipeline</a>)—no VNC server, no RDP exposure, no router port forwarding.</li>
+</ul>
+
+<h2 id="workflow">The 4-step closed loop on your phone</h2>
+<ol class="steps">
+<li><strong>Run your agent</strong>: Launch Claude Code, Codex, or Antigravity (<code>agy</code>) inside Roamtty to run browser tests or Computer Use tasks.</li>
+<li><strong>Get alerted</strong>: When the agent pauses on an OAuth screen or 2FA prompt, tap the notification to jump straight to that session.</li>
+<li><strong>Sign in yourself via PiP</strong>: Tap the ghost → tap the monitor icon to pop the floating desktop window (first run auto-installs the SHA-256-verified host plugin). Complete login/2FA directly on your desktop—<strong>never exposing credentials to the AI prompt</strong>.</li>
+<li><strong>Hand control back</strong>: Dismiss the PiP window and tell the agent “Signed in, continue.” The agent picks up immediately inside the authenticated browser session.</li>
+</ol>
+
+<h2 id="os-support">Supported host desktops</h2>
+<table>
+<thead>
+<tr><th>Host OS</th><th>Capture &amp; Encoding</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Linux (X11 / wlroots Wayland)</td><td>MIT-SHM / <code>wlr-screencopy</code> + OpenH264</td><td>Works on Ubuntu/Debian X11 and wlroots compositors (sway, Hyprland, etc.)</td></tr>
+<tr><td>macOS 13+</td><td>ScreenCaptureKit + VideoToolbox HW encode</td><td>Apple-notarized LaunchAgent; grant Screen Recording &amp; Accessibility once</td></tr>
+<tr><td>Windows 10 / 11</td><td>DXGI + Media Foundation HW H.264 + SendInput</td><td>Optional admin system service also reaches the lock and sign-in screens</td></tr>
+</tbody>
+</table>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Does the AI model see passwords typed into the floating remote desktop?</summary>
+<p>No. Input goes directly to your host’s native OS desktop inside password-masked fields—never into the agent’s prompt history. Video and input stay end-to-end encrypted between your phone and your host.</p></details>
+<details><summary>Does floating desktop PiP work over Tailscale without public ports?</summary>
+<p>Yes. Anywhere your phone can reach your host over SSH (including <a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a>), remote desktop PiP works with zero public TCP ports opened.</p></details>
+<details><summary>When should I use localhost port preview vs remote desktop PiP?</summary>
+<p>For inspecting a web app UI directly in your phone browser, tap any <code>localhost</code> link to open an SSH port tunnel (<a href="/en/blog/preview-remote-localhost-on-phone/">4 ways compared</a>). Pop remote desktop PiP when you need to click inside the host’s own browser or GUI to unblock an agent.</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">Remote desktop over SSH on your phone: comparing options for AI coding</a></li><li><a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</a></li><li><a href="/en/blog/roamtty-architecture/">How Roamtty Works: Local-Only Mobile AI Terminal</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

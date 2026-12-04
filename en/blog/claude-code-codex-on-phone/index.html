@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Using Claude Code and Codex from your phone: three ways compared · Roamtty</title>
-<meta name="description" content="Three ways to drive Claude Code or Codex from a phone — official remote control, cloud tasks and SSH + tmux — compared cleanly with setup commands.">
+<title>Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared · Roamtty</title>
+<meta name="description" content="Compare official remote control, cloud sandboxes, and SSH + tmux + mosh for running Claude Code, Codex, and Antigravity (agy) from your phone.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/blog/claude-code-codex-on-phone/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/claude-code-codex-on-phone/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=6a7abc01d5">
+<link rel="stylesheet" href="/assets/style.css?v=0184d2f988">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="Using Claude Code and Codex from your phone: three ways compared · Roamtty">
-<meta property="og:description" content="Three ways to drive Claude Code or Codex from a phone — official remote control, cloud tasks and SSH + tmux — compared cleanly with setup commands.">
+<meta property="og:title" content="Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared · Roamtty">
+<meta property="og:description" content="Compare official remote control, cloud sandboxes, and SSH + tmux + mosh for running Claude Code, Codex, and Antigravity (agy) from your phone.">
 <meta property="og:url" content="https://roamtty.com/en/blog/claude-code-codex-on-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Using Claude Code and Codex from your phone: three ways compared · Roamtty">
-<meta name="twitter:description" content="Three ways to drive Claude Code or Codex from a phone — official remote control, cloud tasks and SSH + tmux — compared cleanly with setup commands.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og.png?v=fc23281873">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Using Claude Code and Codex from your phone: three ways compared", "item": "https://roamtty.com/en/blog/claude-code-codex-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Using Claude Code and Codex from your phone: three ways compared", "description": "Three ways to drive Claude Code or Codex from a phone — official remote control, cloud tasks and SSH + tmux — compared cleanly with setup commands.", "url": "https://roamtty.com/en/blog/claude-code-codex-on-phone/", "wordCount": 687, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/claude-code-codex-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:title" content="Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared · Roamtty">
+<meta name="twitter:description" content="Compare official remote control, cloud sandboxes, and SSH + tmux + mosh for running Claude Code, Codex, and Antigravity (agy) from your phone.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Claude Code, Codex & agy on Your Phone: 3 Ways Compared", "item": "https://roamtty.com/en/blog/claude-code-codex-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Claude Code, Codex & agy on Your Phone: 3 Ways Compared", "description": "Compare official remote control, cloud sandboxes, and SSH + tmux + mosh for running Claude Code, Codex, and Antigravity (agy) from your phone.", "url": "https://roamtty.com/en/blog/claude-code-codex-on-phone/", "wordCount": 732, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/claude-code-codex-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do running Claude Code or Codex tasks stop when my phone locks?", "acceptedAnswer": {"@type": "Answer", "text": "No. As long as the CLI runs inside tmux or psmux and your host stays awake, locking your phone or switching apps never interrupts the agent."}}, {"@type": "Question", "name": "Will driving official CLIs over direct SSH risk an account ban?", "acceptedAnswer": {"@type": "Answer", "text": "No relay or shared-IP risk is introduced: official CLIs stay on your own computer, IP address, and official login session. Roamtty connects strictly point-to-point and never sees your tokens."}}, {"@type": "Question", "name": "Can I control Codex CLI or Antigravity on a headless Linux server from my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Direct SSH + tmux works on any headless Linux box without a desktop environment, and Roamtty’s headless voice bridge works over SSH/UDP without GUI permissions."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,93 +38,80 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#compare">At a glance</a></li><li><a href="#claude-rc">Way 1: Claude Code Remote Control</a></li><li><a href="#codex-mobile">Way 1: Codex in the ChatGPT app</a></li><li><a href="#cloud">Way 2: Cloud tasks</a></li><li><a href="#ssh">Way 3: SSH + tmux into your host</a></li><li><a href="#terminal">Why phone keyboards struggle with TUIs</a></li><li><a href="#roamtty">The SSH route with Roamtty</a></li><li><a href="#choose">Which to pick</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<nav class="docs-toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#compare">At a glance</a></li><li><a href="#official-rc">Way 1: Official vendor remote control</a></li><li><a href="#cloud">Way 2: Vendor cloud tasks</a></li><li><a href="#ssh">Way 3: Direct SSH + tmux + mosh to your host</a></li><li><a href="#terminal">4 mobile friction points with raw SSH clients</a></li><li><a href="#roamtty">How Roamtty turns SSH into an AI-native mobile terminal</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
-<h1>Using Claude Code and Codex from your phone: three ways compared</h1>
-<p class="meta"><time datetime="2026-10-18">October 18, 2026</time></p>
-<p>Three options exist for running Claude Code or Codex from a phone: <strong>official remote control</strong> (driving your own computer), <strong>cloud tasks</strong> (vendor sandbox) and <strong>SSH + tmux</strong> (direct terminal to your host). The first two are fastest to start but restrict plans and host OS; SSH + tmux works with any CLI agent and any SSH-reachable machine.</p>
+<h1>Claude Code, Codex &amp; agy on Your Phone: 3 Ways Compared</h1>
+<p class="meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+<p>Three practical ways exist to keep driving <strong>Claude Code, Codex, or Antigravity (<code>agy</code>)</strong> away from your desk: <strong>official remote control</strong>, <strong>cloud sandboxes</strong>, and <strong>direct SSH + tmux + mosh to your own machine</strong>. The first two are quick for single-vendor chat, while direct SSH works across every CLI agent, every host OS, and preserves your own IP and login session.</p>
 
 <h2 id="compare">At a glance</h2>
 <table>
-<tr><th></th><th>Official remote control</th><th>Cloud tasks</th><th>SSH + tmux</th></tr>
-<tr><td>Runs on</td><td>Your computer</td><td>Vendor cloud</td><td>Your server or computer</td></tr>
-<tr><td>Host requirement</td><td>Claude: any OS; Codex: ChatGPT desktop on Mac / Windows</td><td>None (cloud must fetch code)</td><td>Any Linux, macOS, BSD or Windows host with SSH</td></tr>
-<tr><td>Account</td><td>Claude subscription (no API keys); Codex needs ChatGPT account</td><td>Vendor subscription</td><td>Any (subscription, API keys, gateways)</td></tr>
-<tr><td>Agents</td><td>Vendor’s own only</td><td>Vendor’s own only</td><td>Any CLI (Claude Code, Codex, Grok, Antigravity…)</td></tr>
-<tr><td>Mobile UX</td><td>Native chat UI</td><td>Native chat UI</td><td>Full terminal (best with a touch-friendly client)</td></tr>
+<thead>
+<tr><th></th><th>Official remote control</th><th>Cloud tasks</th><th>SSH + tmux + mosh</th></tr>
+</thead>
+<tbody>
+<tr><td>Where it runs</td><td>Your computer</td><td>Vendor cloud sandbox</td><td>Your own PC or server</td></tr>
+<tr><td>Host OS</td><td>Claude/agy: major OSes; Codex: desktop-first (Mac/Win)</td><td>None (fetches repo)</td><td>Any Linux, macOS, or Windows host with SSH</td></tr>
+<tr><td>Account &amp; ban safety</td><td>Requires matching vendor subscription</td><td>Vendor subscription</td><td>Your own PC, IP &amp; official login (plan or API key)</td></tr>
+<tr><td>Supported agents</td><td>Single vendor each</td><td>Single vendor each</td><td>Claude Code, Codex, agy, Grok + full shell</td></tr>
+<tr><td>Voice &amp; GUI logins</td><td>Chat UI focused</td><td>Chat only</td><td>With Roamtty: live agy/Codex voice + floating desktop PiP</td></tr>
+</tbody>
 </table>
 
-<h2 id="claude-rc">Way 1: Claude Code Remote Control</h2>
-<p>Connects the Claude mobile app or claude.ai/code to a local Claude Code session with all local files and MCP tools intact:</p>
-<pre><code>claude --remote-control "my-project"   # interactive session
-claude remote-control                  # server mode (spacebar for QR code)
-/remote-control                        # hand off current session</code></pre>
+<h2 id="official-rc">Way 1: Official vendor remote control</h2>
 <ul>
-<li>Requires a Pro / Max / Team / Enterprise plan via <code>/login</code>; unavailable with API keys, Bedrock, Vertex or custom proxies.</li>
-<li>Stops when the <code>claude</code> process exits (run inside tmux on remote hosts); enable push alerts in <code>/config</code>.</li>
+<li><strong>Claude Code Remote Control</strong>: Run <code>claude remote-control</code> or <code>/rc</code> inside a session and connect from the Claude mobile app or <code>claude.ai/code</code> (requires Pro/Max/Team/Enterprise login; no API key mode).</li>
+<li><strong>Codex via ChatGPT app</strong>: Pair the ChatGPT mobile app with ChatGPT desktop Remote Connections on Mac or Windows—convenient on laptops, but less suited to headless Linux servers (see our <a href="/en/blog/codex-cli-on-phone/">Codex CLI mobile guide</a>).</li>
+<li><strong>Antigravity Remote Control</strong>: Launch <code>agy --remote-control</code> for mobile approvals and alerts (see our <a href="/en/blog/antigravity-cli-on-phone/">Antigravity CLI &amp; live voice guide</a>).</li>
 </ul>
+<p>Official remote control is ideal when you use one vendor and only need quick approvals. Once you juggle multiple agents, run local test suites, or need full shell/GUI access, you quickly outgrow chat-only wrappers.</p>
 
-<h2 id="codex-mobile">Way 1: Codex in the ChatGPT app</h2>
-<ol class="steps">
-<li>In ChatGPT desktop on Mac or Windows, open Settings → Connections → <strong>Control this Mac or PC</strong>.</li>
-<li>Scan the QR code from the ChatGPT mobile app on the same account to start tasks, review diffs and approve commands.</li>
-</ol>
-<p>Limit: the computer must stay awake, and official docs only cover Mac and Windows desktop — not Linux servers.</p>
+<h2 id="cloud">Way 2: Vendor cloud tasks</h2>
+<p>Great when your computer is turned off and the repo is self-contained. Trade-off: cloud sandboxes cannot reach private LAN databases, local Docker stacks, internal APIs, or local GPUs.</p>
 
-<h2 id="cloud">Way 2: Cloud tasks</h2>
-<p>No computer needs to stay on — pick a repo, describe a change and review the PR. Trade-off: cloud sandboxes cannot reach internal services, local databases, private dependencies or local GPUs.</p>
-
-<h2 id="ssh">Way 3: SSH + tmux into your host</h2>
-<p>tmux decouples work from your phone connection; pair with mosh to survive Wi-Fi/cellular switches (see the <a href="/en/blog/mosh-tmux-phone/">mosh &amp; tmux guide</a>).</p>
-<pre><code># 1. Install tools and sign in to your agent once
+<h2 id="ssh">Way 3: Direct SSH + tmux + mosh to your host</h2>
+<p><code>tmux</code> keeps long-running tasks alive across screen locks, and <code>mosh</code> roams cleanly across Wi-Fi and cellular switches:</p>
+<pre><code># 1. Install on your host and sign in to your official CLI once
 sudo apt install openssh-server tmux mosh
-claude   # or codex / grok / agy
+claude   # or codex / agy / grok
 
-# 2. Launch inside tmux (re-run the same line to reattach)
-tmux new -A -s claude
+# 2. Launch inside a persistent tmux session
+tmux new -A -s agent-work
 cd ~/my-project
 claude --permission-mode plan   # or codex --sandbox read-only</code></pre>
-<p>For hosts behind NAT, use <a href="/en/docs/#tailscale">Tailscale</a> (or <a href="/en/blog/self-hosted-derp/">self-hosted DERP</a> if relayed latency is high). You can also run <code>claude --remote-control</code> inside tmux to keep both chat and full terminal access.</p>
+<p>Behind home or office NAT, pair with <a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> (or <a href="/en/blog/self-hosted-derp/">self-hosted DERP</a>) so SSH never touches the public internet. You can generate ready-to-paste commands in our <a href="/en/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>.</p>
 
-<h2 id="terminal">Why phone keyboards struggle with TUIs</h2>
-<table>
-<tr><th>Key</th><th>Claude Code</th><th>Codex</th></tr>
-<tr><td>Esc / Esc Esc</td><td>Interrupt / rewind</td><td>Interrupt / edit previous</td></tr>
-<tr><td>Shift+Tab</td><td>Cycle permission mode</td><td>Toggle Plan mode</td></tr>
-<tr><td>↑ ↓ / Ctrl+C</td><td>History &amp; menus / cancel</td><td>History &amp; menus / clear or quit</td></tr>
-</table>
-<p>Standard phone keyboards lack these keys, and long prompts, screenshot uploads and multi-session approvals get tedious fast.</p>
+<h2 id="terminal">4 mobile friction points with raw SSH clients</h2>
+<ol>
+<li><strong>Missing TUI keys</strong>: <code>Esc</code>, <code>Shift+Tab</code>, arrows, and <code>Ctrl+C</code> are awkward on standard phone keyboards.</li>
+<li><strong>Multi-session tracking</strong>: Manually running <code>tmux ls</code> makes it easy to miss an agent waiting for approval.</li>
+<li><strong>Typing long prompts on the move</strong>: Walking or commuting works far better with live voice than thumb-typing.</li>
+<li><strong>Computer Use login / 2FA roadblocks</strong>: When an agent hits OAuth or 2FA in a browser, text terminals hit a wall (see <a href="/en/blog/mobile-computer-use-2fa-login/">floating desktop PiP walkthrough</a>).</li>
+</ol>
 
-<h2 id="roamtty">The SSH route with Roamtty</h2>
+<h2 id="roamtty">How Roamtty turns SSH into an AI-native mobile terminal</h2>
 <ul>
-<li><strong>One-tap launch</strong>: pick host, folder, agent (Claude Code, Codex, Grok, Antigravity CLI) and permission mode; auto-creates a tmux session and prefers mosh.</li>
-<li><strong>Cards, quotas &amp; voice</strong>: sessions group by needs you / running / done with Allow &amp; Reply on cards, context/quota tracking, and one-tap <code>agy /voice</code> live voice for Antigravity.</li>
-<li><strong>Touch &amp; visual tools</strong>: agent-aware ghost shortcut ring, up to 9 inline image uploads, draft editor, <code>localhost</code> port preview and remote desktop with PiP.</li>
-</ul>
-<p>Local-only with no backend. Live on <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> and the <a href="https://apps.apple.com/app/id6826986771">App Store</a> (not yet in mainland China). See the <a href="/en/docs/#agent">docs</a>.</p>
-
-<h2 id="choose">Which to pick</h2>
-<ul>
-<li>Claude Code subscription on your own computer: start with <strong>Remote Control</strong>.</li>
-<li>Codex on Mac or Windows: use the <strong>ChatGPT mobile app</strong>.</li>
-<li>Self-contained tasks with no machine left on: <strong>cloud tasks</strong>.</li>
-<li>Linux servers, API keys / custom gateways, multiple agents or full terminal + remote desktop: <strong>SSH + tmux</strong>.</li>
+<li><strong>One-tap official CLIs</strong>: Launch Claude Code, Codex, Antigravity (<code>agy</code>), or Grok inside managed tmux/psmux + mosh sessions, grouped into Needs you / Running / Done cards with 5h/weekly quotas.</li>
+<li><strong>Full-duplex live voice</strong>: One tap in <code>agy</code> or Codex terminals starts Opus + RED voice directly to your host with zero relay.</li>
+<li><strong>6-tool Action Bar &amp; Desktop PiP</strong>: Tap the ghost for session switching, floating remote desktop PiP (hold for full screen), live voice, unified files, photo/any-file attachments, and settings; hold for the shortcut ring.</li>
+<li><strong>Local-only architecture</strong>: Zero backend and zero token access (see <a href="/en/blog/roamtty-architecture/">How Roamtty works</a>).</li>
 </ul>
 
 <h2 id="faq">FAQ</h2>
-<table>
-<tr><th>Question</th><th>Answer</th></tr>
-<tr><td>Does the agent stop when my phone locks?</td><td>No with Remote Control or SSH + tmux, as long as the host stays awake and the session is running.</td></tr>
-<tr><td>Remote Control requires a subscription?</td><td>Unset API key / custom base URL and sign in via <code>/login</code>, or switch to SSH + tmux.</td></tr>
-<tr><td>Agent exits when SSH drops?</td><td>Start it inside tmux (<code>tmux new -A -s name</code>) first.</td></tr>
-</table>
+<details><summary>Do running Claude Code or Codex tasks stop when my phone locks?</summary>
+<p>No. As long as the CLI runs inside <code>tmux</code> or <code>psmux</code> and your host stays awake, locking your phone or switching apps never interrupts the agent.</p></details>
+<details><summary>Will driving official CLIs over direct SSH risk an account ban?</summary>
+<p>No relay or shared-IP risk is introduced: official CLIs stay on your own computer, IP address, and official login session. Roamtty connects strictly point-to-point and never sees your tokens.</p></details>
+<details><summary>Can I control Codex CLI or Antigravity on a headless Linux server from my phone?</summary>
+<p>Yes. Direct SSH + tmux works on any headless Linux box without a desktop environment, and Roamtty’s headless voice bridge works over SSH/UDP without GUI permissions.</p></details>
 
-<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/roamtty-architecture/">How Roamtty Works: Local-Only Architecture for Mobile AI Agents, Live Voice &amp; Remote Desktop</a></li><li><a href="/en/blog/voice-ai-coding-on-phone/">Voice coding with AI on your phone: hands-free remote agent workflows</a></li><li><a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">Remote desktop over SSH on your phone: comparing options for AI coding</a></li></ul></section></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/antigravity-cli-on-phone/">Antigravity CLI (agy) on Your Phone with Live Voice</a></li><li><a href="/en/blog/codex-cli-on-phone/">OpenAI Codex CLI on Your Phone: Linux, Mac &amp; Voice</a></li><li><a href="/en/blog/mobile-computer-use-2fa-login/">Handling OAuth &amp; 2FA Logins for Mobile AI Agents</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>

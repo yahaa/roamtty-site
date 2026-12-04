@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -122,15 +122,15 @@
 <h2 id="roamtty-tips">Connecting from Roamtty</h2>
 <ul>
   <li><strong>Host &amp; Key</strong>: Enter your <code>100.x.x.x</code> Tailscale IP (or LAN IP), port <code>22</code>, and import your dedicated phone Ed25519 key so it stays separate from your laptop key.</li>
-  <li><strong>Enable mosh &amp; tmux</strong>: Toggle mosh on Linux/macOS hosts and leave tmux session management enabled. Roamtty automatically reattaches active sessions and surfaces live agent state in the status bar.</li>
-  <li><strong>Windows hosts</strong>: Use standard SSH + <code>psmux</code> directly on PowerShell, or point Roamtty at your WSL2 SSH instance if you want native mosh UDP roaming.</li>
+  <li><strong>Automatic tmux &amp; mosh</strong>: Leave session mode on <code>tmux</code>. Once <code>mosh-server</code> is installed on the host (or installed via Host menu → Install plugins), Roamtty prefers encrypted UDP automatically and falls back to SSH after 8 seconds. Live agent status and context usage appear on home session cards and in the terminal’s top-right context ring.</li>
+  <li><strong>Windows hosts</strong>: Native Windows uses SSH + <code>psmux</code> automatically; point Roamtty at your WSL2 SSH instance if you want native mosh UDP roaming.</li>
 </ul>
 
 <h2 id="guides">Related Guides</h2>
 <ul>
-  <li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li>
-  <li><a href="/en/blog/mosh-utf8-udp-troubleshooting/">Fixing Mosh UTF-8 Locale &amp; UDP 60000–61000 Errors</a></li>
-  <li><a href="/en/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; Antigravity CLI on Your Phone</a></li>
+  <li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Turning Your Computer Into a Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li>
+  <li><a href="/en/blog/mosh-utf8-udp-troubleshooting/">Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH</a></li>
+  <li><a href="/en/blog/claude-code-codex-on-phone/">Using Claude Code, Codex, and agy on Your Phone: 3 Approaches Compared</a></li>
   <li><a href="/en/alternatives/">Compare Roamtty vs Termius, Blink Shell &amp; Moshi</a></li>
 </ul>
 
@@ -209,8 +209,9 @@
       installLines.push("caffeinate -dims &");
       if (useMosh) {
         installLines.push("");
-        installLines.push("# 3) Export UTF-8 locale for mosh-server");
-        installLines.push("grep -q 'LC_ALL=en_US.UTF-8' ~/.zshrc || echo 'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8' >> ~/.zshrc");
+        installLines.push("# 3) Export Homebrew PATH and UTF-8 locale in ~/.zshenv (loaded by non-interactive SSH)");
+        installLines.push("grep -q '/opt/homebrew/bin' ~/.zshenv 2>/dev/null || echo 'export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"' >> ~/.zshenv");
+        installLines.push("grep -q 'LC_ALL=en_US.UTF-8' ~/.zshenv 2>/dev/null || echo 'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8' >> ~/.zshenv");
       }
       if (net === "tailscale") {
         installLines.push("");

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>手机用 Antigravity CLI（agy）与实时语音完整指南 · Roamtty</title>
-<meta name="description" content="外出不带电脑如何从 iPhone/Android 驱动本机 Antigravity CLI（agy）？对比 agy 远程控制与 SSH + tmux + 全双工实时语音方案。">
+<title>手机用 Antigravity CLI（agy）与实时语音实操指南 · Roamtty</title>
+<meta name="description" content="出门不带电脑时，怎么从 iPhone 或 Android 继续控制自己电脑上的 Antigravity CLI（agy），并把 /voice 实时语音接到手机上用。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/antigravity-cli-on-phone/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/antigravity-cli-on-phone/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="手机用 Antigravity CLI（agy）与实时语音完整指南 · Roamtty">
-<meta property="og:description" content="外出不带电脑如何从 iPhone/Android 驱动本机 Antigravity CLI（agy）？对比 agy 远程控制与 SSH + tmux + 全双工实时语音方案。">
+<meta property="og:title" content="手机用 Antigravity CLI（agy）与实时语音实操指南 · Roamtty">
+<meta property="og:description" content="出门不带电脑时，怎么从 iPhone 或 Android 继续控制自己电脑上的 Antigravity CLI（agy），并把 /voice 实时语音接到手机上用。">
 <meta property="og:url" content="https://roamtty.com/blog/antigravity-cli-on-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-antigravity-cli-on-phone.jpg?v=8280d90deb">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-antigravity-cli-on-phone.jpg?v=4c973f0834">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="手机用 Antigravity CLI（agy）与实时语音完整指南 · Roamtty">
-<meta name="twitter:description" content="外出不带电脑如何从 iPhone/Android 驱动本机 Antigravity CLI（agy）？对比 agy 远程控制与 SSH + tmux + 全双工实时语音方案。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-antigravity-cli-on-phone.jpg?v=8280d90deb">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机用 Antigravity CLI（agy）与实时语音完整指南", "item": "https://roamtty.com/blog/antigravity-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机用 Antigravity CLI（agy）与实时语音完整指南", "description": "外出不带电脑如何从 iPhone/Android 驱动本机 Antigravity CLI（agy）？对比 agy 远程控制与 SSH + tmux + 全双工实时语音方案。", "url": "https://roamtty.com/blog/antigravity-cli-on-phone/", "wordCount": 1085, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/antigravity-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-antigravity-cli-on-phone.jpg?v=8280d90deb", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手机通过 Roamtty 连自己的电脑用 agy，会有封号风险吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会因为第三方中转或共享 IP 引发风控。agy 始终运行在你自己的电脑、原出口 IP 和原官方登录态下，Roamtty 没有后端服务器，不转发模型流量也不读取任何凭据。"}}, {"@type": "Question", "name": "语音通话的录音会被上传或保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。语音流仅在手机与你自己的主机之间点对点加密传输并实时播放，Roamtty 不经中继也不落盘保存任何录音。"}}, {"@type": "Question", "name": "如果在地铁里信号波动，语音会直接断开吗？", "acceptedAnswer": {"@type": "Answer", "text": "底层采用 Opus + 包内 RED 冗余和自适应抖动缓冲，短时丢包会自动补偿；若 UDP 被防火墙拦截会自动回退 SSH 通道，短时断网 300 秒内可无感续连回同一语音会话。"}}]}]}</script>
+<meta name="twitter:title" content="手机用 Antigravity CLI（agy）与实时语音实操指南 · Roamtty">
+<meta name="twitter:description" content="出门不带电脑时，怎么从 iPhone 或 Android 继续控制自己电脑上的 Antigravity CLI（agy），并把 /voice 实时语音接到手机上用。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-antigravity-cli-on-phone.jpg?v=4c973f0834">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机用 Antigravity CLI（agy）与实时语音实操指南", "item": "https://roamtty.com/blog/antigravity-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机用 Antigravity CLI（agy）与实时语音实操指南", "description": "出门不带电脑时，怎么从 iPhone 或 Android 继续控制自己电脑上的 Antigravity CLI（agy），并把 /voice 实时语音接到手机上用。", "url": "https://roamtty.com/blog/antigravity-cli-on-phone/", "wordCount": 1479, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/antigravity-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-antigravity-cli-on-phone.jpg?v=4c973f0834", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手机通过 Roamtty 连自己电脑用 agy，会有封号风险吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会因为中转或共享 IP 触发风控。agy 始终跑在你自己的电脑、原出口 IP 和原官方登录态下，Roamtty 没有后端服务器，不转发模型流量，也不会碰本地任何凭据。"}}, {"@type": "Question", "name": "语音通话的录音会被上传或保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。音频流只在你的手机和自己的主机之间加密直传并实时播放，既不经过中继服务器，也不会在手机或电脑上落盘保存录音。"}}, {"@type": "Question", "name": "在地铁里信号时好时坏，语音会直接断掉吗？", "acceptedAnswer": {"@type": "Answer", "text": "底层用了 Opus 配合包内 RED 冗余和自适应抖动缓冲，短时丢包会自动补回来。如果当前网络拦截了 UDP，通道会自动回退到 SSH；即便进了隧道彻底断网一会儿，300 秒内恢复信号也能接回原来的语音会话。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,67 +38,70 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#two-ways">两条路线对比：官方 Remote Control vs SSH + tmux + 语音桥</a></li><li><a href="#host-setup">第一步：主机端准备（Linux / macOS / Windows）</a></li><li><a href="#voice-flow">第二步：在手机终端一键开启 agy 实时语音</a></li><li><a href="#best-practices">外出语音写代码的 3 个实用技巧</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#two-ways">两种常见做法：官方 Remote Control 和 SSH 直连</a></li><li><a href="#host-setup">第一步：把主机环境先准备好</a></li><li><a href="#voice-flow">第二步：把远端的 agy /voice 接到手机上</a></li><li><a href="#best-practices">在外面语音用 agy 的几个顺手习惯</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>手机用 Antigravity CLI（agy）与实时语音完整指南</h1>
+<h1>手机用 Antigravity CLI（agy）与实时语音实操指南</h1>
 <p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-antigravity-cli-on-phone.jpg?v=8280d90deb" width="1200" height="630" fetchpriority="high" alt="手机用 Antigravity CLI（agy）与实时语音完整指南"></figure>
-<p>Antigravity CLI（<code>agy</code>）把强大的多步代码推理和 <code>/voice</code> 实时语音对话带进了终端。当你离开电脑、在通勤或散步时，怎么在手机上继续无缝驱动自己电脑里的 <code>agy</code>，而且既不掉线又能直接开口说话？</p>
+<figure class="post-cover"><img src="/assets/og/blog-antigravity-cli-on-phone.jpg?v=4c973f0834" width="1200" height="630" fetchpriority="high" alt="手机用 Antigravity CLI（agy）与实时语音实操指南"></figure>
+<p>Antigravity CLI（<code>agy</code>）把多步代码推理和 <code>/voice</code> 实时语音对话直接做进了终端里。平时坐在电脑前，戴上耳机就能一边聊思路一边看它改文件；可一旦离开工位、在外面散步或者通勤，想继续在手机上把 <code>agy</code> 用起来，就会同时遇到两件事：一是会话怎么不断线，二是 <code>/voice</code> 的音频怎么从远端电脑接到手里这部手机上。</p>
 
-<h2 id="two-ways">两条路线对比：官方 Remote Control vs SSH + tmux + 语音桥</h2>
+<h2 id="two-ways">两种常见做法：官方 Remote Control 和 SSH 直连</h2>
+<p>目前从手机控制本机 <code>agy</code> 主要有两条路，区别在于你只需要轻量看进度，还是想要完整的终端加上实时语音：</p>
 <div class="table-wrap"><table>
 <thead>
-<tr><th>对比维度</th><th><code>agy --remote-control</code></th><th>SSH + tmux + mosh（搭配 Roamtty）</th></tr>
+<tr><th>维度</th><th><code>agy --remote-control</code></th><th>SSH + tmux + mosh（配合 Roamtty）</th></tr>
 </thead>
 <tbody>
-<tr><td>上手门槛</td><td>无需配 SSH / Tailscale，扫码或网页接入</td><td>主机开 SSH（外网配 Tailscale），客户端直连</td></tr>
-<tr><td>完整终端与多工具</td><td>偏重单会话审批与监控</td><td>完整交互终端，可同时管理 Claude Code、Codex、Grok 与任意 Shell 命令</td></tr>
-<tr><td>全双工实时语音</td><td>依赖对应官方端能力</td><td>在终端内点一下电话图标即可经 Opus + RED 直连主机 <code>agy /voice</code></td></tr>
-<tr><td>图形界面 / 2FA 接管</td><td>无远程桌面</td><td>终端内直接拉出远程桌面画中画小窗，替 Agent 过登录与验证码</td></tr>
-<tr><td>网络切换表现</td><td>依赖长连接重连</td><td>mosh 加密 UDP 漫游，Wi-Fi 与 5G 切换不中断</td></tr>
+<tr><td>上手成本</td><td>不用配 SSH 或内网，扫码或网页接入</td><td>主机开 SSH（外网配 Tailscale），手机直连</td></tr>
+<tr><td>终端与多工具</td><td>偏重单个会话的审批和查看</td><td>完整交互终端，可同时切 Claude Code、Codex、Grok 与任意 Shell 命令</td></tr>
+<tr><td>实时语音</td><td>依赖对应官方端能力</td><td>在终端里点一下电话图标，直接把手机麦和扬声器桥接到主机的 <code>agy /voice</code></td></tr>
+<tr><td>图形界面与 2FA</td><td>无远程桌面</td><td>终端上方可随时拉出远程桌面画中画，亲自处理登录与验证码</td></tr>
+<tr><td>切网表现</td><td>依赖长连接重连</td><td>mosh 走加密 UDP 漫游，Wi-Fi 切 5G 不用重新登录</td></tr>
 </tbody>
 </table></div>
+<p>如果你只是偶尔在手机上点个批准，官方 Remote Control 足够直接。但要是你习惯边走边用 <code>/voice</code> 讨论方案，或者改完还要顺手跑命令、切别的仓库看日志，直接走 SSH 加语音桥会顺手很多。</p>
 
-<h2 id="host-setup">第一步：主机端准备（Linux / macOS / Windows）</h2>
-<p>保持 <code>agy</code> 在你原本的电脑上登录运行，不要把 Token 或账号交给第三方云端套壳服务。在主机上安装 <code>tmux</code> 与 <code>mosh</code>（也可以用<a href="/tools/mobile-ssh-setup/">手机 SSH 一键配置生成器</a>直接生成命令）：</p>
+<h2 id="host-setup">第一步：把主机环境先准备好</h2>
+<p>第一步的原则很简单：让 <code>agy</code> 继续留在你原本的电脑上登录运行，不要把 Token 或账号交到第三方云端中转手里。你只需要在主机上装好 <code>tmux</code> 和 <code>mosh</code>，确认 <code>agy</code> 本身已经能正常跑起来（也可以用<a href="/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>按系统直接拼命令）：</p>
 <pre><code># Ubuntu / Debian
 sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
 
 # macOS (Homebrew)
 brew install tmux mosh
 
-# 确认 agy 已在主机上正常登录
+# 确认本机 agy 已正常登录
 agy --version</code></pre>
-<p>如果主机在家里或公司路由器后面，装上 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 后直接用 <code>100.x.y.z</code> 内网地址直连，不需要公网 IP 或路由器端口映射。</p>
+<p>如果这台电脑放在家里或公司内网，装上 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 后直接连它的 <code>100.x.y.z</code> 内网地址就行，不用折腾公网 IP，也不必在路由器上做端口映射。</p>
 
-<h2 id="voice-flow">第二步：在手机终端一键开启 agy 实时语音</h2>
-<p>在普通手机 SSH 客户端里运行 <code>agy /voice</code> 会遇到一个根本难题：<code>agy</code> 跑在远程电脑上，默认读的是远程电脑的麦克风和扬声器，而不是你手里的手机。</p>
-<p>Roamtty 在主机端用无头轻量守护进程 <code>roamtty-desktop voice</code> 解决了这个问题（无需图形桌面权限，也不监听公网 TCP 端口）：</p>
+<h2 id="voice-flow">第二步：把远端的 agy /voice 接到手机上</h2>
+<p>装完环境，如果你拿普通 SSH 客户端连上去直接敲 <code>agy /voice</code>，马上会发现行不通——<code>agy</code> 进程跑在远端电脑上，它默认打开的是那台电脑自己的麦克风和扬声器，声音根本传不到你手里的手机上。</p>
+<p>为了解决这个问题，Roamtty 在主机端提供了一个轻量的无头子命令 <code>roamtty-desktop voice</code>。它不依赖桌面环境，也不监听任何公网 TCP 端口，而是按需经 SSH 启动，专门把手机音频和主机上的 <code>agy /voice</code> 接起来：</p>
 <ol class="steps">
-<li>在 Roamtty 中新建会话，选择 <strong>Antigravity（<code>agy</code>）</strong>、工作目录与权限模式（Plan / 普通 / YOLO），自动在 <code>tmux</code> + <code>mosh</code> 中启动。</li>
-<li>轻点终端右侧的小幽灵展开 6 项竖排操作栏，点击<strong>电话图标</strong>，即可把手机麦克风与扬声器经 AES-128-GCM 加密 UDP（Opus + RED 纠错）直连回你主机上的 <code>agy /voice</code>。</li>
-<li>说话过程中随时可以自然打断 AI 回复（barge-in），也可以同时打字发补充指令、查看右上角上下文使用率与 5 小时 / 周额度。</li>
+<li>在 Roamtty 里新建一个 <strong>Antigravity（<code>agy</code>）</strong> 会话，选好项目目录和权限模式（Plan / 普通 / YOLO），客户端会自动把它放进 <code>tmux</code> 和 <code>mosh</code> 里跑起来。</li>
+<li>进入终端后，轻点右侧的小幽灵展开操作栏，点一下<strong>电话图标</strong>。手机麦克风和扬声器会通过加密 UDP（Opus + RED 纠错）直连回主机上的 <code>agy /voice</code>。</li>
+<li>对话时可以随时插话打断 AI（barge-in），不用等它念完一大段；需要补充精确的文件名或路径时，直接顺手在下方终端里打字发过去就行，右上角还能随时看到上下文占比和 5 小时 / 周额度。</li>
 </ol>
-<p>底层协议与抗抖动细节（20 ms 帧、自适应 RED 冗余、保音高 WSOLA 追赶、300 秒断线续连）详见<a href="/blog/roamtty-architecture/#live-voice">Roamtty 架构与实时语音管线</a>。</p>
+<p>如果你好奇这条音频链路在弱网下怎么抗丢包、怎么用保音高 WSOLA 平滑追赶延迟，或者断网后 300 秒内如何续连，可以继续看《<a href="/blog/roamtty-architecture/#live-voice">Roamtty 架构与实时语音管线</a>》。</p>
 
-<h2 id="best-practices">外出语音写代码的 3 个实用技巧</h2>
+<h2 id="best-practices">在外面语音用 agy 的几个顺手习惯</h2>
+<p>实操下来，手机上用语音驱动 Agent 和坐在键盘前节奏不太一样，养成下面三个习惯会省心不少：</p>
 <ul>
-<li><strong>先用 Plan 模式聊清方案</strong>：通勤时先口述需求和边界条件，让 <code>agy</code> 输出计划，确认无误再切执行模式改代码。</li>
-<li><strong>给任务配好通知</strong>：开启会话状态通知后，长耗时编译或测试跑完会直接提醒你，点通知直达对应终端。</li>
-<li><strong>无头云服务器照样能用语音</strong>：<code>roamtty-desktop voice</code> 不需要桌面环境或录屏权限，纯命令行 Linux VPS 同样可以全双工对话。</li>
+<li><strong>先在 Plan 模式把方案聊透</strong>：通勤走路时先口述需求和边界条件，让 <code>agy</code> 把改动计划列出来，听着没问题再切执行模式真正改文件，能少走很多弯路。</li>
+<li><strong>把会话通知开起来</strong>：遇到耗时的编译或测试，直接锁屏塞兜里就行，跑完或者需要确认时会弹系统通知，点一下直接回到那个终端。</li>
+<li><strong>纯命令行云服务器也能语音</strong>：<code>roamtty-desktop voice</code> 不需要图形桌面和录屏权限，哪怕代码跑在没有界面的 Linux VPS 上，照样可以正常开全双工语音。</li>
 </ul>
 
 <h2 id="faq">常见问题</h2>
-<details><summary>手机通过 Roamtty 连自己的电脑用 agy，会有封号风险吗？</summary>
-<p>不会因为第三方中转或共享 IP 引发风控。<code>agy</code> 始终运行在你自己的电脑、原出口 IP 和原官方登录态下，Roamtty 没有后端服务器，不转发模型流量也不读取任何凭据。</p></details>
+<details><summary>手机通过 Roamtty 连自己电脑用 agy，会有封号风险吗？</summary>
+<p>不会因为中转或共享 IP 触发风控。<code>agy</code> 始终跑在你自己的电脑、原出口 IP 和原官方登录态下，Roamtty 没有后端服务器，不转发模型流量，也不会碰本地任何凭据。</p></details>
 <details><summary>语音通话的录音会被上传或保存吗？</summary>
-<p>不会。语音流仅在手机与你自己的主机之间点对点加密传输并实时播放，Roamtty 不经中继也不落盘保存任何录音。</p></details>
-<details><summary>如果在地铁里信号波动，语音会直接断开吗？</summary>
-<p>底层采用 Opus + 包内 RED 冗余和自适应抖动缓冲，短时丢包会自动补偿；若 UDP 被防火墙拦截会自动回退 SSH 通道，短时断网 300 秒内可无感续连回同一语音会话。</p></details>
+<p>不会。音频流只在你的手机和自己的主机之间加密直传并实时播放，既不经过中继服务器，也不会在手机或电脑上落盘保存录音。</p></details>
+<details><summary>在地铁里信号时好时坏，语音会直接断掉吗？</summary>
+<p>底层用了 Opus 配合包内 RED 冗余和自适应抖动缓冲，短时丢包会自动补回来。如果当前网络拦截了 UDP，通道会自动回退到 SSH；即便进了隧道彻底断网一会儿，300 秒内恢复信号也能接回原来的语音会话。</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/voice-ai-coding-on-phone/">手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种方案对比</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/voice-ai-coding-on-phone/">手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

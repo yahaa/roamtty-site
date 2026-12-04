@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南 · Roamtty</title>
-<meta name="description" content="如何在 iPhone/Android 远程操作自己电脑或 Linux 服务器上的 OpenAI Codex CLI？对比官方配对与 SSH + tmux + 实时语音方案。">
+<meta name="description" content="在 iPhone 或 Android 上直接操作自己电脑或 Linux 服务器上的官方 OpenAI Codex CLI：SSH + tmux + mosh 配置与全双工实时语音做法。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/codex-cli-on-phone/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/codex-cli-on-phone/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南 · Roamtty">
-<meta property="og:description" content="如何在 iPhone/Android 远程操作自己电脑或 Linux 服务器上的 OpenAI Codex CLI？对比官方配对与 SSH + tmux + 实时语音方案。">
+<meta property="og:description" content="在 iPhone 或 Android 上直接操作自己电脑或 Linux 服务器上的官方 OpenAI Codex CLI：SSH + tmux + mosh 配置与全双工实时语音做法。">
 <meta property="og:url" content="https://roamtty.com/blog/codex-cli-on-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-codex-cli-on-phone.jpg?v=fd8d36f8a8">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-codex-cli-on-phone.jpg?v=2908c06fd9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南 · Roamtty">
-<meta name="twitter:description" content="如何在 iPhone/Android 远程操作自己电脑或 Linux 服务器上的 OpenAI Codex CLI？对比官方配对与 SSH + tmux + 实时语音方案。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-codex-cli-on-phone.jpg?v=fd8d36f8a8">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南", "item": "https://roamtty.com/blog/codex-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南", "description": "如何在 iPhone/Android 远程操作自己电脑或 Linux 服务器上的 OpenAI Codex CLI？对比官方配对与 SSH + tmux + 实时语音方案。", "url": "https://roamtty.com/blog/codex-cli-on-phone/", "wordCount": 909, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/codex-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-codex-cli-on-phone.jpg?v=fd8d36f8a8", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Linux 无头服务器没有装桌面环境，能用 Roamtty 连 Codex 和开语音吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全可以。终端连接、AI 会话卡片、配额统计以及 Codex 实时语音桥接全部为无头运行，不依赖任何图形桌面环境。"}}, {"@type": "Question", "name": "在手机上连自己电脑的 Codex CLI，会用到第三方 API 中转吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。Codex CLI 始终运行在你自己的主机里，直接沿用你本机原本的网络和官方登录态，Roamtty 不中转任何模型流量。"}}, {"@type": "Question", "name": "可以同时在一台手机上管 Claude Code 和 Codex 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Roamtty 首页会话列表会统一聚合同一主机或多台主机上的 Claude Code、Codex、Antigravity（agy）与 Grok 会话，对比详见三种手机方案对比。"}}]}]}</script>
+<meta name="twitter:description" content="在 iPhone 或 Android 上直接操作自己电脑或 Linux 服务器上的官方 OpenAI Codex CLI：SSH + tmux + mosh 配置与全双工实时语音做法。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-codex-cli-on-phone.jpg?v=2908c06fd9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南", "item": "https://roamtty.com/blog/codex-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南", "description": "在 iPhone 或 Android 上直接操作自己电脑或 Linux 服务器上的官方 OpenAI Codex CLI：SSH + tmux + mosh 配置与全双工实时语音做法。", "url": "https://roamtty.com/blog/codex-cli-on-phone/", "wordCount": 1174, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/codex-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-codex-cli-on-phone.jpg?v=2908c06fd9", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "没有装桌面环境的无头 Linux 服务器，也能连 Codex 和开实时语音吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全可以。终端连接、会话状态卡片、额度统计以及 Codex 的语音桥接全部无头运行，不依赖任何图形桌面环境。"}}, {"@type": "Question", "name": "手机连自己电脑跑 Codex CLI，会经过第三方 API 中转吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。Codex CLI 始终跑在你自己的主机上，沿用本机原本的网络和官方登录态，Roamtty 没有云端后端，也不转发任何模型流量。"}}, {"@type": "Question", "name": "可以在一台手机上同时管 Claude Code 和 Codex 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Roamtty 的会话列表会把同一台或多台主机上的 Claude Code、Codex、Antigravity（agy）与 Grok 会话汇总在一起管理，不同手机方案的取舍可以看《Claude Code、Codex 与 agy 手机方案对比》。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,60 +38,59 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why-ssh">为什么很多开发者用 SSH 直连跑 Codex CLI？</a></li><li><a href="#setup">主机端 2 分钟配置</a></li><li><a href="#codex-voice">进阶：在手机终端与 Codex CLI 实时语音对话</a></li><li><a href="#tips">手机用 Codex CLI 的避坑清单</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why-ssh">为什么直接走 SSH 跑 Codex CLI 更顺手</a></li><li><a href="#setup">主机端 2 分钟准备</a></li><li><a href="#codex-voice">在手机终端里和 Codex CLI 实时语音对话</a></li><li><a href="#tips">手机上用 Codex CLI 的几个实用细节</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南</h1>
 <p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-codex-cli-on-phone.jpg?v=fd8d36f8a8" width="1200" height="630" fetchpriority="high" alt="手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南"></figure>
-<p>很多开发者的主力代码库跑在公司的 Ubuntu 工作站、家里的 Mac mini 或云端 Linux GPU 服务器上。OpenAI 官方手机端 Remote Connections 目前偏重 Mac / Windows 桌面客户端配对，如果你需要在<strong>Linux 服务器</strong>上跑官方 <strong>Codex CLI</strong>，或者想用<strong>全双工实时语音</strong>边走边改代码，直接走 SSH + tmux + mosh 是最通用、最稳定的路线。</p>
+<figure class="post-cover"><img src="/assets/og/blog-codex-cli-on-phone.jpg?v=2908c06fd9" width="1200" height="630" fetchpriority="high" alt="手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南"></figure>
+<p>很多人的主力代码库并不在笔记本里，而是在公司的 Ubuntu 工作站、家里的 Mac mini，或者带 GPU 的 Linux 云服务器上。OpenAI 官方手机端的 Remote Connections 目前更偏重和 Mac、Windows 桌面客户端配对；如果你平时主力在 Linux 服务器上跑官方 Codex CLI，或者出门时想直接开口和 Codex 语音沟通改动，用 SSH 配合 <code>tmux</code> 和 <code>mosh</code> 连回去会省事得多。</p>
 
-<h2 id="why-ssh">为什么很多开发者用 SSH 直连跑 Codex CLI？</h2>
-<ul>
-<li><strong>不挑主机系统</strong>：Ubuntu、Debian、Arch、WSL2、macOS、Windows 只要能 SSH 登录就能跑官方 <code>codex</code>。</li>
-<li><strong>保留本地环境与原 IP</strong>：直接调用你本机的 Docker、数据库、私有包源与测试套件，且不经过任何第三方中转代理，保持官方原登录态。</li>
-<li><strong>多会话并行</strong>：配合 <code>tmux</code>，同一台服务器可以并行开多个仓库的 Codex 会话，互不干扰。</li>
-</ul>
+<h2 id="why-ssh">为什么直接走 SSH 跑 Codex CLI 更顺手</h2>
+<p>直接连回自己的机器，最大的好处是不用为了手机操作专门迁环境。无论主机是 Ubuntu、Debian、Arch、WSL2 还是 macOS、Windows，只要能 SSH 登录，就能原样跑官方 <code>codex</code>。</p>
+<p>这样做还能直接复用你本机已经配好的 Docker、本地数据库、私有包源和测试套件，同时保留原本的机器 IP 和官方登录态，中间不经过任何第三方 API 中转。再加上 <code>tmux</code>，同一台服务器开两三个仓库并行跑 Codex 也不会互相打架。</p>
 
-<h2 id="setup">主机端 2 分钟配置</h2>
+<h2 id="setup">主机端 2 分钟准备</h2>
+<p>在 Linux 主机上装好基础工具后，先在本地确认 <code>codex</code> 可以正常启动，再把它放进持久的 <code>tmux</code> 会话里运行：</p>
 <pre><code># 1. 安装 SSH、tmux 与 mosh（Ubuntu / Debian）
 sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
 
-# 2. 确认官方 Codex CLI 可正常启动
+# 2. 确认官方 Codex CLI 已正常登录
 codex --version
 
-# 3. 放入持久 tmux 会话（锁屏或断网后任务不中断）
+# 3. 放入持久 tmux 会话，手机锁屏或切网不会中断任务
 tmux new -A -s codex-api
 cd ~/api-server
-codex --sandbox read-only   # 或按需选择工作区写入权限</code></pre>
-<p>如果服务器在内网，装好 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 后手机直接连 <code>100.x.y.z</code> 即可，无需开放公网 22 端口。也可以用<a href="/tools/mobile-ssh-setup/">SSH 一键配置生成器</a>按你的系统自动拼好命令。</p>
+codex --sandbox read-only   # 需要改文件时再按需放开工作区写入权限</code></pre>
+<p>服务器在家里或公司内网的话，装好 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 后手机直接连 <code>100.x.y.z</code> 内网地址即可，不用往公网开 22 端口。也可以用<a href="/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>按你的系统把整套命令直接拼出来。</p>
 
-<h2 id="codex-voice">进阶：在手机终端与 Codex CLI 实时语音对话</h2>
-<p>在 Roamtty 中启动或切入 Codex CLI 会话后，除了多会话状态卡片（自动区分待确认 / 运行中 / 已完成）和 5 小时 / 周额度查看，还可以直接开启<strong>全双工实时语音</strong>：</p>
+<h2 id="codex-voice">在手机终端里和 Codex CLI 实时语音对话</h2>
+<p>配好上面的基础连接，在任意 SSH 客户端里其实已经能敲 <code>codex</code> 了。如果换成 Roamtty，除了首页会把各个会话按“待确认 / 运行中 / 已完成”归类、顺手展示 5 小时和周额度之外，还能在终端里直接开启全双工实时语音：</p>
 <ol class="steps">
-<li>轻点终端右侧的小幽灵展开 6 项竖排操作栏，点击<strong>电话图标</strong>。</li>
-<li>Roamtty 经 SSH 按需拉起无头守护进程 <code>roamtty-desktop voice --backend codex</code>，在本机直接通过 <code>codex app-server</code> 控制套接字桥接当前 Codex 线程。</li>
-<li>手机与主机之间走 AES-128-GCM 加密 UDP（Opus + RED 纠错），直接开口提重构需求、听反馈、随时打断，就像身边坐着结对同事。</li>
+<li>打开正在跑 Codex 的终端，轻点右侧小幽灵展开操作栏，点一下<strong>电话图标</strong>。</li>
+<li>Roamtty 会经 SSH 按需启动无头守护进程 <code>roamtty-desktop voice --backend codex</code>，在主机本地直接通过 <code>codex app-server</code> 控制套接字接上当前这条 Codex 线程。</li>
+<li>之后音频走加密 UDP（Opus + RED 纠错）在手机和主机之间直连，你可以直接口述重构思路、听它汇报改了什么，想插话补充时随时打断就行。</li>
 </ol>
-<p>详细通信协议与安全边界见<a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>。</p>
+<p>这条语音桥和主机端插件的通信细节、安全边界都整理在《<a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》里。</p>
 
-<h2 id="tips">手机用 Codex CLI 的避坑清单</h2>
+<h2 id="tips">手机上用 Codex CLI 的几个实用细节</h2>
+<p>真正拿手机远程改代码时，有几件小事提前注意能少踩不少坑：</p>
 <ul>
-<li><strong>一定要套 <code>tmux</code></strong>：不要在裸 SSH 里直接跑 <code>codex</code>，否则手机进电梯断网瞬间进程就会收到 <code>SIGHUP</code> 退出。</li>
-<li><strong>善用小幽灵快捷键环</strong>：Codex 频繁用到 <code>Esc</code> 打断、<code>Shift+Tab</code> 切 Plan 模式与方向键选历史，在 Roamtty 里长按小幽灵即可单手滑选。</li>
-<li><strong>发图与任意文件</strong>：需要给 Codex 看 UI 报错截图或日志文件时，点操作栏附件图标（轻点插图、长按发任意文件）即可直接上传并填入 CLI。</li>
+<li><strong>一定要套在 <code>tmux</code> 里跑</strong>：千万别在裸 SSH 里直接启动 <code>codex</code>，否则进个电梯或者手机切一下后台，连接一断进程就会收到 <code>SIGHUP</code> 直接退出，上下文还得重新接。</li>
+<li><strong>把常用快捷键留在顺手的位置</strong>：Codex 里经常要按 <code>Esc</code> 打断、<code>Shift+Tab</code> 切 Plan 模式，或者用方向键翻历史。在 Roamtty 里长按小幽灵呼出快捷键环，单手滑一下就能按到。</li>
+<li><strong>UI 报错和日志直接传文件</strong>：碰到界面错位或者长报错日志，与其靠手机键盘抄描述，不如点操作栏的附件图标（轻点发图片，长按发任意文件），直接传到主机并把路径塞进提示词里。</li>
 </ul>
 
 <h2 id="faq">常见问题</h2>
-<details><summary>Linux 无头服务器没有装桌面环境，能用 Roamtty 连 Codex 和开语音吗？</summary>
-<p>完全可以。终端连接、AI 会话卡片、配额统计以及 Codex 实时语音桥接全部为无头运行，不依赖任何图形桌面环境。</p></details>
-<details><summary>在手机上连自己电脑的 Codex CLI，会用到第三方 API 中转吗？</summary>
-<p>不会。Codex CLI 始终运行在你自己的主机里，直接沿用你本机原本的网络和官方登录态，Roamtty 不中转任何模型流量。</p></details>
-<details><summary>可以同时在一台手机上管 Claude Code 和 Codex 吗？</summary>
-<p>可以。Roamtty 首页会话列表会统一聚合同一主机或多台主机上的 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 会话，对比详见<a href="/blog/claude-code-codex-on-phone/">三种手机方案对比</a>。</p></details>
+<details><summary>没有装桌面环境的无头 Linux 服务器，也能连 Codex 和开实时语音吗？</summary>
+<p>完全可以。终端连接、会话状态卡片、额度统计以及 Codex 的语音桥接全部无头运行，不依赖任何图形桌面环境。</p></details>
+<details><summary>手机连自己电脑跑 Codex CLI，会经过第三方 API 中转吗？</summary>
+<p>不会。Codex CLI 始终跑在你自己的主机上，沿用本机原本的网络和官方登录态，Roamtty 没有云端后端，也不转发任何模型流量。</p></details>
+<details><summary>可以在一台手机上同时管 Claude Code 和 Codex 吗？</summary>
+<p>可以。Roamtty 的会话列表会把同一台或多台主机上的 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 会话汇总在一起管理，不同手机方案的取舍可以看《<a href="/blog/claude-code-codex-on-phone/">Claude Code、Codex 与 agy 手机方案对比</a>》。</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种方案对比</a></li><li><a href="/blog/voice-ai-coding-on-phone/">手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</a></li></ul></section></div>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/voice-ai-coding-on-phone/">手机语音写代码：散步或通勤时用语音驱动 AI 编程 Agent</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

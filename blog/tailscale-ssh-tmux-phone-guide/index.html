@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南 · Roamtty</title>
-<meta name="description" content="不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。">
+<title>手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南 · Roamtty</title>
+<meta name="description" content="不暴露公网端口、不走第三方中转，用 Tailscale、SSH、tmux 和 mosh 把家里或公司的电脑接进手机，随时继续跑 Claude Code、Codex 与 agy。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南 · Roamtty">
-<meta property="og:description" content="不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。">
+<meta property="og:title" content="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南 · Roamtty">
+<meta property="og:description" content="不暴露公网端口、不走第三方中转，用 Tailscale、SSH、tmux 和 mosh 把家里或公司的电脑接进手机，随时继续跑 Claude Code、Codex 与 agy。">
 <meta property="og:url" content="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=8178724844">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南 · Roamtty">
-<meta name="twitter:description" content="不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南", "item": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}]}, {"@type": "BlogPosting", "headline": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南", "description": "不暴露公网端口、不用第三方云中转，用 Tailscale + SSH + tmux + mosh 把家里或公司的电脑变成口袋开发机，随时在手机上跑 Claude Code、Codex 与 agy。", "url": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/", "wordCount": 934, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "用 Tailscale 连家里电脑还需要给路由器做端口映射或买公网 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全不需要。Tailscale 自动完成 NAT 打洞（WireGuard 点对点直连），两端都在内网或蜂窝网络下也能直接互通。"}}, {"@type": "Question", "name": "开了 Tailscale SSH 后提示“主机指纹已变化”怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "切换传统 sshd 与 Tailscale SSH 会导致服务器主机公钥变化。先在本机核对新指纹确认是预期改动，再在 Roamtty 主机菜单选“重新核验”更新指纹即可。"}}, {"@type": "Question", "name": "如果只用 mosh 遇到 UTF-8 或防火墙报错怎么排查？", "acceptedAnswer": {"@type": "Answer", "text": "详见mosh 连不上排查指南，覆盖 UTF-8 locale、UDP 端口、macOS PATH 与 tmux 滚屏全部常见坑。"}}]}]}</script>
+<meta name="twitter:title" content="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南 · Roamtty">
+<meta name="twitter:description" content="不暴露公网端口、不走第三方中转，用 Tailscale、SSH、tmux 和 mosh 把家里或公司的电脑接进手机，随时继续跑 Claude Code、Codex 与 agy。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=8178724844">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南", "item": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}]}, {"@type": "BlogPosting", "headline": "手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南", "description": "不暴露公网端口、不走第三方中转，用 Tailscale、SSH、tmux 和 mosh 把家里或公司的电脑接进手机，随时继续跑 Claude Code、Codex 与 agy。", "url": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/", "wordCount": 1273, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=8178724844", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "用 Tailscale 连家里电脑，还需要公网 IP 或给路由器做端口映射吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。Tailscale 会自动完成 NAT 打洞并建立加密的 WireGuard 点对点隧道，就算手机走蜂窝网络、家里宽带只有大内网 IP，两端一样能直接连上。"}}, {"@type": "Question", "name": "开了 Tailscale SSH 之后，客户端提示“主机指纹已变化”怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "从传统 sshd 切到 Tailscale SSH 会更换服务器出示的主机公钥，触发指纹告警是正常的安全保护。先在电脑本地核对一次新指纹确认是自己的改动，再到 Roamtty 的主机菜单里点“重新核验”更新指纹即可。"}}, {"@type": "Question", "name": "连上 SSH 了，但开启 mosh 报错或卡住怎么排查？", "acceptedAnswer": {"@type": "Answer", "text": "大多数情况是 UTF-8 locale、UDP 端口或 macOS 的 PATH 问题，按《mosh 连不上排查指南》里的顺序对照查一遍，一般一两分钟就能定位。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,70 +38,73 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#stack">为什么需要这 4 件套？各自解决什么问题</a></li><li><a href="#step1">第一步：给主机和手机装好 Tailscale</a></li><li><a href="#step2">第二步：配置主机 SSH、tmux 与 mosh</a></li><li><a href="#step3">第三步：为手机签发独立 Ed25519 私钥</a></li><li><a href="#step4">第四步：防止电脑休眠，开始移动开发</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#stack">这四个组件各自管什么</a></li><li><a href="#step1">第一步：先把主机和手机接进同一个 Tailscale 网络</a></li><li><a href="#step2">第二步：在主机装好 SSH、tmux 和 mosh</a></li><li><a href="#step3">第三步：给手机单独生成一把 Ed25519 私钥</a></li><li><a href="#step4">第四步：关闭电脑自动休眠，再从手机连上去</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</h1>
+<h1>手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</h1>
 <p class="meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=1c3a95282f" width="1200" height="630" fetchpriority="high" alt="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南"></figure>
-<p>想在外面用手机随时连回家里的 Mac mini、Ubuntu 台式机或公司工作站继续写代码和指挥 AI Agent，行业里最稳、最安全的组合只有一套：<strong>Tailscale（私密内网直连） + SSH（认证与文件） + tmux（断网保活） + mosh（弱网漫游）</strong>。</p>
-<p>整套方案零公网暴露、零第三方 AI 中转，10 分钟即可一次配好长期受益。</p>
+<figure class="post-cover"><img src="/assets/og/blog-tailscale-ssh-tmux-phone-guide.jpg?v=8178724844" width="1200" height="630" fetchpriority="high" alt="手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南"></figure>
+<p>出门在外想用手机连回家里的 Mac mini、办公室的 Ubuntu 工作站或者实验室的服务器继续写代码，把这四样东西拼在一起就够了：<strong>Tailscale、SSH、tmux 和 mosh</strong>。电脑不用暴露公网端口，AI CLI 也不用换去云端中转，花十来分钟一次配顺，后面几个月基本不用再操心网络问题。</p>
 
-<h2 id="stack">为什么需要这 4 件套？各自解决什么问题</h2>
+<h2 id="stack">这四个组件各自管什么</h2>
+<p>很多人一开始会觉得装四个工具略显麻烦，其实它们管的是完全不同的四层问题，少掉哪一层，在手机上用几天就会明显别扭：</p>
 <div class="table-wrap"><table>
 <thead>
-<tr><th>组件</th><th>解决的问题</th><th>缺了它会怎样</th></tr>
+<tr><th>组件</th><th>解决的问题</th><th>少了它会怎样</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Tailscale</strong></td><td>内网穿透与点对点加密组网</td><td>没有公网 IP 连不回家；把 22 端口直接露在公网风险高</td></tr>
-<tr><td><strong>SSH（Ed25519 密钥）</strong></td><td>强认证、文件传输（SFTP）与端口隧道</td><td>密码易被爆破，缺少安全握手与文件通道</td></tr>
-<tr><td><strong>tmux / psmux</strong></td><td>让 Claude / Codex / agy 进程脱离手机连接存活</td><td>手机锁屏、切 App 或断网，正在跑的 AI 任务直接被杀</td></tr>
-<tr><td><strong>mosh</strong></td><td>基于加密 UDP 的网络漫游</td><td>Wi-Fi 切 5G 或进电梯后 TCP 僵死，要等超时重连</td></tr>
+<tr><td><strong>Tailscale</strong></td><td>跨内网的点对点加密组网</td><td>没有公网 IP 连不回家；把 22 端口直接挂在公网上风险太高</td></tr>
+<tr><td><strong>SSH（Ed25519 密钥）</strong></td><td>身份认证、SFTP 传文件与端口隧道</td><td>密码容易被扫，也缺少安全握手和文件通道</td></tr>
+<tr><td><strong>tmux / psmux</strong></td><td>让 Claude、Codex、agy 进程脱离当前连接存活</td><td>手机锁屏、切后台或断网，正在跑的 AI 任务直接跟着退出</td></tr>
+<tr><td><strong>mosh</strong></td><td>基于加密 UDP 的弱网漫游</td><td>从 Wi-Fi 走到 5G 或进电梯后 TCP 僵住，得等超时再重连</td></tr>
 </tbody>
 </table></div>
 
-<h2 id="step1">第一步：给主机和手机装好 Tailscale</h2>
-<pre><code># Linux 一键安装并登录
+<h2 id="step1">第一步：先把主机和手机接进同一个 Tailscale 网络</h2>
+<p>第一步要解决的是“手机在外面怎么摸到家里的机器”。在 Linux 主机上装好 Tailscale 并登录账号，就能拿到一个固定的私有内网地址（<code>100.x.y.z</code>）：</p>
+<pre><code># Linux 安装并登录
 curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 
-# 查看主机固定的内网 100.x.y.z 地址
+# 查看这台主机的私有内网地址
 tailscale ip -4</code></pre>
-<p>macOS、Windows、iPhone 和 Android 均直接安装官方 Tailscale App 登录同一账号即可。如果国内蜂窝网络直连受限、官方 DERP 延迟较高，可按《<a href="/blog/self-hosted-derp/">自建 DERP 中继教程</a>》在近岸 VPS 加一个中继节点。</p>
+<p>macOS、Windows、iPhone 和 Android 直接装官方 Tailscale App 登录同一个账号就行。如果人在国内、蜂窝网络下打洞失败被迫走海外官方中继导致延迟偏高，可以按《<a href="/blog/self-hosted-derp/">自建 DERP 中继教程</a>》在离自己近的 VPS 上补一个中继节点。</p>
 
-<h2 id="step2">第二步：配置主机 SSH、tmux 与 mosh</h2>
+<h2 id="step2">第二步：在主机装好 SSH、tmux 和 mosh</h2>
+<p>内网通了以后，接下来在电脑上把 SSH 服务、会话保活工具 <code>tmux</code> 和弱网传输工具 <code>mosh</code> 装齐：</p>
 <pre><code># Ubuntu / Debian
 sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
 sudo systemctl enable --now ssh
 
-# macOS（需先在 系统设置 → 通用 → 共享 中开启“远程登录”）
+# macOS（先到 系统设置 → 通用 → 共享 打开“远程登录”）
 brew install tmux mosh</code></pre>
-<p>如果你想按自己的系统与 AI CLI（Claude / Codex / agy / Grok）一键生成对应命令和 <code>~/.ssh/config</code>，可以直接使用我们的免费<a href="/tools/mobile-ssh-setup/">手机 SSH 一键配置生成器</a>。</p>
+<p>如果你懒得自己对照不同系统和 AI CLI 敲命令，也可以直接用<a href="/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>，选好系统后一键生成安装脚本和 <code>~/.ssh/config</code>。</p>
 
-<h2 id="step3">第三步：为手机签发独立 Ed25519 私钥</h2>
-<p>不要直接把电脑主力私钥拷贝给手机，推荐单独生成一把手机专用密钥，丢机时只需删掉服务器 <code>~/.ssh/authorized_keys</code> 里对应那一行即可撤销：</p>
+<h2 id="step3">第三步：给手机单独生成一把 Ed25519 私钥</h2>
+<p>别图省事直接把电脑上的主力私钥拷贝进手机。给手机单独签发一把钥匙，万一哪天手机丢了，只需要从服务器的 <code>~/.ssh/authorized_keys</code> 里删掉对应那一行，就能立刻把手机权限废掉，完全不影响其他设备：</p>
 <pre><code>ssh-keygen -t ed25519 -C "roamtty-phone" -f ~/.ssh/id_ed25519_phone
 cat ~/.ssh/id_ed25519_phone.pub &gt;&gt; ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys</code></pre>
-<p>如果主机开启了防火墙，可以只允许 <code>tailscale0</code> 网卡访问 SSH（例如 <code>sudo ufw allow in on tailscale0 to any port 22</code>），公网侧彻底隐身。</p>
+<p>如果这台主机开了系统防火墙，顺手可以把 22 端口限制成只对 <code>tailscale0</code> 网卡放行（比如 <code>sudo ufw allow in on tailscale0 to any port 22</code>），这样就算在局域网或公网侧，外部也根本扫不到 SSH 入口。</p>
 
-<h2 id="step4">第四步：防止电脑休眠，开始移动开发</h2>
+<h2 id="step4">第四步：关闭电脑自动休眠，再从手机连上去</h2>
+<p>前面的配置哪怕再完美，只要电脑一合盖睡着，SSH 和 Tailscale 都会跟着断掉。出门前记得把主力机的休眠关掉：</p>
 <ul>
-<li><strong>macOS</strong>：在 <code>系统设置 → 电池 / 节能</code> 中关闭接通电源自动休眠，或用 <code>caffeinate -ims</code> 在外出期间保持唤醒。</li>
-<li><strong>Linux</strong>：执行 <code>sudo systemctl mask sleep.target suspend.target hibernate.target</code> 防止桌面闲置挂起。</li>
-<li><strong>手机端接入</strong>：在 Roamtty 中填入主机的 <code>100.x.y.z</code> 地址与独立私钥，核验 SHA-256 主机指纹后，即可一键启动 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok，并同时获得多会话卡片、实时语音、统一文件面板、<code>localhost</code> 预览与远程桌面画中画。</li>
+<li><strong>macOS</strong>：在“系统设置 → 电池 / 节能”里关掉接通电源自动休眠；或者出门前临时在终端跑一句 <code>caffeinate -ims</code> 保持唤醒。</li>
+<li><strong>Linux</strong>：台式机或桌面版 Linux 可以执行 <code>sudo systemctl mask sleep.target suspend.target hibernate.target</code>，避免闲置一段时间后自动挂起。</li>
 </ul>
+<p>主机准备好之后，就可以在手机端添加连接了。在 Roamtty 里填入主机的 <code>100.x.y.z</code> 地址和刚才生成的手机独立私钥，首次连接核对完 SHA-256 主机指纹，就能直接启动主机上的 Claude Code、Codex、Antigravity（<code>agy</code>）或 Grok，并自动接管 <code>tmux</code> 保活与 <code>mosh</code> 漫游。</p>
 
 <h2 id="faq">常见问题</h2>
-<details><summary>用 Tailscale 连家里电脑还需要给路由器做端口映射或买公网 IP 吗？</summary>
-<p>完全不需要。Tailscale 自动完成 NAT 打洞（WireGuard 点对点直连），两端都在内网或蜂窝网络下也能直接互通。</p></details>
-<details><summary>开了 Tailscale SSH 后提示“主机指纹已变化”怎么办？</summary>
-<p>切换传统 <code>sshd</code> 与 Tailscale SSH 会导致服务器主机公钥变化。先在本机核对新指纹确认是预期改动，再在 Roamtty 主机菜单选“重新核验”更新指纹即可。</p></details>
-<details><summary>如果只用 mosh 遇到 UTF-8 或防火墙报错怎么排查？</summary>
-<p>详见<a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>，覆盖 UTF-8 locale、UDP 端口、macOS PATH 与 tmux 滚屏全部常见坑。</p></details>
+<details><summary>用 Tailscale 连家里电脑，还需要公网 IP 或给路由器做端口映射吗？</summary>
+<p>不需要。Tailscale 会自动完成 NAT 打洞并建立加密的 WireGuard 点对点隧道，就算手机走蜂窝网络、家里宽带只有大内网 IP，两端一样能直接连上。</p></details>
+<details><summary>开了 Tailscale SSH 之后，客户端提示“主机指纹已变化”怎么办？</summary>
+<p>从传统 <code>sshd</code> 切到 Tailscale SSH 会更换服务器出示的主机公钥，触发指纹告警是正常的安全保护。先在电脑本地核对一次新指纹确认是自己的改动，再到 Roamtty 的主机菜单里点“重新核验”更新指纹即可。</p></details>
+<details><summary>连上 SSH 了，但开启 mosh 报错或卡住怎么排查？</summary>
+<p>大多数情况是 UTF-8 locale、UDP 端口或 macOS 的 <code>PATH</code> 问题，按《<a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>》里的顺序对照查一遍，一般一两分钟就能定位。</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/self-hosted-derp/">自建 DERP 中继：Tailscale 与 Headscale 教程</a></li><li><a href="/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种方案对比</a></li></ul></section></div>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/self-hosted-derp/">自建 DERP 中继：Tailscale 与 Headscale 实操教程</a></li><li><a href="/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

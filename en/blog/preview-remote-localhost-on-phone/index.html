@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Preview a remote localhost dev server on your phone: 4 ways · Roamtty</title>
-<meta name="description" content="Need to check http://localhost:3000 on a remote server from iPhone or Android? Compare 0.0.0.0 + Tailscale, SSH -L, Tailscale Serve and one-tap Port Preview.">
+<title>Previewing a Remote localhost Dev Server on Your Phone: 4 Approaches · Roamtty</title>
+<meta name="description" content="Need to inspect http://localhost:3000 on a remote computer from your phone? Compare 0.0.0.0 binding, SSH -L forwarding, Tailscale Serve, and one-tap Port Preview.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/blog/preview-remote-localhost-on-phone/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/preview-remote-localhost-on-phone/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="Preview a remote localhost dev server on your phone: 4 ways · Roamtty">
-<meta property="og:description" content="Need to check http://localhost:3000 on a remote server from iPhone or Android? Compare 0.0.0.0 + Tailscale, SSH -L, Tailscale Serve and one-tap Port Preview.">
+<meta property="og:title" content="Previewing a Remote localhost Dev Server on Your Phone: 4 Approaches · Roamtty">
+<meta property="og:description" content="Need to inspect http://localhost:3000 on a remote computer from your phone? Compare 0.0.0.0 binding, SSH -L forwarding, Tailscale Serve, and one-tap Port Preview.">
 <meta property="og:url" content="https://roamtty.com/en/blog/preview-remote-localhost-on-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Preview a remote localhost dev server on your phone: 4 ways · Roamtty">
-<meta name="twitter:description" content="Need to check http://localhost:3000 on a remote server from iPhone or Android? Compare 0.0.0.0 + Tailscale, SSH -L, Tailscale Serve and one-tap Port Preview.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Preview a remote localhost dev server on your phone: 4 ways", "item": "https://roamtty.com/en/blog/preview-remote-localhost-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Preview a remote localhost dev server on your phone: 4 ways", "description": "Need to check http://localhost:3000 on a remote server from iPhone or Android? Compare 0.0.0.0 + Tailscale, SSH -L, Tailscale Serve and one-tap Port Preview.", "url": "https://roamtty.com/en/blog/preview-remote-localhost-on-phone/", "wordCount": 433, "datePublished": "2026-11-28", "dateModified": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/preview-remote-localhost-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:title" content="Previewing a Remote localhost Dev Server on Your Phone: 4 Approaches · Roamtty">
+<meta name="twitter:description" content="Need to inspect http://localhost:3000 on a remote computer from your phone? Compare 0.0.0.0 binding, SSH -L forwarding, Tailscale Serve, and one-tap Port Preview.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Previewing a Remote localhost Dev Server on Your Phone: 4 Approaches", "item": "https://roamtty.com/en/blog/preview-remote-localhost-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Previewing a Remote localhost Dev Server on Your Phone: 4 Approaches", "description": "Need to inspect http://localhost:3000 on a remote computer from your phone? Compare 0.0.0.0 binding, SSH -L forwarding, Tailscale Serve, and one-tap Port Preview.", "url": "https://roamtty.com/en/blog/preview-remote-localhost-on-phone/", "wordCount": 628, "datePublished": "2026-11-28", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/preview-remote-localhost-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can’t my phone open 100.x.y.z:3000?", "acceptedAnswer": {"@type": "Answer", "text": "Usually either the dev server is listening only on 127.0.0.1 (ignoring requests arriving on the Tailscale interface) or the host firewall is blocking port 3000. Using an SSH tunnel, Tailscale Serve, or Roamtty Port Preview avoids changing the server’s bind address altogether."}}, {"@type": "Question", "name": "Does Port Preview expose my dev server to the public internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your dev server stays bound to 127.0.0.1 on the host, and traffic travels strictly inside your authenticated SSH connection between your phone and your server."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,63 +38,62 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#compare">Quick comparison</a></li><li><a href="#bind">1. Bind 0.0.0.0 over Tailscale</a></li><li><a href="#ssh-tunnel">2. SSH local port forwarding</a></li><li><a href="#tailscale-serve">3. Tailscale Serve</a></li><li><a href="#roamtty">4. One-tap Port Preview in Roamtty</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#compare">Four methods side by side</a></li><li><a href="#bind">1. Bind 0.0.0.0 and open over Tailscale</a></li><li><a href="#ssh-tunnel">2. SSH local port forwarding</a></li><li><a href="#tailscale-serve">3. Tailscale Serve for private HTTPS</a></li><li><a href="#roamtty">4. One-tap Port Preview in Roamtty</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
-<h1>Preview a remote localhost dev server on your phone: 4 ways</h1>
+<h1>Previewing a Remote localhost Dev Server on Your Phone: 4 Approaches</h1>
 <p class="meta"><time datetime="2026-11-28">November 28, 2026</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c" width="1200" height="630" fetchpriority="high" alt="Preview a remote localhost dev server on your phone: 4 ways"></figure>
-<p>When Claude Code, Codex or Antigravity spins up a dev server on your remote machine, it usually listens only on <code>127.0.0.1:3000</code> or <code>localhost:5173</code>. Here are four practical ways to open it on your phone.</p>
+<figure class="post-cover"><img src="/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a" width="1200" height="630" fetchpriority="high" alt="Previewing a Remote localhost Dev Server on Your Phone: 4 Approaches"></figure>
+<p>Once Claude Code, Codex, or Antigravity finishes editing a web page on your remote machine, you naturally want to open it on your phone to check the result. Because Vite, Next.js, and most dev servers bind strictly to <code>127.0.0.1:3000</code> or <code>localhost:5173</code> by default, pointing your phone browser at the server’s IP will not work. Four approaches cover almost every setup.</p>
 
-<h2 id="compare">Quick comparison</h2>
+<h2 id="compare">Four methods side by side</h2>
 <div class="table-wrap"><table>
+<thead>
 <tr><th>Method</th><th>Change dev server</th><th>Tunnel setup</th><th>Phone workflow</th></tr>
-<tr><td>Bind <code>0.0.0.0</code> + Tailscale IP</td><td>Yes</td><td>Firewall rule</td><td>Open <code>http://100.x.y.z:5173</code></td></tr>
-<tr><td>SSH local forwarding (<code>-L</code>)</td><td>No</td><td>Manual rule</td><td>Great on laptops; clunky on phones</td></tr>
-<tr><td>Tailscale Serve</td><td>No</td><td>CLI toggle</td><td>Private HTTPS inside your tailnet</td></tr>
-<tr><td>Roamtty Port Preview</td><td>No</td><td>None</td><td>Tap any <code>localhost</code> URL in the terminal</td></tr>
+</thead>
+<tbody>
+<tr><td>Bind <code>0.0.0.0</code> + Tailscale IP</td><td>Yes</td><td>Host firewall rule</td><td>Open <code>http://100.x.y.z:5173</code> directly</td></tr>
+<tr><td>SSH local forwarding (<code>-L</code>)</td><td>No</td><td>Manual rule</td><td>Natural on laptops, tedious on phones</td></tr>
+<tr><td>Tailscale Serve</td><td>No</td><td>CLI command</td><td>Trusted HTTPS inside your tailnet</td></tr>
+<tr><td>Roamtty Port Preview</td><td>No</td><td>None</td><td>Tap any <code>localhost</code> link printed in the terminal</td></tr>
+</tbody>
 </table></div>
 
-<h2 id="bind">1. Bind 0.0.0.0 over Tailscale</h2>
-<p>Listen on all interfaces and open the server’s <code>100.x.y.z</code> Tailscale IP (avoid exposing dev ports on public IPs):</p>
+<h2 id="bind">1. Bind 0.0.0.0 and open over Tailscale</h2>
+<p>The quickest workaround is telling the dev server to listen on all interfaces and opening it over your host’s private <code>100.x.y.z</code> Tailscale address (avoid doing this on a public IP without strict firewall rules):</p>
 <pre><code>npm run dev -- --host 0.0.0.0
 npx next dev -H 0.0.0.0 -p 3000
 python3 -m http.server 8000 --bind 0.0.0.0</code></pre>
-<ul>
-<li><strong>Pros</strong>: works in any mobile browser with live reload.</li>
-<li><strong>Cons</strong>: requires editing launch flags, may hit allowed-host checks and depends on host firewall rules.</li>
-</ul>
+<p>Live reload works in any mobile browser without extra tooling. The minor annoyance is remembering to pass flags every time, working around tools like Vite that reject unfamiliar <code>Host</code> headers, and making sure the host firewall permits the port.</p>
 
 <h2 id="ssh-tunnel">2. SSH local port forwarding</h2>
-<p>Keep the server bound to loopback and forward the port over SSH:</p>
+<p>If you want the dev server to stay bound to loopback, standard SSH local forwarding maps the remote port onto your client device:</p>
 <pre><code>ssh -N -L 5173:127.0.0.1:5173 user@server</code></pre>
-<p>Standard on desktops, but managing port-forward rules and reconnecting after backgrounding is tedious on a phone.</p>
+<p>This is second nature on a laptop, but awkward on a phone—you have to set up rules per port in your SSH app and keep restarting the tunnel whenever mobile backgrounding tears down TCP.</p>
 
-<h2 id="tailscale-serve">3. Tailscale Serve</h2>
-<p>If your devices already share a <a href="/en/docs/#tailscale">Tailscale</a> network, expose the local port privately over HTTPS:</p>
+<h2 id="tailscale-serve">3. Tailscale Serve for private HTTPS</h2>
+<p>If both devices already share a <a href="/en/docs/#tailscale">Tailscale</a> network, <code>tailscale serve</code> exposes any local port as a private HTTPS hostname visible only inside your tailnet:</p>
 <pre><code>tailscale serve --bg 5173
 tailscale serve status
 tailscale serve --bg 5173 off</code></pre>
-<p>Gives you real HTTPS (useful for mic/PWA APIs), though it requires MagicDNS + HTTPS enabled in Tailscale and manual CLI toggling.</p>
+<p>The standout benefit here is real, browser-trusted TLS. Whenever you are testing APIs that require a secure context—like clipboard access, microphone input, geolocation, or PWAs—plain HTTP over a private IP will not cut it, and Tailscale Serve solves that cleanly. You just need MagicDNS and HTTPS enabled in Tailscale, plus a quick CLI toggle when switching ports.</p>
 
 <h2 id="roamtty">4. One-tap Port Preview in Roamtty</h2>
-<p>Roamtty turns SSH loopback forwarding into a single tap — no <code>0.0.0.0</code> flags and no forwarding rules:</p>
+<p>When you just want to check a dev server quickly without changing flags or configuring tunnels, Roamtty turns loopback SSH forwarding into a tap:</p>
 <ul>
-<li><strong>Tap in terminal</strong>: when an AI agent prints <code>http://localhost:5173</code>, tap it to preview the page on your phone over an on-demand SSH tunnel.</li>
-<li><strong>Listening ports list</strong>: tap any listening loopback port straight from the Host details monitor.</li>
-<li><strong>Need desktop DevTools?</strong> Open the same host’s <a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">remote desktop or floating PiP window</a> without leaving your session.</li>
+<li><strong>Tap the link in terminal output</strong>: When an agent starts a server and prints <code>http://localhost:5173</code>, tap the URL to open an on-demand SSH tunnel and preview the page on your phone.</li>
+<li><strong>Pick from listening ports</strong>: If the URL already scrolled past, open Host details and tap any listening loopback port directly (see <a href="/en/docs/#files">Docs: Port preview</a>).</li>
+<li><strong>Switch to desktop DevTools when needed</strong>: If you need full desktop browser inspection, pop open the same machine’s <a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">remote desktop or floating PiP window</a> without leaving your session.</li>
 </ul>
-<p>Live on <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> and the <a href="https://apps.apple.com/app/id6826986771">App Store</a> (not yet in mainland China). See <a href="/en/docs/#files">Docs: Port preview</a>.</p>
 
 <h2 id="faq">FAQ</h2>
-<div class="table-wrap"><table>
-<tr><th>Question</th><th>Answer</th></tr>
-<tr><td>Why can’t my phone open <code>100.x.y.z:3000</code>?</td><td>Most dev servers bind only to <code>127.0.0.1</code> or get blocked by the firewall. Use SSH forwarding, Tailscale Serve or Roamtty Port Preview instead.</td></tr>
-<tr><td>Does Port Preview expose my dev server publicly?</td><td>No. Traffic stays inside your authenticated SSH connection while the dev server stays bound to <code>127.0.0.1</code>.</td></tr>
-</table></div>
+<details><summary>Why can’t my phone open <code>100.x.y.z:3000</code>?</summary>
+<p>Usually either the dev server is listening only on <code>127.0.0.1</code> (ignoring requests arriving on the Tailscale interface) or the host firewall is blocking port 3000. Using an SSH tunnel, Tailscale Serve, or Roamtty Port Preview avoids changing the server’s bind address altogether.</p></details>
+<details><summary>Does Port Preview expose my dev server to the public internet?</summary>
+<p>No. Your dev server stays bound to <code>127.0.0.1</code> on the host, and traffic travels strictly inside your authenticated SSH connection between your phone and your server.</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
-<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">Remote desktop over SSH on your phone: comparing options for AI coding</a></li><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li><li><a href="/en/blog/mobile-ssh-clients-compared/">2026 Mobile SSH Clients Compared: Termius, Blink, Moshi &amp; Roamtty</a></li></ul></section></div>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/remote-desktop-for-ai-coding-on-phone/">Why Mobile Remote Coding Still Needs Remote Desktop: Options Compared</a></li><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Turning Your Computer Into a Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li><li><a href="/en/blog/mobile-ssh-clients-compared/">2026 Mobile SSH Clients Compared: Termius, Blink, Moshi, Prompt 3 &amp; Roamtty</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

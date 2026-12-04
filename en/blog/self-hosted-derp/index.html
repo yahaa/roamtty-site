@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Self-hosting a DERP relay for Tailscale and Headscale · Roamtty</title>
-<meta name="description" content="Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.">
+<title>Self-Hosting a DERP Relay for Tailscale and Headscale · Roamtty</title>
+<meta name="description" content="Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/blog/self-hosted-derp/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/self-hosted-derp/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="Self-hosting a DERP relay for Tailscale and Headscale · Roamtty">
-<meta property="og:description" content="Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.">
+<meta property="og:title" content="Self-Hosting a DERP Relay for Tailscale and Headscale · Roamtty">
+<meta property="og:description" content="Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.">
 <meta property="og:url" content="https://roamtty.com/en/blog/self-hosted-derp/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Self-hosting a DERP relay for Tailscale and Headscale · Roamtty">
-<meta name="twitter:description" content="Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Self-hosting a DERP relay for Tailscale and Headscale", "item": "https://roamtty.com/en/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "Self-hosting a DERP relay for Tailscale and Headscale", "description": "Concise runbook to deploy your own derper or Headscale embedded DERP, restrict access to your own tailnet, and handle high ports or IP-only relays.", "url": "https://roamtty.com/en/blog/self-hosted-derp/", "wordCount": 829, "datePublished": "2026-10-16", "dateModified": "2026-11-28", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:title" content="Self-Hosting a DERP Relay for Tailscale and Headscale · Roamtty">
+<meta name="twitter:description" content="Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Self-Hosting a DERP Relay for Tailscale and Headscale", "item": "https://roamtty.com/en/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "Self-Hosting a DERP Relay for Tailscale and Headscale", "description": "Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.", "url": "https://roamtty.com/en/blog/self-hosted-derp/", "wordCount": 1428, "datePublished": "2026-10-16", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,39 +38,48 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#choose">Pick a setup</a></li><li><a href="#prepare">Prerequisites</a></li><li><a href="#derper">Deploy derper (Ubuntu / Debian)</a></li><li><a href="#tailscale">Add to Tailscale</a></li><li><a href="#headscale-embedded">Headscale: embedded DERP</a></li><li><a href="#headscale-derper">Headscale: standalone derper</a></li><li><a href="#check">Verify</a></li><li><a href="#china">High ports &amp; IP-only setup</a></li><li><a href="#faq">Troubleshooting</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#choose">Pick the setup that matches your network</a></li><li><a href="#prepare">Prerequisites and two common pitfalls</a></li><li><a href="#derper">Deploy standalone derper (Ubuntu / Debian)</a></li><li><a href="#tailscale">Add the relay to Tailscale</a></li><li><a href="#headscale-embedded">Headscale option 1: enable embedded DERP</a></li><li><a href="#headscale-derper">Headscale option 2: attach a standalone derper</a></li><li><a href="#check">Verify the relay is actually used</a></li><li><a href="#china">High ports and IP-only relays</a></li><li><a href="#faq">Troubleshooting</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
-<h1>Self-hosting a DERP relay for Tailscale and Headscale</h1>
+<h1>Self-Hosting a DERP Relay for Tailscale and Headscale</h1>
 <p class="meta"><time datetime="2026-10-16">October 16, 2026</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-self-hosted-derp.jpg?v=f34effd29f" width="1200" height="630" fetchpriority="high" alt="Self-hosting a DERP relay for Tailscale and Headscale"></figure>
-<p>Tailscale tries direct UDP first and falls back to DERP relays (end-to-end WireGuard encrypted; the relay cannot read traffic). If Tailscale’s hosted relays are far away (200–500 ms), a nearby self-hosted DERP cuts latency to tens of milliseconds.</p>
-<p>Check your path with <code>tailscale status</code>: <code>relay "tok"</code> means relayed; <code>direct ...</code> means direct.</p>
+<figure class="post-cover"><img src="/assets/og/blog-self-hosted-derp.jpg?v=877471fa84" width="1200" height="630" fetchpriority="high" alt="Self-Hosting a DERP Relay for Tailscale and Headscale"></figure>
+<p>Tailscale always tries to punch a direct UDP tunnel between devices first. When strict NAT gets in the way, traffic falls back to a DERP relay (still end-to-end WireGuard encrypted, so the relay never sees plaintext). The catch is geography: if Tailscale’s nearest hosted relay is 200–500 ms away, typing in a mobile terminal feels sluggish. Putting a small self-hosted DERP server on a nearby VPS usually drops relayed latency to tens of milliseconds.</p>
+<p>Before setting one up, run <code>tailscale status</code> to see how often you actually hit a relay: <code>relay "tok"</code> means traffic is relayed, whereas <code>direct ...</code> means a direct peer-to-peer path is active.</p>
 
-<h2 id="choose">Pick a setup</h2>
+<h2 id="choose">Pick the setup that matches your network</h2>
+<p>There are three common ways to wire in a self-hosted relay depending on whether you use Tailscale’s hosted control plane or Headscale:</p>
 <div class="table-wrap"><table>
-<tr><th>Setup</th><th>Steps</th></tr>
-<tr><td>Tailscale hosted</td><td><a href="#derper">Deploy derper</a> → <a href="#tailscale">add derpMap to policy</a></td></tr>
-<tr><td>Headscale (same VPS)</td><td><a href="#headscale-embedded">Enable embedded DERP</a></td></tr>
-<tr><td>Headscale (separate server)</td><td><a href="#derper">Deploy derper</a> → <a href="#headscale-derper">add derp.yaml</a></td></tr>
+<thead>
+<tr><th>Your setup</th><th>Path to follow</th></tr>
+</thead>
+<tbody>
+<tr><td>Tailscale hosted control plane</td><td><a href="#derper">Deploy standalone derper</a> → <a href="#tailscale">add derpMap to your policy</a></td></tr>
+<tr><td>Headscale (same VPS)</td><td><a href="#headscale-embedded">Enable Headscale’s embedded DERP</a> directly</td></tr>
+<tr><td>Headscale (separate relay server)</td><td><a href="#derper">Deploy standalone derper</a> → <a href="#headscale-derper">reference it in derp.yaml</a></td></tr>
+</tbody>
 </table></div>
 
-<h2 id="prepare">Prerequisites</h2>
+<h2 id="prepare">Prerequisites and two common pitfalls</h2>
+<p>A relay barely uses CPU or RAM—a 1 vCPU / 1 GB VPS with a public IP is plenty—as long as the network path in front of it stays clean:</p>
 <ul>
-<li><strong>Nearby server with public IP</strong> (1 vCPU / 1 GB RAM is plenty), no CDN/proxy in front; set Cloudflare DNS to <strong>DNS only (grey cloud)</strong>.</li>
-<li><strong>Open ports</strong>: TCP 443 (DERP), TCP 80 (ACME/checks), UDP 3478 (STUN) and ICMP. For blocked 80/443 (e.g. mainland China), see <a href="#china">high-port setup</a>.</li>
+<li><strong>No CDN, reverse proxy, or load balancer in front</strong>: DERP upgrades raw HTTPS connections and pairs with UDP STUN probes. If your domain sits on Cloudflare, set the DNS record to <strong>DNS only (grey cloud)</strong>; orange-cloud proxying breaks DERP immediately.</li>
+<li><strong>Open the required ports</strong>: Standard setups need inbound TCP 443 (DERP), TCP 80 (ACME certificate issuance and checks), UDP 3478 (STUN), and ICMP. If ports 80 and 443 are blocked on your host (common on mainland China VPSes without ICP filing), skip straight to the <a href="#china">high-port setup</a> below.</li>
 </ul>
 <pre><code>sudo ufw allow 80/tcp &amp;&amp; sudo ufw allow 443/tcp &amp;&amp; sudo ufw allow 3478/udp</code></pre>
 
-<h2 id="derper">Deploy derper (Ubuntu / Debian)</h2>
-<h3>1. Build &amp; install</h3>
-<p>Replace <code>amd64</code> with <code>arm64</code> on ARM hosts.</p>
+<h2 id="derper">Deploy standalone derper (Ubuntu / Debian)</h2>
+<p>For Tailscale hosted accounts—or when adding a dedicated relay node to Headscale—build and run Tailscale’s official <code>derper</code> binary in three steps.</p>
+
+<h3>1. Build and install</h3>
+<p>Install a recent Go toolchain and build <code>derper</code> directly (swap <code>amd64</code> for <code>arm64</code> on ARM servers):</p>
 <pre><code>curl -fsSL https://go.dev/dl/go1.27.2.linux-amd64.tar.gz | sudo tar -C /usr/local -xz
 export PATH=$PATH:/usr/local/go/bin
 go install tailscale.com/cmd/derper@latest
 sudo install -m 755 ~/go/bin/derper /usr/local/bin/derper</code></pre>
 
-<h3>2. Run via systemd</h3>
+<h3>2. Run under systemd</h3>
+<p>Replace <code>derp.example.com</code> with your relay’s DNS name. With ports 80 and 443 open, <code>derper</code> automatically obtains and renews its Let’s Encrypt certificate:</p>
 <pre><code>sudo tee /etc/systemd/system/derper.service &gt; /dev/null &lt;&lt;'EOF'
 [Unit]
 Description=Tailscale DERP server
@@ -86,18 +95,18 @@ RestartSec=5
 WantedBy=multi-user.target
 EOF
 sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now derper
-curl https://derp.example.com   # should contain "This is a Tailscale DERP server"</code></pre>
+curl https://derp.example.com   # should return a page containing "This is a Tailscale DERP server"</code></pre>
 
-<h3 id="verify-clients">3. Restrict to your own devices</h3>
-<p>Append to <code>ExecStart</code> and restart:</p>
+<h3 id="verify-clients">3. Restrict the relay to your own devices</h3>
+<p>By default, a public <code>derper</code> accepts traffic from anyone who finds it, which can quietly burn through your VPS bandwidth. Before putting it into daily use, append client verification to <code>ExecStart</code> and restart:</p>
 <ul>
-<li><strong>Tailscale hosted</strong>: install and sign in to Tailscale on this server (disable key expiry in admin console), then append <code>-verify-clients</code>.</li>
-<li><strong>Headscale</strong>: append <code>-verify-client-url=https://hs.example.com/verify -verify-client-url-fail-open=false</code>.</li>
+<li><strong>Tailscale hosted</strong>: Install Tailscale on this VPS and sign it in to the same account (disable key expiry in the admin console so verification does not break months later), then append <code>-verify-clients</code>.</li>
+<li><strong>Headscale</strong>: Point verification at your control server by appending <code>-verify-client-url=https://hs.example.com/verify -verify-client-url-fail-open=false</code>.</li>
 </ul>
 <pre><code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart derper</code></pre>
 
-<h2 id="tailscale">Add to Tailscale</h2>
-<p>In <strong>Access controls → JSON editor</strong>, add a top-level <code>derpMap</code> (applies immediately on save):</p>
+<h2 id="tailscale">Add the relay to Tailscale</h2>
+<p>Open the Tailscale admin console, go to <strong>Access controls → JSON editor</strong>, and add a top-level <code>derpMap</code> block. Saving pushes the new map out to your devices within seconds:</p>
 <pre><code>{
   "derpMap": {
     "Regions": {
@@ -115,10 +124,10 @@ curl https://derp.example.com   # should contain "This is a Tailscale DERP serve
     }
   }
 }</code></pre>
-<p>Custom region IDs use 900–999. Add <code>"DERPPort"</code> / <code>"STUNPort"</code> for custom ports. Default regions remain as fallback unless you set <code>"OmitDefaultRegions": true</code>.</p>
+<p>Custom regions use IDs 900–999. If you run on custom ports, include <code>"DERPPort"</code> and <code>"STUNPort"</code> on the node object. Tailscale keeps its default hosted relays as fallbacks unless you set <code>"OmitDefaultRegions": true</code>—leaving the defaults enabled is usually safer so a single VPS reboot never cuts off your whole tailnet.</p>
 
-<h2 id="headscale-embedded">Headscale: embedded DERP</h2>
-<p>Reuses <code>server_url</code>’s domain and TLS certificate. Edit <code>/etc/headscale/config.yaml</code> and allow UDP 3478:</p>
+<h2 id="headscale-embedded">Headscale option 1: enable embedded DERP</h2>
+<p>If you run Headscale on a VPS that already has good latency to your devices, you can skip compiling <code>derper</code> completely. Headscale’s embedded DERP reuses your <code>server_url</code> domain and TLS certificate—just enable it in <code>/etc/headscale/config.yaml</code> and open UDP 3478:</p>
 <pre><code>derp:
   server:
     enabled: true
@@ -137,8 +146,8 @@ curl https://derp.example.com   # should contain "This is a Tailscale DERP serve
   update_frequency: 3h</code></pre>
 <pre><code>sudo ufw allow 3478/udp &amp;&amp; sudo systemctl restart headscale</code></pre>
 
-<h2 id="headscale-derper">Headscale: standalone derper</h2>
-<p>Create <code>/etc/headscale/derp.yaml</code> (lowercase keys):</p>
+<h2 id="headscale-derper">Headscale option 2: attach a standalone derper</h2>
+<p>When Headscale lives in another region and you want a closer relay node, deploy <code>derper</code> on the closer VPS and define it in <code>/etc/headscale/derp.yaml</code> (note that all keys in Headscale’s YAML file must be lowercase):</p>
 <pre><code>regions:
   900:
     regionid: 900
@@ -151,16 +160,20 @@ curl https://derp.example.com   # should contain "This is a Tailscale DERP serve
         ipv4: 203.0.113.10
         stunport: 3478
         derpport: 443</code></pre>
-<p>Reference it under <code>derp.paths</code> in <code>config.yaml</code> and restart Headscale.</p>
+<p>Add <code>/etc/headscale/derp.yaml</code> under <code>derp.paths</code> in <code>config.yaml</code> and restart Headscale.</p>
 
-<h2 id="check">Verify</h2>
-<pre><code>tailscale netcheck            # confirm your relay shows lowest latency
-tailscale debug derp myderp   # check TLS and STUN
-tailscale ping 100.64.0.2     # confirm DERP → direct transition</code></pre>
-<p>No changes needed in Roamtty — keep connecting to <code>100.x.y.z</code>.</p>
+<h2 id="check">Verify the relay is actually used</h2>
+<p>Run three quick checks from your laptop or phone to confirm the new relay is healthy and preferred:</p>
+<pre><code>tailscale netcheck            # verify your custom region appears with the lowest latency
+tailscale debug derp myderp   # test TLS and STUN end to end
+tailscale ping 100.64.0.2     # watch the handshake move from DERP to direct</code></pre>
+<p>Nothing needs to change inside Roamtty—keep connecting to your host’s <code>100.x.y.z</code> IP and traffic automatically picks up the lower-latency relay.</p>
 
-<h2 id="china">High ports &amp; IP-only setup</h2>
-<h3>1. High port + DNS-01 certificate (when 80 / 443 are blocked)</h3>
+<h2 id="china">High ports and IP-only relays</h2>
+<p>If your VPS blocks ports 80 and 443—or if you do not want to attach a domain name—you have two clean alternatives.</p>
+
+<h3>1. High port with a DNS-01 certificate</h3>
+<p>Without port 80, HTTP-01 certificate validation will not work. Issue the certificate over DNS-01 with <code>acme.sh</code> and move <code>derper</code> to a high TCP port such as 33445:</p>
 <pre><code>curl https://get.acme.sh | sh -s email=you@example.com
 export CF_Token=&lt;Cloudflare API token&gt;
 ~/.acme.sh/acme.sh --issue --server letsencrypt --dns dns_cf -d derp.example.com
@@ -169,26 +182,32 @@ mkdir -p /etc/derper/certs
   --key-file /etc/derper/certs/derp.example.com.key \
   --fullchain-file /etc/derper/certs/derp.example.com.crt \
   --reloadcmd "systemctl restart derper"</code></pre>
-<p>Update <code>ExecStart</code>, open TCP 33445 and UDP 3478, and set port 33445 in your DERP config:</p>
+<p>Update <code>ExecStart</code> (setting <code>-http-port -1</code> to disable port 80), allow TCP 33445 and UDP 3478 in your firewall, and declare port 33445 in your <code>derpMap</code> or <code>derp.yaml</code>:</p>
 <pre><code>ExecStart=/usr/local/bin/derper -hostname derp.example.com -a :33445 -http-port -1 -stun-port 3478 -certmode manual -certdir /etc/derper/certs</code></pre>
 
-<h3 id="ip">2. No domain: IP-only (Tailscale 1.82+)</h3>
+<h3 id="ip">2. No domain: IP-only mode (Tailscale 1.82+)</h3>
+<p>From Tailscale 1.82 onward, you can run a relay directly on an IP address without a domain. Pass the public IP to <code>-hostname</code>, grab the generated <code>CertName</code> from the journal logs, and place it into your node config alongside the IP as <code>HostName</code>:</p>
 <pre><code>ExecStart=/usr/local/bin/derper -hostname 203.0.113.10 -a :33445 -http-port -1 -stun-port 3478 -certmode manual -certdir /etc/derper/certs
-sudo journalctl -u derper | grep CertName   # copy CertName into your node entry with IP as HostName</code></pre>
+sudo journalctl -u derper | grep CertName   # copy CertName into your node entry</code></pre>
 
 <h2 id="faq">Troubleshooting</h2>
+<p>If <code>tailscale netcheck</code> does not look right, check the symptom below:</p>
 <div class="table-wrap"><table>
-<tr><th>Symptom</th><th>Check</th></tr>
-<tr><td>Relay missing in <code>netcheck</code></td><td>Policy saved / Headscale restarted; verify <code>tailscale debug derp-map</code> and lowercase keys in <code>derp.yaml</code></td></tr>
-<tr><td>Listed without latency</td><td>Check firewall/security group and cert: <code>curl -v https://derp.example.com:33445</code></td></tr>
-<tr><td>Let’s Encrypt fails</td><td>Verify DNS, ports 80/443, and Cloudflare grey-cloud (DNS only)</td></tr>
-<tr><td><code>-verify-clients</code> blocks all</td><td>Ensure relay host’s <code>tailscale status</code> is signed in, unexpired and on the same tailnet</td></tr>
-<tr><td>Headscale DERPMap error</td><td>Set <code>urls: []</code> if the VPS cannot reach Tailscale’s default map</td></tr>
+<thead>
+<tr><th>Symptom</th><th>Where to look</th></tr>
+</thead>
+<tbody>
+<tr><td>Custom relay missing from <code>netcheck</code></td><td>Verify the policy saved or Headscale restarted; inspect <code>tailscale debug derp-map</code> and confirm lowercase keys in <code>derp.yaml</code></td></tr>
+<tr><td>Relay listed without latency</td><td>Check firewall/security group rules and TLS cert with <code>curl -v https://derp.example.com:33445</code></td></tr>
+<tr><td>Let’s Encrypt fails</td><td>Confirm DNS points to the VPS, ports 80/443 are reachable, and Cloudflare is set to grey cloud (DNS only)</td></tr>
+<tr><td><code>-verify-clients</code> blocks every device</td><td>Run <code>tailscale status</code> on the relay VPS to verify it is online, unexpired, and on the same tailnet</td></tr>
+<tr><td>Headscale DERPMap error</td><td>Set <code>urls: []</code> in <code>config.yaml</code> if the server cannot reach Tailscale’s default DERP map</td></tr>
+</tbody>
 </table></div>
-<p>See <a href="/en/docs/#tailscale">Connecting from anywhere</a> for basic Tailscale / Headscale setup.</p>
+<p>If you have not set up basic private networking yet, start with <a href="/en/docs/#tailscale">Connecting from anywhere</a>.</p>
 
 <aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
-<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li><li><a href="/en/blog/mosh-tmux-phone/">SSH on your phone without disconnects: a mosh and tmux guide</a></li><li><a href="/en/blog/mosh-utf8-udp-troubleshooting/">Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH</a></li></ul></section></div>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Turning Your Computer Into a Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li><li><a href="/en/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: A Practical mosh and tmux Guide</a></li><li><a href="/en/blog/mosh-utf8-udp-troubleshooting/">Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

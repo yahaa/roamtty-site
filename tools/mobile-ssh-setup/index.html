@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -122,15 +122,15 @@
 <h2 id="roamtty-tips">在 Roamtty 中如何填写</h2>
 <ul>
   <li><strong>主机与认证</strong>：主机填上方 <code>100.x.x.x</code>（或局域网 IP），端口默认 <code>22</code>，优先导入手机专用的 Ed25519 私钥，避免复用主力电脑的通用密钥。</li>
-  <li><strong>开启 mosh 与 tmux</strong>：在 Linux / macOS 主机配置中打开 mosh 开关，并保持 tmux 会话管理开启；Roamtty 会自动恢复已有会话，并在底部状态栏展示当前目录、Git 状态和 AI Agent 状态。</li>
-  <li><strong>Windows 主机</strong>：建议使用纯 SSH + <code>psmux</code>，或连接本机 WSL2 中的 SSH + tmux + mosh。</li>
+  <li><strong>tmux 与 mosh 自动启用</strong>：会话模式保持默认 <code>tmux</code>；主机装好 <code>mosh-server</code> 后（也可在主机菜单直接点“安装插件”一键安装）会自动优先走加密 UDP，8 秒无回应自动回退 SSH。运行中的 AI 会话状态和上下文进度会自动显示在首页卡片与终端右上角进度环。</li>
+  <li><strong>Windows 主机</strong>：原生 Windows 自动走 SSH + <code>psmux</code>；如果需要 mosh 弱网漫游，可连接本机 WSL2 中的 SSH + tmux + mosh。</li>
 </ul>
 
 <h2 id="guides">延伸实操指南</h2>
 <ul>
-  <li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</a></li>
-  <li><a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上、UTF-8 报错或 UDP 60000-61000 不通排查清单</a></li>
-  <li><a href="/blog/claude-code-codex-on-phone/">手机远程操控 Claude Code、Codex 与 agy：完整实战</a></li>
+  <li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li>
+  <li><a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li>
+  <li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li>
   <li><a href="/alternatives/">手机 SSH 客户端对比（Termius / Blink Shell / Moshi）</a></li>
 </ul>
 
@@ -209,8 +209,9 @@
       installLines.push("caffeinate -dims &");
       if (useMosh) {
         installLines.push("");
-        installLines.push("# 3) 写入默认 UTF-8 与 Homebrew PATH（Apple Silicon 必备）");
-        installLines.push("grep -q 'LC_ALL=en_US.UTF-8' ~/.zshrc || echo 'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8' >> ~/.zshrc");
+        installLines.push("# 3) 写入默认 UTF-8 与 Homebrew PATH 到 ~/.zshenv（非交互 SSH 也会读取）");
+        installLines.push("grep -q '/opt/homebrew/bin' ~/.zshenv 2>/dev/null || echo 'export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"' >> ~/.zshenv");
+        installLines.push("grep -q 'LC_ALL=en_US.UTF-8' ~/.zshenv 2>/dev/null || echo 'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8' >> ~/.zshenv");
       }
       if (net === "tailscale") {
         installLines.push("");

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>手机 SSH 不断线：mosh 与 tmux 配置指南 · Roamtty</title>
-<meta name="description" content="手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。">
+<meta name="description" content="解决手机 SSH 锁屏断线、切网重连和后台任务中断的实操指南：用 tmux 保住远端进程，用 mosh 实现加密 UDP 漫游，附配置与常见报错。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/mosh-tmux-phone/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/mosh-tmux-phone/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="手机 SSH 不断线：mosh 与 tmux 配置指南 · Roamtty">
-<meta property="og:description" content="手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。">
+<meta property="og:description" content="解决手机 SSH 锁屏断线、切网重连和后台任务中断的实操指南：用 tmux 保住远端进程，用 mosh 实现加密 UDP 漫游，附配置与常见报错。">
 <meta property="og:url" content="https://roamtty.com/blog/mosh-tmux-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=0e94da8ba8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机 SSH 不断线：mosh 与 tmux 配置指南 · Roamtty">
-<meta name="twitter:description" content="手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机 SSH 不断线：mosh 与 tmux 配置指南", "item": "https://roamtty.com/blog/mosh-tmux-phone/"}]}, {"@type": "BlogPosting", "headline": "手机 SSH 不断线：mosh 与 tmux 配置指南", "description": "手机锁屏、切网不断线的精简方案：tmux 保住远端任务，mosh 让连接无感漫游，附配置、常见报错与客户端对比。", "url": "https://roamtty.com/blog/mosh-tmux-phone/", "wordCount": 824, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-tmux-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:description" content="解决手机 SSH 锁屏断线、切网重连和后台任务中断的实操指南：用 tmux 保住远端进程，用 mosh 实现加密 UDP 漫游，附配置与常见报错。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=0e94da8ba8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机 SSH 不断线：mosh 与 tmux 配置指南", "item": "https://roamtty.com/blog/mosh-tmux-phone/"}]}, {"@type": "BlogPosting", "headline": "手机 SSH 不断线：mosh 与 tmux 配置指南", "description": "解决手机 SSH 锁屏断线、切网重连和后台任务中断的实操指南：用 tmux 保住远端进程，用 mosh 实现加密 UDP 漫游，附配置与常见报错。", "url": "https://roamtty.com/blog/mosh-tmux-phone/", "wordCount": 1859, "datePublished": "2026-10-18", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-tmux-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-tmux-phone.jpg?v=0e94da8ba8", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "只装 tmux、不装 mosh 可以吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全可以。远端程序不会因为断线退出，只是每次切网或锁屏回来要等几秒重新连一次 SSH。如果网络环境本身封禁了 UDP，纯 SSH + tmux 也是最稳的组合。"}}, {"@type": "Question", "name": "反过来，只装 mosh、不装 tmux 行不行？", "acceptedAnswer": {"@type": "Answer", "text": "不太推荐。一旦 mosh-server 超时退出或者重启，里面跑的程序还是会结束，而且裸 mosh 没有终端历史滚动缓冲。两个搭着用才能既不断线又不丢上下文。"}}, {"@type": "Question", "name": "mosh 改走 UDP 之后安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "安全的。登录认证完全复用 SSH，随后拿到的一次性随机密钥只通过加密 SSH 返回；后面的所有 UDP 数据报都使用 AES-128-OCB 同时做加密和完整性认证。"}}, {"@type": "Question", "name": "mosh 可以直接跑在 Tailscale 里吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。直接连主机的 Tailscale 私有地址 100.x.y.z 就行，UDP 流量会自动走 Tailscale 加密隧道，也不用给公网防火墙开 60000–61000 端口。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,81 +38,92 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why">为什么手机 SSH 总断</a></li><li><a href="#tmux">第一步：tmux 保住任务</a></li><li><a href="#mosh">第二步：mosh 无感漫游</a></li><li><a href="#errors">常见报错</a></li><li><a href="#clients">手机 mosh 客户端</a></li><li><a href="#roamtty">Roamtty 的默认处理</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why">为什么手机上的 SSH 特别容易断</a></li><li><a href="#tmux">第一步：用 tmux 把远端任务和滚动历史留住</a></li><li><a href="#mosh">第二步：加上 mosh，切网和锁屏都不用重新登录</a></li><li><a href="#errors">最常遇到的几个报错</a></li><li><a href="#clients">支持 mosh 的手机客户端</a></li><li><a href="#roamtty">Roamtty 在默认行为里省掉了哪些折腾</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>手机 SSH 不断线：mosh 与 tmux 配置指南</h1>
 <p class="meta"><time datetime="2026-10-18">2026 年 10 月 18 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-mosh-tmux-phone.jpg?v=e2e1a3c265" width="1200" height="630" fetchpriority="high" alt="手机 SSH 不断线：mosh 与 tmux 配置指南"></figure>
-<p>手机 SSH 断线分两层解决：<strong>tmux</strong> 让程序留在服务器上运行，断线重连后原样接回；<strong>mosh</strong> 用加密 UDP 替代 TCP，换 Wi-Fi / 5G 或短时锁屏都不用重新登录。两者配合，体验接近不断线。</p>
+<figure class="post-cover"><img src="/assets/og/blog-mosh-tmux-phone.jpg?v=0e94da8ba8" width="1200" height="630" fetchpriority="high" alt="手机 SSH 不断线：mosh 与 tmux 配置指南"></figure>
+<p>在手机上用普通 SSH 连服务器，用不了十分钟就会碰到同样的烦心事：走着走着从 Wi-Fi 切到 5G、进了一趟电梯，或者把屏幕锁上一两分钟，再点亮时终端已经卡死，刚刚跑了一半的命令也跟着没了。想把手机 SSH 调教到接近“不断线”，需要把问题拆成两层来解决：用 <strong>tmux</strong> 把远端进程留住，再用 <strong>mosh</strong> 替掉容易断线的 TCP 连接。</p>
 
-<h2 id="why">为什么手机 SSH 总断</h2>
+<h2 id="why">为什么手机上的 SSH 特别容易断</h2>
+<p>很多人以为手机 SSH 断线只是因为信号不好，其实背后混着三种不同的原因，单靠一个工具没法全部兜住：</p>
 <ul>
-<li><strong>换网络</strong>：TCP 绑定手机 IP，切网即失效 → <strong>mosh 解决</strong>。</li>
-<li><strong>锁屏与 NAT 超时</strong>：后台断网或路由回收映射 → <strong>mosh 解决</strong>。</li>
-<li><strong>进程随连接退出</strong>：SSH 断开触发 SIGHUP → <strong>tmux 解决</strong>。</li>
+<li><strong>IP 地址频繁变动</strong>：SSH 跑在 TCP 上，而一条 TCP 连接严格绑定客户端和服务器的 IP 与端口。你只要走出 Wi-Fi 覆盖切到 5G，手机出口 IP 一变，这条连接就作废了。这件事要靠 <strong>mosh</strong> 解决。</li>
+<li><strong>锁屏挂起与 NAT 超时</strong>：手机锁屏后系统会限制后台收发包，运营商的 NAT 映射很快也会把空闲连接回收掉。这同样靠 <strong>mosh</strong> 的无连接 UDP 漫游来扛。</li>
+<li><strong>连接一断，进程跟着被杀</strong>：哪怕重连很快，只要刚才那条 SSH 会话断开，服务器就会给里面正在跑的前台程序发 <code>SIGHUP</code> 信号，编译和 AI 任务直接中断。保住现场这件事，必须靠 <strong>tmux</strong> 来做。</li>
 </ul>
 
-<h2 id="tmux">第一步：tmux 保住任务</h2>
+<h2 id="tmux">第一步：用 tmux 把远端任务和滚动历史留住</h2>
+<p>先把 <code>tmux</code> 装在服务器上，所有要跑一会儿的命令都放进命名的 tmux 会话里。这样不管手机断网几次、甚至换一台设备登录，只要重新附着回同一个会话，屏幕还是刚才离开时的样子：</p>
 <pre><code>sudo apt install tmux
-tmux new -A -s main   # 有就附着，没有就新建；Ctrl+B 再按 D 脱离后台运行</code></pre>
-<p>推荐写入 <code>~/.tmux.conf</code> 并运行 <code>tmux source ~/.tmux.conf</code>：</p>
-<pre><code>set -g mouse on              # 手指滑动滚动历史
-set -g history-limit 50000   # 保留更多输出历史
-set -g status off            # 小屏省空间
-set -s escape-time 10        # Esc 无延迟，TUI 更跟手</code></pre>
-<p class="note">不要在 <code>~/.bashrc</code> 无条件启动 tmux（会干扰 scp/rsync），改为在手机客户端里配置登录后命令。</p>
+tmux new -A -s main   # 有叫 main 的会话就直接接回去，没有就新建；按 Ctrl+B 再按 D 脱离到后台</code></pre>
+<p>在手机小屏上用 tmux，默认的几项配置不太顺手。建议在服务器写入下面四行到 <code>~/.tmux.conf</code>，再执行 <code>tmux source ~/.tmux.conf</code> 生效：</p>
+<pre><code>set -g mouse on              # 开启鼠标模式，方便手指直接上下滑回看输出
+set -g history-limit 50000   # 拉长历史缓冲，避免长日志和代码 diff 被截断
+set -g status off            # 关掉底部状态栏，给小屏多留一行空间
+set -s escape-time 10        # 缩短 Esc 响应延迟，用 vim 或 AI CLI 更跟手</code></pre>
+<p class="note">不要把 <code>tmux</code> 写进 <code>~/.bashrc</code> 让每次登录都自动启动，否则会破坏 <code>scp</code>、<code>rsync</code> 和 SFTP 这类非交互连接；应该在手机 SSH 客户端里配置登录后执行的命令。</p>
 
-<h2 id="mosh">第二步：mosh 无感漫游</h2>
-<p>mosh 先经 SSH 启动 <code>mosh-server</code> 并拿到会话密钥，随后终端改走加密 UDP，服务器始终把回包发给最新合法包的来源 IP（原理见<a href="/blog/how-mosh-works/">图解 mosh</a>）。</p>
-<pre><code># 安装（Ubuntu / macOS）
-sudo apt install mosh        # 或 brew install mosh
+<h2 id="mosh">第二步：加上 mosh，切网和锁屏都不用重新登录</h2>
+<p>有了 <code>tmux</code>，任务已经不会丢了，但切网后依然要忍受几秒的 TCP 僵死和重连。加上 <code>mosh</code> 之后，连接过程会变成两步：先借 SSH 完成认证、拉起 <code>mosh-server</code> 并换回一把一次性密钥，随后终端数据全部切到加密 UDP。服务器不绑死你的旧 IP，只要新地址发来的包能通过密钥验证，立刻就往新地址回包（协议细节可以看《<a href="/blog/how-mosh-works/">mosh 是怎么工作的</a>》）。</p>
+<pre><code># 1. 在服务器安装 mosh（Ubuntu / macOS）
+sudo apt install mosh        # macOS 用 brew install mosh
 
-# 放行 UDP 端口（云服务器安全组同步放行；走 Tailscale 隧道可免）
+# 2. 放行 UDP 端口（云服务器控制台安全组也要同步放行；走 Tailscale 内网隧道可跳过）
 sudo ufw allow 60000:61000/udp
 
-# 组合使用（mosh 没滚动历史，由 tmux 补齐）
+# 3. 结合 tmux 一起启动（mosh 本身不传滚动历史，正好由 tmux 补齐）
 mosh user@server -- tmux new -A -s main</code></pre>
-<p>防止残余进程堆积，在服务器 <code>~/.bashrc</code> 或 <code>/etc/environment</code> 加超时：</p>
-<pre><code>export MOSH_SERVER_NETWORK_TMOUT=3600   # 1 小时无通信自动退出，不影响 tmux 内任务</code></pre>
+<p>另外有一点容易被忽略：频繁切网或测试之后，服务器上可能会残留不少已经不用的 <code>mosh-server</code> 进程。可以在服务器的 <code>~/.bashrc</code> 或 <code>/etc/environment</code> 里加上空闲超时，超时退出不会影响里面跑着的 <code>tmux</code> 任务：</p>
+<pre><code>export MOSH_SERVER_NETWORK_TMOUT=3600   # 1 小时没通信就自动退出 mosh-server</code></pre>
 
-<h2 id="errors">常见报错</h2>
+<h2 id="errors">最常遇到的几个报错</h2>
+<p>第一次配 mosh 时，下面五种情况几乎包揽了绝大部分报错（完整排查步骤也可以看《<a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>》）：</p>
 <div class="table-wrap"><table>
-<tr><th>报错 / 现象</th><th>处理</th></tr>
-<tr><td><code>needs a UTF-8 native locale</code></td><td>运行 <code>sudo locale-gen en_US.UTF-8</code>，或连接时传 <code>LANG=C.UTF-8</code></td></tr>
-<tr><td><code>UDP port 60001 is not firewalled</code></td><td>检查 ufw、云安全组、路由器，或手机代理是否拦截 UDP</td></tr>
-<tr><td><code>mosh-server: command not found</code></td><td>macOS 常见，指定路径 <code>--server=/opt/homebrew/bin/mosh-server</code></td></tr>
-<tr><td>不能上滑看历史</td><td>在 tmux 里开启 <code>set -g mouse on</code>，或用 <code>Ctrl+B [</code></td></tr>
-<tr><td>端口转发 / ssh-agent 不生效</td><td>mosh 不支持，需另开普通 SSH</td></tr>
+<thead>
+<tr><th>报错或现象</th><th>常见处理办法</th></tr>
+</thead>
+<tbody>
+<tr><td><code>needs a UTF-8 native locale</code></td><td>运行 <code>sudo locale-gen en_US.UTF-8</code>，或在连接时传入 <code>LANG=C.UTF-8</code></td></tr>
+<tr><td><code>UDP port 60001 is not firewalled</code></td><td>检查 ufw、云厂商安全组、路由器，以及手机代理软件是否拦截了 UDP</td></tr>
+<tr><td><code>mosh-server: command not found</code></td><td>macOS 很常见，补全路径或加参数 <code>--server=/opt/homebrew/bin/mosh-server</code></td></tr>
+<tr><td>不能上滑看历史输出</td><td>确认 tmux 里已启用 <code>set -g mouse on</code>，或按 <code>Ctrl+B [</code> 进翻页模式</td></tr>
+<tr><td>端口转发或 ssh-agent 不生效</td><td>mosh 协议本身只传终端画面，遇到这类需求另开普通 SSH 即可</td></tr>
+</tbody>
 </table></div>
 
-<h2 id="clients">手机 mosh 客户端</h2>
+<h2 id="clients">支持 mosh 的手机客户端</h2>
+<p>桌面端装好之后，手机端也需要一个支持 mosh 协议的客户端，市面上主流的几款各有侧重：</p>
 <div class="table-wrap"><table>
-<tr><th>客户端</th><th>平台</th><th>说明</th></tr>
-<tr><td>Blink Shell</td><td>iOS / iPadOS</td><td>开源命令行风格，适合外接键盘</td></tr>
-<tr><td>Termius</td><td>Android / iOS / 桌面</td><td>图形界面，免费版支持 mosh，同步需订阅</td></tr>
-<tr><td>Termux</td><td>Android</td><td>本地 Linux 环境，<code>pkg install mosh</code></td></tr>
-<tr><td>Roamtty</td><td>Android / iPhone</td><td>默认集成 tmux + mosh，见下节</td></tr>
+<thead>
+<tr><th>客户端</th><th>平台</th><th>特点</th></tr>
+</thead>
+<tbody>
+<tr><td>Blink Shell</td><td>iOS / iPadOS</td><td>老牌极客终端，mosh 体验扎实，适合配外接键盘</td></tr>
+<tr><td>Termius</td><td>Android / iOS / 桌面</td><td>全平台覆盖，免费版就支持 mosh，多端同步需订阅</td></tr>
+<tr><td>Termux</td><td>Android</td><td>完整的本地 Linux 环境，<code>pkg install mosh</code> 直接用</td></tr>
+<tr><td>Roamtty</td><td>Android / iPhone</td><td>默认把 tmux 和 mosh 串在一起，省掉手动配置，见下节</td></tr>
+</tbody>
 </table></div>
 
-<h2 id="roamtty">Roamtty 的默认处理</h2>
-<ul>
-<li><strong>一键安装</strong>：主机菜单“安装插件”自动装好 tmux / psmux 与 mosh，并识别 Homebrew / MacPorts / snap 路径。</li>
-<li><strong>自动附着与回退</strong>：每个会话自动进独立 tmux 并开启鼠标滚屏；自动处理 UTF-8 locale；UDP 8 秒无回应回退 SSH；15 分钟无通信自动清理 mosh-server；SFTP 文件仍走 SSH。</li>
-</ul>
-<p>Roamtty 现已上架 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 与 <a href="https://apps.apple.com/app/id6826986771">App Store</a>（中国大陆 App Store 暂未提供）。外网访问见 <a href="/docs/#tailscale">Tailscale 教程</a>与<a href="/blog/self-hosted-derp/">自建 DERP</a>。</p>
+<h2 id="roamtty">Roamtty 在默认行为里省掉了哪些折腾</h2>
+<p>手工把 <code>tmux</code>、<code>mosh</code>、UTF-8 locale 和超时清理全配齐并不算难，但每换一台新机器都走一遍还是挺琐碎。在 Roamtty 里，我们把这套流程做成了默认行为：</p>
+<p>在主机菜单里点“安装插件”，App 会自动识别系统并装好 <code>tmux</code>（Windows 下是 <code>psmux</code>）与 <code>mosh</code>，连 macOS 的 Homebrew、MacPorts 和 Linux 的 snap 路径都会自己找。打开每个会话时，它会自动附着独立 <code>tmux</code> 会话并开启滚屏支持，自动探测主机上可用的 UTF-8 locale；如果当前 Wi-Fi 把 UDP 封死了，等待 8 秒没收到回应就会平滑回退到 SSH，不会死卡。闲置 15 分钟后自动清理 <code>mosh-server</code>，而 SFTP 文件浏览和端口预览则继续走稳定的 SSH 通道。</p>
+<p>如果你还需要从外面连回家里没有公网 IP 的主机，接着看 <a href="/docs/#tailscale">Tailscale 组网文档</a>和《<a href="/blog/self-hosted-derp/">自建 DERP 中继教程</a>》就行。</p>
 
 <h2 id="faq">常见问题</h2>
-<div class="table-wrap"><table>
-<tr><th>问题</th><th>回答</th></tr>
-<tr><td>只装 tmux 不装 mosh 行吗？</td><td>可以，任务不丢，只是切网或锁屏后需几秒重连。</td></tr>
-<tr><td>只装 mosh 不装 tmux 呢？</td><td>超时或重启后程序会退出且无滚动历史，建议两个都装。</td></tr>
-<tr><td>mosh 安全吗？</td><td>认证复用 SSH，UDP 全程 AES-128-OCB 加密认证。</td></tr>
-<tr><td>mosh 能走 Tailscale 吗？</td><td>可以，连 <code>100.x.y.z</code> 即可，UDP 直接过隧道。</td></tr>
-</table></div>
+<details><summary>只装 tmux、不装 mosh 可以吗？</summary>
+<p>完全可以。远端程序不会因为断线退出，只是每次切网或锁屏回来要等几秒重新连一次 SSH。如果网络环境本身封禁了 UDP，纯 SSH + tmux 也是最稳的组合。</p></details>
+<details><summary>反过来，只装 mosh、不装 tmux 行不行？</summary>
+<p>不太推荐。一旦 <code>mosh-server</code> 超时退出或者重启，里面跑的程序还是会结束，而且裸 mosh 没有终端历史滚动缓冲。两个搭着用才能既不断线又不丢上下文。</p></details>
+<details><summary>mosh 改走 UDP 之后安全吗？</summary>
+<p>安全的。登录认证完全复用 SSH，随后拿到的一次性随机密钥只通过加密 SSH 返回；后面的所有 UDP 数据报都使用 AES-128-OCB 同时做加密和完整性认证。</p></details>
+<details><summary>mosh 可以直接跑在 Tailscale 里吗？</summary>
+<p>可以。直接连主机的 Tailscale 私有地址 <code>100.x.y.z</code> 就行，UDP 流量会自动走 Tailscale 加密隧道，也不用给公网防火墙开 60000–61000 端口。</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li><li><a href="/blog/how-mosh-works/">mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</a></li></ul></section></div>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li><li><a href="/blog/how-mosh-works/">mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

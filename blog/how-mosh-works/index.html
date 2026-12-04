@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty</title>
-<meta name="description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
+<meta name="description" content="用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/how-mosh-works/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/how-mosh-works/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty">
-<meta property="og:description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
+<meta property="og:description" content="用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。">
 <meta property="og:url" content="https://roamtty.com/blog/how-mosh-works/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty">
-<meta name="twitter:description" content="七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "item": "https://roamtty.com/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "description": "七张图看懂 mosh：SSH 引导交换密钥后切到加密 UDP，数据报层实现漫游，SSP 只同步最新屏幕，本地预测回显让弱网打字跟手。", "url": "https://roamtty.com/blog/how-mosh-works/", "wordCount": 2585, "datePublished": "2026-10-18", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:description" content="用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "item": "https://roamtty.com/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "description": "用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。", "url": "https://roamtty.com/blog/how-mosh-works/", "wordCount": 3792, "datePublished": "2026-10-18", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,13 +38,13 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#overview">整体结构：两个程序、两条通道</a></li><li><a href="#bootstrap">第一步：借 SSH 登录，拿到端口和密钥</a></li><li><a href="#layers">协议分几层</a></li><li><a href="#datagram">数据报层：加密、序号、测速和漫游</a></li><li><a href="#ssp">状态同步协议 SSP：只追最新的屏幕</a></li><li><a href="#predict">本地预测回显：网慢也能跟手打字</a></li><li><a href="#tradeoffs">这样设计的代价</a></li><li><a href="#roamtty">Roamtty 里的 mosh</a></li><li><a href="#references">参考资料</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#overview">整体结构：两个程序、两条通道</a></li><li><a href="#bootstrap">第一步：借 SSH 登录，拿到端口和密钥</a></li><li><a href="#layers">协议分几层</a></li><li><a href="#datagram">数据报层：加密、序号、测速和漫游</a></li><li><a href="#ssp">状态同步协议 SSP：只追最新的屏幕</a></li><li><a href="#predict">本地预测回显：高延迟下也能跟手打字</a></li><li><a href="#tradeoffs">这套设计带来的取舍</a></li><li><a href="#roamtty">Roamtty 里的 mosh 实现</a></li><li><a href="#references">参考资料</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</h1>
 <p class="meta"><time datetime="2026-10-18">2026 年 10 月 18 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-how-mosh-works.jpg?v=047f9fffbe" width="1200" height="630" fetchpriority="high" alt="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议"></figure>
-<p>mosh 与 SSH 的核心区别只有一句话：<strong>SSH 传字节流，mosh 同步屏幕状态</strong>。服务器维护真实屏幕，客户端维护副本并持续对齐，因此切网、锁屏、丢包都不会断线。</p>
+<figure class="post-cover"><img src="/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43" width="1200" height="630" fetchpriority="high" alt="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议"></figure>
+<p>把 SSH 和 mosh 放在一起看，最根本的差别其实只有一句话：<strong>SSH 传输的是字节流，而 mosh 同步的是屏幕状态</strong>。普通 SSH 把远端吐出的每一个字节按顺序塞进 TCP 管道，网络一抖动或换了 IP 就会僵死；mosh 则在服务器上维护一份真实的终端屏幕，客户端手里拿着一份副本，两端不停对齐最新画面。哪怕中途切网、锁屏或者丢包，会话依然稳稳在线。</p>
 
 <h2 id="overview">整体结构：两个程序、两条通道</h2>
 <figure class="diagram">
@@ -118,13 +118,11 @@
 </svg>
 <figcaption>图 1：mosh 的两端。SSH 只负责“开门”，之后的终端流量全部走加密 UDP。</figcaption>
 </figure>
-<ul>
-<li><strong>mosh-server</strong>（服务器）：在 pty 中启动 shell，内置终端模拟器维护最新屏幕。</li>
-<li><strong>mosh-client</strong>（手机/电脑）：发送按键，收到差分后更新本地副本并绘制。</li>
-</ul>
-<p><code>mosh user@server</code> 脚本先用 SSH 启动 mosh-server，再切到 mosh-client，无需 root 或常驻守护进程。</p>
+<p>具体拆开看，干活的是两个成对的程序：服务器上的 <strong><code>mosh-server</code></strong> 在伪终端（pty）里起一个 shell，并用内置的终端模拟器实时算出当前的真实屏幕；手机或电脑上的 <strong><code>mosh-client</code></strong> 负责把你的按键发过去，再把收到的屏幕差分应用到本地副本上画出来。</p>
+<p>平时敲 <code>mosh user@server</code> 时，外层脚本会先借 SSH 登录一次，把 <code>mosh-server</code> 拉起来，紧接着就把控制权交给 <code>mosh-client</code>。整个过程不需要 root 权限，也不用提前在服务器上配置常驻守护进程。</p>
 
 <h2 id="bootstrap">第一步：借 SSH 登录，拿到端口和密钥</h2>
+<p>很多人第一次听 mosh 会好奇：它改走 UDP 之后，账号密码和公钥认证是怎么做的？答案很巧妙——mosh 压根没有自己重造认证体系，而是借现成的 SSH 开门。</p>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 400" role="img" aria-label="mosh 启动时序：客户端用 SSH 登录并运行 mosh-server new，服务器回 MOSH CONNECT 端口和密钥，SSH 退出后改走 UDP">
 <defs>
@@ -198,10 +196,10 @@
 # 服务器绑定 60000–61000 空闲 UDP 端口、生成随机 AES-128 密钥并返回：
 # MOSH CONNECT 60001 4NeCCgvZFe2RnPgrcU1PQw
 MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
-<p>认证完全复用 SSH；一次性会话密钥只经加密 SSH 传回，随后 SSH 退出，mosh-server 等待首个验签通过的 UDP 包。</p>
+<p>这一步走完，所有身份认证都已经由 SSH 安全完成，新生成的 128 位一次性会话密钥也只经由加密的 SSH 通道传回客户端。随后这条 SSH 连接直接退出，<code>mosh-server</code> 转入后台，安静地等待客户端用这把密钥发来第一个合法的 UDP 数据包。</p>
 
 <h2 id="layers">协议分几层</h2>
-<p>SSH 退出后全程走 UDP，由下至上分四层：加密认证与漫游、压缩分片、状态同步（SSP）、终端输入与屏幕。</p>
+<p>SSH 退场之后，剩下的交互全部跑在裸 UDP 上。因为没有 TCP 替它管可靠性和拥塞，mosh 自己在上面叠了四层很薄的协议：最底层的数据报层负责加密、防篡改和切网漫游；往上是压缩与分片；再往上是核心的状态同步协议 SSP；最顶层就是终端按键和屏幕画面。</p>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 330" role="img" aria-label="mosh 协议栈，从上到下：用户输入流和屏幕状态、SSP 传输指令、zlib 压缩与分片、加密数据报层、UDP">
 <rect class="box" x="20" y="20" width="150" height="50" rx="8"/>
@@ -255,6 +253,8 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>图 3：mosh 的协议栈。没有 TCP，可靠性由上面的 SSP 自己负责。</figcaption>
 </figure>
+
+<p>下面顺着协议栈从底往上，先看数据报层是怎么同时搞定加密和漫游的。</p>
 
 <h2 id="datagram">数据报层：加密、序号、测速和漫游</h2>
 <h3>一个 UDP 包里有什么</h3>
@@ -332,12 +332,9 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>图 4：mosh 数据报的格式。除了开头 8 字节，其余内容都被加密。</figcaption>
 </figure>
-<ul>
-<li><strong>nonce</strong>：最高位区分方向（客户端 0 / 服务器 1），其余 63 位单调递增，永不重复且用于判新。</li>
-<li><strong>时间戳</strong>：回显对方毫秒时间戳加本机停留时间，直接测算 RTT 与重传超时。</li>
-<li><strong>认证标签</strong>：AES-128-OCB 一步完成加密与防篡改，非法包静默丢弃。</li>
-</ul>
+<p>把这几个字段串起来看，设计得非常紧凑：开头的 8 字节 <strong>nonce</strong> 最高位区分发送方向（客户端 0、服务器 1），剩下 63 位严格单调递增，既保证密文不重用，也用来判断哪个包更新；两个<strong>时间戳</strong>字段互相回显并扣掉本机停留时间，不用额外发探测包就能持续算出往返延迟（RTT）和重传超时；最后的 16 字节<strong>认证标签</strong>由 AES-128-OCB 一步生成，同时完成加密和防篡改，只要验签不过就直接静默丢弃。</p>
 <h3>漫游：服务器只认最新的合法包</h3>
+<p>有了单调递增的序号和强认证标签，切网不断线的“漫游”实现起来反而简单得惊人：</p>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 270" role="img" aria-label="漫游：手机从 Wi-Fi 换到蜂窝网络，新地址发来的合法包序号更大，服务器改往新地址回包">
 <defs>
@@ -393,11 +390,12 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>图 5：漫游。服务器不记“连接”，只记“最近一次收到合法新包的地址”。</figcaption>
 </figure>
-<p>服务器不绑定固定 IP：<strong>只要收到验签通过且序号更大的包，就把回包目标切到新地址</strong>。伪造包过不了校验，重放旧包序号不够大。</p>
-<p>客户端空闲时每 <strong>3 秒</strong>发心跳保活 NAT；超过 <strong>10 秒</strong>无回包则自动换本地 UDP 端口绕开失效 NAT。</p>
+<p>服务器根本不把会话绑死在某个 IP 上，它只记住一条规则：<strong>只要收到一个验签通过、而且序号比之前都大的包，就把回包目标切到这个新地址</strong>。攻击者伪造的包过不了认证标签，截获重放的旧包序号又不够大，既安全又不需要重新握手。</p>
+<p>为了在手机静置时保住路由器的 NAT 映射，客户端空闲时每 <strong>3 秒</strong>发一次心跳；如果超过 <strong>10 秒</strong>收不到任何回包，它会主动换一个新的本地 UDP 端口继续发，绕开已经失效的 NAT 表项。</p>
 
 <h2 id="ssp">状态同步协议 SSP：只追最新的屏幕</h2>
-<h3>为什么 TCP 字节流不适合</h3>
+<p>数据报层解决的是“IP 变了依然能通”，但真正让弱网终端变得跟手的，是往上一层的状态同步协议（SSP）。</p>
+<h3>为什么 TCP 字节流不适合弱网终端</h3>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 330" role="img" aria-label="对比：SSH 的 TCP 字节流里输出排队，必须按顺序全部送达；mosh 只把客户端持有的 1 号屏幕直接更新到最新的 5 号屏幕，中间画面跳过">
 <defs>
@@ -474,24 +472,26 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>图 6：字节流必须一个不落地按顺序送达；状态同步只关心“对方手里是哪一版、最新是哪一版”。</figcaption>
 </figure>
-<p>TCP 必须按序送达所有字节，弱网下旧输出堵死链路会让 Ctrl-C 迟迟无效。SSP 给每次状态编号，只发“你手里的旧版 → 最新版”的差分，丢包直接被下一次差分覆盖。</p>
-<h3>Instruction 字段</h3>
+<p>在弱网下连过 SSH 的人肯定遇到过这种尴尬：一不小心 <code>cat</code> 了一个几十兆的日志，哪怕立刻狂按 <code>Ctrl-C</code>，终端依然要刷上半分钟才停下来。原因在于 TCP 必须把已经塞进缓冲区的每一个旧字节按顺序送到，后面的中断反馈全被堵在后面。SSP 换了一种思路——给服务器的每次屏幕状态编上版本号，只计算“客户端手里那版 → 服务器最新版”之间的最小差分。中间的过渡画面直接跳过，路上丢掉的旧包也无需死磕重传，下一次差分自然就把它盖过去了。</p>
+<h3>一条 Instruction 里带了哪些字段</h3>
 <div class="table-wrap"><table>
-<tr><th>字段</th><th>含义</th></tr>
-<tr><td><code>old_num</code> / <code>new_num</code></td><td>差分基准版本 / 目标版本</td></tr>
-<tr><td><code>diff</code></td><td>差分载荷（为空时作心跳或 ack）</td></tr>
-<tr><td><code>ack_num</code> / <code>throwaway_num</code></td><td>捎带确认已收版本 / 通知对方丢弃更旧基准</td></tr>
-<tr><td><code>protocol_version</code> / <code>chaff</code></td><td>协议版本（2）/ 随机填充防包长侧信道</td></tr>
+<thead>
+<tr><th>字段</th><th>作用</th></tr>
+</thead>
+<tbody>
+<tr><td><code>old_num</code> / <code>new_num</code></td><td>这次差分的基准版本和目标版本</td></tr>
+<tr><td><code>diff</code></td><td>具体的状态差分内容（为空时顺便充当心跳或确认包）</td></tr>
+<tr><td><code>ack_num</code> / <code>throwaway_num</code></td><td>捎带确认自己已经收到哪一版，并通知对方可以丢掉更早的旧基准</td></tr>
+<tr><td><code>protocol_version</code> / <code>chaff</code></td><td>协议版本（2），以及防止按包长推测按键的随机填充</td></tr>
+</tbody>
 </table></div>
-<h3>节奏与两个方向</h3>
-<ul>
-<li>发送间隔为半个 RTT（夹在 <strong>20–250 ms</strong>），自动适配链路速率；空闲每 3 秒心跳。</li>
-<li><strong>客户端 → 服务器</strong>：同步按键流（<code>Keystroke</code>）与窗口尺寸，不可跳过。</li>
-<li><strong>服务器 → 客户端</strong>：同步整块屏幕的最小转义序列差分（<code>HostBytes</code>）与 <code>EchoAck</code>，可跳过中间帧。</li>
-</ul>
+<h3>发送节奏与两个方向的差异</h3>
+<p>SSP 会根据实时测出的 RTT 自动控制发送节奏，间隔取半个 RTT 并限制在 <strong>20–250 ms</strong> 之间，既不会把慢网打满，也能跟上快网刷新；空闲时则退回每 3 秒一次心跳。</p>
+<p>值得注意的是，上下行同步的对象并不对称：<strong>客户端到服务器</strong>传的是你的按键流（<code>Keystroke</code>）和窗口尺寸变化，每个按键都关乎命令对错，不能跳过；<strong>服务器到客户端</strong>传的则是更新画面所需的最小转义序列（<code>HostBytes</code>）和确认标记 <code>EchoAck</code>，只要最终画面一致，中间一闪而过的帧完全可以略过。</p>
 
-<h2 id="predict">本地预测回显：网慢也能跟手打字</h2>
-<p>高延迟下，客户端不等回显就先把普通字符画到覆盖层上；通过服务器约 50 ms 后返回的 <code>EchoAck</code> 校对——猜对转正，猜错（如密码框）自动撤回，回车 / Esc / Ctrl 等键开启新 epoch，一切以服务器屏幕为准。</p>
+<h2 id="predict">本地预测回显：高延迟下也能跟手打字</h2>
+<p>哪怕已经换成了状态同步，物理往返延迟依然存在。当延迟涨到 200 ms 以上时，你每敲一个字母都要等一会儿才在屏幕上冒出来，手感会非常割裂。mosh 客户端为此做了一层<strong>本地预测回显</strong>：敲下普通可见字符时，先把它画在临时的覆盖层上（延迟高时会带一条下划线，提醒你这是客户端猜的），再等服务器在收到按键约 50 ms 后带回的 <code>EchoAck</code> 校对。</p>
+<p>如果服务器真实屏幕上确实出现了同样的字符，下划线去掉、预测转正；要是猜错了——最典型的就是输入密码时服务器根本不回显——预测字符会立刻撤回。遇到回车、<code>Esc</code> 或 <code>Ctrl</code> 组合键则会开启新的预测轮次（epoch），不管客户端怎么猜，最终画面永远以服务器为准。</p>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 222" role="img" aria-label="预测回显的三种情况：先显示带下划线的预测字符；服务器确认后去掉下划线；猜错时撤回，以服务器屏幕为准">
 <text class="bold" x="120" y="24" text-anchor="middle">① 按下 l、s</text>
@@ -541,18 +541,23 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 <figcaption>图 7：预测回显。猜对了让打字跟手，猜错了也只是短暂闪一下，最终屏幕总是服务器那一份。</figcaption>
 </figure>
 
-<h2 id="tradeoffs">这样设计的代价</h2>
+<h2 id="tradeoffs">这套设计带来的取舍</h2>
+<p>理解了前面的机制，日常用 mosh 时碰到的几条限制其实也就顺理成章了——它们几乎全是为了换取弱网漫游而主动做的取舍：</p>
 <div class="table-wrap"><table>
-<tr><th>限制</th><th>原因与对策</th></tr>
-<tr><td>无滚动历史</td><td>只同步当前屏，搭配 tmux 解决</td></tr>
-<tr><td>不支持端口 / X11 / agent 转发</td><td>SSH 引导后退出，协议仅传终端</td></tr>
-<tr><td>需放行 UDP 60000–61000</td><td>终端走 UDP；走 Tailscale 隧道可免</td></tr>
-<tr><td>残余 mosh-server 与 UTF-8 要求</td><td>配 <code>MOSH_SERVER_NETWORK_TMOUT</code> 与 UTF-8 locale</td></tr>
+<thead>
+<tr><th>限制</th><th>背后原因与常见对策</th></tr>
+</thead>
+<tbody>
+<tr><td>没有本地滚动历史</td><td>SSP 只同步当前这一屏，不传滚出屏幕的历史输出；搭配 <code>tmux</code> 即可补齐</td></tr>
+<tr><td>不支持端口、X11 或 agent 转发</td><td>SSH 引导完就退出了，后面的 UDP 协议只传终端状态；需要转发时另开普通 SSH</td></tr>
+<tr><td>需要放行 UDP 60000–61000</td><td>每个会话占一个 UDP 端口；如果两端走了 Tailscale 隧道可以免配公网防火墙</td></tr>
+<tr><td>残留进程与 UTF-8 要求</td><td>配好 <code>MOSH_SERVER_NETWORK_TMOUT</code> 和 UTF-8 locale 即可避免</td></tr>
+</tbody>
 </table></div>
-<p>完整配置与报错排查见<a href="/blog/mosh-tmux-phone/">mosh 与 tmux 配置指南</a>。</p>
+<p>如果你想一步步配好服务器、或者正在排查连不上的报错，可以接着看《<a href="/blog/mosh-tmux-phone/">mosh 与 tmux 配置指南</a>》和《<a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>》。</p>
 
-<h2 id="roamtty">Roamtty 里的 mosh</h2>
-<p>Roamtty 在 Android（Kotlin）与 iOS（Swift）原生实现了 mosh 协议（v2）：直接对接官方 <code>mosh-server</code>，tmux 模式自动补齐滚动历史，8 秒无 UDP 回应回退 SSH（当前不做本地预测回显）。详见<a href="/blog/mosh-tmux-phone/#roamtty">配置指南</a>。</p>
+<h2 id="roamtty">Roamtty 里的 mosh 实现</h2>
+<p>Roamtty 在 Android（Kotlin）和 iOS（Swift）两端都原生实现了 mosh v2 客户端，直接对接服务器上的官方 <code>mosh-server</code>，不需要装自定义服务端。使用时会默认套上 <code>tmux</code> 补齐滚动历史，遇到封禁 UDP 的网络等待 8 秒无回应就自动回退到普通 SSH（目前版本暂未开启本地预测回显）。具体默认行为可以看《<a href="/blog/mosh-tmux-phone/#roamtty">配置指南里的说明</a>》。</p>
 
 <h2 id="references">参考资料</h2>
 <ul>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>手机预览远程服务器 localhost 网页：四种方法对比 · Roamtty</title>
-<meta name="description" content="远程服务器上的开发服务只监听 127.0.0.1？对比 0.0.0.0 绑定、SSH 端口转发、Tailscale Serve 与 Roamtty 一键端口预览，附命令与适用场景。">
+<title>手机预览远程服务器 localhost 网页：四种常见做法对比 · Roamtty</title>
+<meta name="description" content="远程服务器上的前端开发服务只监听 127.0.0.1？对比绑定 0.0.0.0、SSH 本地转发、Tailscale Serve 与 Roamtty 一键端口预览的适用场景。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/preview-remote-localhost-on-phone/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/preview-remote-localhost-on-phone/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="手机预览远程服务器 localhost 网页：四种方法对比 · Roamtty">
-<meta property="og:description" content="远程服务器上的开发服务只监听 127.0.0.1？对比 0.0.0.0 绑定、SSH 端口转发、Tailscale Serve 与 Roamtty 一键端口预览，附命令与适用场景。">
+<meta property="og:title" content="手机预览远程服务器 localhost 网页：四种常见做法对比 · Roamtty">
+<meta property="og:description" content="远程服务器上的前端开发服务只监听 127.0.0.1？对比绑定 0.0.0.0、SSH 本地转发、Tailscale Serve 与 Roamtty 一键端口预览的适用场景。">
 <meta property="og:url" content="https://roamtty.com/blog/preview-remote-localhost-on-phone/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="手机预览远程服务器 localhost 网页：四种方法对比 · Roamtty">
-<meta name="twitter:description" content="远程服务器上的开发服务只监听 127.0.0.1？对比 0.0.0.0 绑定、SSH 端口转发、Tailscale Serve 与 Roamtty 一键端口预览，附命令与适用场景。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机预览远程服务器 localhost 网页：四种方法对比", "item": "https://roamtty.com/blog/preview-remote-localhost-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机预览远程服务器 localhost 网页：四种方法对比", "description": "远程服务器上的开发服务只监听 127.0.0.1？对比 0.0.0.0 绑定、SSH 端口转发、Tailscale Serve 与 Roamtty 一键端口预览，附命令与适用场景。", "url": "https://roamtty.com/blog/preview-remote-localhost-on-phone/", "wordCount": 788, "datePublished": "2026-11-28", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/preview-remote-localhost-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:title" content="手机预览远程服务器 localhost 网页：四种常见做法对比 · Roamtty">
+<meta name="twitter:description" content="远程服务器上的前端开发服务只监听 127.0.0.1？对比绑定 0.0.0.0、SSH 本地转发、Tailscale Serve 与 Roamtty 一键端口预览的适用场景。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机预览远程服务器 localhost 网页：四种常见做法对比", "item": "https://roamtty.com/blog/preview-remote-localhost-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机预览远程服务器 localhost 网页：四种常见做法对比", "description": "远程服务器上的前端开发服务只监听 127.0.0.1？对比绑定 0.0.0.0、SSH 本地转发、Tailscale Serve 与 Roamtty 一键端口预览的适用场景。", "url": "https://roamtty.com/blog/preview-remote-localhost-on-phone/", "wordCount": 1234, "datePublished": "2026-11-28", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/preview-remote-localhost-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么手机浏览器访问 100.x.y.z:3000 一直连不上？", "acceptedAnswer": {"@type": "Answer", "text": "最常见的原因有两个：一是开发服务器默认只绑定在 127.0.0.1 上，不接受来自 tailscale0 网卡的请求；二是主机防火墙拦住了 3000 端口。改用 SSH 隧道、Tailscale Serve 或 Roamtty 端口预览就不用放宽监听地址了。"}}, {"@type": "Question", "name": "用端口预览会把我的本地开发服务暴露到公网吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。开发服务在服务器上依然只监听 127.0.0.1，访问流量只走手机与你的服务器之间已认证的加密 SSH 隧道，外界完全看不到这个端口。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,64 +38,63 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">四种方法速查</a></li><li><a href="#bind">方法一：绑定 0.0.0.0 + Tailscale 内网访问</a></li><li><a href="#ssh-tunnel">方法二：SSH 本地端口转发</a></li><li><a href="#tailscale-serve">方法三：Tailscale Serve</a></li><li><a href="#roamtty">方法四：在 Roamtty 里直接点开 localhost</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">四种做法放在一起看</a></li><li><a href="#bind">方法一：改监听 0.0.0.0，配合 Tailscale 内网访问</a></li><li><a href="#ssh-tunnel">方法二：SSH 本地端口转发</a></li><li><a href="#tailscale-serve">方法三：用 Tailscale Serve 映射私密 HTTPS</a></li><li><a href="#roamtty">方法四：在 Roamtty 里直接点开终端里的 localhost</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>手机预览远程服务器 localhost 网页：四种方法对比</h1>
+<h1>手机预览远程服务器 localhost 网页：四种常见做法对比</h1>
 <p class="meta"><time datetime="2026-11-28">2026 年 11 月 28 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=46b3b47d9c" width="1200" height="630" fetchpriority="high" alt="手机预览远程服务器 localhost 网页：四种方法对比"></figure>
-<p>用手机远程跑 Claude Code、Codex 或 Antigravity 改完前端页面，开发服务器往往只监听 <code>127.0.0.1:3000</code> 或 <code>localhost:5173</code>。要在手机浏览器里直接看效果，通常有四种做法。</p>
+<figure class="post-cover"><img src="/assets/og/blog-preview-remote-localhost-on-phone.jpg?v=3f9983329a" width="1200" height="630" fetchpriority="high" alt="手机预览远程服务器 localhost 网页：四种常见做法对比"></figure>
+<p>用手机让远端电脑上的 Claude Code、Codex 或 Antigravity 改完一个前端页面，下一步自然是想在手机浏览器里看看实际效果。可 Vite、Next.js 或各种后端本地服务出于安全考虑，默认往往只绑定在 <code>127.0.0.1:3000</code> 或 <code>localhost:5173</code> 上，从手机直接输服务器 IP 是打不开的。把这类本地开发页面拉到手机上看，常用的有四种办法。</p>
 
-<h2 id="compare">四种方法速查</h2>
+<h2 id="compare">四种做法放在一起看</h2>
 <div class="table-wrap"><table>
-<tr><th>方式</th><th>需改启动参数</th><th>需配端口转发</th><th>手机端体验</th></tr>
-<tr><td>绑定 <code>0.0.0.0</code> + Tailscale IP</td><td>是</td><td>否（需防火墙放行）</td><td>直接访问 <code>http://100.x.y.z:5173</code></td></tr>
-<tr><td>SSH 本地端口转发（<code>-L</code>）</td><td>否</td><td>是</td><td>电脑好用，手机客户端配置繁琐</td></tr>
-<tr><td>Tailscale Serve</td><td>否</td><td>否（需命令行开启）</td><td>自动 HTTPS，适合固定开发端口</td></tr>
-<tr><td>Roamtty 端口预览</td><td>否</td><td>否</td><td>点击终端里的 <code>localhost</code> 链接即打开</td></tr>
+<thead>
+<tr><th>做法</th><th>要不要改启动命令</th><th>要不要手动配转发</th><th>在手机上的体验</th></tr>
+</thead>
+<tbody>
+<tr><td>监听 <code>0.0.0.0</code> + Tailscale IP</td><td>要</td><td>不用（但需防火墙放行端口）</td><td>浏览器直接打开 <code>http://100.x.y.z:5173</code></td></tr>
+<tr><td>SSH 本地端口转发（<code>-L</code>）</td><td>不用</td><td>要</td><td>电脑上顺手，手机上配置和断线重连都偏繁琐</td></tr>
+<tr><td>Tailscale Serve</td><td>不用</td><td>不用（终端敲命令启停）</td><td>自带受信任 HTTPS，适合长期固定的开发端口</td></tr>
+<tr><td>Roamtty 端口预览</td><td>不用</td><td>不用</td><td>直接点终端里打印的 <code>localhost</code> 链接就能打开</td></tr>
+</tbody>
 </table></div>
 
-<h2 id="bind">方法一：绑定 0.0.0.0 + Tailscale 内网访问</h2>
-<p>让开发服务器监听所有网卡，再通过 Tailscale 的 <code>100.x.y.z</code> 访问（不要直接暴露到公网）：</p>
-<pre><code># Vite / Next.js / Python
+<h2 id="bind">方法一：改监听 0.0.0.0，配合 Tailscale 内网访问</h2>
+<p>最直观的办法是让开发服务器监听所有网卡，然后从手机通过 Tailscale 分配的 <code>100.x.y.z</code> 内网地址访问（注意别在带公网 IP 且没配防火墙的机器上这么开，免得把本地服务直接暴露给全网）：</p>
+<pre><code># Vite / Next.js / Python 常见写法
 npm run dev -- --host 0.0.0.0
 npx next dev -H 0.0.0.0 -p 3000
 python3 -m http.server 8000 --bind 0.0.0.0</code></pre>
-<ul>
-<li><strong>优点</strong>：手机浏览器直接打开，支持热更新。</li>
-<li><strong>缺点</strong>：每次要改启动命令，部分工具默认拦截非 localhost 的 Host 头，且需确认防火墙放行对应端口。</li>
-</ul>
+<p>这样做的好处是手机任意浏览器都能直接打开，热更新（HMR）也照常工作。麻烦在于每次起服务都要记得加参数，而且像 Vite 这类工具默认会校验请求里的 <code>Host</code> 头，遇到非 localhost 域名还得额外改配置，同时要确认主机防火墙没把端口拦住。</p>
 
 <h2 id="ssh-tunnel">方法二：SSH 本地端口转发</h2>
-<p>不改开发服务器配置，把远端 <code>127.0.0.1:5173</code> 映射到本机：</p>
+<p>如果不想动开发服务器的启动参数，标准的做法是用 SSH 的 <code>-L</code> 把远端的 <code>127.0.0.1:5173</code> 映射到本地端口：</p>
 <pre><code>ssh -N -L 5173:127.0.0.1:5173 user@server</code></pre>
-<p>电脑上很顺手，但在手机上需要手动新建并开关转发规则，切后台后连接断开还得重连。</p>
+<p>在笔记本上这条命令几乎成了肌肉记忆，但换到手机上就有点别扭——你得在客户端里手动建转发规则、记端口号，手机一锁屏或者切后台导致 TCP 断开，还得回去重新拉一遍隧道。</p>
 
-<h2 id="tailscale-serve">方法三：Tailscale Serve</h2>
-<p>如果已经用 <a href="/docs/#tailscale">Tailscale</a> 组网，可以把本机端口直接映射为 tailnet 内的 HTTPS 地址：</p>
+<h2 id="tailscale-serve">方法三：用 Tailscale Serve 映射私密 HTTPS</h2>
+<p>如果手机和服务器已经在同一个 <a href="/docs/#tailscale">Tailscale</a> 网络里，<code>tailscale serve</code> 是个很省心的工具。它能把本机的任意端口直接挂成 tailnet 内可见的 HTTPS 地址：</p>
 <pre><code>tailscale serve --bg 5173
-tailscale serve status          # 查看访问域名
-tailscale serve --bg 5173 off   # 关闭</code></pre>
-<p>优点是自带受信任 HTTPS（调试 PWA、麦克风等 API 很方便）；缺点是仍需在终端敲命令启停，且要在 Tailscale 后台开启 MagicDNS 与 HTTPS。</p>
+tailscale serve status          # 查看生成的私密域名
+tailscale serve --bg 5173 off   # 用完关掉</code></pre>
+<p>它最大的优势是自带浏览器信任的 HTTPS 证书——如果你正在调 PWA、麦克风、定位或剪贴板这类强制要求安全上下文（Secure Context）的 Web API，纯 HTTP 的内网 IP 根本测不了，<code>tailscale serve</code> 刚好能解决。唯一的小门槛是要先在 Tailscale 后台打开 MagicDNS 和 HTTPS，并且每次换端口还是要在终端里敲一下启停。</p>
 
-<h2 id="roamtty">方法四：在 Roamtty 里直接点开 localhost</h2>
-<p>Roamtty 把 SSH 环回隧道做成了点击动作，不需要改 <code>0.0.0.0</code>，也不用手动配端口转发：</p>
+<h2 id="roamtty">方法四：在 Roamtty 里直接点开终端里的 localhost</h2>
+<p>如果只是想顺手扫一眼改出来的页面，其实没必要改启动命令，也不用专门记转发规则。Roamtty 把按需 SSH 环回隧道做成了一个点击动作：</p>
 <ul>
-<li><strong>终端点击即预览</strong>：AI Agent 启动开发服务并输出 <code>http://localhost:5173</code> 后，直接点按链接即可通过按需 SSH 隧道在手机内预览页面。</li>
-<li><strong>主机端口列表</strong>：也可以在主机详情页直接点按正在监听的本地端口打开预览。</li>
-<li><strong>需要电脑浏览器 DevTools 时</strong>：不用切应用，直接在终端里打开同一台主机的<a href="/blog/remote-desktop-for-ai-coding-on-phone/">远程桌面或画中画浮窗</a>看桌面浏览器。</li>
+<li><strong>终端里点链接即开</strong>：当 AI Agent 起好服务、在终端里打印出 <code>http://localhost:5173</code> 时，直接点按这条链接，Roamtty 会在本机临时建一条 SSH 隧道并把页面打开。</li>
+<li><strong>从监听端口列表打开</strong>：哪怕链接早就被日志刷上去了，打开主机详情页也能看到当前正在监听的本地端口，点一下同样能直接预览（详见<a href="/docs/#files">使用文档：端口预览</a>）。</li>
+<li><strong>需要看电脑版 DevTools 时</strong>：如果手机浏览器看不出排版细节，也不用切 App，直接在当前终端里拉出同一台主机的<a href="/blog/remote-desktop-for-ai-coding-on-phone/">远程桌面画中画</a>看桌面浏览器就行。</li>
 </ul>
-<p>Roamtty 现已上架 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 与 <a href="https://apps.apple.com/app/id6826986771">App Store</a>（中国大陆 App Store 暂未提供）。操作说明见<a href="/docs/#files">使用文档：端口预览</a>。</p>
 
 <h2 id="faq">常见问题</h2>
-<div class="table-wrap"><table>
-<tr><th>问题</th><th>回答</th></tr>
-<tr><td>为什么手机访问 <code>100.x.y.z:3000</code> 连不上？</td><td>开发服务器默认只绑定 <code>127.0.0.1</code>，或防火墙挡住了该端口。改用 SSH 隧道、Tailscale Serve 或 Roamtty 端口预览即可，无需放宽监听地址。</td></tr>
-<tr><td>端口预览会暴露到公网吗？</td><td>不会。SSH 隧道只存在于手机与你的服务器之间，服务器上的开发服务继续只监听 <code>127.0.0.1</code>。</td></tr>
-</table></div>
+<details><summary>为什么手机浏览器访问 <code>100.x.y.z:3000</code> 一直连不上？</summary>
+<p>最常见的原因有两个：一是开发服务器默认只绑定在 <code>127.0.0.1</code> 上，不接受来自 <code>tailscale0</code> 网卡的请求；二是主机防火墙拦住了 3000 端口。改用 SSH 隧道、Tailscale Serve 或 Roamtty 端口预览就不用放宽监听地址了。</p></details>
+<details><summary>用端口预览会把我的本地开发服务暴露到公网吗？</summary>
+<p>不会。开发服务在服务器上依然只监听 <code>127.0.0.1</code>，访问流量只走手机与你的服务器之间已认证的加密 SSH 隧道，外界完全看不到这个端口。</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：SSH 与图形方案对比</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 完整指南</a></li><li><a href="/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</a></li></ul></section></div>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：几种图形方案对比</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li><li><a href="/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

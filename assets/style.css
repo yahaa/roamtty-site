@@ -263,6 +263,8 @@ details p, details ul { margin: 6px 0; }
 .doc li + li { margin-top: 4px; }
 .note { background: color-mix(in srgb, var(--accent) 10%, transparent); border-left: 3px solid var(--accent); padding: 10px 14px;
   border-radius: 0 10px 10px 0; }
+.doc blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--rule); background: var(--surface-2);
+  border-radius: 0 10px 10px 0; color: var(--fg); }
 .docs-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
 .docs-body { max-width: 780px; min-width: 0; }
 .docs-toc { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; font-size: 14px; padding-top: 6px; }

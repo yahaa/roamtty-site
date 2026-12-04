@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战 · Roamtty</title>
-<meta name="description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证怎么办？用终端内置远程桌面画中画小窗 10 秒接管，无需暴露 VNC/RDP 端口。">
+<title>手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战 · Roamtty</title>
+<meta name="description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战 · Roamtty">
-<meta property="og:description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证怎么办？用终端内置远程桌面画中画小窗 10 秒接管，无需暴露 VNC/RDP 端口。">
+<meta property="og:title" content="手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战 · Roamtty">
+<meta property="og:description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。">
 <meta property="og:url" content="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=eb80d25e8c">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战 · Roamtty">
-<meta name="twitter:description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证怎么办？用终端内置远程桌面画中画小窗 10 秒接管，无需暴露 VNC/RDP 端口。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=eb80d25e8c">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战", "item": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}]}, {"@type": "BlogPosting", "headline": "手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战", "description": "外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证怎么办？用终端内置远程桌面画中画小窗 10 秒接管，无需暴露 VNC/RDP 端口。", "url": "https://roamtty.com/blog/mobile-computer-use-2fa-login/", "wordCount": 1036, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=eb80d25e8c", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "用手机远程桌面画中画登录账号安全吗？AI 会看到我输入的密码吗？", "acceptedAnswer": {"@type": "Answer", "text": "画中画的键鼠输入直接注入到你主机的系统桌面，密码输入框保持星号掩码，不写入 AI CLI 对话上下文；所有画面和键鼠流量在手机与你自己的主机间经 SSH / AES-128-GCM 加密 UDP 点对点传输。"}}, {"@type": "Question", "name": "主机在公司或家里内网，怎么用远程桌面画中画？", "acceptedAnswer": {"@type": "Answer", "text": "只要你的手机能通过 SSH 连上这台主机（例如搭配 Tailscale），远程桌面就能直接工作，无需开放任何公网端口。"}}, {"@type": "Question", "name": "如果只需要预览 Web 页面，一定要开远程桌面吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。纯看网页效果时，直接点终端里的 localhost 链接即可走 SSH 端口隧道在手机浏览器打开（见手机预览 localhost 四种方法）；只有需要操作宿主机桌面程序或帮 Agent 过登录时才需要拉出远程桌面。"}}]}]}</script>
+<meta name="twitter:title" content="手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战 · Roamtty">
+<meta name="twitter:description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战", "item": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}]}, {"@type": "BlogPosting", "headline": "手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战", "description": "外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。", "url": "https://roamtty.com/blog/mobile-computer-use-2fa-login/", "wordCount": 1269, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "在画中画里输入密码和验证码安全吗？AI 会看到吗？", "acceptedAnswer": {"@type": "Answer", "text": "键鼠输入直接注入到你主机的系统桌面，密码框依然是星号掩码，不会写入 AI CLI 的对话历史。画面和输入流量在手机与你自己的主机之间经 SSH 或 AES-128-GCM 加密 UDP 点对点传输，没有中间服务器。"}}, {"@type": "Question", "name": "电脑放在家里或公司内网，画中画也能连上吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。只要手机能通过 SSH 连上这台主机（比如搭配 Tailscale 走内网地址），远程桌面画中画就能直接工作，不需要往公网暴露任何端口。"}}, {"@type": "Question", "name": "如果只是想看前端开发页面，有必要开远程桌面吗？", "acceptedAnswer": {"@type": "Answer", "text": "没必要。纯看本地网页效果时，直接点终端里的 localhost 链接走 SSH 隧道在手机浏览器打开更轻快（几种做法对比见《手机预览远程 localhost 网页》）；只有需要操作主机桌面软件，或者替 Agent 过登录和弹窗时，才需要拉出远程桌面。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,55 +38,57 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why-pip">为什么把远程桌面做成“终端里的画中画小窗”？</a></li><li><a href="#workflow">4 步闭环：外出不带电脑走完 Computer Use 任务</a></li><li><a href="#os-support">支持的主机桌面环境</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why-pip">为什么把远程桌面直接放进终端画中画</a></li><li><a href="#workflow">从手机完整跑通一次带登录的 Computer Use 任务</a></li><li><a href="#os-support">各系统主机的支持情况</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战</h1>
+<h1>手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战</h1>
 <p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=eb80d25e8c" width="1200" height="630" fetchpriority="high" alt="手机跑 AI Computer Use 遇到登录或 2FA？桌面画中画实战"></figure>
-<p>用手机远程跑 AI 编程和 Computer Use 任务时，最让人血压飙升的瞬间往往不是模型写错代码，而是 Agent 跑到一半突然停住：</p>
-<blockquote>“浏览器需要你完成 OAuth 授权 / 图形验证码 / 手机 2FA 二次验证，完成后请通知我继续。”</blockquote>
-<p>此时如果你手里只有纯文本 SSH 客户端，整个流程就会直接卡死——你总不能把密码和 2FA 验证码直接贴给模型，也不想为了点两下按钮专门在路由器上开不安全的 VNC 或 RDP 公网端口。</p>
+<figure class="post-cover"><img src="/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17" width="1200" height="630" fetchpriority="high" alt="手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战"></figure>
+<p>出门在外拿手机指挥 AI Agent 跑浏览器测试或 Computer Use 任务，真正容易把节奏打断的，往往不是代码报错，而是跑着跑着突然停在登录页上：</p>
+<blockquote>“浏览器弹出 OAuth 授权 / 图形验证码 / 手机 2FA 二次验证，请你先完成登录，好了告诉我继续。”</blockquote>
+<p>如果手里只有一个纯文本 SSH 客户端，流程到这一步就只能停住。你肯定不愿意把账号密码和动态验证码贴进对话里交给模型，也不大可能为了点两下确认按钮，专门在路由器上往公网暴露 VNC 或 RDP 端口。</p>
 
-<h2 id="why-pip">为什么把远程桌面做成“终端里的画中画小窗”？</h2>
-<p>在真实远程开发里，90% 的时间你都在看终端日志和代码 diff，只有 10% 的关键节点需要操作图形界面（登录后台、点一次 OAuth Confirm、看一眼带交互的浏览器页面）。如果为这 10% 切去单独的远程桌面 App，你要重新连一遍主机、切屏来回对照，体验非常割裂。</p>
-<p>Roamtty 的做法是把远程桌面直接嵌进终端操作栏：</p>
+<h2 id="why-pip">为什么把远程桌面直接放进终端画中画</h2>
+<p>算一下时间分配就清楚了：手机远程开发时，九成时间都在盯终端日志、看 diff 和批命令，只有最后那一成卡在图形界面上——比如点一下 OAuth 同意按钮、过个验证码，或者看一眼桌面浏览器里的真实页面。为了这几秒钟切去单独的远程桌面 App，重新连一遍主机再切回终端对照提示，来回折腾非常出戏。</p>
+<p>在 Roamtty 里，我们把远程桌面直接收进了终端右侧的操作栏。平时不占地方，需要点一下图形界面时再拉出来：</p>
 <ul>
-<li><strong>轻点展开画中画小窗</strong>：不离开当前 AI 终端，一块可拖动缩放的实时桌面小窗直接浮在终端上方，你可以一边看 Agent 提示一边在浏览器里完成登录。</li>
-<li><strong>长按切全屏接管</strong>：需要细操作页面、看多窗口或拖滚动条时，长按桌面图标即切全屏横/竖屏交互，完事关掉画面立即停止主机采集编码，零多余功耗。</li>
-<li><strong>不监听任何公网 TCP 端口</strong>：主机端 Rust 插件 <code>roamtty-desktop</code> 直接由现有 SSH 通道按需启动（详见<a href="/blog/roamtty-architecture/#remote-desktop">远程桌面流媒体架构</a>），不需要额外配置 VNC、RDP 或防火墙端口映射。</li>
+<li><strong>轻点展开画中画小窗</strong>：不用离开当前终端，一块能拖动和缩放的实时桌面画面会浮在命令行上方。你可以一边看着下面 Agent 的提示，一边在上面的浏览器里把登录点完。</li>
+<li><strong>长按切全屏操作</strong>：碰到表单项多或者需要看多个窗口时，长按桌面图标就能切到全屏横竖屏操作。完事关掉画面，客户端会立刻通知主机暂停采集编码，不在后台白白耗电和占 CPU。</li>
+<li><strong>不监听任何公网 TCP 端口</strong>：主机端的 Rust 插件 <code>roamtty-desktop</code> 直接由现有 SSH 连接按需启动，不用提前在主机上常驻 VNC / RDP 服务，也不用在路由器里做端口映射（流媒体细节见《<a href="/blog/roamtty-architecture/#remote-desktop">远程桌面流媒体架构</a>》）。</li>
 </ul>
 
-<h2 id="workflow">4 步闭环：外出不带电脑走完 Computer Use 任务</h2>
+<h2 id="workflow">从手机完整跑通一次带登录的 Computer Use 任务</h2>
+<p>把画中画接进日常工作流之后，整个接管过程大概十几秒就能走完：</p>
 <ol class="steps">
-<li><strong>手机端启动 Agent</strong>：在 Roamtty 终端里运行 Claude Code、Codex 或 Antigravity（<code>agy</code>）执行端到端测试或网页操作。</li>
-<li><strong>收到“待确认”提醒</strong>：Agent 触发浏览器登录页或 OAuth 弹窗并暂停等待人工介入。</li>
-<li><strong>拉出桌面小窗亲自登录</strong>：轻点右侧小幽灵 → 点显示器图标弹出远程桌面画中画（首次自动经 SSH 部署并核验 SHA-256），由你自己亲手输入账号密码或通过 2FA，<strong>凭据绝不交给 AI 上下文</strong>。</li>
-<li><strong>收起小窗交回 Agent</strong>：登录完成后收起画中画，在下方终端里回一句“已登录，继续”，Agent 立即沿着已登录的浏览器态跑完后续流程。</li>
+<li><strong>在终端里启动 Agent</strong>：照常在 Roamtty 中运行 Claude Code、Codex 或 Antigravity（<code>agy</code>），让它去执行端到端测试或网页操作。</li>
+<li><strong>等提醒介入</strong>：Agent 碰到登录页或 OAuth 弹窗停下来时，点一下系统通知就能直接回到对应会话。</li>
+<li><strong>拉出小窗亲手登录</strong>：轻点右侧小幽灵，再点显示器图标弹出远程桌面画中画（第一次打开会自动经 SSH 部署主机插件并核对 SHA-256）。账号密码、验证码和 2FA 都由你自己直接输进桌面浏览器，<strong>凭据不会进入 AI 的对话上下文</strong>。</li>
+<li><strong>收起小窗交回 Agent</strong>：确认页面跳转进登录后，把画中画关掉，在下面终端里回一句“已登录，继续”，Agent 就会顺着当前的浏览器登录态继续往下跑。</li>
 </ol>
 
-<h2 id="os-support">支持的主机桌面环境</h2>
+<h2 id="os-support">各系统主机的支持情况</h2>
+<p>画中画背后依赖主机系统的原生抓屏和输入接口，目前三大桌面系统都已经支持，首次使用时的前置要求略有差别：</p>
 <div class="table-wrap"><table>
 <thead>
-<tr><th>主机系统</th><th>采集与编码方式</th><th>说明</th></tr>
+<tr><th>主机系统</th><th>采集与编码方式</th><th>使用说明</th></tr>
 </thead>
 <tbody>
-<tr><td>Linux（X11 / wlroots Wayland）</td><td>MIT-SHM / <code>wlr-screencopy</code> + OpenH264</td><td>支持 Ubuntu / Debian 桌面与 sway、Hyprland 等 wlroots 合成器</td></tr>
-<tr><td>macOS 13+</td><td>ScreenCaptureKit + VideoToolbox 硬件编码</td><td>经 Apple 公证的 LaunchAgent，首次授予录屏与辅助功能权限即可</td></tr>
-<tr><td>Windows 10 / 11</td><td>DXGI + Media Foundation 硬件 H.264 + SendInput</td><td>管理员安装系统服务后，连重启后的锁屏与登录界面也能直接远程解锁</td></tr>
+<tr><td>Linux（X11 / wlroots Wayland）</td><td>MIT-SHM / <code>wlr-screencopy</code> + OpenH264</td><td>支持 Ubuntu / Debian 的 X11 桌面，以及 sway、Hyprland 等 wlroots 合成器</td></tr>
+<tr><td>macOS 13+</td><td>ScreenCaptureKit + VideoToolbox 硬件编码</td><td>经 Apple 公证的 LaunchAgent，首次需授予录屏与辅助功能权限</td></tr>
+<tr><td>Windows 10 / 11</td><td>DXGI + Media Foundation 硬件 H.264 + SendInput</td><td>管理员安装系统服务后，连重启后的锁屏和登录界面也能远程解锁</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="faq">常见问题</h2>
-<details><summary>用手机远程桌面画中画登录账号安全吗？AI 会看到我输入的密码吗？</summary>
-<p>画中画的键鼠输入直接注入到你主机的系统桌面，密码输入框保持星号掩码，不写入 AI CLI 对话上下文；所有画面和键鼠流量在手机与你自己的主机间经 SSH / AES-128-GCM 加密 UDP 点对点传输。</p></details>
-<details><summary>主机在公司或家里内网，怎么用远程桌面画中画？</summary>
-<p>只要你的手机能通过 SSH 连上这台主机（例如搭配 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a>），远程桌面就能直接工作，无需开放任何公网端口。</p></details>
-<details><summary>如果只需要预览 Web 页面，一定要开远程桌面吗？</summary>
-<p>不需要。纯看网页效果时，直接点终端里的 <code>localhost</code> 链接即可走 SSH 端口隧道在手机浏览器打开（见<a href="/blog/preview-remote-localhost-on-phone/">手机预览 localhost 四种方法</a>）；只有需要操作宿主机桌面程序或帮 Agent 过登录时才需要拉出远程桌面。</p></details>
+<details><summary>在画中画里输入密码和验证码安全吗？AI 会看到吗？</summary>
+<p>键鼠输入直接注入到你主机的系统桌面，密码框依然是星号掩码，不会写入 AI CLI 的对话历史。画面和输入流量在手机与你自己的主机之间经 SSH 或 AES-128-GCM 加密 UDP 点对点传输，没有中间服务器。</p></details>
+<details><summary>电脑放在家里或公司内网，画中画也能连上吗？</summary>
+<p>可以。只要手机能通过 SSH 连上这台主机（比如搭配 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 走内网地址），远程桌面画中画就能直接工作，不需要往公网暴露任何端口。</p></details>
+<details><summary>如果只是想看前端开发页面，有必要开远程桌面吗？</summary>
+<p>没必要。纯看本地网页效果时，直接点终端里的 <code>localhost</code> 链接走 SSH 隧道在手机浏览器打开更轻快（几种做法对比见《<a href="/blog/preview-remote-localhost-on-phone/">手机预览远程 localhost 网页</a>》）；只有需要操作主机桌面软件，或者替 Agent 过登录和弹窗时，才需要拉出远程桌面。</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：SSH 与图形方案对比</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种方案对比</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：几种图形方案对比</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH · Roamtty</title>
-<meta name="description" content="Troubleshoot the 5 most common mobile mosh issues: UTF-8 locale missing, UDP 60000-61000 firewall blocks, macOS PATH errors, and tmux scrollback.">
+<title>Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH · Roamtty</title>
+<meta name="description" content="SSH connects fine from your phone, but mosh errors out or hangs? Walk through the 5 usual culprits: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle servers.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/">
@@ -13,22 +13,22 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH · Roamtty">
-<meta property="og:description" content="Troubleshoot the 5 most common mobile mosh issues: UTF-8 locale missing, UDP 60000-61000 firewall blocks, macOS PATH errors, and tmux scrollback.">
+<meta property="og:title" content="Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH · Roamtty">
+<meta property="og:description" content="SSH connects fine from your phone, but mosh errors out or hangs? Walk through the 5 usual culprits: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle servers.">
 <meta property="og:url" content="https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH · Roamtty">
-<meta name="twitter:description" content="Troubleshoot the 5 most common mobile mosh issues: UTF-8 locale missing, UDP 60000-61000 firewall blocks, macOS PATH errors, and tmux scrollback.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 & PATH", "item": "https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/"}]}, {"@type": "BlogPosting", "headline": "Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 & PATH", "description": "Troubleshoot the 5 most common mobile mosh issues: UTF-8 locale missing, UDP 60000-61000 firewall blocks, macOS PATH errors, and tmux scrollback.", "url": "https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/", "wordCount": 557, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use mosh on corporate Wi-Fi that blocks all outbound UDP?", "acceptedAnswer": {"@type": "Answer", "text": "Direct UDP will be blocked. Either tunnel over Tailscale (which falls back to TCP/443 DERP relays—see self-hosted DERP) or use a client like Roamtty that automatically falls back to SSH after 8 seconds."}}, {"@type": "Question", "name": "Do I really have to open all 1,000 ports (60000–61000)?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each concurrent mosh session uses one UDP port; opening 60000:60020/udp and restricting mosh-server -p 60000:60020 is plenty for personal hosts."}}, {"@type": "Question", "name": "Does mosh work natively on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Native Windows OpenSSH does not bundle mosh-server. Use SSH + psmux on native Windows (supported directly by Roamtty), or run mosh + tmux inside WSL2."}}]}]}</script>
+<meta name="twitter:title" content="Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH · Roamtty">
+<meta name="twitter:description" content="SSH connects fine from your phone, but mosh errors out or hangs? Walk through the 5 usual culprits: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle servers.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH", "item": "https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/"}]}, {"@type": "BlogPosting", "headline": "Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH", "description": "SSH connects fine from your phone, but mosh errors out or hangs? Walk through the 5 usual culprits: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle servers.", "url": "https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/", "wordCount": 758, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use mosh on corporate Wi-Fi that blocks all outbound UDP?", "acceptedAnswer": {"@type": "Answer", "text": "Direct UDP will not get through. You can either route over Tailscale (which falls back to TCP/443 DERP relays—see our self-hosted DERP guide) or rely on a client like Roamtty that automatically drops back to SSH after 8 seconds."}}, {"@type": "Question", "name": "Do I really need to open all 1,000 ports (60000–61000)?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each concurrent mosh session uses a single UDP port. On a personal dev box, opening 60000:60020/udp and starting the server with mosh-server -p 60000:60020 is more than enough."}}, {"@type": "Question", "name": "Does mosh work natively on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Native Windows OpenSSH does not ship with mosh-server. For native Windows hosts, stick with SSH plus psmux (supported directly in Roamtty); if your workflow lives in WSL2 Ubuntu, you can install mosh and tmux inside WSL2 as usual."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,65 +38,65 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#utf8">1. Error: mosh-server did not find a UTF-8 locale</a></li><li><a href="#udp-firewall">2. SSH works, mosh hangs: UDP 60000–61000 blocked</a></li><li><a href="#path">3. macOS error: mosh-server: command not found</a></li><li><a href="#tmux-scroll">4. Why can’t I scroll up in plain mosh?</a></li><li><a href="#zombie">5. Cleaning up idle mosh-server processes</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#utf8">1. Error: mosh-server did not find a UTF-8 locale</a></li><li><a href="#udp-firewall">2. SSH connects, then mosh hangs: UDP 60000–61000 blocked</a></li><li><a href="#path">3. macOS error: mosh-server: command not found</a></li><li><a href="#tmux-scroll">4. Cannot scroll up to see earlier output</a></li><li><a href="#zombie">5. Lingering idle mosh-server processes</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
-<h1>Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH</h1>
+<h1>Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH</h1>
 <p class="meta"><time datetime="2026-12-03">December 3, 2026</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=2f87a83bb8" width="1200" height="630" fetchpriority="high" alt="Fix Mosh Errors: UTF-8 Locale, UDP 60000-61000 &amp; PATH"></figure>
-<p>When SSH works fine from your phone but <code>mosh</code> fails or hangs on first connect, 95% of cases come down to five predictable host issues. Work through this checklist to fix it in two minutes.</p>
+<figure class="post-cover"><img src="/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a" width="1200" height="630" fetchpriority="high" alt="Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH"></figure>
+<p>Almost everyone who sets up <code>mosh</code> for the first time runs into the same moment: plain SSH logs in right away, yet switching to <code>mosh</code> either throws an error immediately or hangs on a blank screen. Nearly every failure comes down to one of five host issues. Working through them in order usually gets you unstuck in a couple of minutes.</p>
 
 <h2 id="utf8">1. Error: mosh-server did not find a UTF-8 locale</h2>
-<p><code>mosh-server</code> strictly requires a UTF-8 locale. Minimal cloud images (Ubuntu, Debian, containers) often ship with only <code>POSIX</code>/<code>C</code>:</p>
-<pre><code># Check installed UTF-8 locales
+<p><code>mosh-server</code> refuses to start without a UTF-8 locale. Stripped-down cloud images (Ubuntu, Debian, or minimal containers) often ship with only <code>POSIX</code> and <code>C</code> installed:</p>
+<pre><code># Check which UTF-8 locales exist on the host
 locale -a | grep -i utf
 
 # Generate en_US.UTF-8 on Ubuntu / Debian
 sudo apt update &amp;&amp; sudo apt install -y locales
 sudo locale-gen en_US.UTF-8
 sudo update-locale LANG=en_US.UTF-8</code></pre>
-<p>Most modern Linux distros also include <code>C.UTF-8</code>. Roamtty automatically probes <code>en_US.UTF-8</code>, <code>C.UTF-8</code>, and the host default when bootstrapping <code>mosh-server</code>.</p>
+<p>If you would rather not change the system-wide default, check whether <code>C.UTF-8</code> is already listed—most recent Linux distributions include it. Roamtty automatically tries <code>en_US.UTF-8</code>, <code>C.UTF-8</code>, and the host default when bootstrapping <code>mosh-server</code>.</p>
 
-<h2 id="udp-firewall">2. SSH works, mosh hangs: UDP 60000–61000 blocked</h2>
-<p>Mosh logs in over TCP port 22 to exchange an ephemeral key, then moves all traffic to <strong>UDP 60000–61000</strong> (see <a href="/en/blog/how-mosh-works/">How mosh works</a>). Any firewall along the path blocking UDP stalls the session:</p>
+<h2 id="udp-firewall">2. SSH connects, then mosh hangs: UDP 60000–61000 blocked</h2>
+<p>Mosh works in two phases: it uses SSH over TCP port 22 to authenticate and exchange a temporary session key, then moves all terminal traffic to <strong>UDP 60000–61000</strong> (see <a href="/en/blog/how-mosh-works/">How mosh works</a>). That is why login succeeds and the screen then stalls whenever any firewall along the path drops UDP:</p>
 <pre><code># Ubuntu UFW
 sudo ufw allow 60000:61000/udp
 
 # Fedora / Rocky / RHEL firewalld
 sudo firewall-cmd --permanent --add-port=60000-61000/udp
 sudo firewall-cmd --reload</code></pre>
-<p><strong>Check cloud security groups too</strong>: AWS, GCP, DigitalOcean, and Hetzner firewalls need inbound <code>UDP 60000–61000</code> allowed.</p>
-<p><strong>Cleaner alternative</strong>: Connect over <a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> (<code>100.x.y.z</code>) so you never open public UDP ports at all. Roamtty also falls back automatically to SSH after 8 seconds if UDP cannot get through.</p>
+<p>If your machine runs on AWS, GCP, DigitalOcean, or Hetzner, remember to allow inbound <code>UDP 60000–61000</code> in the cloud provider’s <strong>security group</strong> as well—updating <code>ufw</code> alone is the most common miss.</p>
+<p>If you already use <a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a>, connecting to the host’s private <code>100.x.y.z</code> IP avoids opening public UDP ports altogether. And if UDP is blocked on the network you are currently on, Roamtty waits 8 seconds before falling back to SSH automatically so you are never left staring at a dead prompt.</p>
 
 <h2 id="path">3. macOS error: mosh-server: command not found</h2>
-<p>On Apple Silicon Macs, Homebrew installs <code>mosh-server</code> into <code>/opt/homebrew/bin</code>, which non-interactive SSH shells often omit from <code>PATH</code>:</p>
-<pre><code># Verify location
+<p>On Apple Silicon Macs, Homebrew installs <code>mosh-server</code> under <code>/opt/homebrew/bin</code>. Interactive terminals find it via <code>~/.zshrc</code>, but remote non-interactive SSH commands skip <code>~/.zshrc</code> and miss Homebrew on <code>PATH</code>:</p>
+<pre><code># Confirm where mosh-server lives
 which mosh-server
 
-# Add Homebrew to ~/.zshenv (loaded by non-interactive zsh)
+# Add Homebrew to ~/.zshenv, which non-interactive zsh shells load
 echo 'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"' &gt;&gt; ~/.zshenv</code></pre>
-<p>Also allow <code>mosh-server</code> incoming connections under macOS System Settings → Network → Firewall if the firewall is enabled.</p>
+<p>If the macOS firewall is turned on, also check System Settings → Network → Firewall to make sure incoming connections for <code>mosh-server</code> are allowed.</p>
 
-<h2 id="tmux-scroll">4. Why can’t I scroll up in plain mosh?</h2>
-<p>By design, mosh synchronizes only the visible screen state, not terminal scrollback history. Always pair mosh with <strong><code>tmux</code></strong> so your server retains full scrollback:</p>
-<pre><code># ~/.tmux.conf: enable touch/wheel scrollback
+<h2 id="tmux-scroll">4. Cannot scroll up to see earlier output</h2>
+<p>This is not a broken setting—mosh deliberately syncs only the currently visible screen rather than a byte-stream scrollback buffer. Always wrap your session in <strong><code>tmux</code></strong> so the host maintains scrollback history for you:</p>
+<pre><code># ~/.tmux.conf: enable touch/wheel scrollback and a deeper buffer
 set -g mouse on
-set -g history-limit 20000</code></pre>
-<p>Roamtty configures tmux scrolling automatically and handles touch wheel gestures out of the box (see <a href="/en/blog/mosh-tmux-phone/">mosh &amp; tmux guide</a> or generate ready-to-run setup commands in our <a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a>).</p>
+set -g history-limit 50000</code></pre>
+<p>In Roamtty’s tmux mode, mouse scrolling and touch gestures work automatically. For the complete pairing setup, see the <a href="/en/blog/mosh-tmux-phone/">mosh and tmux guide</a>, or generate copy-paste commands in the <a href="/en/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>.</p>
 
-<h2 id="zombie">5. Cleaning up idle mosh-server processes</h2>
-<p>Inspect lingering sessions with <code>ps aux | grep mosh-server</code>. In tmux mode, Roamtty automatically configures a 15-minute idle timeout on <code>mosh-server</code> so abandoned UDP daemons exit cleanly while your tmux session keeps running.</p>
+<h2 id="zombie">5. Lingering idle mosh-server processes</h2>
+<p>After a few rounds of testing disconnects, you may find several abandoned <code>mosh-server</code> daemons holding open UDP ports. Check them with <code>ps aux | grep mosh-server</code> and set <code>MOSH_SERVER_NETWORK_TMOUT</code> so idle servers exit on their own. In tmux mode, Roamtty passes a 15-minute idle timeout to <code>mosh-server</code> automatically, cleaning up unused UDP sockets while your <code>tmux</code> sessions keep running untouched.</p>
 
 <h2 id="faq">FAQ</h2>
 <details><summary>Can I use mosh on corporate Wi-Fi that blocks all outbound UDP?</summary>
-<p>Direct UDP will be blocked. Either tunnel over Tailscale (which falls back to TCP/443 DERP relays—see <a href="/en/blog/self-hosted-derp/">self-hosted DERP</a>) or use a client like Roamtty that automatically falls back to SSH after 8 seconds.</p></details>
-<details><summary>Do I really have to open all 1,000 ports (60000–61000)?</summary>
-<p>No. Each concurrent mosh session uses one UDP port; opening <code>60000:60020/udp</code> and restricting <code>mosh-server -p 60000:60020</code> is plenty for personal hosts.</p></details>
+<p>Direct UDP will not get through. You can either route over Tailscale (which falls back to TCP/443 DERP relays—see our <a href="/en/blog/self-hosted-derp/">self-hosted DERP guide</a>) or rely on a client like Roamtty that automatically drops back to SSH after 8 seconds.</p></details>
+<details><summary>Do I really need to open all 1,000 ports (60000–61000)?</summary>
+<p>No. Each concurrent mosh session uses a single UDP port. On a personal dev box, opening <code>60000:60020/udp</code> and starting the server with <code>mosh-server -p 60000:60020</code> is more than enough.</p></details>
 <details><summary>Does mosh work natively on Windows?</summary>
-<p>Native Windows OpenSSH does not bundle <code>mosh-server</code>. Use SSH + <code>psmux</code> on native Windows (supported directly by Roamtty), or run mosh + tmux inside WSL2.</p></details>
+<p>Native Windows OpenSSH does not ship with <code>mosh-server</code>. For native Windows hosts, stick with SSH plus <code>psmux</code> (supported directly in Roamtty); if your workflow lives in WSL2 Ubuntu, you can install <code>mosh</code> and <code>tmux</code> inside WSL2 as usual.</p></details>
 
 <aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
-<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/mosh-tmux-phone/">SSH on your phone without disconnects: a mosh and tmux guide</a></li><li><a href="/en/blog/how-mosh-works/">How mosh works: the client, the server and the protocols between them</a></li><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li></ul></section></div>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: A Practical mosh and tmux Guide</a></li><li><a href="/en/blog/how-mosh-works/">How mosh works: the client, the server, and the protocols between them</a></li><li><a href="/en/blog/tailscale-ssh-tmux-phone-guide/">Turning Your Computer Into a Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

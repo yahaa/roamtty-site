@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面</title>
-<meta name="description" content="Roamtty 简明使用文档：服务器准备、添加主机、AI Agent 与实时语音、终端手势、SFTP 与端口预览、远程桌面及 Tailscale / Headscale 组网。">
+<meta name="description" content="Roamtty 完整使用文档：主机准备与认证、官方 AI Agent 与额度/语音、会话卡片、终端手势与操作栏、统一文件与端口预览、远程桌面、设置与 Tailscale / Headscale 组网。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/docs/">
 <link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/docs/">
@@ -13,20 +13,20 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=8ce998d33c">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面">
-<meta property="og:description" content="Roamtty 简明使用文档：服务器准备、添加主机、AI Agent 与实时语音、终端手势、SFTP 与端口预览、远程桌面及 Tailscale / Headscale 组网。">
+<meta property="og:description" content="Roamtty 完整使用文档：主机准备与认证、官方 AI Agent 与额度/语音、会话卡片、终端手势与操作栏、统一文件与端口预览、远程桌面、设置与 Tailscale / Headscale 组网。">
 <meta property="og:url" content="https://roamtty.com/docs/">
 <meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面">
-<meta name="twitter:description" content="Roamtty 简明使用文档：服务器准备、添加主机、AI Agent 与实时语音、终端手势、SFTP 与端口预览、远程桌面及 Tailscale / Headscale 组网。">
+<meta name="twitter:description" content="Roamtty 完整使用文档：主机准备与认证、官方 AI Agent 与额度/语音、会话卡片、终端手势与操作栏、统一文件与端口预览、远程桌面、设置与 Tailscale / Headscale 组网。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "item": "https://roamtty.com/docs/"}]}]}</script>
 </head>
@@ -45,12 +45,12 @@
 <li><a href="#quickstart">快速开始</a></li>
 <li><a href="#server">准备服务器</a></li>
 <li><a href="#hosts">添加主机</a></li>
-<li><a href="#agent">AI Agent 与语音</a></li>
+<li><a href="#agent">AI Agent、配额与实时语音</a></li>
 <li><a href="#sessions">会话列表</a></li>
-<li><a href="#terminal">终端操作</a></li>
+<li><a href="#terminal">终端手势与操作栏</a></li>
 <li><a href="#files">文件、监控与端口预览</a></li>
-<li><a href="#desktop">远程桌面</a></li>
-<li><a href="#settings">设置</a></li>
+<li><a href="#desktop">远程桌面与画中画</a></li>
+<li><a href="#settings">设置与帮助</a></li>
 <li><a href="#background">后台与锁屏</a></li>
 <li><a href="#tailscale">从外网连接</a></li>
 <li><a href="#troubleshooting">常见错误</a></li>
@@ -60,57 +60,59 @@
 
 <div class="docs-body">
 <h1>使用文档</h1>
-<p class="meta">适用于 Android 与 iOS。更多问题见<a href="/support/">支持页面</a>，或发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>。</p>
+<p class="meta">适用于 Android 8.0+ 与 iOS 16+。常见疑问见<a href="/support/">支持页面</a>，反馈请发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>。</p>
 
-<p>Roamtty 是纯本地 SSH 与远程桌面客户端：官方 AI CLI（Claude Code、Codex、Grok、Antigravity <code>agy</code>）始终运行在你自己的电脑、原 IP 与原登录态下，无后端、无中转、不接手账号 Token，外出不带电脑也能放心使用，不必担心封号。</p>
+<p>Roamtty 是纯本地 SSH 与远程桌面客户端，没有后端服务器也不设云端账号。Claude Code、Codex、Grok 与 Antigravity CLI（<code>agy</code>）始终运行在你自己的电脑、原出口 IP 与官方登录态下，不经第三方中转，也不读取你的账号凭据。</p>
 
 <h2 id="quickstart">快速开始</h2>
 <ol class="steps">
-<li>在主机上开启 SSH，安装并登录 AI 命令行工具。</li>
-<li>在主机页点 <strong>+</strong> 添加主机，打开主机菜单点<strong>“安装插件”</strong>装好 tmux / psmux 与 mosh。</li>
-<li>点<strong>“AI Agent”</strong>选目录即可开始；锁屏或断网后任务继续运行，回来自动重连。</li>
+<li>在主机上开启 SSH，装好并登录一次常用的官方 AI 命令行工具。</li>
+<li>在 Roamtty 主机页点 <strong>+</strong> 添加主机，首次连接核对 SHA-256 指纹，再到主机菜单点<strong>“安装插件”</strong>装齐 <code>tmux</code> / <code>psmux</code> 与 <code>mosh</code>。</li>
+<li>点<strong>“AI Agent”</strong>选好目录和权限模式即可开始；手机锁屏或切网后任务照常留在主机上跑，回来自动重连。</li>
 </ol>
-<p>在外网访问内网电脑，推荐配合 <a href="#tailscale">Tailscale</a>，不必把 SSH 暴露到公网。</p>
+<p>需要在外网访问家里或公司内网的电脑，推荐配合 <a href="#tailscale">Tailscale</a>（或自建 Headscale），不必把 SSH 端口暴露到公网。</p>
 
 <h2 id="server">准备服务器</h2>
 <div class="pair"><div>
-<p>支持可 SSH 登录的 Linux、macOS、BSD 与 Windows：</p>
+<p>支持任何可 SSH 登录的 Linux、macOS、BSD 与 Windows 主机：</p>
 <ul>
 <li><strong>Ubuntu / Debian</strong>：<code>sudo apt install openssh-server</code></li>
 <li><strong>macOS</strong>：系统设置 → 通用 → 共享 → 打开“远程登录”</li>
-<li><strong>Windows</strong>：可选功能添加“OpenSSH 服务器”，管理员 PowerShell 运行 <code>Start-Service sshd</code></li>
+<li><strong>Windows</strong>：在可选功能中安装“OpenSSH 服务器”，管理员 PowerShell 执行 <code>Start-Service sshd</code></li>
 </ul>
-<p>按官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code> 或 <code>agy</code>，并<strong>先在主机上登录一次</strong>。Roamtty 不经手你的账号或 API Key。</p>
-<p>tmux 与 mosh 可直接在主机菜单<strong>“安装插件”</strong>里一键安装（Linux 用包管理器，macOS 用 Homebrew，Windows 用 winget 安装 psmux）。</p>
+<p>按各自官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code> 或 <code>agy</code>，并<strong>先在主机本地登录一次</strong>。Roamtty 不自带模型额度，也不经手账号或 API Key。</p>
+<p><code>tmux</code>（Windows 下为 <code>psmux</code>）与 <code>mosh</code> 可直接在主机卡片的 <strong>⋮ → 安装插件</strong> 里一键安装（Linux 自动调用包管理器，macOS 识别 Homebrew / MacPorts，Windows 通过 winget 安装 <code>psmux</code>）。</p>
 </div>
 <figure><img src="/assets/screens/hosts-zh.webp?v=bb75aae58a" width="900" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
 </div>
 
 <h2 id="hosts">添加主机</h2>
 <div class="pair"><div>
-<p>点主机页 <strong>+</strong>，填写名称、地址（域名、局域网 IP 或 Tailscale <code>100.x.y.z</code>）、用户名和端口。</p>
+<p>打开主机页点右上角 <strong>+</strong>，填写名称、地址（域名、局域网 IP 或 Tailscale <code>100.x.y.z</code>）、用户名和端口。</p>
 <ul>
-<li><strong>认证</strong>：密码（勾选后本机加密保存）、私钥（Ed25519 / RSA，支持加密私钥，口令不落盘）或交互式认证。</li>
-<li><strong>会话模式</strong>：保持默认 <strong>tmux</strong>。</li>
-<li><strong>指纹校验</strong>：首次连接核对 SHA-256 指纹；后续变更会强制拦截，确认重装或换密钥后再在菜单选“重新核验…”。</li>
+<li><strong>认证方式</strong>：支持密码（仅主动勾选时加密保存在本机）、私钥（Ed25519 / RSA，支持 OpenSSH / PEM 与加密私钥，私钥口令永不落盘）以及交互式认证。</li>
+<li><strong>会话模式</strong>：保持默认的 <strong>tmux</strong>（Windows 主机自动对应 <code>psmux</code>）。</li>
+<li><strong>主机指纹校验</strong>：首次连接须核对服务器 SHA-256 指纹；后续若指纹变化会强制拦截，确认是重装、换密钥或开启 Tailscale SSH 后，再通过主机菜单的<strong>“重新核验…”</strong>更新。iPhone 首次连接局域网主机时，按系统提示允许“本地网络”权限即可。</li>
+<li><strong>状态与延迟</strong>：主机卡片实时展示系统图标、在线状态与 DNS + TCP 连接延迟；点卡片进入主机详情，点右侧 <strong>⋮</strong> 可快速开终端、看文件、启 Agent、装插件、编辑或删除。</li>
 </ul>
-<details><summary>可选：在主机上核对 SHA-256 指纹</summary>
+<details><summary>可选：在主机本地查看 SHA-256 指纹</summary>
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
 </details>
 </div>
 <figure><img src="/assets/screens/add-host-zh.webp?v=63eb7a9de6" width="720" height="1600" loading="lazy" alt="添加主机"><figcaption>添加主机</figcaption></figure>
 </div>
 
-<h2 id="agent">AI Agent 与语音</h2>
+<h2 id="agent">AI Agent、配额与实时语音</h2>
 <div class="pair"><div>
-<p>点<strong>“AI Agent”</strong>，选择目录、Agent（Claude Code、Codex、Grok、Antigravity CLI）与权限模式：</p>
+<p>点<strong>“AI Agent”</strong>，依次选择主机、起始目录、Agent（Claude Code、Codex、Grok、Antigravity CLI）与权限模式（会自动记住上次选择）：</p>
 <ul>
-<li><strong>计划 / 只读</strong>：Claude Code 与 Antigravity 先出计划；Codex、Grok 以只读沙箱运行。</li>
-<li><strong>普通</strong>：改文件或执行命令前先确认。</li>
-<li><strong>YOLO</strong>：跳过所有确认，仅在可信环境使用。</li>
+<li><strong>计划 / 只读</strong>：Claude Code 与 Antigravity 先输出计划、确认后再改文件；Codex 与 Grok 在只读沙箱里运行。</li>
+<li><strong>普通</strong>：改文件或执行命令前先询问确认。</li>
+<li><strong>YOLO</strong>：跳过所有确认提示，仅建议在可信环境或隔离分支使用。</li>
 </ul>
-<p><strong>上下文与配额</strong>：终端右上角实时显示当前会话的上下文使用进度，点击进去可查看详细使用情况以及 5 小时或周额度；主机详情页顶部也会汇总 AI 用量。</p>
-<p><strong>实时语音（Antigravity &amp; Codex）</strong>：在 <code>agy</code> 与 Codex CLI 终端中，轻点右侧小幽灵展开竖排操作栏，点击电话图标即可一键开启全双工语音对话（Opus + RED 纠错经加密 UDP/SSH 直连主机，不经中继、不存录音）。详见<a href="/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>。</p>
+<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用、本会话 Token 统计以及 5 小时 / 7 天剩余额度（支持 Claude Code、Codex 与 Antigravity，打开面板或主机详情时自动刷新），并可直接点一下触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
+<p><strong>终端实时语音（Antigravity &amp; Codex）</strong>：在 <code>agy</code> 或 Codex CLI 终端中，轻点右侧小幽灵展开操作栏，点<strong>电话图标</strong>即可开启全双工实时语音。音频以 20 ms Opus 帧加自适应 RED 冗余经加密 UDP 直连你的主机（UDP 被拦自动回退 SSH），不经中继、不存录音，支持随时插话打断与短时断线 300 秒内续连。</p>
+<p>通话中小幽灵旁会显示状态微胶囊（计时 / 聆听中 / AI 回复中 / 已静音 / 网络不稳定），点按展开通话浮窗可一键<strong>静音</strong>、切换<strong>扬声器 / 听筒 / 蓝牙</strong>音频路由、展开操作栏或挂断；纯命令行无头 Linux 服务器同样可用。详见《<a href="/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>》。</p>
 </div>
 <figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
@@ -122,49 +124,56 @@
 
 <h2 id="sessions">会话列表</h2>
 <div class="pair"><div>
-<p>首页按<strong>待确认</strong>、<strong>运行中</strong>、<strong>已完成</strong>分组（组内按创建时间固定排序），每台主机最多保留 8 个会话：</p>
+<p>首页会话页按<strong>待确认</strong>、<strong>运行中</strong>、<strong>已完成</strong>自动分组（组内按创建时间固定排序，避免卡片来回跳动），每台主机最多维护 8 个持久化会话：</p>
 <ul>
-<li>待确认卡片直接点<strong>“允许”</strong>，无需进终端；已完成卡片点<strong>“追问”</strong>继续下指令。</li>
-<li>卡片底部显示上下文用量条与 token 统计；长按卡片可<strong>重命名</strong>、<strong>关闭</strong>或离线强制删除。</li>
-<li>装有 mosh 时终端优先走 UDP，8 秒无回应自动回退 SSH。</li>
+<li>待确认卡片直接点<strong>“允许”</strong>即可放行，不必切进终端；已完成卡片点<strong>“追问”</strong>直接继续下指令。</li>
+<li>卡片底部显示上下文用量、累计 Token 与细进度条；正在语音通话的会话会带实时通话角标（侧边栏与终端会话浮窗同步显示）。</li>
+<li>长按卡片可<strong>重命名</strong>（留空恢复自动标题）、<strong>关闭</strong>（同时结束远端 tmux 会话）或在主机离线时强制移除卡片。</li>
+<li>装有 <code>mosh</code> 时终端默认走加密 UDP，8 秒收不到回应自动平滑回退 SSH。</li>
 </ul>
 </div>
 <figure><img src="/assets/screens/sessions-zh.webp?v=98b8bdf5d5" width="900" height="2000" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
 </div>
 
-<h2 id="terminal">终端操作</h2>
+<h2 id="terminal">终端手势与操作栏</h2>
 <div class="table-wrap"><table>
-<tr><th>操作</th><th>效果</th></tr>
-<tr><td>点击光标行</td><td>弹出 / 收起键盘（点其他区域不弹出）</td></tr>
-<tr><td>双击 / 三击</td><td>Tab 补全 / 粘贴剪贴板</td></tr>
-<tr><td>左右滑动</td><td>← / →（滑后按住跳到行首 / 行尾）</td></tr>
-<tr><td>上下滑动</td><td>浏览历史（tmux 会话滚动远端历史）</td></tr>
-<tr><td>双指捏合</td><td>调整字号</td></tr>
-<tr><td>长按</td><td>命令行上放大镜拖光标；输出区选择复制</td></tr>
-<tr><td>点击链接</td><td>浏览器打开；<code>localhost</code> 链接直接进入端口预览</td></tr>
+<thead>
+<tr><th>手势 / 操作</th><th>效果</th></tr>
+</thead>
+<tbody>
+<tr><td>点击光标行（上下 2 行内）</td><td>弹出或收起键盘（点击屏幕其他区域不会误弹）；按回车后 15 秒无输入自动收起</td></tr>
+<tr><td>双击 / 三击</td><td>发送 <code>Tab</code> 补全（小幽灵旁浮出 <code>↑</code> / <code>↓</code> / <code>←</code> 选候选项）/ 粘贴剪贴板</td></tr>
+<tr><td>左右滑动</td><td>发送 <code>←</code> / <code>→</code>（先点亮 <code>Shift</code> 再左滑发送 <code>Shift+←</code>）；滑动后按住不放跳到行首 / 行尾</td></tr>
+<tr><td>上下滑动</td><td>浏览输出历史（tmux 会话滚动远端历史，滑回底部继续跟随）</td></tr>
+<tr><td>双指捏合</td><td>缩放终端字号</td></tr>
+<tr><td>长按命令行 / 输出区</td><td>命令行上唤出放大镜精确拖光标（支持跨行）；输出区框选复制</td></tr>
+<tr><td>按住退格键约 1 秒</td><td>清空当前输入行（需远端支持 <code>Ctrl+U</code> / <code>Ctrl+K</code>）；短按逐字删除</td></tr>
+<tr><td>点击链接</td><td>浏览器打开；<code>localhost</code> 地址直接进入端口预览</td></tr>
+</tbody>
 </table></div>
-<p>光标行末尾常驻 <strong>Esc</strong>，停止输入后切换为<strong>回车</strong>；横屏左侧提供一键隐藏键盘按钮。</p>
-<p>屏幕边缘<strong>小幽灵</strong>：<strong>按住</strong>弹出随前台程序（Claude Code、Codex、Grok、Antigravity、Gemini）切换的快捷键环；<strong>点按</strong>展开新版竖排<strong>终端操作栏</strong>：</p>
+<p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围也会自动出现 <code>↑</code> / <code>↓</code> / <code>←</code> 方便挑命令。横屏左侧提供一键隐藏键盘按钮。</p>
+<p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序（Claude Code、Codex、Grok、Antigravity、Gemini 或普通 Shell 的 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>）切换的快捷键环，滑到目标键松手即发送；<strong>点按小幽灵</strong>展开竖排<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
 <ul>
-<li><strong>活动会话浮窗</strong>：一览并一键切换跨主机全部活动会话，支持直达主机详情、重启或断开连接。</li>
-<li><strong>远程桌面</strong>：轻点拉出可拖动桌面画中画小窗，长按直接进入全屏远程桌面。</li>
-<li><strong>实时语音</strong>：在 <code>agy</code> 与 Codex 终端中一键开启全双工语音对话。</li>
-<li><strong>统一文件面板</strong>：轻点打开文件浏览器（合并浏览、上传与批量下载），长按直接快捷上传，传输进度实时显示在顶部胶囊中。</li>
-<li><strong>图片与通用附件</strong>：轻点插入相册图片，长按选择任意本地文件上传并自动把远端路径填入终端命令行。</li>
-<li><strong>终端设置</strong>：长文本草稿编辑器、固定/取消固定操作栏、隐藏操作栏、粘贴与字号调节（普通 Shell 会话下还带常用命令入口）。</li>
+<li><strong>活动会话浮窗</strong>：一览跨主机全部活动会话及通话状态，一键切换会话、直达主机详情、重启或关闭当前连接。</li>
+<li><strong>远程桌面</strong>：轻点拉出可拖动的画中画桌面小窗，长按直接进入全屏远程桌面。</li>
+<li><strong>实时语音</strong>：在 <code>agy</code> 与 Codex 终端中一键开启或控制全双工语音通话。</li>
+<li><strong>统一文件面板</strong>：轻点在终端内一页完成目录浏览、上传与批量下载；长按直接发起快捷上传。传输进度统一收在顶部进度胶囊中，点开可看明细或取消。</li>
+<li><strong>图片与通用附件</strong>：轻点选相册图片，长按选任意本地文件；自动上传到主机 <code>/tmp</code> 并把远端路径填入命令行。</li>
+<li><strong>常用命令与终端设置</strong>：普通 Shell 会话操作栏带远端 Shell 历史常用命令（Agent 会话自动隐藏，避免误触）；设置菜单内含<strong>编辑文本</strong>（草稿框，发送文本与回车分开）、固定 / 取消固定操作栏、隐藏操作栏、粘贴与字号调节。</li>
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/terminal-zh.webp?v=3194bdd2b5" width="900" height="2000" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
 <figure><img src="/assets/screens/ring-zh.webp?v=dad59c8e1d" width="900" height="2000" loading="lazy" alt="快捷键环"><figcaption>按住小幽灵：快捷键环</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-zh.webp?v=8497a0ceff" width="900" height="2000" loading="lazy" alt="全新终端操作栏"><figcaption>点按小幽灵：终端操作栏</figcaption></figure>
-<figure><img src="/assets/screens/commands-zh.webp?v=ab9b3c194e" width="720" height="1600" loading="lazy" alt="常用命令"><figcaption>常用命令</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-zh.webp?v=8497a0ceff" width="900" height="2000" loading="lazy" alt="终端操作栏"><figcaption>点按小幽灵：终端操作栏</figcaption></figure>
+<figure><img src="/assets/screens/commands-zh.webp?v=ab9b3c194e" width="720" height="1600" loading="lazy" alt="常用命令"><figcaption>常用命令（Shell 会话）</figcaption></figure>
 </div>
 
 <h2 id="files">文件、监控与端口预览</h2>
 <ul>
-<li><strong>SFTP 文件</strong>：代码语法高亮、Markdown 与图片预览、文件内搜索、重命名、删除、单/批量下载，以及在当前目录直开终端或 Agent。支持从系统分享上传图片（iOS 分享扩展还支持文件与文本，下载文件在“文件”App 的“我的 iPhone › Roamtty”中查看）。</li>
-<li><strong>主机监控</strong>：点主机卡片实时查看 CPU、内存、磁盘、网络、GPU、高占用进程、监听端口与 AI 用量。</li>
-<li><strong>端口预览</strong>：点击终端里的 <code>localhost</code> 链接或主机详情中的监听端口，经按需 SSH 隧道直接在手机上预览远端本地 Web 服务（见<a href="/blog/preview-remote-localhost-on-phone/">四种方式对比</a>）。</li>
+<li><strong>SFTP 文件浏览</strong>：支持代码语法高亮、Markdown 与图片预览（文本双击、图片单击切全屏）、文件内搜索、新建文件夹、重命名、删除、复制路径、单个与批量下载，以及在当前目录直接打开终端或启动 AI Agent。</li>
+<li><strong>系统分享上传</strong>：在相册或其他 App 里直接分享图片或文件给 Roamtty 即可传进目标会话。iPhone 分享扩展支持照片、文件与文本（单次最多 20 项、总计 64 MiB），下载的文件直接落在系统“文件”App 的“我的 iPhone › Roamtty”。</li>
+<li><strong>主机监控</strong>：点主机卡片查看顶部的 AI 用量汇总，以及每 3 秒刷新的 CPU、内存、磁盘、网络、GPU、高占用进程与监听端口列表。</li>
+<li><strong>端口预览</strong>：点击终端里的 <code>localhost</code> 链接，或直接点主机监控里的监听端口，经按需 SSH 隧道在手机内预览远端本地 Web 服务（原理与对比见《<a href="/blog/preview-remote-localhost-on-phone/">手机预览远程 localhost 网页</a>》）。</li>
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/port-preview-zh.webp?v=22c6112d6b" width="720" height="1600" loading="lazy" alt="localhost 端口预览"><figcaption>localhost 端口预览</figcaption></figure>
@@ -174,23 +183,30 @@
 <figure><img src="/assets/screens/plugins-zh.webp?v=defd6e4276" width="720" height="1600" loading="lazy" alt="安装插件"><figcaption>一键安装插件</figcaption></figure>
 </div>
 
-<h2 id="desktop">远程桌面</h2>
-<p>当 Agent 执行 Computer Use 遇到账号登录、OAuth 授权、二次验证或需要验收页面时，可在终端内直接开启<strong>画中画小窗</strong>，或从会话卡片 / 主机详情页点<strong>“桌面”</strong>切全屏接管，完成后交回 Agent 继续运行。首次点击自动安装 <code>roamtty-desktop</code>，无需手动配置；退出后后台保活（默认 10 分钟），再次进入约 1 秒恢复画面。</p>
+<h2 id="desktop">远程桌面与画中画</h2>
+<p>当 Agent 执行 Computer Use 碰到账号登录、OAuth 授权、二次验证或需要检查桌面页面时，可在终端里轻点桌面图标打开<strong>画中画小窗</strong>，或长按图标 / 从会话卡片与主机详情进入<strong>全屏桌面</strong>（实战见《<a href="/blog/mobile-computer-use-2fa-login/">AI 遇到登录或 2FA 怎么接管</a>》）。首次使用自动经 SSH 安装并校验 SHA-256 的 Rust 插件 <code>roamtty-desktop</code>，不监听公网 TCP 端口；版本过旧时会自动升级。退出画面后后台默认保活 10 分钟（可在设置调整），再次进入约 1 秒恢复。</p>
 <div class="table-wrap"><table>
-<tr><th>手势</th><th>效果</th></tr>
-<tr><td>轻点 / 双击</td><td>左键单击 / 双击</td></tr>
-<tr><td>双指轻点，或长按松手</td><td>右键</td></tr>
-<tr><td>长按移动 / 上下滑动</td><td>拖拽 / 惯性滚动</td></tr>
-<tr><td>双指捏合</td><td>缩放画面</td></tr>
-<tr><td>三指上滑 / 下滑 / 左右滑</td><td>所有窗口 / 显示桌面 / 切换桌面</td></tr>
+<thead>
+<tr><th>手势</th><th>效果（屏幕触控 / 鼠标指针）</th></tr>
+</thead>
+<tbody>
+<tr><td>单指轻点 / 双击</td><td>左键单击 / 双击</td></tr>
+<tr><td>双指轻点，或单指长按松手</td><td>右键</td></tr>
+<tr><td>三指轻点</td><td>中键</td></tr>
+<tr><td>单指长按移动 / 双指长按移动</td><td>左键拖拽 / 右键拖拽</td></tr>
+<tr><td>单指滑动 / 双指滑动</td><td>触控模式下单指惯性滚动（缩放后平移画面）；双指始终滚动远端窗口</td></tr>
+<tr><td>双指捏合 / 双指双击</td><td>本地缩放画面（最高 5×）/ 切换 2.5× 缩放</td></tr>
+<tr><td>从画面边缘向内滑</td><td>把光标推到主机边缘或触发角（从黑边向内滑触发系统返回）</td></tr>
+<tr><td>三指上滑 / 下滑 / 左右滑</td><td>所有窗口 / 显示桌面 / 切换桌面空间</td></tr>
+</tbody>
 </table></div>
-<p>工具栏提供<strong>操作</strong>（触控/指针切换、传文件、剪贴板、系统声音、帧率画质）、<strong>键盘</strong>（支持中文与物理组合键）、<strong>显示桌面</strong>与<strong>所有窗口</strong>。</p>
+<p>顶部/侧边工具栏提供<strong>操作面板</strong>（屏幕触控与鼠标指针切换、发送与获取剪贴板、系统声音开关、仅观看模式、悬浮虚拟鼠标、可拖动实时网络状态浮窗、帧率与自动/流畅/清晰/原画画质、多显示器切换、断开后锁定电脑、传文件）、<strong>键盘</strong>（支持中文输入法、物理 HID 组合键及 iOS 外接物理键盘）、<strong>显示桌面</strong>与<strong>所有窗口</strong>。</p>
 <ul>
-<li><strong>Linux</strong>：X11 及 wlroots Wayland（sway、Hyprland、labwc、river）；GNOME / KDE Wayland 暂不支持。</li>
-<li><strong>macOS 13+</strong>：首次打开时在“隐私与安全性”为 Roamtty Desktop 开启“屏幕与系统音频录制”和“辅助功能”。</li>
-<li><strong>Windows 10 1903+ / 11</strong>：需已登录桌面；管理员运行 <code>roamtty-desktop.exe install</code> 安装系统服务后可支持锁屏与登录界面。</li>
+<li><strong>Linux</strong>：支持 X11 与 wlroots 系 Wayland（<code>sway</code>、<code>Hyprland</code>、<code>labwc</code>、<code>river</code>）；GNOME / KDE Wayland 暂不支持。</li>
+<li><strong>macOS 13+</strong>：首次打开时在“系统设置 → 隐私与安全性”为 <em>Roamtty Desktop</em> 开启“屏幕与系统音频录制”和“辅助功能”。</li>
+<li><strong>Windows 10 1903+ / 11</strong>：需已登录桌面会话；以管理员运行 <code>roamtty-desktop.exe install</code> 安装系统服务后可支持锁屏与登录界面。</li>
 </ul>
-<p>传输优先走加密 UDP（60000–61000）+ FEC 纠错，被拦时 3 秒自动回退 SSH；同一主机同时仅限一台手机控制。</p>
+<p>流媒体优先走加密 UDP（60000–61000）+ Reed-Solomon 前向纠错，被防火墙阻挡时 3 秒自动回退 SSH；同一台主机同时仅限一台手机控制。</p>
 <div class="figs">
 <figure><img src="/assets/screens/pip-zh.webp?v=1222525ecc" width="900" height="2000" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
 <figure><img src="/assets/screens/desktop-zh.webp?v=dafb1afd0c" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
@@ -201,39 +217,45 @@
 <figure><img src="/assets/screens/windows-landscape-zh.webp?v=a039ade2d2" width="1600" height="720" loading="lazy" alt="横屏 Windows 桌面"><figcaption>Windows 桌面</figcaption></figure>
 </div>
 
-<h2 id="settings">设置</h2>
+<h2 id="settings">设置与帮助</h2>
 <div class="pair"><div>
-<p>左上角菜单 →<strong>“设置”</strong>：外观（跟随系统 / 深色 / 浅色）、终端字体（含窄体 Iosevka Fixed 与自定义 TTF/OTF 导入，附 Nerd Font 回退）、语言（简体中文 / English）、下载目录、通知策略与远程桌面保活时长。同菜单的<strong>“帮助”</strong>内置手势速查。</p>
+<p>点左上角抽屉菜单进入<strong>“设置”</strong>，可按需调整：</p>
+<ul>
+<li><strong>外观与语言</strong>：跟随系统 / 深色 / 浅色主题，以及简体中文 / English 界面切换。</li>
+<li><strong>终端字体</strong>：内置 JetBrains Mono（默认）、Fira Code、Source Code Pro、IBM Plex Mono、Cascadia Mono、窄体 Iosevka Fixed，也支持导入自定义 <code>.ttf</code> / <code>.otf</code> 字体（附 Nerd Font 图标回退）。</li>
+<li><strong>文件、通知与桌面</strong>：自定义下载目录、Agent 任务通知与常驻连接通知策略、后台保活指引，以及远程桌面后台保活时长。</li>
+</ul>
+<p>同抽屉菜单里的<strong>“帮助 / 关于”</strong>内置完整手势速查、当前版本号、隐私政策与第三方许可（iPhone 端还支持查看并按需主动分享本机排查日志，不会自动上传）。</p>
 </div>
 <figure><img src="/assets/screens/settings-zh.webp?v=cf7b6a1675" width="720" height="1600" loading="lazy" alt="设置"><figcaption>设置</figcaption></figure>
 </div>
 
 <h2 id="background">后台与锁屏</h2>
 <ul>
-<li><strong>Android</strong>：开启“允许后台运行”并关闭电池优化；小米、华为、OPPO、vivo 等需允许自启动与锁定最近任务；ColorOS（OPPO / 一加 / realme）请在 应用详情 → 耗电管理 选“完全允许后台行为”。常驻连接通知可在“设置 → 通知”隐藏，不影响保活。</li>
-<li><strong>iPhone</strong>：iOS 会在退到后台约半分钟后暂停网络，远端任务由 tmux 继续执行，回到应用自动重连。</li>
+<li><strong>Android</strong>：在设置中允许后台运行并豁免电池优化；小米、华为、OPPO、vivo 等机型需额外允许自启动并锁定最近任务；ColorOS（OPPO / 一加 / realme）请在“应用详情 → 耗电管理”选择<strong>完全允许后台行为</strong>。下拉通知栏可随时点<strong>“全部断开”</strong>结束全部连接；常驻连接通知也可在设置中隐藏，不影响保活。</li>
+<li><strong>iPhone</strong>：iOS 在退到后台约 30 秒后会暂停应用网络，远端任务继续由主机上的 <code>tmux</code> / <code>psmux</code> 执行，回到应用自动重附着。</li>
 </ul>
 <div class="figs"><figure><img src="/assets/screens/notification-zh.webp?v=1c616c7b76" width="720" height="1600" loading="lazy" alt="任务通知"><figcaption>任务通知</figcaption></figure></div>
-<p class="note">保住任务的是服务器上的 tmux，不是手机一直在线。</p>
+<p class="note">真正保住长任务的是主机上的 tmux / psmux，而不是手机一直亮屏在线。</p>
 
 <h2 id="tailscale">从外网连接：Tailscale</h2>
-<p>用 <a href="https://tailscale.com/">Tailscale</a> 把手机和服务器放进同一个加密内网，无需公网 IP 或开放端口：</p>
+<p>用 <a href="https://tailscale.com/">Tailscale</a> 把手机和电脑接进同一个加密私有内网，不用公网 IP，也不必往路由器开端口（完整实操见《<a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh 指南</a>》）：</p>
 <ol class="steps">
-<li><strong>主机</strong>：Linux 运行 <code>curl -fsSL https://tailscale.com/install.sh | sh &amp;&amp; sudo tailscale up</code>；macOS / Windows 从 <a href="https://tailscale.com/download">tailscale.com/download</a> 安装。</li>
-<li><strong>手机</strong>：安装 Tailscale 并登录同一账号。</li>
-<li>用主机的 <code>100.x.y.z</code>（<code>tailscale ip -4</code>）在 Roamtty 添加主机。</li>
+<li><strong>主机</strong>：Linux 运行 <code>curl -fsSL https://tailscale.com/install.sh | sh &amp;&amp; sudo tailscale up</code>；macOS 与 Windows 从 <a href="https://tailscale.com/download">tailscale.com/download</a> 安装。</li>
+<li><strong>手机</strong>：安装 Tailscale App 并登录同一账号。</li>
+<li>用主机分配的 <code>100.x.y.z</code> 地址（执行 <code>tailscale ip -4</code> 查看）在 Roamtty 中添加主机。</li>
 </ol>
 <ul>
-<li>建议在 Tailscale 后台关闭主机密钥过期（Disable key expiry），不要开启 Tailscale SSH（<code>--ssh</code>）以免改变主机指纹。</li>
-<li>mosh 与远程桌面 UDP 可直接走隧道，无需额外放行端口；延迟高时检查 <code>tailscale ping</code>，若走海外中继可自建 DERP。</li>
+<li>建议在 Tailscale 后台关闭主力机的密钥过期（Disable key expiry），并且不要开启 Tailscale SSH（<code>--ssh</code>），以免改变 OpenSSH 主机指纹触发告警。</li>
+<li><code>mosh</code>、语音与远程桌面的加密 UDP 流量都能直接走隧道，不必在公网防火墙放行额外端口；如果 <code>tailscale ping</code> 显示走海外中继导致延迟偏高，可按下方步骤自建 DERP。</li>
 </ul>
 
 <details>
 <summary>自建 Headscale（不依赖 Tailscale 账号）</summary>
-<p>需要一台有公网 IP 的 VPS 和域名（如 <code>hs.example.com</code>），放行 TCP 80 / 443：</p>
+<p>准备一台带公网 IP 的 VPS 和域名（如 <code>hs.example.com</code>），放行 TCP 80 / 443：</p>
 <pre><code>wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb
 sudo apt install ./headscale.deb</code></pre>
-<p>配置 <code>/etc/headscale/config.yaml</code>：</p>
+<p>编辑 <code>/etc/headscale/config.yaml</code>：</p>
 <pre><code>server_url: https://hs.example.com
 listen_addr: 127.0.0.1:8080
 dns:
@@ -248,13 +270,13 @@ sudo headscale users create me
 sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></pre>
 <ul>
 <li><strong>主机</strong>：<code>sudo tailscale up --login-server https://hs.example.com --authkey &lt;密钥&gt;</code></li>
-<li><strong>手机</strong>：在 Tailscale 客户端填写自定义服务器地址 <code>https://hs.example.com</code> 并完成密钥或节点注册。</li>
+<li><strong>手机</strong>：在 Tailscale 客户端填入自定义服务器 <code>https://hs.example.com</code> 并完成认证。</li>
 </ul>
 </details>
 
 <details>
 <summary>自建 DERP 中继（降低国内延迟）</summary>
-<p>Headscale 可直接在 <code>config.yaml</code> 中开启内置 DERP 并放行 <strong>UDP 3478</strong>：</p>
+<p>如果已经用 Headscale，可直接在 <code>config.yaml</code> 开启内置 DERP 并放行 <strong>UDP 3478</strong>：</p>
 <pre><code>derp:
   server:
     enabled: true
@@ -269,23 +291,28 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
   urls:
     - https://controlplane.tailscale.com/derpmap/default
   paths: []</code></pre>
-<p>使用 Tailscale 官方服务或独立中继，见<a href="/blog/self-hosted-derp/">《自建 DERP 中继教程》</a>。</p>
+<p>使用 Tailscale 官方服务或部署独立中继（含国内高位端口与无域名 IP 方案），见《<a href="/blog/self-hosted-derp/">自建 DERP 中继教程</a>》。</p>
 </details>
 
 <h2 id="troubleshooting">常见错误</h2>
 <div class="table-wrap"><table>
-<tr><th>提示</th><th>处理</th></tr>
-<tr><td>连接超时</td><td>检查地址、端口、sshd 与 Tailscale 是否已连接</td></tr>
-<tr><td>认证失败</td><td>核对用户名、密码或私钥（公钥须在 <code>~/.ssh/authorized_keys</code>）</td></tr>
-<tr><td>主机指纹发生变化</td><td>确认是否重装、换密钥或开启了 Tailscale SSH，核实后再“重新核验…”</td></tr>
-<tr><td>未找到 tmux / psmux</td><td>在主机菜单点“安装插件”</td></tr>
-<tr><td>每台主机最多 8 个会话</td><td>关闭该主机不再需要的会话</td></tr>
-<tr><td>Agent 未登录或找不到</td><td>用同一用户在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> 可运行且已登录</td></tr>
+<thead>
+<tr><th>提示或现象</th><th>排查与处理</th></tr>
+</thead>
+<tbody>
+<tr><td>连接超时</td><td>检查主机地址、端口、<code>sshd</code> 状态以及 Tailscale 是否在线</td></tr>
+<tr><td>认证失败</td><td>核对用户名、密码或私钥（对应公钥须已写入 <code>~/.ssh/authorized_keys</code>）</td></tr>
+<tr><td>主机指纹发生变化</td><td>先在主机核实是否重装、换密钥或开启了 Tailscale SSH，确认无误后再在主机菜单选“重新核验…”</td></tr>
+<tr><td>未找到 tmux / psmux</td><td>在主机菜单点“安装插件”一键安装</td></tr>
+<tr><td>mosh 连不上或报 UTF-8 / PATH 错误</td><td>检查防火墙 UDP 60000–61000、UTF-8 locale 或 macOS <code>~/.zshenv</code> 路径（详查《<a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 排查指南</a>》）</td></tr>
+<tr><td>实时语音无法接通</td><td>确认当前会话运行着 <code>agy</code> 或 Codex CLI；UDP 被网络拦截时会自动回退 SSH，若提示插件版本过旧按提示更新即可</td></tr>
+<tr><td>每台主机最多 8 个会话</td><td>长按关闭该主机不再需要的会话卡片</td></tr>
+<tr><td>Agent 未登录或找不到</td><td>用同一用户在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> 可正常启动且已登录</td></tr>
+</tbody>
 </table></div>
-<p>仍未解决？联系 <a href="mailto:support@roamtty.com">support@roamtty.com</a>（勿附密码、私钥或真实服务器地址）。</p>
+<p>仍未解决？请发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>（切勿附上密码、私钥或真实服务器地址）。</p>
 </div>
 </div></article>
-
 </main>
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>

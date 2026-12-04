@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How mosh works: the client, the server, and the protocols between them · Roamtty</title>
+<title>How Mosh Works: Client, Server, and Protocols · Roamtty</title>
 <meta name="description" content="Seven diagrams walking through mosh: bootstrapping over SSH into encrypted UDP, datagram roaming, SSP screen-state diffs, and local echo prediction.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/blog/how-mosh-works/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/how-mosh-works/">
-<link rel="alternate" hreflang="zh-CN" href="https://roamtty.com/blog/how-mosh-works/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/blog/how-mosh-works/">
 <link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/how-mosh-works/">
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/en/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -18,32 +18,32 @@
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="How mosh works: the client, the server, and the protocols between them · Roamtty">
+<meta property="og:title" content="How Mosh Works: Client, Server, and Protocols · Roamtty">
 <meta property="og:description" content="Seven diagrams walking through mosh: bootstrapping over SSH into encrypted UDP, datagram roaming, SSP screen-state diffs, and local echo prediction.">
 <meta property="og:url" content="https://roamtty.com/en/blog/how-mosh-works/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How mosh works: the client, the server, and the protocols between them · Roamtty">
+<meta name="twitter:title" content="How Mosh Works: Client, Server, and Protocols · Roamtty">
 <meta name="twitter:description" content="Seven diagrams walking through mosh: bootstrapping over SSH into encrypted UDP, datagram roaming, SSP screen-state diffs, and local echo prediction.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How mosh works: the client, the server, and the protocols between them", "item": "https://roamtty.com/en/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "How mosh works: the client, the server, and the protocols between them", "description": "Seven diagrams walking through mosh: bootstrapping over SSH into encrypted UDP, datagram roaming, SSP screen-state diffs, and local echo prediction.", "url": "https://roamtty.com/en/blog/how-mosh-works/", "wordCount": 2119, "datePublished": "2026-10-18", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com"}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Mosh Works: Client, Server, and Protocols", "item": "https://roamtty.com/en/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "How Mosh Works: Client, Server, and Protocols", "description": "Seven diagrams walking through mosh: bootstrapping over SSH into encrypted UDP, datagram roaming, SSP screen-state diffs, and local echo prediction.", "url": "https://roamtty.com/en/blog/how-mosh-works/", "wordCount": 2119, "datePublished": "2026-10-18", "dateModified": "2026-12-04", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/en/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/en/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/how-mosh-works/" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/en/#features">Features</a><a class="opt keep" href="/en/docs/">Docs</a><a class="opt keep" href="/en/blog/" aria-current="page">Blog</a><a class="opt" href="/en/support/">Support</a><a class="opt" href="/en/privacy/">Privacy</a><a class="lang" href="/blog/how-mosh-works/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
 <nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#overview">The big picture: two programs, two channels</a></li><li><a href="#bootstrap">Step one: log in over SSH, get a port and a key</a></li><li><a href="#layers">The protocol layers</a></li><li><a href="#datagram">The datagram layer: encryption, sequence numbers, RTT, and roaming</a></li><li><a href="#ssp">The State Synchronization Protocol: only chase the latest screen</a></li><li><a href="#predict">Local echo prediction: responsive typing on slow links</a></li><li><a href="#tradeoffs">Trade-offs of this design</a></li><li><a href="#roamtty">How Roamtty implements mosh</a></li><li><a href="#references">References</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/en/blog/">← All posts</a></p>
-<h1>How mosh works: the client, the server, and the protocols between them</h1>
+<h1>How Mosh Works: Client, Server, and Protocols</h1>
 <p class="meta"><time datetime="2026-10-18">October 18, 2026</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43" width="1200" height="630" fetchpriority="high" alt="How mosh works: the client, the server, and the protocols between them"></figure>
+<figure class="post-cover"><img src="/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43" width="1200" height="630" fetchpriority="high" alt="How Mosh Works: Client, Server, and Protocols"></figure>
 <p>The fundamental difference between SSH and mosh fits in a single sentence: <strong>SSH carries a byte stream; mosh synchronizes screen state</strong>. Plain SSH pushes every byte of output in order over TCP, so a dropped packet or changed IP stalls the whole session. Mosh instead maintains the real terminal screen on the server and keeps a replica on your phone or laptop in sync, allowing the session to survive network switches, sleep, and heavy packet loss.</p>
 
 <h2 id="overview">The big picture: two programs, two channels</h2>
@@ -566,7 +566,7 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </ul>
 
 <aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>) and Grok CLIs with mosh/tmux, live voice and floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside>
-<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: A Practical mosh and tmux Guide</a></li><li><a href="/en/blog/mosh-utf8-udp-troubleshooting/">Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH</a></li><li><a href="/en/blog/roamtty-architecture/">How Roamtty Works: A Local-Only Mobile Terminal for AI Agents</a></li></ul></section></div>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/en/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: Mosh &amp; tmux Guide</a></li><li><a href="/en/blog/mosh-utf8-udp-troubleshooting/">Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH</a></li><li><a href="/en/blog/roamtty-architecture/">How Roamtty Works: A Local-Only Mobile Terminal for AI Agents</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

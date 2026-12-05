@@ -267,7 +267,7 @@
 <p>顺手给 Agent 立一条规矩：<strong>改完代码先跑一遍本地单测（Android 跑 JVM unit test，iOS 跑 Simulator test），全绿再打包</strong>。这一步多花一分钟，能挡掉大半闪退，省得反复装包。</p>
 </div>
 <figure>
-<img src="/assets/screens/sessions-zh.webp?v=98b8bdf5d5" alt="Roamtty 会话总览页：同时查看多个远端 AI Agent 状态与上下文进度" loading="lazy">
+<img src="/assets/screens/sessions-zh.webp?v=80f4e686d6" alt="Roamtty 会话总览页：同时查看多个远端 AI Agent 状态与上下文进度" loading="lazy">
 <figcaption>一个列表同时盯双端仓库和接口会话，不丢编译现场。</figcaption>
 </figure>
 </div>
@@ -310,7 +310,7 @@ itms-services://?action=download-manifest&amp;url=https://mac-mini.tailnet.ts.ne
 <p>这时点一下操作栏的桌面图标，把构建机屏幕以画中画悬浮在终端上面。点完弹窗、看一眼模拟器就收起，全程不离同一个会话。</p>
 </div>
 <figure>
-<img src="/assets/screens/pip-zh.webp?v=1222525ecc" alt="Roamtty 终端上方悬浮远程桌面画中画，边看代码修改边操作桌面窗口" loading="lazy">
+<img src="/assets/screens/pip-zh.webp?v=01dce26af0" alt="Roamtty 终端上方悬浮远程桌面画中画，边看代码修改边操作桌面窗口" loading="lazy">
 <figcaption>画中画随开随关，顺手处理模拟器、签名弹窗与网页后台。</figcaption>
 </figure>
 </div>
@@ -333,14 +333,14 @@ itms-services://?action=download-manifest&amp;url=https://mac-mini.tailnet.ts.ne
 
 <details><summary>在外面用手机改完代码，回家坐到电脑前还要同步吗？</summary><p>不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 <code>tmux attach</code>，看到的和手机刚才关掉时的现场一模一样。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 官方 CLI，支持 mosh/tmux、实时语音与远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/mobile-computer-use-2fa-login/">手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
 <script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>

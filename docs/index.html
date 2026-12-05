@@ -62,7 +62,7 @@
 <h1>使用文档</h1>
 <p class="meta">适用于 Android 8.0+ 与 iOS 16+。常见疑问见<a href="/support/">支持页面</a>，反馈请发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>。</p>
 
-<p>Roamtty 是纯本地 SSH 与远程桌面客户端，没有后端服务器也不设云端账号。Claude Code、Codex、Grok 与 Antigravity CLI（<code>agy</code>）始终运行在你自己的电脑、原出口 IP 与官方登录态下，不经第三方中转，也不读取你的账号凭据。</p>
+<p>Roamtty 是纯本地 SSH 与远程桌面客户端，没有后端服务器也不设云端账号。Claude Code、Codex、Grok、Antigravity CLI（<code>agy</code>）、OpenCode 与 Pi 始终运行在你自己的电脑、原出口 IP 与官方登录态下，不经第三方中转，也不读取你的账号凭据。</p>
 
 <h2 id="quickstart">快速开始</h2>
 <ol class="steps">
@@ -80,7 +80,7 @@
 <li><strong>macOS</strong>：系统设置 → 通用 → 共享 → 打开“远程登录”</li>
 <li><strong>Windows</strong>：在可选功能中安装“OpenSSH 服务器”，管理员 PowerShell 执行 <code>Start-Service sshd</code></li>
 </ul>
-<p>按各自官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code> 或 <code>agy</code>，并<strong>先在主机本地登录一次</strong>。Roamtty 不自带模型额度，也不经手账号或 API Key。</p>
+<p>按各自官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code>、<code>agy</code>、<code>opencode</code> 或 <code>pi</code>，并<strong>先在主机本地登录一次</strong>。Roamtty 不自带模型额度，也不经手账号或 API Key。</p>
 <p><code>tmux</code>（Windows 下为 <code>psmux</code>）与 <code>mosh</code> 可直接在主机卡片的 <strong>⋮ → 安装插件</strong> 里一键安装（Linux 自动调用包管理器，macOS 识别 Homebrew / MacPorts，Windows 通过 winget 安装 <code>psmux</code>）。</p>
 </div>
 <figure><img src="/assets/screens/hosts-zh.webp?v=bb75aae58a" width="900" height="1600" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
@@ -104,27 +104,27 @@
 
 <h2 id="agent">AI Agent、配额与实时语音</h2>
 <div class="pair"><div>
-<p>点<strong>“AI Agent”</strong>，依次选择主机、起始目录、Agent（Claude Code、Codex、Grok、Antigravity CLI）与权限模式（会自动记住上次选择）：</p>
+<p>点<strong>“+”</strong>打开新建会话面板：顶部可直接点<strong>“继续会话”</strong>回到主机上仍在运行的 tmux 会话，或依次选择 Agent（Claude Code、Codex、Grok、Antigravity CLI、OpenCode、Pi）、主机、起始目录与权限模式（会自动记住上次选择）：</p>
 <ul>
 <li><strong>计划 / 只读</strong>：Claude Code 与 Antigravity 先输出计划、确认后再改文件；Codex 与 Grok 在只读沙箱里运行。</li>
 <li><strong>普通</strong>：改文件或执行命令前先询问确认。</li>
 <li><strong>YOLO</strong>：跳过所有确认提示，仅建议在可信环境或隔离分支使用。</li>
 </ul>
-<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用、本会话 Token 统计以及 5 小时 / 7 天剩余额度（支持 Claude Code、Codex 与 Antigravity，打开面板或主机详情时自动刷新），并可直接点一下触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
+<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用（支持 Claude Code、Codex、Antigravity、OpenCode 与 Pi）、本会话 Token 统计以及 5 小时 / 7 天剩余额度（查看用量面板时自动刷新 <code>agy</code> 等服务配额），并可直接点一下触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
 <p><strong>终端实时语音（Antigravity &amp; Codex）</strong>：在 <code>agy</code> 或 Codex CLI 终端中，轻点右侧小幽灵展开操作栏，点<strong>电话图标</strong>即可开启全双工实时语音。音频以 20 ms Opus 帧加自适应 RED 冗余经加密 UDP 直连你的主机（UDP 被拦自动回退 SSH），不经中继、不存录音，支持随时插话打断与短时断线 300 秒内续连。</p>
 <p>通话中小幽灵旁会显示状态微胶囊（计时 / 聆听中 / AI 回复中 / 已静音 / 网络不稳定），点按展开通话浮窗可一键<strong>静音</strong>、切换<strong>扬声器 / 听筒 / 蓝牙</strong>音频路由、展开操作栏或挂断；纯命令行无头 Linux 服务器同样可用。详见《<a href="/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>》。</p>
 </div>
 <figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-zh.webp?v=79263f0b93" width="900" height="2000" loading="lazy" alt="新建会话选择 Claude、Codex、Grok、Antigravity 官方 CLI"><figcaption>新建会话 · 官方 CLI</figcaption></figure>
+<figure><img src="/assets/screens/launch-zh.webp?v=cd00988c33" width="900" height="2000" loading="lazy" alt="新建会话顶部继续会话，选择 Claude、Codex、Grok、Antigravity、OpenCode 与 Pi 官方 CLI"><figcaption>新建会话 · 6 大官方 CLI</figcaption></figure>
 <figure><img src="/assets/screens/voice-zh.webp?v=49d7b68e0e" width="900" height="2000" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
 <figure><img src="/assets/screens/usage-zh.webp?v=3be8299db5" width="900" height="2000" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
 <div class="pair"><div>
-<p>首页会话页按<strong>待确认</strong>、<strong>运行中</strong>、<strong>已完成</strong>自动分组（组内按创建时间固定排序，避免卡片来回跳动），每台主机最多维护 8 个持久化会话：</p>
+<p>首页会话页按<strong>待确认</strong>、<strong>运行中</strong>、<strong>已完成</strong>自动分组（运行中会话置顶高亮并以陶土色 Agent 图标跑马灯提示活跃状态，组内按创建时间固定排序，避免卡片来回跳动），每台主机最多维护 8 个持久化会话：</p>
 <ul>
 <li>待确认卡片直接点<strong>“允许”</strong>即可放行，不必切进终端；已完成卡片点<strong>“追问”</strong>直接继续下指令。</li>
 <li>卡片底部显示上下文用量、累计 Token 与细进度条；正在语音通话的会话会带实时通话角标（侧边栏与终端会话浮窗同步显示）。</li>
@@ -132,7 +132,7 @@
 <li>装有 <code>mosh</code> 时终端默认走加密 UDP，8 秒收不到回应自动平滑回退 SSH。</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-zh.webp?v=98b8bdf5d5" width="900" height="2000" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
+<figure><img src="/assets/screens/sessions-zh.webp?v=80f4e686d6" width="900" height="2000" loading="lazy" alt="会话列表"><figcaption>会话状态与快捷操作</figcaption></figure>
 </div>
 
 <h2 id="terminal">终端手势与操作栏</h2>
@@ -151,7 +151,7 @@
 <tr><td>点击链接</td><td>浏览器打开；<code>localhost</code> 地址直接进入端口预览</td></tr>
 </tbody>
 </table></div>
-<p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围也会自动出现 <code>↑</code> / <code>↓</code> / <code>←</code> 方便挑命令。横屏左侧提供一键隐藏键盘按钮。</p>
+<p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>（在 Pi 等隐藏光标的 TUI 界面中同样稳定锚定不跳动）；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围也会自动出现 <code>↑</code> / <code>↓</code> / <code>←</code> 方便挑命令。横屏左侧提供一键隐藏键盘按钮。</p>
 <p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序（Claude Code、Codex、Grok、Antigravity、Gemini 或普通 Shell 的 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>）切换的快捷键环，滑到目标键松手即发送；<strong>点按小幽灵</strong>展开竖排<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
 <ul>
 <li><strong>活动会话浮窗</strong>：一览跨主机全部活动会话及通话状态，一键切换会话、直达主机详情、重启或关闭当前连接。</li>
@@ -184,7 +184,7 @@
 </div>
 
 <h2 id="desktop">远程桌面与画中画</h2>
-<p>当 Agent 执行 Computer Use 碰到账号登录、OAuth 授权、二次验证或需要检查桌面页面时，可在终端里轻点桌面图标打开<strong>画中画小窗</strong>，或长按图标 / 从会话卡片与主机详情进入<strong>全屏桌面</strong>（实战见《<a href="/blog/mobile-computer-use-2fa-login/">AI 遇到登录或 2FA 怎么接管</a>》）。首次使用自动经 SSH 安装并校验 SHA-256 的 Rust 插件 <code>roamtty-desktop</code>，不监听公网 TCP 端口；版本过旧时会自动升级。退出画面后后台默认保活 10 分钟（可在设置调整），再次进入约 1 秒恢复。</p>
+<p>当 Agent 执行 Computer Use 碰到账号登录、OAuth 授权、二次验证或需要检查桌面页面时，可在终端里轻点桌面图标打开<strong>无边框画中画小窗</strong>（采用视频内浮层控制栏，轻点呼出、几秒后自动隐藏，且仅在打开它的终端会话内显示，切到其他会话不会遮挡），或长按图标 / 从会话卡片与主机详情进入<strong>全屏桌面</strong>（实战见《<a href="/blog/mobile-computer-use-2fa-login/">AI 遇到登录或 2FA 怎么接管</a>》）。首次使用自动经 SSH 安装并校验 SHA-256 的 Rust 插件 <code>roamtty-desktop</code>，不监听公网 TCP 端口；版本过旧时会自动升级。退出画面后后台默认保活 10 分钟（可在设置调整），再次进入约 1 秒恢复。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>手势</th><th>效果（屏幕触控 / 鼠标指针）</th></tr>
@@ -208,7 +208,7 @@
 </ul>
 <p>流媒体优先走加密 UDP（60000–61000）+ Reed-Solomon 前向纠错，被防火墙阻挡时 3 秒自动回退 SSH；同一台主机同时仅限一台手机控制。</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-zh.webp?v=1222525ecc" width="900" height="2000" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
+<figure><img src="/assets/screens/pip-zh.webp?v=01dce26af0" width="900" height="2000" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
 <figure><img src="/assets/screens/desktop-zh.webp?v=dafb1afd0c" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
 </div>
@@ -221,7 +221,7 @@
 <div class="pair"><div>
 <p>点左上角抽屉菜单进入<strong>“设置”</strong>，可按需调整：</p>
 <ul>
-<li><strong>外观与语言</strong>：跟随系统 / 深色 / 浅色主题，以及简体中文 / English 界面切换。</li>
+<li><strong>外观与语言</strong>：跟随系统 / 深色 / 浅色主题（浅色主题针对终端与浮层对比度全面优化），以及简体中文 / 繁體中文 / English / 日本語 / 한국어 5 种界面语言切换。</li>
 <li><strong>终端字体</strong>：内置 JetBrains Mono（默认）、Fira Code、Source Code Pro、IBM Plex Mono、Cascadia Mono、窄体 Iosevka Fixed，也支持导入自定义 <code>.ttf</code> / <code>.otf</code> 字体（附 Nerd Font 图标回退）。</li>
 <li><strong>文件、通知与桌面</strong>：自定义下载目录、Agent 任务通知与常驻连接通知策略、后台保活指引，以及远程桌面后台保活时长。</li>
 </ul>
@@ -307,7 +307,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <tr><td>mosh 连不上或报 UTF-8 / PATH 错误</td><td>检查防火墙 UDP 60000–61000、UTF-8 locale 或 macOS <code>~/.zshenv</code> 路径（详查《<a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 排查指南</a>》）</td></tr>
 <tr><td>实时语音无法接通</td><td>确认当前会话运行着 <code>agy</code> 或 Codex CLI；UDP 被网络拦截时会自动回退 SSH，若提示插件版本过旧按提示更新即可</td></tr>
 <tr><td>每台主机最多 8 个会话</td><td>长按关闭该主机不再需要的会话卡片</td></tr>
-<tr><td>Agent 未登录或找不到</td><td>用同一用户在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> 可正常启动且已登录</td></tr>
+<tr><td>Agent 未登录或找不到</td><td>用同一用户在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> 可正常启动且已登录</td></tr>
 </tbody>
 </table></div>
 <p>仍未解决？请发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>（切勿附上密码、私钥或真实服务器地址）。</p>
@@ -317,7 +317,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity 是其各自所有者的商标，Roamtty 与这些公司没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
 <script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>

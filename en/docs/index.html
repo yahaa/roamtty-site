@@ -62,7 +62,7 @@
 <h1>Documentation</h1>
 <p class="meta">For Android 8.0+ and iOS 16+. More answers on the <a href="/en/support/">support page</a>, or email <a href="mailto:support@roamtty.com">support@roamtty.com</a>.</p>
 
-<p>Roamtty is a local-only SSH and remote desktop client with no backend server and no user accounts. Official Claude Code, Codex, Grok, and Antigravity (<code>agy</code>) CLIs stay on your own computer, IP address, and official login session—with no relay server and no access to your credentials.</p>
+<p>Roamtty is a local-only SSH and remote desktop client with no backend server and no user accounts. Official Claude Code, Codex, Grok, Antigravity (<code>agy</code>), OpenCode, and Pi CLIs stay on your own computer, IP address, and official login session—with no relay server and no access to your credentials.</p>
 
 <h2 id="quickstart">Quick start</h2>
 <ol class="steps">
@@ -80,7 +80,7 @@
 <li><strong>macOS</strong>: System Settings → General → Sharing → Remote Login</li>
 <li><strong>Windows</strong>: install the Optional Feature “OpenSSH Server”, then run <code>Start-Service sshd</code> in Administrator PowerShell</li>
 </ul>
-<p>Install <code>claude</code>, <code>codex</code>, <code>grok</code>, or <code>agy</code> from their official docs and <strong>sign in once on the host</strong>. Roamtty does not include model quotas and never touches your accounts or API keys.</p>
+<p>Install <code>claude</code>, <code>codex</code>, <code>grok</code>, <code>agy</code>, <code>opencode</code>, or <code>pi</code> from their official docs and <strong>sign in once on the host</strong>. Roamtty does not include model quotas and never touches your accounts or API keys.</p>
 <p>Install <code>tmux</code> (<code>psmux</code> on Windows) and <code>mosh</code> directly from the host card’s <strong>⋮ → Install plugins</strong> sheet (uses the system package manager on Linux, Homebrew/MacPorts on macOS, and winget for <code>psmux</code> on Windows).</p>
 </div>
 <figure><img src="/assets/screens/hosts-en.webp?v=ffe8058d93" width="900" height="1600" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
@@ -104,27 +104,27 @@
 
 <h2 id="agent">AI agents, quotas &amp; live voice</h2>
 <div class="pair"><div>
-<p>Tap <strong>AI Agent</strong>, choose a host, working directory, agent (Claude Code, Codex, Grok, Antigravity CLI), and permission mode (your last selection is remembered):</p>
+<p>Tap <strong>+</strong> to open New Session: <strong>Continue session</strong> sits at the top to jump straight back into running remote tmux sessions, or pick an agent (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi), host, working directory, and permission mode (your last selection is remembered):</p>
 <ul>
 <li><strong>Plan / Read-only</strong>: Claude Code and Antigravity outline a plan before editing; Codex and Grok start in a read-only sandbox.</li>
 <li><strong>Standard</strong>: asks before modifying files or running commands.</li>
 <li><strong>YOLO</strong>: skips confirmations; use only in trusted environments or isolated branches.</li>
 </ul>
-<p><strong>Context ring, compact &amp; quotas</strong>: a circular context indicator sits in the top-right corner of agent terminals (neutral gray below 75%, amber at 75–89%, coral-red at 90%+). Tap it to inspect the active model and reasoning effort, context window usage, session token totals, and 5-hour / 7-day remaining quotas (automatically refreshed when opened), or trigger <code>/compact</code> in one tap. Host details also display a 7-day / 30-day AI usage summary at the top.</p>
+<p><strong>Context ring, compact &amp; quotas</strong>: a circular context indicator sits in the top-right corner of agent terminals (neutral gray below 75%, amber at 75–89%, coral-red at 90%+). Tap it to inspect the active model and reasoning effort, context window usage (including Claude Code, Codex, Antigravity, OpenCode, and Pi), session token totals, and 5-hour / 7-day remaining quotas (automatically refreshed when opened, including live <code>agy</code> quota), or trigger <code>/compact</code> in one tap. Host details also display a 7-day / 30-day AI usage summary at the top.</p>
 <p><strong>Live voice (Antigravity &amp; Codex)</strong>: inside an <code>agy</code> or Codex CLI terminal, tap the ghost on the right edge and hit the <strong>phone icon</strong> for full-duplex live voice. Audio streams as 20 ms Opus frames with adaptive RED over encrypted UDP directly to your host (falling back to SSH if UDP is blocked)—no relay, no recordings saved, instant barge-in interruption, and 300-second reconnects across brief drops.</p>
 <p>During a call, a micro-pill below the ghost shows live call status and timer (listening, AI speaking, muted, or unstable link). Tap it to open the call popover for <strong>Mute</strong>, <strong>Speaker / Earpiece / Bluetooth</strong> route switching, opening the dock, or hanging up. Works on headless Linux servers with no GUI. See <a href="/en/blog/voice-ai-coding-on-phone/">Voice coding on your phone</a>.</p>
 </div>
 <figure><img src="/assets/screens/agent-en.webp?v=d0b894b1c3" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-en.webp?v=58acf38ec5" width="900" height="2000" loading="lazy" alt="New session picker for Claude, Codex, Grok and Antigravity CLIs"><figcaption>New session · official CLIs</figcaption></figure>
+<figure><img src="/assets/screens/launch-en.webp?v=ccf2ecbae6" width="900" height="2000" loading="lazy" alt="New session picker with Continue Session at top and Claude, Codex, Grok, Antigravity, OpenCode and Pi CLIs"><figcaption>New session · 6 official CLIs</figcaption></figure>
 <figure><img src="/assets/screens/voice-en.webp?v=145c0167aa" width="900" height="2000" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
 <figure><img src="/assets/screens/usage-en.webp?v=50cd93cd5e" width="900" height="2000" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
 </div>
 
 <h2 id="sessions">Sessions</h2>
 <div class="pair"><div>
-<p>The home screen groups active sessions into <strong>Needs you</strong>, <strong>Running</strong>, and <strong>Done</strong> (sorted newest-created first within each group so cards stay steady), keeping up to 8 persistent sessions per host:</p>
+<p>The home screen groups active sessions into <strong>Needs you</strong>, <strong>Running</strong> (spotlighted in its own active section with an animated terracotta marquee ring around running agent logos), and <strong>Done</strong> (sorted newest-created first within each group so cards stay steady), keeping up to 8 persistent sessions per host:</p>
 <ul>
 <li>Tap <strong>Allow</strong> on waiting cards to approve without opening the terminal, or tap <strong>Reply</strong> on finished cards to send a follow-up.</li>
 <li>Each agent card includes a footer showing context usage, cumulative tokens, and a color-coded progress rail. Active voice calls show a live phone badge on the card, session switcher, and drawer.</li>
@@ -132,7 +132,7 @@
 <li>When <code>mosh</code> is installed on the host, terminals prefer encrypted UDP and fall back to SSH after 8 seconds if blocked.</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-en.webp?v=778e28dfe1" width="900" height="2000" loading="lazy" alt="Session list"><figcaption>Session states &amp; actions</figcaption></figure>
+<figure><img src="/assets/screens/sessions-en.webp?v=e17683be19" width="900" height="2000" loading="lazy" alt="Session list"><figcaption>Session states &amp; actions</figcaption></figure>
 </div>
 
 <h2 id="terminal">Terminal gestures &amp; action bar</h2>
@@ -151,7 +151,7 @@
 <tr><td>Tap link</td><td>Open in browser; <code>localhost</code> links launch Port Preview</td></tr>
 </tbody>
 </table></div>
-<p>An <strong>Esc</strong> key sits at the end of the cursor row and turns into <strong>Enter</strong> when you pause typing. Typing a <code>/</code> slash command also surfaces <code>↑</code> / <code>↓</code> / <code>←</code> keys around the ghost. Landscape mode adds a dedicated hide-keyboard button on the left.</p>
+<p>An <strong>Esc</strong> key sits at the end of the cursor row and turns into <strong>Enter</strong> when you pause typing (staying anchored smoothly even in hidden-cursor TUIs like Pi). Typing a <code>/</code> slash command also surfaces <code>↑</code> / <code>↓</code> / <code>←</code> keys around the ghost. Landscape mode adds a dedicated hide-keyboard button on the left.</p>
 <p>The floating <strong>ghost</strong> on the right edge fades out smoothly when idle and returns on touch. <strong>Hold the ghost</strong> for a radial shortcut ring tailored to the foreground program (Claude Code, Codex, Grok, Antigravity, Gemini, or <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code> in a plain shell). <strong>Tap the ghost</strong> to expand the vertical <strong>Terminal Action Bar</strong> (automatically arranges into a two-column pill in landscape when space permits):</p>
 <ul>
 <li><strong>Session switcher popover</strong>: see all active sessions and live call indicators across hosts, jump between sessions, open host details, restart, or close.</li>
@@ -184,7 +184,7 @@
 </div>
 
 <h2 id="desktop">Remote desktop &amp; PiP</h2>
-<p>When a Computer Use agent stops on an account login, OAuth prompt, 2FA check, or visual review, tap the desktop icon in the terminal for a movable <strong>Picture-in-Picture window</strong>—or long-press it (or tap Desktop on a session card / host page) for <strong>full screen</strong> (walkthrough in <a href="/en/blog/mobile-computer-use-2fa-login/">Handling OAuth and 2FA logins</a>). First use auto-installs the SHA-256-verified Rust plugin <code>roamtty-desktop</code> over SSH with zero listening TCP ports, and automatically updates outdated versions. Connections stay warm in the background (10-minute default, configurable in Settings) and resume in roughly 1 second.</p>
+<p>When a Computer Use agent stops on an account login, OAuth prompt, 2FA check, or visual review, tap the desktop icon in the terminal for a borderless <strong>Picture-in-Picture window</strong> with an in-video overlay HUD (tap to show controls, auto-hides, and stays scoped to the terminal session that opened it)—or long-press it (or tap Desktop on a session card / host page) for <strong>full screen</strong> (walkthrough in <a href="/en/blog/mobile-computer-use-2fa-login/">Handling OAuth and 2FA logins</a>). First use auto-installs the SHA-256-verified Rust plugin <code>roamtty-desktop</code> over SSH with zero listening TCP ports, and automatically updates outdated versions. Connections stay warm in the background (10-minute default, configurable in Settings) and resume in roughly 1 second.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>Gesture</th><th>Result (Touch / Trackpad mode)</th></tr>
@@ -208,7 +208,7 @@
 </ul>
 <p>Streaming prefers encrypted UDP (60000–61000) with Reed-Solomon FEC and falls back to SSH within 3 seconds. One phone controls a host at a time.</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-en.webp?v=b5410c863a" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
+<figure><img src="/assets/screens/pip-en.webp?v=241faec10d" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
 <figure><img src="/assets/screens/desktop-en.webp?v=3479ef8139" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
 </div>
@@ -221,7 +221,7 @@
 <div class="pair"><div>
 <p>Open the top-left drawer menu and tap <strong>Settings</strong> to configure:</p>
 <ul>
-<li><strong>Appearance &amp; language</strong>: system / dark / light theme, and English / Simplified Chinese UI.</li>
+<li><strong>Appearance &amp; language</strong>: system / dark / light theme (with overhauled light-theme legibility and contrast), and English / Simplified Chinese / Traditional Chinese / Japanese / Korean UI.</li>
 <li><strong>Terminal fonts</strong>: bundled JetBrains Mono (default), Fira Code, Source Code Pro, IBM Plex Mono, Cascadia Mono, and narrow Iosevka Fixed, plus custom <code>.ttf</code> / <code>.otf</code> import with Nerd Font icon fallback.</li>
 <li><strong>Files, notifications &amp; desktop</strong>: download folder, agent and ongoing-connection notification preferences, background keep-alive guidance, and remote desktop keep-alive duration.</li>
 </ul>
@@ -307,7 +307,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <tr><td>Mosh fails or reports UTF-8 / PATH errors</td><td>Check UDP 60000–61000 firewall rules, UTF-8 locale, or macOS <code>~/.zshenv</code> PATH (see <a href="/en/blog/mosh-utf8-udp-troubleshooting/">Mosh troubleshooting</a>)</td></tr>
 <tr><td>Live voice won’t start</td><td>Verify the session is running <code>agy</code> or Codex CLI; UDP blocks automatically fall back to SSH, and outdated host plugins prompt to upgrade</td></tr>
 <tr><td>Up to 8 sessions per host</td><td>Long-press and close unused sessions on that host</td></tr>
-<tr><td>Agent not signed in / not found</td><td>Confirm <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> runs and is signed in under the same user in a plain shell</td></tr>
+<tr><td>Agent not signed in / not found</td><td>Confirm <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> runs and is signed in under the same user in a plain shell</td></tr>
 </tbody>
 </table></div>
 <p>Still stuck? Email <a href="mailto:support@roamtty.com">support@roamtty.com</a> (never include passwords, private keys, or real server addresses).</p>
@@ -317,7 +317,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="Footer"><a href="/en/docs/">Documentation</a><a href="/en/blog/">Blog</a><a href="/en/alternatives/">Alternatives</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/support/">Support & contact</a><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code, Codex, Grok and Antigravity are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
 <script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>

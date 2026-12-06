@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</title>
+<title>Roamtty 纯本地架构：AI 终端、语音与桌面 · Roamtty</title>
 <meta name="description" content="拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/roamtty-architecture/">
@@ -18,17 +18,17 @@
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面">
+<meta property="og:title" content="Roamtty 纯本地架构：AI 终端、语音与桌面 · Roamtty">
 <meta property="og:description" content="拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。">
 <meta property="og:url" content="https://roamtty.com/blog/roamtty-architecture/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面">
+<meta name="twitter:title" content="Roamtty 纯本地架构：AI 终端、语音与桌面 · Roamtty">
 <meta name="twitter:description" content="拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "item": "https://roamtty.com/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "description": "拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。", "url": "https://roamtty.com/blog/roamtty-architecture/", "wordCount": 4266, "datePublished": "2026-12-03", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "item": "https://roamtty.com/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "description": "拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。", "url": "https://roamtty.com/blog/roamtty-architecture/", "wordCount": 4559, "datePublished": "2026-12-03", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 有没有云端中继服务器，会不会上传我的 SSH 密钥？", "acceptedAnswer": {"@type": "Answer", "text": "没有。Roamtty 零后端、无账号体系，私钥与密码仅加密存在 Android Keystore（AES-256-GCM）或仅限本机的 iOS Keychain 中，终端、语音与远程桌面数据全部在手机和你的主机之间端到端直连。"}}, {"@type": "Question", "name": "开启远程桌面或实时语音会在主机上常驻监听端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。主机端单文件 Rust 插件 roamtty-desktop 经过 SHA-256 校验，仅在需要时经由已认证的 SSH 会话按需拉起并协商临时 AES-128-GCM 加密 UDP 端口，UDP 不通时 3 秒内自动回退 SSH，主机不暴露常驻监听 TCP 端口。"}}, {"@type": "Question", "name": "Roamtty 怎么统计 AI 状态和 5 小时/周额度，会碰我的 Token 吗？", "acceptedAnswer": {"@type": "Answer", "text": "状态卡片与配额面板仅通过 SSH 被动读取官方 CLI 本地日志与只读状态钩子，不发额外模型请求，也不读取或上传任何 OAuth Token 与 API Key。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -38,13 +38,13 @@
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#overview">整体架构：双端原生加单一主机插件，没有云端中转</a></li><li><a href="#client-layers">客户端分层：纯逻辑核心与原生渲染解耦</a></li><li><a href="#session-roaming">会话保活与弱网漫游：SSH + tmux / psmux + mosh</a></li><li><a href="#agent-hooks">AI Agent 状态解析与额度统计：只读、被动、不碰凭据</a></li><li><a href="#live-voice">终端一键实时语音：Opus + RED 全双工直连</a></li><li><a href="#remote-desktop">远程桌面与画中画小窗：不监听公网端口的流媒体管线</a></li><li><a href="#security">安全与隐私边界</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#overview">整体架构：双端原生加单一主机插件，没有云端中转</a></li><li><a href="#client-layers">客户端分层：纯逻辑核心与原生渲染解耦</a></li><li><a href="#session-roaming">会话保活与弱网漫游：SSH + tmux / psmux + mosh</a></li><li><a href="#agent-hooks">AI Agent 状态解析与额度统计：只读、被动、不碰凭据</a></li><li><a href="#live-voice">终端一键实时语音：Opus + RED 全双工直连</a></li><li><a href="#remote-desktop">远程桌面与画中画小窗：不监听公网端口的流媒体管线</a></li><li><a href="#security">安全与隐私边界</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/blog/">← 全部文章</a></p>
 <h1>Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</h1>
 <p class="meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time></p>
 <figure class="post-cover"><img src="/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86" width="1200" height="630" fetchpriority="high" alt="Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面"></figure>
-<p>不少人第一次看到 Roamtty 时都会冒出同一个疑问：手机上能同时管好几个 AI Agent、直接开全双工语音对话，还能在终端里拉出远程桌面画中画，却既没有云端服务器也没有账号体系，这些能力底层到底是怎么跑起来的？</p>
+<p>Roamtty 之所以能在<strong>没有云端服务器、没有账号体系</strong>的前提下同时管理 6 大官方 AI Agent、支持全双工实时语音与远程桌面画中画，是因为手机端采用 Kotlin / Swift 双端原生协议核，通过 SSH、mosh v2 与按需拉起的 Rust 主机插件（<code>roamtty-desktop</code>）点对点直连你的电脑。所有官方 CLI、凭据与模型请求始终留在原机和原 IP，不经任何中转。</p>
 
 <p>这篇文章就按实际的工程实现，从整体架构开始，一层层拆开客户端分层、会话保活、AI 状态与配额解析、实时语音、远程桌面以及安全边界。</p>
 
@@ -388,7 +388,15 @@
 
 <p>如果你想看看这些模块串在一起实际用起来是什么效果，可以直接看<a href="/#demo">首页的 85 秒实机演示</a>，或者继续翻<a href="/docs/">使用文档</a>和《<a href="/blog/self-hosted-derp/">自建 DERP 中继教程</a>》。</p>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
+<h2 id="faq">常见问题</h2>
+<details><summary>Roamtty 有没有云端中继服务器，会不会上传我的 SSH 密钥？</summary>
+<p>没有。Roamtty 零后端、无账号体系，私钥与密码仅加密存在 Android Keystore（AES-256-GCM）或仅限本机的 iOS Keychain 中，终端、语音与远程桌面数据全部在手机和你的主机之间端到端直连。</p></details>
+<details><summary>开启远程桌面或实时语音会在主机上常驻监听端口吗？</summary>
+<p>不会。主机端单文件 Rust 插件 <code>roamtty-desktop</code> 经过 SHA-256 校验，仅在需要时经由已认证的 SSH 会话按需拉起并协商临时 AES-128-GCM 加密 UDP 端口，UDP 不通时 3 秒内自动回退 SSH，主机不暴露常驻监听 TCP 端口。</p></details>
+<details><summary>Roamtty 怎么统计 AI 状态和 5 小时/周额度，会碰我的 Token 吗？</summary>
+<p>状态卡片与配额面板仅通过 SSH 被动读取官方 CLI 本地日志与只读状态钩子，不发额外模型请求，也不读取或上传任何 OAuth Token 与 API Key。</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/build-mobile-apps-on-phone/">只带一部手机，如何开发和迭代手机 App</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/how-mosh-works/">mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</a></li></ul></section></div>
 </div></article>
 </main>

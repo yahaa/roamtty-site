@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="只带一部手机，如何开发和迭代手机 App · Roamtty">
 <meta name="twitter:description" content="家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-build-mobile-apps-on-phone.jpg?v=65a5fe9b53">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "只带一部手机，如何开发和迭代手机 App", "item": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}]}, {"@type": "BlogPosting", "headline": "只带一部手机，如何开发和迭代手机 App", "description": "家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。", "url": "https://roamtty.com/blog/build-mobile-apps-on-phone/", "wordCount": 2773, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-build-mobile-apps-on-phone.jpg?v=65a5fe9b53", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iOS 没有企业开发者账号，也能内网直接装 IPA 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。普通 $99 个人开发者账号就能导出 Ad Hoc 或 Development 签名的 IPA，只要把你自己测试机的 UDID 加进 Provisioning Profile，再通过 HTTPS 提供 manifest.plist，Safari 点 itms-services:// 就能直接装，不需要企业证书。"}}, {"@type": "Question", "name": "手头只有 Linux 服务器、没有 Mac，能跑这套流程吗？", "acceptedAnswer": {"@type": "Answer", "text": "开发 Android（Kotlin / Java / Flutter Android）完全可以只用 Linux 构建机；涉及 iOS 编译、Xcode 模拟器和签名就绕不开 macOS，双端迭代的话家里放一台常开的 Mac mini 最省事。"}}, {"@type": "Question", "name": "在外面用手机改完代码，回家坐到电脑前还要同步吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 tmux attach，看到的和手机刚才关掉时的现场一模一样。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "只带一部手机，如何开发和迭代手机 App", "item": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}]}, {"@type": "BlogPosting", "headline": "只带一部手机，如何开发和迭代手机 App", "description": "家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。", "url": "https://roamtty.com/blog/build-mobile-apps-on-phone/", "wordCount": 2739, "datePublished": "2026-12-04", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/build-mobile-apps-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-build-mobile-apps-on-phone.jpg?v=65a5fe9b53", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iOS 没有企业开发者账号，也能内网直接装 IPA 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。普通 $99 个人开发者账号就能导出 Ad Hoc 或 Development 签名的 IPA，只要把你自己测试机的 UDID 加进 Provisioning Profile，再通过 HTTPS 提供 manifest.plist，Safari 点 itms-services:// 就能直接装，不需要企业证书。"}}, {"@type": "Question", "name": "手头只有 Linux 服务器、没有 Mac，能跑这套流程吗？", "acceptedAnswer": {"@type": "Answer", "text": "开发 Android（Kotlin / Java / Flutter Android）完全可以只用 Linux 构建机；涉及 iOS 编译、Xcode 模拟器和签名就绕不开 macOS，双端迭代的话家里放一台常开的 Mac mini 最省事。"}}, {"@type": "Question", "name": "在外面用手机改完代码，回家坐到电脑前还要同步吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 tmux attach，看到的和手机刚才关掉时的现场一模一样。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -44,9 +44,7 @@
 <h1>只带一部手机，如何开发和迭代手机 App</h1>
 <p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
 <figure class="post-cover"><img src="/assets/og/blog-build-mobile-apps-on-phone.jpg?v=65a5fe9b53" width="1200" height="630" fetchpriority="high" alt="只带一部手机，如何开发和迭代手机 App"></figure>
-<p>在手机上改 Web 项目不难，连上服务器起个 dev server、开个端口预览就能验完一轮。改手机 App 麻烦得多：Gradle 和 Xcode 离不开电脑，界面错位靠小键盘打字讲不清楚，编完得装回手头真机点一遍，偶尔还得处理钥匙串授权、模拟器或商店后台。</p>
-
-<p>这篇文章记录我平时出门只带手机，用 Roamtty 迭代 Android 和 iOS App 的真实做法。整套架构不复杂，把四块基础拼齐，就能顺畅跑起“改代码 → 编译 → 装回真机 → 发现问题继续改”的循环。</p>
+<p>只带一部手机迭代 Android 和 iOS 原生 App 的完整做法，是把 Gradle / Xcode 编译、单测与签名留在家里常开的 Mac 或 Linux 主机上，用手机通过 Tailscale + SSH / mosh 语音加截图驱动官方 AI CLI 改码，经内网 HTTPS OTA 秒装回真机验收，并用终端桌面画中画处理钥匙串弹窗和模拟器。下面这套四环节链路，就是我平时迭代 Roamtty 自身双端版本的真实工作流。</p>
 
 <h2 id="architecture">整体架构：重活留给电脑，手机只管交互和验包</h2>
 
@@ -253,7 +251,7 @@
 </ul>
 </div>
 <figure>
-<img src="/assets/screens/voice-zh.webp?v=49d7b68e0e" alt="Roamtty 终端内实时语音悬浮控制条与右侧操作栏" loading="lazy">
+<img src="/assets/screens/voice-zh.webp?v=49d7b68e0e" width="900" height="2000" alt="Roamtty 终端内实时语音悬浮控制条与右侧操作栏" loading="lazy">
 <figcaption>侧边操作栏一键进语音或直传截图到远端目录。</figcaption>
 </figure>
 </div>
@@ -267,7 +265,7 @@
 <p>顺手给 Agent 立一条规矩：<strong>改完代码先跑一遍本地单测（Android 跑 JVM unit test，iOS 跑 Simulator test），全绿再打包</strong>。这一步多花一分钟，能挡掉大半闪退，省得反复装包。</p>
 </div>
 <figure>
-<img src="/assets/screens/sessions-zh.webp?v=80f4e686d6" alt="Roamtty 会话总览页：同时查看多个远端 AI Agent 状态与上下文进度" loading="lazy">
+<img src="/assets/screens/sessions-zh.webp?v=80f4e686d6" width="900" height="2000" alt="Roamtty 会话总览页：同时查看多个远端 AI Agent 状态与上下文进度" loading="lazy">
 <figcaption>一个列表同时盯双端仓库和接口会话，不丢编译现场。</figcaption>
 </figure>
 </div>
@@ -310,7 +308,7 @@ itms-services://?action=download-manifest&amp;url=https://mac-mini.tailnet.ts.ne
 <p>这时点一下操作栏的桌面图标，把构建机屏幕以画中画悬浮在终端上面。点完弹窗、看一眼模拟器就收起，全程不离同一个会话。</p>
 </div>
 <figure>
-<img src="/assets/screens/pip-zh.webp?v=01dce26af0" alt="Roamtty 终端上方悬浮远程桌面画中画，边看代码修改边操作桌面窗口" loading="lazy">
+<img src="/assets/screens/pip-zh.webp?v=01dce26af0" width="900" height="2000" alt="Roamtty 终端上方悬浮远程桌面画中画，边看代码修改边操作桌面窗口" loading="lazy">
 <figcaption>画中画随开随关，顺手处理模拟器、签名弹窗与网页后台。</figcaption>
 </figure>
 </div>
@@ -333,7 +331,7 @@ itms-services://?action=download-manifest&amp;url=https://mac-mini.tailnet.ts.ne
 
 <details><summary>在外面用手机改完代码，回家坐到电脑前还要同步吗？</summary><p>不用。代码、Git 记录和编译产物一直都在你那台构建机的硬盘上，手机里没有副本。回到电脑前打开 IDE 或 <code>tmux attach</code>，看到的和手机刚才关掉时的现场一模一样。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/mobile-computer-use-2fa-login/">手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战</a></li></ul></section></div>
 </div></article>
 </main>

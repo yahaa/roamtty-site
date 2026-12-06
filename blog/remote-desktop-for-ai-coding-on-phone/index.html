@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="手机远程开发为什么还需要远程桌面：几种图形方案对比 · Roamtty">
 <meta name="twitter:description" content="手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面怎么办？对比 VNC/RDP、RustDesk、Moonlight 与基于 SSH 引导的远程桌面方案。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b2ff81c2f0">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机远程开发为什么还需要远程桌面：几种图形方案对比", "item": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机远程开发为什么还需要远程桌面：几种图形方案对比", "description": "手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面怎么办？对比 VNC/RDP、RustDesk、Moonlight 与基于 SSH 引导的远程桌面方案。", "url": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/", "wordCount": 1211, "datePublished": "2026-11-28", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b2ff81c2f0", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "没有图形界面的云端 Linux 服务器能用远程桌面吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。远程桌面需要主机上有活跃的图形桌面会话；对于纯命令行服务器，界面里不会显示桌面入口（但终端、文件和无头语音仍可正常使用）。"}}, {"@type": "Question", "name": "在外面用蜂窝网络，怎么安全连回家里电脑的桌面？", "acceptedAnswer": {"@type": "Answer", "text": "让手机和家里电脑登录同一个 Tailscale 网络（国内中继延迟高的话可以再配一个自建 DERP 节点），远程桌面的 SSH 引导和加密 UDP 都会直接走内网隧道，不用给路由器做端口映射。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机远程开发为什么还需要远程桌面：几种图形方案对比", "item": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机远程开发为什么还需要远程桌面：几种图形方案对比", "description": "手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面怎么办？对比 VNC/RDP、RustDesk、Moonlight 与基于 SSH 引导的远程桌面方案。", "url": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/", "wordCount": 1242, "datePublished": "2026-11-28", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b2ff81c2f0", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "没有图形界面的云端 Linux 服务器能用远程桌面吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。远程桌面需要主机上有活跃的图形桌面会话；对于纯命令行服务器，界面里不会显示桌面入口（但终端、文件和无头语音仍可正常使用）。"}}, {"@type": "Question", "name": "在外面用蜂窝网络，怎么安全连回家里电脑的桌面？", "acceptedAnswer": {"@type": "Answer", "text": "让手机和家里电脑登录同一个 Tailscale 网络（国内中继延迟高的话可以再配一个自建 DERP 节点），远程桌面的 SSH 引导和加密 UDP 都会直接走内网隧道，不用给路由器做端口映射。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -44,7 +44,7 @@
 <h1>手机远程开发为什么还需要远程桌面：几种图形方案对比</h1>
 <p class="meta"><time datetime="2026-11-28">2026 年 11 月 28 日</time></p>
 <figure class="post-cover"><img src="/assets/og/blog-remote-desktop-for-ai-coding-on-phone.jpg?v=b2ff81c2f0" width="1200" height="630" fetchpriority="high" alt="手机远程开发为什么还需要远程桌面：几种图形方案对比"></figure>
-<p>用手机远程写代码，大部分时间其实靠终端就够了。但只要持续干上一两天，迟早会遇到必须看一眼桌面画面的时刻：检查桌面浏览器里的页面排版、点掉 OAuth 或系统钥匙串弹窗、瞄一眼 iOS Simulator，或者在 IDE 里切一下窗口。如果手机上只有纯 SSH 客户端，碰到这些事情就只能先搁着，等回到电脑前再处理。</p>
+<p>手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面时，常见有四种远程桌面方案：<strong>VNC / RDP</strong>（常驻 5900/3389 端口）、<strong>RustDesk / AnyDesk</strong>（中继协助）、<strong>Sunshine + Moonlight</strong>（高帧率串流），以及 <strong>SSH 按需引导的终端画中画</strong>（如 Roamtty，复用现有 SSH 密钥且不暴露公网监听端口）。九成时间在终端、只需偶尔点图形窗口时，终端内按需画中画最顺手。</p>
 
 <h2 id="compare">常见手机远程桌面方案对比</h2>
 <p>市面上手机连电脑桌面的工具不少，不过它们原本大多是为运维、远程协助或游戏串流设计的，和开发者的 SSH 工作流放一起看，差别很明显：</p>
@@ -80,8 +80,16 @@
 </table></div>
 
 <h2 id="roamtty">在 Roamtty 里把终端和桌面串起来用</h2>
-<p>日常写代码时，你并不需要一直开着全屏远程桌面。在 Roamtty 里，轻点操作栏的桌面图标，可以把主机桌面以<strong>画中画浮窗</strong>的形式叠在终端上方，边看 AI Agent 的输出边点桌面按钮（比如<a href="/blog/mobile-computer-use-2fa-login/">替 Agent 过登录和 2FA</a>）；真要细看多窗口页面时，长按图标切全屏即可。</p>
+<div class="pair">
+<div>
+<p>日常写代码时，你并不需要一直开着全屏远程桌面。在 Roamtty 里，轻点操作栏的桌面图标，可以把主机桌面以<strong>无边框画中画浮窗</strong>的形式叠在终端上方，边看 AI Agent 的输出边点桌面按钮（比如<a href="/blog/mobile-computer-use-2fa-login/">替 Agent 过登录和 2FA</a>）；真要细看多窗口页面时，长按图标切全屏即可。</p>
 <p>操控上支持直接触屏和仿触控板指针两种模式，三指上下滑可以切“所有窗口 / 显示桌面”，同时带 48 kHz Opus 系统音频和按需剪贴板同步，手势说明都在<a href="/docs/#desktop">远程桌面文档</a>里。顺带提一句，如果你只是想看前端开发服务器跑出来的网页效果，优先点终端里的 <a href="/blog/preview-remote-localhost-on-phone/"><code>localhost</code> 端口预览</a>就行，画面更清晰也省流量。</p>
+</div>
+<figure>
+<img src="/assets/screens/desktop-zh.webp?v=dafb1afd0c" width="720" height="1600" loading="lazy" alt="Roamtty 实机截图：经 SSH 按需拉起的全屏 Ubuntu 远程桌面">
+<figcaption>实机界面：长按操作栏进入全屏桌面，轻点则以无边框画中画悬浮在终端上方。</figcaption>
+</figure>
+</div>
 
 <h2 id="faq">常见问题</h2>
 <details><summary>没有图形界面的云端 Linux 服务器能用远程桌面吗？</summary>
@@ -89,7 +97,7 @@
 <details><summary>在外面用蜂窝网络，怎么安全连回家里电脑的桌面？</summary>
 <p>让手机和家里电脑登录同一个 <a href="/docs/#tailscale">Tailscale</a> 网络（国内中继延迟高的话可以再配一个<a href="/blog/self-hosted-derp/">自建 DERP 节点</a>），远程桌面的 SSH 引导和加密 UDP 都会直接走内网隧道，不用给路由器做端口映射。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/mobile-computer-use-2fa-login/">手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战</a></li><li><a href="/blog/preview-remote-localhost-on-phone/">手机预览远程服务器 localhost 网页：四种常见做法对比</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
 </div></article>
 </main>

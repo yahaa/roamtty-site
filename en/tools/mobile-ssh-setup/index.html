@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty</title>
-<meta name="description" content="Free client-side generator for Ubuntu, macOS and Windows: get tailored SSH, mosh, tmux/psmux and Tailscale setup commands for Claude Code, Codex and agy.">
+<meta name="description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/en/tools/mobile-ssh-setup/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/en/tools/mobile-ssh-setup/">
@@ -19,16 +19,16 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty">
-<meta property="og:description" content="Free client-side generator for Ubuntu, macOS and Windows: get tailored SSH, mosh, tmux/psmux and Tailscale setup commands for Claude Code, Codex and agy.">
+<meta property="og:description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
 <meta property="og:url" content="https://roamtty.com/en/tools/mobile-ssh-setup/">
 <meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=5a3811b82e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty">
-<meta name="twitter:description" content="Free client-side generator for Ubuntu, macOS and Windows: get tailored SSH, mosh, tmux/psmux and Tailscale setup commands for Claude Code, Codex and agy.">
+<meta name="twitter:description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=5a3811b82e">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Mobile SSH, Mosh & tmux Setup Generator", "item": "https://roamtty.com/en/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "Mobile SSH, Mosh & tmux Setup Generator", "description": "Free client-side generator for Ubuntu, macOS and Windows: get tailored SSH, mosh, tmux/psmux and Tailscale setup commands for Claude Code, Codex and agy.", "url": "https://roamtty.com/en/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool send my IP address or username to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page is pure static HTML and local browser JavaScript. Nothing is transmitted, logged, or stored anywhere."}}, {"@type": "Question", "name": "Why use Tailscale instead of port-forwarding SSH port 22?", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic cleanly without router rules."}}, {"@type": "Question", "name": "Why does macOS say mosh-server: command not found?", "acceptedAnswer": {"@type": "Answer", "text": "On Apple Silicon Macs, Homebrew installs into /opt/homebrew/bin, which non-interactive SSH shells often omit from PATH. Passing --server=/opt/homebrew/bin/mosh-server (included above) or updating your PATH fixes it immediately."}}, {"@type": "Question", "name": "Does mosh run natively on Windows PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "There is no native Windows PowerShell mosh-server. Use OpenSSH + psmux for native Windows sessions, or run SSH + tmux + mosh inside WSL2."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Mobile SSH, Mosh & tmux Setup Generator", "item": "https://roamtty.com/en/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "Mobile SSH, Mosh & tmux Setup Generator", "description": "Free local generator for Ubuntu, macOS & Windows: get tailored SSH, mosh, tmux/psmux & Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode & Pi.", "url": "https://roamtty.com/en/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool send my IP address or username to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page is pure static HTML and local browser JavaScript. Nothing is transmitted, logged, or stored anywhere."}}, {"@type": "Question", "name": "Why use Tailscale instead of port-forwarding SSH port 22?", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic cleanly without router rules."}}, {"@type": "Question", "name": "Why does macOS say mosh-server: command not found?", "acceptedAnswer": {"@type": "Answer", "text": "On Apple Silicon Macs, Homebrew installs into /opt/homebrew/bin, which non-interactive SSH shells often omit from PATH. Passing --server=/opt/homebrew/bin/mosh-server (included above) or updating your PATH fixes it immediately."}}, {"@type": "Question", "name": "Does mosh run natively on Windows PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "There is no native Windows PowerShell mosh-server. Use OpenSSH + psmux for native Windows sessions, or run SSH + tmux + mosh inside WSL2."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,6 +62,8 @@
         <option value="codex">Codex CLI (codex)</option>
         <option value="agy">Antigravity CLI (agy)</option>
         <option value="grok">Grok CLI (grok)</option>
+        <option value="opencode">OpenCode (opencode)</option>
+        <option value="pi">Pi (pi)</option>
       </select>
     </div>
     <div class="tool-field">
@@ -151,7 +153,9 @@
     claude: { cmd: "claude", name: "Claude Code", extra: "# Start official Claude Code inside your project directory" },
     codex: { cmd: "codex", name: "Codex CLI", extra: "# Start official Codex CLI inside your project directory" },
     agy: { cmd: "agy", name: "Antigravity CLI (agy)", extra: "# Run /voice inside agy for full-duplex live voice over SSH/UDP" },
-    grok: { cmd: "grok", name: "Grok CLI", extra: "# Start official Grok CLI inside your project directory" }
+    grok: { cmd: "grok", name: "Grok CLI", extra: "# Start official Grok CLI inside your project directory" },
+    opencode: { cmd: "opencode", name: "OpenCode", extra: "# Start official OpenCode CLI inside your project directory" },
+    pi: { cmd: "pi", name: "Pi", extra: "# Start official Pi CLI inside your project directory" }
   };
 
   function update() {
@@ -319,7 +323,7 @@
 })();
 </script>
 
-<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a></p></aside></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/en/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/en/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/en/alternatives/">Compare Clients</a><a href="/en/support/">Support &amp; FAQ</a></p></aside></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

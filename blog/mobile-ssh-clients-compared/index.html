@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</title>
+<title>2026 手机 SSH 客户端对比：Termius、Blink 与 Roamtty</title>
 <meta name="description" content="对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/mobile-ssh-clients-compared/">
@@ -18,17 +18,17 @@
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty">
+<meta property="og:title" content="2026 手机 SSH 客户端对比：Termius、Blink 与 Roamtty">
 <meta property="og:description" content="对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。">
 <meta property="og:url" content="https://roamtty.com/blog/mobile-ssh-clients-compared/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-mobile-ssh-clients-compared.jpg?v=fc94dc7f11">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty">
+<meta name="twitter:title" content="2026 手机 SSH 客户端对比：Termius、Blink 与 Roamtty">
 <meta name="twitter:description" content="对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mobile-ssh-clients-compared.jpg?v=fc94dc7f11">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "item": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}]}, {"@type": "BlogPosting", "headline": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "description": "对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。", "url": "https://roamtty.com/blog/mobile-ssh-clients-compared/", "wordCount": 1797, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mobile-ssh-clients-compared.jpg?v=fc94dc7f11", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "哪些手机 SSH 客户端在 Wi-Fi 和 5G 切换时不会断线？", "acceptedAnswer": {"@type": "Answer", "text": "关键是客户端支持 mosh（Roamtty、Termius、Blink Shell、Moshi、Termux 都支持），同时在主机端用 tmux 兜住后台进程。具体配法可以看《mosh 与 tmux 配置指南》，或者用手机 SSH 配置生成器直接生成命令。"}}, {"@type": "Question", "name": "不想付 Termius 月费，有哪些一次买断的替代方案？", "acceptedAnswer": {"@type": "Answer", "text": "需要 iOS 和 Android 双端支持 mosh、重点面向 AI 开发的话，可以看一次买断的 Roamtty（美区 US$0.99）；如果只在苹果生态内做通用 SSH，Prompt 3 也是买断制。详细差异见《Termius 替代对比》。"}}, {"@type": "Question", "name": "把 SSH 私钥存在手机上安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "尽量选纯本地、不传云端、调用系统硬件密钥库加密（Android Keystore 或仅限本机的 iOS Keychain）的客户端，并且专门为手机生成一把独立的 Ed25519 私钥。万一手机丢了，直接从服务器的 ~/.ssh/authorized_keys 删掉那一行就能立刻撤销权限。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "item": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}]}, {"@type": "BlogPosting", "headline": "2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty", "description": "对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。", "url": "https://roamtty.com/blog/mobile-ssh-clients-compared/", "wordCount": 1852, "datePublished": "2026-12-04", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-ssh-clients-compared/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mobile-ssh-clients-compared.jpg?v=fc94dc7f11", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "哪些手机 SSH 客户端在 Wi-Fi 和 5G 切换时不会断线？", "acceptedAnswer": {"@type": "Answer", "text": "关键是客户端支持 mosh（Roamtty、Termius、Blink Shell、Moshi、Termux 都支持），同时在主机端用 tmux 兜住后台进程。具体配法可以看《mosh 与 tmux 配置指南》，或者用手机 SSH 配置生成器直接生成命令。"}}, {"@type": "Question", "name": "不想付 Termius 月费，有哪些一次买断的替代方案？", "acceptedAnswer": {"@type": "Answer", "text": "需要 iOS 和 Android 双端支持 mosh、重点面向 AI 开发的话，可以看一次买断的 Roamtty（美区 US$0.99）；如果只在苹果生态内做通用 SSH，Prompt 3 也是买断制。详细差异见《Termius 替代对比》。"}}, {"@type": "Question", "name": "把 SSH 私钥存在手机上安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "尽量选纯本地、不传云端、调用系统硬件密钥库加密（Android Keystore 或仅限本机的 iOS Keychain）的客户端，并且专门为手机生成一把独立的 Ed25519 私钥。万一手机丢了，直接从服务器的 ~/.ssh/authorized_keys 删掉那一行就能立刻撤销权限。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -53,7 +53,7 @@
 <tr><th>应用</th><th>平台</th><th>收费模式</th><th>mosh</th><th>AI Agent 适配</th><th>远程桌面</th><th>数据存储</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Roamtty</strong></td><td>iOS / Android</td><td>美区 US$0.99 一次买断</td><td>原生支持</td><td>Claude / Codex / agy / Grok + 实时语音</td><td>内置（画中画 + 全屏）</td><td>纯本地，无云端账号</td></tr>
+<tr><td><strong>Roamtty</strong></td><td>iOS / Android</td><td>美区 US$0.99 一次买断</td><td>原生支持</td><td>6 大 CLI（Claude / Codex / agy / Grok / OpenCode / Pi）+ 实时语音</td><td>内置（无边框画中画 + 全屏）</td><td>纯本地，无云端账号</td></tr>
 <tr><td>Termius</td><td>iOS / Android / 桌面</td><td>基础免费，多端同步需订阅</td><td>支持</td><td>通用终端</td><td>无</td><td>加密云保险库</td></tr>
 <tr><td>Blink Shell</td><td>iPhone / iPad</td><td>年度订阅</td><td>原生支持</td><td>通用终端</td><td>无</td><td>本地 / iCloud</td></tr>
 <tr><td>Moshi</td><td>iOS / Android</td><td>免费起步，Pro 订阅 / 内购</td><td>原生支持</td><td>Agent 通知与语音转写</td><td>无</td><td>本地 / 同步</td></tr>
@@ -84,8 +84,16 @@
 <p>顺带提醒还在用 <strong>JuiceSSH</strong> 的朋友：它早在 2021 年就停止更新并从 Google Play 下架了，不再有安全补丁。建议尽快生成一把新的 Ed25519 密钥（<code>ssh-keygen -t ed25519</code>），把主机迁到仍在维护的客户端上。</p>
 
 <h2 id="roamtty">Roamtty：围绕远程 AI Agent 做的纯本地手机终端</h2>
-<p>我们做 Roamtty 时刻意做了减法，把精力集中在“出门拿手机驱动自己电脑上的 AI 编程工具”这一件事上。它默认整合了 <code>tmux</code> / <code>psmux</code> 与原生 <code>mosh</code>（主机菜单可一键装好，UDP 8 秒无响应自动回退 SSH），首页会把多台电脑上的 Claude Code、Codex、Antigravity（<code>agy</code>）与 Grok 会话自动分成待确认、运行中和已完成卡片，并显示 5 小时与周额度。</p>
-<p>在此基础上，它还补了手机上最容易卡壳的两块能力：一是针对 <code>agy</code> 和 Codex 的终端内全双工实时语音（Opus + RED 直连主机），二是不用开公网端口的远程桌面画中画，用来在手机上接管浏览器登录或 2FA；SFTP 统一文件面板、主机监控和 <code>localhost</code> 端口预览也都放在同一个 App 里。整个客户端纯本地运行、没有云端账号也不碰 AI Token，凭据仅存在系统硬件密钥库里（架构细节见《<a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》），Android 和 iPhone 均为一次买断。</p>
+<div class="pair">
+<div>
+<p>我们做 Roamtty 时刻意做了减法，把精力集中在“出门拿手机驱动自己电脑上的官方 AI 编程工具”这一件事上。它默认整合了 <code>tmux</code> / <code>psmux</code> 与原生 <code>mosh</code>（主机菜单可一键装好，UDP 8 秒无响应自动回退 SSH），一键启动 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 并把继续会话置顶，首页自动将多主机任务分成待确认、运行中和已完成卡片，并显示 5 小时与周额度。</p>
+<p>在此基础上，它还补了手机上最容易卡壳的两块能力：一是针对 <code>agy</code> 和 Codex 的终端内全双工实时语音（Opus + RED 直连主机），二是不用开公网端口的无边框远程桌面画中画，用来在手机上接管浏览器登录或 2FA；SFTP 统一文件面板、主机监控、<code>localhost</code> 端口预览与 5 种界面语言也都放在同一个 App 里。整个客户端纯本地运行、没有云端账号也不碰 AI Token，凭据仅存在系统硬件密钥库里（架构细节见《<a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》），Android 和 iPhone 均为一次买断。</p>
+</div>
+<figure>
+<img src="/assets/screens/launch-zh.webp?v=cd00988c33" width="900" height="2000" loading="lazy" alt="Roamtty 实机截图：一键启动 Claude Code、Codex、Grok、Antigravity、OpenCode 与 Pi 官方 CLI，顶部支持继续已有会话">
+<figcaption>实机界面：6 大官方 AI CLI 原机直连启动，继续已有会话置顶。</figcaption>
+</figure>
+</div>
 <p>同样坦白说一下它<strong>目前不含的功能</strong>：通用图形化端口转发管理、跳板机（ProxyJump）、ssh-agent 转发、应用内生成密钥，以及云同步。如果你重度依赖这些，Termius 会更合适。目前 Roamtty 已上架 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 与 <a href="https://apps.apple.com/app/id6826986771">App Store</a>（中国大陆 App Store 暂未提供），也开放了 <a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a>和 <a href="https://play.google.com/apps/testing/com.roamtty.app">Google Play 公开测试</a>。</p>
 
 <h2 id="choose">一句话帮你挑</h2>
@@ -93,7 +101,7 @@
 <li>需要手机加电脑全平台云同步、团队共享和跳板机：选 <strong>Termius</strong>。</li>
 <li>主力用 iPad 接实体键盘敲命令行：选 <strong>Blink Shell</strong> 或 <strong>Prompt 3</strong>。</li>
 <li>只要 Android 免费开源，或者想在手机本地跑 Linux 工具：选 <strong>ConnectBot</strong> 或 <strong>Termux</strong>。</li>
-<li>平时外出靠手机指挥 Claude Code / Codex / agy / Grok，想要实时语音、桌面画中画过登录且一次买断：选 <strong>Roamtty</strong>。</li>
+<li>平时外出靠手机指挥 Claude Code / Codex / agy / Grok / OpenCode / Pi，想要实时语音、桌面画中画过登录且一次买断：选 <strong>Roamtty</strong>。</li>
 </ul>
 
 <h2 id="faq">常见问题</h2>
@@ -104,7 +112,7 @@
 <details><summary>把 SSH 私钥存在手机上安全吗？</summary>
 <p>尽量选纯本地、不传云端、调用系统硬件密钥库加密（Android Keystore 或仅限本机的 iOS Keychain）的客户端，并且专门为手机生成一把独立的 Ed25519 私钥。万一手机丢了，直接从服务器的 <code>~/.ssh/authorized_keys</code> 删掉那一行就能立刻撤销权限。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside>
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
 </div></article>
 </main>

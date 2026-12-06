@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>手机 SSH / mosh / tmux 一键配置生成器 · Roamtty</title>
-<meta name="description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。">
+<meta name="description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/tools/mobile-ssh-setup/">
 <link rel="alternate" hreflang="zh" href="https://roamtty.com/tools/mobile-ssh-setup/">
@@ -19,16 +19,16 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
-<meta property="og:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。">
+<meta property="og:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
 <meta property="og:url" content="https://roamtty.com/tools/mobile-ssh-setup/">
 <meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
-<meta name="twitter:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。">
+<meta name="twitter:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH / mosh / tmux 一键配置生成器", "item": "https://roamtty.com/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "手机 SSH / mosh / tmux 一键配置生成器", "description": "免费纯本地工具：按 Ubuntu、macOS 或 Windows 主机与 Claude Code / Codex / agy，一键生成 SSH、mosh、tmux / psmux 与 Tailscale 安装和保活命令。", "url": "https://roamtty.com/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个配置生成器会把我的 IP 或用户名发送到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。整个页面是纯静态 HTML + 浏览器本地 JavaScript，不发起任何网络请求，不存储、不上传任何配置内容。"}}, {"@type": "Question", "name": "为什么优先推荐 Tailscale 而不是把 SSH 22 端口暴露到公网？", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale 通过 WireGuard 在手机和主机之间建立端到端加密内网，无需映射公网端口即可避开全网暴力破解扫描，同时天然放行 mosh 所需的 UDP 端口。"}}, {"@type": "Question", "name": "macOS 上开启 mosh 后提示找不到 mosh-server 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "Apple Silicon 上 Homebrew 默认把二进制装在 /opt/homebrew/bin，非交互 SSH 默认 PATH 可能不含该目录。按上方生成的 mosh --server=/opt/homebrew/bin/mosh-server 或在 Roamtty / shell 环境补充 PATH 即可解决。"}}, {"@type": "Question", "name": "Windows 原生能直接跑 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "Windows 原生 PowerShell 环境没有官方原生 mosh-server。原生 Windows 推荐使用 OpenSSH + psmux 保持会话，若强需求 mosh 弱网漫游，可在 WSL2 的 Ubuntu 中运行 SSH + mosh + tmux。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH / mosh / tmux 一键配置生成器", "item": "https://roamtty.com/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "手机 SSH / mosh / tmux 一键配置生成器", "description": "免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。", "url": "https://roamtty.com/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个配置生成器会把我的 IP 或用户名发送到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。整个页面是纯静态 HTML + 浏览器本地 JavaScript，不发起任何网络请求，不存储、不上传任何配置内容。"}}, {"@type": "Question", "name": "为什么优先推荐 Tailscale 而不是把 SSH 22 端口暴露到公网？", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale 通过 WireGuard 在手机和主机之间建立端到端加密内网，无需映射公网端口即可避开全网暴力破解扫描，同时天然放行 mosh 所需的 UDP 端口。"}}, {"@type": "Question", "name": "macOS 上开启 mosh 后提示找不到 mosh-server 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "Apple Silicon 上 Homebrew 默认把二进制装在 /opt/homebrew/bin，非交互 SSH 默认 PATH 可能不含该目录。按上方生成的 mosh --server=/opt/homebrew/bin/mosh-server 或在 Roamtty / shell 环境补充 PATH 即可解决。"}}, {"@type": "Question", "name": "Windows 原生能直接跑 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "Windows 原生 PowerShell 环境没有官方原生 mosh-server。原生 Windows 推荐使用 OpenSSH + psmux 保持会话，若强需求 mosh 弱网漫游，可在 WSL2 的 Ubuntu 中运行 SSH + mosh + tmux。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -62,6 +62,8 @@
         <option value="codex">Codex CLI（codex）</option>
         <option value="agy">Antigravity CLI（agy）</option>
         <option value="grok">Grok CLI（grok）</option>
+        <option value="opencode">OpenCode（opencode）</option>
+        <option value="pi">Pi（pi）</option>
       </select>
     </div>
     <div class="tool-field">
@@ -151,7 +153,9 @@
     claude: { cmd: "claude", name: "Claude Code", extra: "# 在项目目录启动官方 Claude Code CLI" },
     codex: { cmd: "codex", name: "Codex CLI", extra: "# 在项目目录启动官方 Codex CLI" },
     agy: { cmd: "agy", name: "Antigravity CLI (agy)", extra: "# 启动后在终端内输入 /voice 即可开启全双工实时语音" },
-    grok: { cmd: "grok", name: "Grok CLI", extra: "# 在项目目录启动官方 Grok CLI" }
+    grok: { cmd: "grok", name: "Grok CLI", extra: "# 在项目目录启动官方 Grok CLI" },
+    opencode: { cmd: "opencode", name: "OpenCode", extra: "# 在项目目录启动官方 OpenCode CLI" },
+    pi: { cmd: "pi", name: "Pi", extra: "# 在项目目录启动官方 Pi CLI" }
   };
 
   function update() {
@@ -319,7 +323,7 @@
 })();
 </script>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 一键配置工具</a></p></aside></div>
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">

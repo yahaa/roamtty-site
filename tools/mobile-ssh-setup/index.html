@@ -1,99 +1,99 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>手机 SSH / mosh / tmux 一键配置生成器 · Roamtty</title>
-<meta name="description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
+<title>Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty</title>
+<meta name="description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/tools/mobile-ssh-setup/">
-<link rel="alternate" hreflang="zh" href="https://roamtty.com/tools/mobile-ssh-setup/">
-<link rel="alternate" hreflang="en" href="https://roamtty.com/en/tools/mobile-ssh-setup/">
-<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/tools/mobile-ssh-setup/">
-<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/tools/mobile-ssh-setup/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/tools/mobile-ssh-setup/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/tools/mobile-ssh-setup/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
-<meta property="og:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty">
+<meta property="og:description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
 <meta property="og:url" content="https://roamtty.com/tools/mobile-ssh-setup/">
-<meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
+<meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=5a3811b82e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
-<meta name="twitter:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH / mosh / tmux 一键配置生成器", "item": "https://roamtty.com/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "手机 SSH / mosh / tmux 一键配置生成器", "description": "免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。", "url": "https://roamtty.com/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个配置生成器会把我的 IP 或用户名发送到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。整个页面是纯静态 HTML + 浏览器本地 JavaScript，不发起任何网络请求，不存储、不上传任何配置内容。"}}, {"@type": "Question", "name": "为什么优先推荐 Tailscale 而不是把 SSH 22 端口暴露到公网？", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale 通过 WireGuard 在手机和主机之间建立端到端加密内网，无需映射公网端口即可避开全网暴力破解扫描，同时天然放行 mosh 所需的 UDP 端口。"}}, {"@type": "Question", "name": "macOS 上开启 mosh 后提示找不到 mosh-server 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "Apple Silicon 上 Homebrew 默认把二进制装在 /opt/homebrew/bin，非交互 SSH 默认 PATH 可能不含该目录。按上方生成的 mosh --server=/opt/homebrew/bin/mosh-server 或在 Roamtty / shell 环境补充 PATH 即可解决。"}}, {"@type": "Question", "name": "Windows 原生能直接跑 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "Windows 原生 PowerShell 环境没有官方原生 mosh-server。原生 Windows 推荐使用 OpenSSH + psmux 保持会话，若强需求 mosh 弱网漫游，可在 WSL2 的 Ubuntu 中运行 SSH + mosh + tmux。"}}]}]}</script>
+<meta name="twitter:title" content="Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty">
+<meta name="twitter:description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=5a3811b82e">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Mobile SSH, Mosh & tmux Setup Generator", "item": "https://roamtty.com/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "Mobile SSH, Mosh & tmux Setup Generator", "description": "Free local generator for Ubuntu, macOS & Windows: get tailored SSH, mosh, tmux/psmux & Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode & Pi.", "url": "https://roamtty.com/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool send my IP address or username to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page is pure static HTML and local browser JavaScript. Nothing is transmitted, logged, or stored anywhere."}}, {"@type": "Question", "name": "Why use Tailscale instead of port-forwarding SSH port 22?", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic cleanly without router rules."}}, {"@type": "Question", "name": "Why does macOS say mosh-server: command not found?", "acceptedAnswer": {"@type": "Answer", "text": "On Apple Silicon Macs, Homebrew installs into /opt/homebrew/bin, which non-interactive SSH shells often omit from PATH. Passing --server=/opt/homebrew/bin/mosh-server (included above) or updating your PATH fixes it immediately."}}, {"@type": "Question", "name": "Does mosh run natively on Windows PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "There is no native Windows PowerShell mosh-server. Use OpenSSH + psmux for native Windows sessions, or run SSH + tmux + mosh inside WSL2."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/tools/mobile-ssh-setup/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/tools/mobile-ssh-setup/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#generator">参数配置与实时命令</a></li><li><a href="#roamtty-tips">在 Roamtty 中如何填写</a></li><li><a href="#guides">延伸实操指南</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#generator">Configure &amp; Generate Commands</a></li><li><a href="#roamtty-tips">Connecting from Roamtty</a></li><li><a href="#guides">Related Guides</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
-<p class="crumb"><a href="/">← 返回首页</a></p>
-<h1>手机 SSH / mosh / tmux 一键配置生成器</h1>
-<p>选择你的主机系统、网络方式和常用 AI 编程 CLI，纯浏览器本地实时生成安装命令、持久化会话启动脚本与 <code>~/.ssh/config</code> 保活片段——不会上传任何信息，直接复制执行即可。</p>
+<p class="crumb"><a href="/">← Home</a></p>
+<h1>Mobile SSH, Mosh &amp; tmux Setup Generator</h1>
+<p>Choose your host OS, network setup, and primary AI coding CLI to generate copy-ready installation commands, persistent session launch commands, and a hardened <code>~/.ssh/config</code> snippet. Everything runs locally in your browser—nothing is uploaded.</p>
 
-<h2 id="generator">参数配置与实时命令</h2>
-<section class="tool-panel" aria-label="手机 SSH 与 AI 终端配置生成器">
+<h2 id="generator">Configure &amp; Generate Commands</h2>
+<section class="tool-panel" aria-label="Mobile SSH and AI terminal setup generator">
   <div class="tool-grid">
     <div class="tool-field">
-      <label for="hostOs">主机操作系统</label>
+      <label for="hostOs">Host Operating System</label>
       <select id="hostOs">
         <option value="ubuntu" selected>Ubuntu / Debian Linux</option>
-        <option value="macos">macOS（Apple Silicon / Intel）</option>
-        <option value="windows">Windows 10/11（OpenSSH + psmux）</option>
+        <option value="macos">macOS (Apple Silicon / Intel)</option>
+        <option value="windows">Windows 10/11 (OpenSSH + psmux)</option>
       </select>
     </div>
     <div class="tool-field">
-      <label for="agent">主力 AI CLI</label>
+      <label for="agent">Primary AI CLI</label>
       <select id="agent">
-        <option value="claude" selected>Claude Code（claude）</option>
-        <option value="codex">Codex CLI（codex）</option>
-        <option value="agy">Antigravity CLI（agy）</option>
-        <option value="grok">Grok CLI（grok）</option>
-        <option value="opencode">OpenCode（opencode）</option>
-        <option value="pi">Pi（pi）</option>
+        <option value="claude" selected>Claude Code (claude)</option>
+        <option value="codex">Codex CLI (codex)</option>
+        <option value="agy">Antigravity CLI (agy)</option>
+        <option value="grok">Grok CLI (grok)</option>
+        <option value="opencode">OpenCode (opencode)</option>
+        <option value="pi">Pi (pi)</option>
       </select>
     </div>
     <div class="tool-field">
-      <label for="network">组网方式</label>
+      <label for="network">Network Layer</label>
       <select id="network">
-        <option value="tailscale" selected>Tailscale / Headscale 私有内网（推荐）</option>
-        <option value="lan">局域网 / 公网固定 IP</option>
+        <option value="tailscale" selected>Tailscale / Headscale Tailnet (Recommended)</option>
+        <option value="lan">LAN / Static Public IP</option>
       </select>
     </div>
     <div class="tool-field">
-      <label for="transport">传输与会话模式</label>
+      <label for="transport">Transport &amp; Persistence</label>
       <select id="transport">
-        <option value="mosh_tmux" selected>mosh + tmux（弱网漫游，Linux/macOS）</option>
-        <option value="ssh_tmux">纯 SSH + tmux / psmux（全平台兼容）</option>
+        <option value="mosh_tmux" selected>mosh + tmux (Cellular roaming, Linux/macOS)</option>
+        <option value="ssh_tmux">SSH + tmux / psmux (Universal / Windows)</option>
       </select>
     </div>
     <div class="tool-field">
-      <label for="sshUser">主机用户名</label>
+      <label for="sshUser">Host Username</label>
       <input id="sshUser" type="text" value="dev" autocomplete="off" spellcheck="false">
     </div>
     <div class="tool-field">
-      <label for="sshHost">主机地址 / Tailscale IP</label>
+      <label for="sshHost">Host / Tailscale IP</label>
       <input id="sshHost" type="text" value="100.64.0.10" autocomplete="off" spellcheck="false">
     </div>
     <div class="tool-field">
-      <label for="sessionName">会话名称（tmux / psmux）</label>
+      <label for="sessionName">Session Name (tmux / psmux)</label>
       <input id="sessionName" type="text" value="ai-work" autocomplete="off" spellcheck="false">
     </div>
     <div class="tool-field">
-      <label for="workDir">项目目录</label>
+      <label for="workDir">Project Directory</label>
       <input id="workDir" type="text" value="~/workspace" autocomplete="off" spellcheck="false">
     </div>
   </div>
@@ -102,45 +102,45 @@
 
   <div class="tool-out">
     <div class="tool-out-head">
-      <h3>1. 主机安装、权限与防休眠</h3>
-      <button type="button" class="copy-btn" data-copy="outInstall">复制</button>
+      <h3>1. Host Install, Firewall &amp; Keep-Awake</h3>
+      <button type="button" class="copy-btn" data-copy="outInstall">Copy</button>
     </div>
     <pre><code id="outInstall"></code></pre>
 
     <div class="tool-out-head">
-      <h3>2. 专用 SSH 密钥与持久会话启动</h3>
-      <button type="button" class="copy-btn" data-copy="outSession">复制</button>
+      <h3>2. Dedicated SSH Key &amp; Persistent Session</h3>
+      <button type="button" class="copy-btn" data-copy="outSession">Copy</button>
     </div>
     <pre><code id="outSession"></code></pre>
 
     <div class="tool-out-head">
-      <h3>3. SSH 保活与连接参数（~/.ssh/config）</h3>
-      <button type="button" class="copy-btn" data-copy="outConfig">复制</button>
+      <h3>3. Hardened Keepalive Config (~/.ssh/config)</h3>
+      <button type="button" class="copy-btn" data-copy="outConfig">Copy</button>
     </div>
     <pre><code id="outConfig"></code></pre>
   </div>
 </section>
 
-<h2 id="roamtty-tips">在 Roamtty 中如何填写</h2>
+<h2 id="roamtty-tips">Connecting from Roamtty</h2>
 <ul>
-  <li><strong>主机与认证</strong>：主机填上方 <code>100.x.x.x</code>（或局域网 IP），端口默认 <code>22</code>，优先导入手机专用的 Ed25519 私钥，避免复用主力电脑的通用密钥。</li>
-  <li><strong>tmux 与 mosh 自动启用</strong>：会话模式保持默认 <code>tmux</code>；主机装好 <code>mosh-server</code> 后（也可在主机菜单直接点“安装插件”一键安装）会自动优先走加密 UDP，8 秒无回应自动回退 SSH。运行中的 AI 会话状态和上下文进度会自动显示在首页卡片与终端右上角进度环。</li>
-  <li><strong>Windows 主机</strong>：原生 Windows 自动走 SSH + <code>psmux</code>；如果需要 mosh 弱网漫游，可连接本机 WSL2 中的 SSH + tmux + mosh。</li>
+  <li><strong>Host &amp; Key</strong>: Enter your <code>100.x.x.x</code> Tailscale IP (or LAN IP), port <code>22</code>, and import your dedicated phone Ed25519 key so it stays separate from your laptop key.</li>
+  <li><strong>Automatic tmux &amp; mosh</strong>: Leave session mode on <code>tmux</code>. Once <code>mosh-server</code> is installed on the host (or installed via Host menu → Install plugins), Roamtty prefers encrypted UDP automatically and falls back to SSH after 8 seconds. Live agent status and context usage appear on home session cards and in the terminal’s top-right context ring.</li>
+  <li><strong>Windows hosts</strong>: Native Windows uses SSH + <code>psmux</code> automatically; point Roamtty at your WSL2 SSH instance if you want native mosh UDP roaming.</li>
 </ul>
 
-<h2 id="guides">延伸实操指南</h2>
+<h2 id="guides">Related Guides</h2>
 <ul>
-  <li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li>
-  <li><a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li>
-  <li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li>
-  <li><a href="/alternatives/">手机 SSH 客户端对比（Termius / Blink Shell / Moshi）</a></li>
+  <li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Turning Your Computer Into a Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li>
+  <li><a href="/blog/mosh-utf8-udp-troubleshooting/">Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH</a></li>
+  <li><a href="/blog/claude-code-codex-on-phone/">Using Claude Code, Codex, and agy on Your Phone: 3 Approaches Compared</a></li>
+  <li><a href="/alternatives/">Compare Roamtty vs Termius, Blink Shell &amp; Moshi</a></li>
 </ul>
 
-<h2 id="faq">常见问题</h2>
-<details><summary>这个配置生成器会把我的 IP 或用户名发送到服务器吗？</summary><p>不会。整个页面是纯静态 HTML + 浏览器本地 JavaScript，不发起任何网络请求，不存储、不上传任何配置内容。</p></details>
-<details><summary>为什么优先推荐 Tailscale 而不是把 SSH 22 端口暴露到公网？</summary><p>Tailscale 通过 WireGuard 在手机和主机之间建立端到端加密内网，无需映射公网端口即可避开全网暴力破解扫描，同时天然放行 mosh 所需的 UDP 端口。</p></details>
-<details><summary>macOS 上开启 mosh 后提示找不到 mosh-server 怎么办？</summary><p>Apple Silicon 上 Homebrew 默认把二进制装在 <code>/opt/homebrew/bin</code>，非交互 SSH 默认 PATH 可能不含该目录。按上方生成的 <code>mosh --server=/opt/homebrew/bin/mosh-server</code> 或在 Roamtty / shell 环境补充 PATH 即可解决。</p></details>
-<details><summary>Windows 原生能直接跑 mosh 吗？</summary><p>Windows 原生 PowerShell 环境没有官方原生 <code>mosh-server</code>。原生 Windows 推荐使用 OpenSSH + <code>psmux</code> 保持会话，若强需求 mosh 弱网漫游，可在 WSL2 的 Ubuntu 中运行 SSH + mosh + tmux。</p></details>
+<h2 id="faq">Frequently Asked Questions</h2>
+<details><summary>Does this tool send my IP address or username to any server?</summary><p>No. This page is pure static HTML and local browser JavaScript. Nothing is transmitted, logged, or stored anywhere.</p></details>
+<details><summary>Why use Tailscale instead of port-forwarding SSH port 22?</summary><p>Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic cleanly without router rules.</p></details>
+<details><summary>Why does macOS say mosh-server: command not found?</summary><p>On Apple Silicon Macs, Homebrew installs into <code>/opt/homebrew/bin</code>, which non-interactive SSH shells often omit from <code>PATH</code>. Passing <code>--server=/opt/homebrew/bin/mosh-server</code> (included above) or updating your PATH fixes it immediately.</p></details>
+<details><summary>Does mosh run natively on Windows PowerShell?</summary><p>There is no native Windows PowerShell <code>mosh-server</code>. Use OpenSSH + <code>psmux</code> for native Windows sessions, or run SSH + tmux + mosh inside WSL2.</p></details>
 
 <script>
 (function () {
@@ -150,12 +150,12 @@
     return s || fallback;
   };
   var agentMeta = {
-    claude: { cmd: "claude", name: "Claude Code", extra: "# 在项目目录启动官方 Claude Code CLI" },
-    codex: { cmd: "codex", name: "Codex CLI", extra: "# 在项目目录启动官方 Codex CLI" },
-    agy: { cmd: "agy", name: "Antigravity CLI (agy)", extra: "# 启动后在终端内输入 /voice 即可开启全双工实时语音" },
-    grok: { cmd: "grok", name: "Grok CLI", extra: "# 在项目目录启动官方 Grok CLI" },
-    opencode: { cmd: "opencode", name: "OpenCode", extra: "# 在项目目录启动官方 OpenCode CLI" },
-    pi: { cmd: "pi", name: "Pi", extra: "# 在项目目录启动官方 Pi CLI" }
+    claude: { cmd: "claude", name: "Claude Code", extra: "# Start official Claude Code inside your project directory" },
+    codex: { cmd: "codex", name: "Codex CLI", extra: "# Start official Codex CLI inside your project directory" },
+    agy: { cmd: "agy", name: "Antigravity CLI (agy)", extra: "# Run /voice inside agy for full-duplex live voice over SSH/UDP" },
+    grok: { cmd: "grok", name: "Grok CLI", extra: "# Start official Grok CLI inside your project directory" },
+    opencode: { cmd: "opencode", name: "OpenCode", extra: "# Start official OpenCode CLI inside your project directory" },
+    pi: { cmd: "pi", name: "Pi", extra: "# Start official Pi CLI inside your project directory" }
   };
 
   function update() {
@@ -172,86 +172,86 @@
     var useMosh = (tr === "mosh_tmux" && os !== "windows");
     var note = el("toolNote");
     if (os === "windows" && tr === "mosh_tmux") {
-      note.textContent = "提示：Windows 原生环境暂无 mosh-server，已自动切换为 OpenSSH + psmux 方案（如需 mosh 请在 WSL2 中安装）。";
+      note.textContent = "Note: Windows PowerShell has no native mosh-server; switched output to OpenSSH + psmux (use WSL2 for native mosh).";
     } else if (os === "macos" && useMosh) {
-      note.textContent = "提示：Apple Silicon 上 Homebrew 路径为 /opt/homebrew/bin，命令已包含 mosh-server 路径与 UTF-8 环境变量。";
+      note.textContent = "Note: Includes Apple Silicon Homebrew path (/opt/homebrew/bin/mosh-server) and UTF-8 locale exports.";
     } else if (net === "tailscale") {
-      note.textContent = "已选用 Tailscale 私有内网模式：无需在路由器映射 22 或 UDP 端口，手机与主机加入同一 tailnet 即可直连。";
+      note.textContent = "Tailscale tailnet mode: zero public port forwards required; join both phone and host to the same tailnet.";
     } else {
-      note.textContent = "已选用局域网 / 公网 IP 模式：如经防火墙访问 mosh，请放行 UDP 60000:61000。";
+      note.textContent = "LAN / Static IP mode: ensure UDP 60000:61000 is allowed through your firewall when using mosh.";
     }
 
     var installLines = [];
     if (os === "ubuntu") {
-      installLines.push("# 1) 安装 OpenSSH、" + (useMosh ? "mosh 与 tmux" : "tmux"));
+      installLines.push("# 1) Install OpenSSH, " + (useMosh ? "mosh, tmux and UTF-8 locales" : "and tmux"));
       installLines.push("sudo apt update && sudo apt install -y openssh-server tmux" + (useMosh ? " mosh locales" : ""));
       installLines.push("sudo systemctl enable --now ssh");
       if (useMosh) {
         installLines.push("");
-        installLines.push("# 2) 确保 UTF-8 Locale（避免 mosh-server needs a UTF-8 native locale 报错）");
+        installLines.push("# 2) Ensure UTF-8 locale (prevents 'mosh-server needs a UTF-8 native locale')");
         installLines.push("sudo locale-gen en_US.UTF-8");
         installLines.push("sudo update-locale LANG=en_US.UTF-8");
       }
       if (net === "tailscale") {
         installLines.push("");
-        installLines.push("# 3) 安装并登录 Tailscale（手机安装同一账号即可直连）");
+        installLines.push("# 3) Install and join Tailscale");
         installLines.push("curl -fsSL https://tailscale.com/install.sh | sh");
         installLines.push("sudo tailscale up");
-        installLines.push("tailscale ip -4   # 把输出的 100.x.x.x 填进手机客户端");
+        installLines.push("tailscale ip -4   # Use this 100.x.x.x address in your phone client");
       } else if (useMosh) {
         installLines.push("");
-        installLines.push("# 3) 如开启了 UFW 防火墙，放行 SSH 与 mosh UDP 端口段");
+        installLines.push("# 3) Allow SSH and mosh UDP ports in UFW (if enabled)");
         installLines.push("sudo ufw allow 22/tcp");
         installLines.push("sudo ufw allow 60000:61000/udp");
       }
     } else if (os === "macos") {
-      installLines.push("# 1) 通过 Homebrew 安装 " + (useMosh ? "tmux 与 mosh" : "tmux"));
+      installLines.push("# 1) Install " + (useMosh ? "tmux and mosh" : "tmux") + " via Homebrew");
       installLines.push("brew install tmux" + (useMosh ? " mosh" : ""));
       installLines.push("");
-      installLines.push("# 2) 在系统设置开启「通用 → 共享 → 远程登录（Remote Login）」");
-      installLines.push("# 防止插电离开电脑后休眠断网（运行前可放到独立终端或 tmux）：");
+      installLines.push("# 2) Enable System Settings -> General -> Sharing -> Remote Login");
+      installLines.push("# Keep your plugged-in Mac awake while away:");
       installLines.push("caffeinate -dims &");
       if (useMosh) {
         installLines.push("");
-        installLines.push("# 3) 写入默认 UTF-8 与 Homebrew PATH 到 ~/.zshenv（非交互 SSH 也会读取）");
+        installLines.push("# 3) Export Homebrew PATH and UTF-8 locale in ~/.zshenv (loaded by non-interactive SSH)");
         installLines.push("grep -q '/opt/homebrew/bin' ~/.zshenv 2>/dev/null || echo 'export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"' >> ~/.zshenv");
         installLines.push("grep -q 'LC_ALL=en_US.UTF-8' ~/.zshenv 2>/dev/null || echo 'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8' >> ~/.zshenv");
       }
       if (net === "tailscale") {
         installLines.push("");
-        installLines.push("# 4) 安装 Tailscale（或从 Mac App Store 安装官方客户端）");
+        installLines.push("# 4) Install Tailscale (or get it from the Mac App Store)");
         installLines.push("brew install --cask tailscale");
       } else if (useMosh) {
         installLines.push("");
-        installLines.push("# 4) 若开启 macOS 应用防火墙，首次连接时允许 mosh-server 接收传入连接");
-        installLines.push("# 局域网 / 路由器需放行 UDP 60000-61000");
+        installLines.push("# 4) Allow incoming connections for mosh-server if macOS Firewall is enabled");
+        installLines.push("# Allow UDP 60000-61000 on your LAN/router if connecting over public IP");
       }
     } else {
-      installLines.push("# 1) 以管理员身份运行 PowerShell，启用 OpenSSH Server");
+      installLines.push("# 1) Run PowerShell as Administrator to enable OpenSSH Server");
       installLines.push("Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0");
       installLines.push("Start-Service sshd");
       installLines.push("Set-Service -Name sshd -StartupType Automatic");
       installLines.push("");
-      installLines.push("# 2) 安装 Windows 终端会话复用器 psmux（兼容 tmux 常用会话保活）");
-      installLines.push("winget install psmux   # 或使用 cargo install psmux");
+      installLines.push("# 2) Install psmux (tmux-compatible session persistence for Windows)");
+      installLines.push("winget install psmux   # or: cargo install psmux");
       if (net === "tailscale") {
         installLines.push("");
-        installLines.push("# 3) 安装 Tailscale Windows 客户端");
+        installLines.push("# 3) Install Tailscale for Windows");
         installLines.push("winget install Tailscale.Tailscale");
       }
       installLines.push("");
-      installLines.push("# 4) 电源设置中将「接通电源时睡眠」设为「从不」，保证外出时主机在线");
+      installLines.push("# 4) Set 'Put device to sleep when plugged in' to Never in Power settings");
     }
     el("outInstall").textContent = installLines.join("\n");
 
     var sessLines = [];
-    sessLines.push("# A) 生成手机专用 Ed25519 密钥（推荐独立密钥，方便随时吊销）");
+    sessLines.push("# A) Generate a dedicated phone-only Ed25519 key (easy to revoke independently)");
     sessLines.push('ssh-keygen -t ed25519 -f ~/.ssh/id_roamtty -C "roamtty-phone"');
     if (os === "windows") {
-      sessLines.push("# 把 id_roamtty.pub 内容追加到主机 C:\\Users\\" + user + "\\.ssh\\authorized_keys");
-      sessLines.push("# （管理员账号需放入 C:\\ProgramData\\ssh\\administrators_authorized_keys）");
+      sessLines.push("# Append id_roamtty.pub to C:\\Users\\" + user + "\\.ssh\\authorized_keys");
+      sessLines.push("# (For Administrator accounts use C:\\ProgramData\\ssh\\administrators_authorized_keys)");
       sessLines.push("");
-      sessLines.push("# B) 连入主机后创建或恢复 psmux 持久会话，再启动 " + ag.name);
+      sessLines.push("# B) Connect, attach or create your psmux session, and launch " + ag.name);
       sessLines.push("ssh -i ~/.ssh/id_roamtty " + user + "@" + host);
       sessLines.push("cd " + dir);
       sessLines.push("psmux new -A -s " + sess);
@@ -260,7 +260,7 @@
     } else {
       sessLines.push("ssh-copy-id -i ~/.ssh/id_roamtty.pub " + user + "@" + host);
       sessLines.push("");
-      sessLines.push("# B) 一条命令直连并恢复/新建 tmux 持久会话");
+      sessLines.push("# B) Connect and attach/create your persistent tmux session");
       if (useMosh) {
         var srvFlag = os === "macos" ? ' --server=/opt/homebrew/bin/mosh-server' : "";
         sessLines.push('mosh' + srvFlag + ' --ssh="ssh -i ~/.ssh/id_roamtty" ' + user + "@" + host + " -- tmux new -A -s " + sess + " -c " + dir);
@@ -268,14 +268,14 @@
         sessLines.push("ssh -t -i ~/.ssh/id_roamtty " + user + "@" + host + " 'tmux new -A -s " + sess + " -c " + dir + "'");
       }
       sessLines.push("");
-      sessLines.push("# C) 进入会话后直接启动 " + ag.name + "（切后台、锁屏、换网都不会中断）");
+      sessLines.push("# C) Start " + ag.name + " inside tmux (survives lock screen & Wi-Fi/5G switches)");
       sessLines.push(ag.extra);
       sessLines.push(ag.cmd);
     }
     el("outSession").textContent = sessLines.join("\n");
 
     var cfgLines = [
-      "# 添加到客户端 ~/.ssh/config（或在 Roamtty 主机配置中填入对应参数）",
+      "# Add to ~/.ssh/config (or enter matching values in Roamtty host settings)",
       "Host roamtty-" + sess,
       "  HostName " + host,
       "  User " + user,
@@ -303,7 +303,7 @@
       var text = target ? target.textContent : "";
       var done = function () {
         var old = btn.textContent;
-        btn.textContent = "已复制";
+        btn.textContent = "Copied";
         setTimeout(function () { btn.textContent = old; }, 1400);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -323,13 +323,13 @@
 })();
 </script>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
 </body>
 </html>

@@ -1,410 +1,408 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roamtty 纯本地架构：AI 终端、语音与桌面 · Roamtty</title>
-<meta name="description" content="拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。">
+<title>How Roamtty Works: Local-Only AI Terminal Architecture</title>
+<meta name="description" content="Inside Roamtty’s zero-backend architecture: native Android/iOS cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port remote desktop PiP.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/roamtty-architecture/">
-<link rel="alternate" hreflang="zh" href="https://roamtty.com/blog/roamtty-architecture/">
-<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/roamtty-architecture/">
-<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/roamtty-architecture/">
-<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/roamtty-architecture/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/roamtty-architecture/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/roamtty-architecture/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Roamtty 纯本地架构：AI 终端、语音与桌面 · Roamtty">
-<meta property="og:description" content="拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="How Roamtty Works: Local-Only AI Terminal Architecture">
+<meta property="og:description" content="Inside Roamtty’s zero-backend architecture: native Android/iOS cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port remote desktop PiP.">
 <meta property="og:url" content="https://roamtty.com/blog/roamtty-architecture/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roamtty 纯本地架构：AI 终端、语音与桌面 · Roamtty">
-<meta name="twitter:description" content="拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。">
+<meta name="twitter:title" content="How Roamtty Works: Local-Only AI Terminal Architecture">
+<meta name="twitter:description" content="Inside Roamtty’s zero-backend architecture: native Android/iOS cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port remote desktop PiP.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "item": "https://roamtty.com/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "description": "拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。", "url": "https://roamtty.com/blog/roamtty-architecture/", "wordCount": 4559, "datePublished": "2026-12-03", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 有没有云端中继服务器，会不会上传我的 SSH 密钥？", "acceptedAnswer": {"@type": "Answer", "text": "没有。Roamtty 零后端、无账号体系，私钥与密码仅加密存在 Android Keystore（AES-256-GCM）或仅限本机的 iOS Keychain 中，终端、语音与远程桌面数据全部在手机和你的主机之间端到端直连。"}}, {"@type": "Question", "name": "开启远程桌面或实时语音会在主机上常驻监听端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。主机端单文件 Rust 插件 roamtty-desktop 经过 SHA-256 校验，仅在需要时经由已认证的 SSH 会话按需拉起并协商临时 AES-128-GCM 加密 UDP 端口，UDP 不通时 3 秒内自动回退 SSH，主机不暴露常驻监听 TCP 端口。"}}, {"@type": "Question", "name": "Roamtty 怎么统计 AI 状态和 5 小时/周额度，会碰我的 Token 吗？", "acceptedAnswer": {"@type": "Answer", "text": "状态卡片与配额面板仅通过 SSH 被动读取官方 CLI 本地日志与只读状态钩子，不发额外模型请求，也不读取或上传任何 OAuth Token 与 API Key。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Roamtty Works: Local-Only AI Terminal Architecture", "item": "https://roamtty.com/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "How Roamtty Works: Local-Only AI Terminal Architecture", "description": "Inside Roamtty’s zero-backend architecture: native Android/iOS cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port remote desktop PiP.", "url": "https://roamtty.com/blog/roamtty-architecture/", "wordCount": 2471, "datePublished": "2026-12-03", "dateModified": "2026-12-07", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Roamtty run any cloud relay server or store my SSH keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty has zero backend servers and no user accounts. Private keys and passwords stay encrypted inside Android Keystore (AES-256-GCM) or device-only iOS Keychain, and every terminal, voice, and desktop packet travels directly between your phone and your host."}}, {"@type": "Question", "name": "Does remote desktop or live voice open a permanent listening port on my host?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SHA-256-verified roamtty-desktop binary starts on demand over your authenticated SSH session, negotiates an ephemeral AES-128-GCM UDP session key, and falls back to SSH within 3 seconds if UDP is blocked—leaving zero always-on listening TCP ports."}}, {"@type": "Question", "name": "How does Roamtty detect AI agent status and quotas without reading my API keys?", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty reads passive, read-only status hooks and local usage logs on your host over SSH without ever requesting extra model completions or inspecting OAuth tokens or API credentials."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/" aria-current="page">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/blog/roamtty-architecture/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/roamtty-architecture/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#overview">整体架构：双端原生加单一主机插件，没有云端中转</a></li><li><a href="#client-layers">客户端分层：纯逻辑核心与原生渲染解耦</a></li><li><a href="#session-roaming">会话保活与弱网漫游：SSH + tmux / psmux + mosh</a></li><li><a href="#agent-hooks">AI Agent 状态解析与额度统计：只读、被动、不碰凭据</a></li><li><a href="#live-voice">终端一键实时语音：Opus + RED 全双工直连</a></li><li><a href="#remote-desktop">远程桌面与画中画小窗：不监听公网端口的流媒体管线</a></li><li><a href="#security">安全与隐私边界</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#overview">System overview: native clients, one host plugin, no cloud relay</a></li><li><a href="#client-layers">Client layering: UI-free protocol cores and native rendering</a></li><li><a href="#session-roaming">Session persistence and roaming: SSH + tmux / psmux + mosh</a></li><li><a href="#agent-hooks">AI agent state and quotas: read-only, passive, zero credential access</a></li><li><a href="#live-voice">In-terminal live voice: full-duplex Opus + RED direct to your host</a></li><li><a href="#remote-desktop">Remote desktop and PiP: streaming without a listening TCP port</a></li><li><a href="#security">Security and privacy boundaries</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
-<p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</h1>
-<p class="meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86" width="1200" height="630" fetchpriority="high" alt="Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面"></figure>
-<p>Roamtty 之所以能在<strong>没有云端服务器、没有账号体系</strong>的前提下同时管理 6 大官方 AI Agent、支持全双工实时语音与远程桌面画中画，是因为手机端采用 Kotlin / Swift 双端原生协议核，通过 SSH、mosh v2 与按需拉起的 Rust 主机插件（<code>roamtty-desktop</code>）点对点直连你的电脑。所有官方 CLI、凭据与模型请求始终留在原机和原 IP，不经任何中转。</p>
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>How Roamtty Works: Local-Only AI Terminal Architecture</h1>
+<p class="meta"><time datetime="2026-12-03">December 3, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86" width="1200" height="630" fetchpriority="high" alt="How Roamtty Works: Local-Only AI Terminal Architecture"></figure>
+<p>Roamtty manages multiple AI coding agents, full-duplex live voice, and floating remote desktop PiP with <strong>zero backend servers and zero user accounts</strong> by running native Kotlin/Swift protocol clients on your phone that connect directly to your own machine over SSH, mosh v2, and an on-demand Rust host plugin (<code>roamtty-desktop</code>). All 6 official CLIs (Claude Code, Codex, Grok, Antigravity <code>agy</code>, OpenCode, and Pi), credentials, and model traffic stay strictly on your own host and IP address.</p>
 
-<p>这篇文章就按实际的工程实现，从整体架构开始，一层层拆开客户端分层、会话保活、AI 状态与配额解析、实时语音、远程桌面以及安全边界。</p>
+<p>This post walks through how the actual implementation fits together across client layering, session roaming, AI status and quota tracking, real-time voice, remote desktop streaming, and security boundaries.</p>
 
-<h2 id="overview">整体架构：双端原生加单一主机插件，没有云端中转</h2>
+<h2 id="overview">System overview: native clients, one host plugin, no cloud relay</h2>
 
-<p>做 Roamtty 时的第一条约束就是<strong>不设后端服务器</strong>。手机端用 Android（Kotlin）和 iOS（Swift）双端原生写成，所有流量直接连回你自己的开发机或服务器，中间不经过中转节点、代理 API 或云端账号体系。</p>
+<p>The first design constraint for Roamtty is <strong>no backend server</strong>. Both mobile apps are written natively—Kotlin on Android and Swift on iOS—and every packet goes straight to your own computer or server without proxy APIs, cloud sandboxes, or hosted credentials.</p>
 
 <figure class="diagram">
-<svg class="wide" viewBox="0 0 760 356" role="img" aria-label="Roamtty 整体架构图：手机端原生客户端通过 SSH 与加密 UDP 直连用户主力机，中间无任何云端中转服务器">
+<svg class="wide" viewBox="0 0 760 356" role="img" aria-label="Roamtty end-to-end architecture: native mobile clients connect directly to your own machine over SSH and encrypted UDP with no cloud backend">
 <defs>
 <marker id="a1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
 <marker id="a1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
 </defs>
 <rect class="group" x="10" y="10" width="248" height="336" rx="14"/>
-<text class="bold" x="134" y="34" text-anchor="middle">手机端（双端原生）</text>
+<text class="bold" x="134" y="34" text-anchor="middle">Phone (Native Clients)</text>
 <text class="muted" x="134" y="52" text-anchor="middle">Android Kotlin · iOS Swift</text>
 
 <rect class="box" x="22" y="66" width="224" height="58" rx="10"/>
-<text class="bold" x="134" y="90" text-anchor="middle">终端与会话界面</text>
-<text class="muted" x="134" y="110" text-anchor="middle">Compose + Termux · SwiftTerm</text>
+<text class="bold" x="134" y="90" text-anchor="middle">Terminal &amp; Session UI</text>
+<text class="muted" x="134" y="110" text-anchor="middle">Compose/Termux · SwiftTerm</text>
 
 <rect class="hl" x="22" y="136" width="224" height="66" rx="10"/>
-<text class="bold" x="134" y="160" text-anchor="middle">纯逻辑协议与传输核心</text>
-<text class="muted" x="134" y="178" text-anchor="middle">SSH · SFTP · mosh · 端口隧道</text>
-<text class="muted" x="134" y="194" text-anchor="middle">桌面 / 语音加密 UDP（FEC · GCC）</text>
+<text class="bold" x="134" y="160" text-anchor="middle">Pure Protocol &amp; Transport</text>
+<text class="muted" x="134" y="178" text-anchor="middle">SSH · SFTP · mosh · Tunnel</text>
+<text class="muted" x="134" y="194" text-anchor="middle">Encrypted UDP (RS-FEC · GCC)</text>
 
 <rect class="box" x="22" y="214" width="224" height="56" rx="10"/>
-<text class="bold" x="134" y="238" text-anchor="middle">硬件媒体引擎</text>
+<text class="bold" x="134" y="238" text-anchor="middle">Hardware Media Engine</text>
 <text class="muted" x="134" y="256" text-anchor="middle">MediaCodec / VideoToolbox</text>
 
 <rect class="box" x="22" y="282" width="224" height="52" rx="10"/>
-<text class="bold" x="134" y="304" text-anchor="middle">本机安全存储</text>
-<text class="muted" x="134" y="322" text-anchor="middle">Keystore / Keychain · 指纹钉扎</text>
+<text class="bold" x="134" y="304" text-anchor="middle">Hardware-Backed Vault</text>
+<text class="muted" x="134" y="322" text-anchor="middle">Keystore / Keychain · Pins</text>
 
 <rect class="group" x="502" y="10" width="248" height="336" rx="14"/>
-<text class="bold" x="626" y="34" text-anchor="middle">你的电脑 / 服务器</text>
+<text class="bold" x="626" y="34" text-anchor="middle">Your Machine / Server</text>
 <text class="muted" x="626" y="52" text-anchor="middle">Linux · macOS · Windows</text>
 
 <rect class="box" x="514" y="66" width="224" height="68" rx="10"/>
-<text class="bold" x="626" y="90" text-anchor="middle">官方 AI CLI（原地运行）</text>
+<text class="bold" x="626" y="90" text-anchor="middle">Official AI CLIs (Native)</text>
 <text class="muted" x="626" y="108" text-anchor="middle">Claude · Codex · agy · Grok</text>
-<text class="muted" x="626" y="124" text-anchor="middle">原机环境 · 原出口 IP · 原登录态</text>
+<text class="muted" x="626" y="124" text-anchor="middle">Own PC · Own IP · Own login</text>
 
 <rect class="box" x="514" y="146" width="224" height="62" rx="10"/>
-<text class="bold" x="626" y="170" text-anchor="middle">会话保活与状态层</text>
+<text class="bold" x="626" y="170" text-anchor="middle">Persistence &amp; Hooks</text>
 <text class="muted" x="626" y="188" text-anchor="middle">sshd · tmux/psmux · mosh</text>
-<text class="muted" x="626" y="202" text-anchor="middle">轻量只读 Hook 与配额缓存</text>
+<text class="muted" x="626" y="202" text-anchor="middle">Read-only hooks &amp; quotas</text>
 
 <rect class="hl" x="514" y="220" width="224" height="114" rx="10"/>
-<text class="bold" x="626" y="244" text-anchor="middle">roamtty-desktop（Rust）</text>
-<text class="muted" x="626" y="264" text-anchor="middle">单文件插件 · 无公网 TCP 端口</text>
-<text class="muted" x="626" y="284" text-anchor="middle">serve：抓屏 · H.264 · 键鼠</text>
-<text class="muted" x="626" y="302" text-anchor="middle">voice：agy / Codex 语音桥</text>
-<text class="muted" x="626" y="320" text-anchor="middle">SSH 启动 · SHA-256 校验</text>
+<text class="bold" x="626" y="244" text-anchor="middle">roamtty-desktop (Rust)</text>
+<text class="muted" x="626" y="264" text-anchor="middle">Single binary · No TCP port</text>
+<text class="muted" x="626" y="284" text-anchor="middle">serve: capture · H.264 · input</text>
+<text class="muted" x="626" y="302" text-anchor="middle">voice: agy / Codex bridge</text>
+<text class="muted" x="626" y="320" text-anchor="middle">SSH launch · SHA-256 pinned</text>
 
 <line class="line" x1="252" y1="154" x2="508" y2="154" marker-start="url(#a1-h)" marker-end="url(#a1-h)"/>
-<text class="bold" x="380" y="138" text-anchor="middle">SSH / SFTP 通道</text>
-<text class="muted" x="380" y="172" text-anchor="middle">认证 · 终端 · 文件 · 端口转发</text>
+<text class="bold" x="380" y="138" text-anchor="middle">SSH / SFTP channel</text>
+<text class="muted" x="380" y="172" text-anchor="middle">Auth · Shell · Files · Port tunnel</text>
 
 <line class="line-acc" x1="252" y1="226" x2="508" y2="226" marker-start="url(#a1-a)" marker-end="url(#a1-a)"/>
-<text class="acc bold" x="380" y="210" text-anchor="middle">加密 UDP 直连（自动漫游）</text>
-<text class="muted" x="380" y="244" text-anchor="middle">mosh 终端 · H.264 桌面 · Opus 语音</text>
+<text class="acc bold" x="380" y="210" text-anchor="middle">Encrypted UDP (Roaming)</text>
+<text class="muted" x="380" y="244" text-anchor="middle">mosh · H.264 desktop · Opus</text>
 
 <rect class="box" x="284" y="274" width="192" height="58" rx="10"/>
-<text class="bold" x="380" y="297" text-anchor="middle">零云端服务器</text>
-<text class="muted" x="380" y="317" text-anchor="middle">外网可叠加 Tailscale / DERP</text>
+<text class="bold" x="380" y="297" text-anchor="middle">Zero Cloud Backend</text>
+<text class="muted" x="380" y="317" text-anchor="middle">Optional Tailscale / DERP</text>
 </svg>
 
-<svg class="tall" viewBox="0 0 360 560" role="img" aria-label="Roamtty 整体架构图：手机端原生客户端通过 SSH 与加密 UDP 直连用户主力机，中间无任何云端中转服务器">
+<svg class="tall" viewBox="0 0 360 560" role="img" aria-label="Roamtty end-to-end architecture: native mobile clients connect directly to your own machine over SSH and encrypted UDP with no cloud backend">
 <defs>
 <marker id="a1m-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
 <marker id="a1m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
 </defs>
 <rect class="group" x="10" y="10" width="340" height="196" rx="14"/>
-<text class="bold" x="180" y="34" text-anchor="middle">手机端（Android Kotlin / iOS Swift）</text>
+<text class="bold" x="180" y="34" text-anchor="middle">Phone (Android Kotlin / iOS Swift)</text>
 <rect class="box" x="24" y="46" width="150" height="66" rx="10"/>
-<text class="bold" x="99" y="72" text-anchor="middle">终端与会话 UI</text>
+<text class="bold" x="99" y="72" text-anchor="middle">Terminal &amp; UI</text>
 <text class="muted" x="99" y="94" text-anchor="middle">Termux / SwiftTerm</text>
 <rect class="box" x="186" y="46" width="150" height="66" rx="10"/>
-<text class="bold" x="261" y="72" text-anchor="middle">媒体与安全存储</text>
-<text class="muted" x="261" y="94" text-anchor="middle">硬件解码 · 密钥库</text>
+<text class="bold" x="261" y="72" text-anchor="middle">Media &amp; Vault</text>
+<text class="muted" x="261" y="94" text-anchor="middle">HW decode · Keychain</text>
 <rect class="hl" x="24" y="124" width="312" height="68" rx="10"/>
-<text class="bold" x="180" y="150" text-anchor="middle">纯逻辑协议与传输核心</text>
-<text class="muted" x="180" y="172" text-anchor="middle">SSH/SFTP · mosh v2 · 加密 UDP（FEC/GCC）</text>
+<text class="bold" x="180" y="150" text-anchor="middle">Pure Protocol &amp; Transport Core</text>
+<text class="muted" x="180" y="172" text-anchor="middle">SSH/SFTP · mosh v2 · Encrypted UDP (FEC/GCC)</text>
 
 <line class="line" x1="92" y1="208" x2="92" y2="334" marker-start="url(#a1m-h)" marker-end="url(#a1m-h)"/>
 <line class="line-acc" x1="268" y1="208" x2="268" y2="334" marker-start="url(#a1m-a)" marker-end="url(#a1m-a)"/>
 <rect class="box" x="114" y="232" width="132" height="78" rx="10"/>
-<text class="bold" x="180" y="256" text-anchor="middle">点对点直连</text>
-<text class="muted" x="180" y="276" text-anchor="middle">无云端 · 无代理</text>
-<text class="muted" x="180" y="294" text-anchor="middle">SSH + 加密 UDP</text>
+<text class="bold" x="180" y="256" text-anchor="middle">Direct Link</text>
+<text class="muted" x="180" y="276" text-anchor="middle">No cloud · No proxy</text>
+<text class="muted" x="180" y="294" text-anchor="middle">SSH + Encrypted UDP</text>
 
 <rect class="group" x="10" y="338" width="340" height="212" rx="14"/>
-<text class="bold" x="180" y="362" text-anchor="middle">你的主机（Linux / macOS / Windows）</text>
+<text class="bold" x="180" y="362" text-anchor="middle">Your Machine (Linux / macOS / Windows)</text>
 <rect class="box" x="24" y="374" width="312" height="58" rx="10"/>
-<text class="bold" x="180" y="398" text-anchor="middle">官方 AI CLI 原地运行</text>
-<text class="muted" x="180" y="418" text-anchor="middle">Claude · Codex · agy · Grok（原 IP 原登录态）</text>
+<text class="bold" x="180" y="398" text-anchor="middle">Official AI CLIs Stay Native</text>
+<text class="muted" x="180" y="418" text-anchor="middle">Claude · Codex · agy · Grok (own IP &amp; login)</text>
 <rect class="box" x="24" y="442" width="150" height="94" rx="10"/>
-<text class="bold" x="99" y="468" text-anchor="middle">会话保活层</text>
+<text class="bold" x="99" y="468" text-anchor="middle">Persistence</text>
 <text class="muted" x="99" y="490" text-anchor="middle">sshd · tmux/psmux</text>
-<text class="muted" x="99" y="510" text-anchor="middle">mosh · 只读 Hook</text>
+<text class="muted" x="99" y="510" text-anchor="middle">mosh · Hooks</text>
 <rect class="hl" x="186" y="442" width="150" height="94" rx="10"/>
 <text class="bold" x="261" y="468" text-anchor="middle">roamtty-desktop</text>
-<text class="muted" x="261" y="490" text-anchor="middle">Rust 单文件插件</text>
-<text class="muted" x="261" y="510" text-anchor="middle">桌面 + 语音桥接</text>
+<text class="muted" x="261" y="490" text-anchor="middle">Rust single binary</text>
+<text class="muted" x="261" y="510" text-anchor="middle">Desktop + Voice</text>
 </svg>
-<figcaption>图 1：Roamtty 端到端架构。所有终端、文件、语音与桌面流量都在手机与你的主机之间加密直连。</figcaption>
+<figcaption>Figure 1: End-to-end Roamtty architecture. Terminal, file, voice and desktop streams travel directly between your phone and your own host.</figcaption>
 </figure>
 
-<p>把后端拿掉之后，整套系统的边界反而变得很干净。首先，Claude Code、Codex、Antigravity（<code>agy</code>）和 Grok 这些官方 CLI 始终留在你原本的电脑、原出口 IP 和原登录态里运行，Roamtty 不托管账号，也不会碰任何模型 API 流量；其次，除了你原本开着的 SSH，主机上不需要暴露额外的公网 TCP 端口，远程桌面和语音共用的 Rust 插件 <code>roamtty-desktop</code> 只在需要时经 SSH 按需拉起，用完退出或限时休眠；最后，外网组网也被彻底解耦——局域网里直接连内网 IP，出门切蜂窝网络时搭配 Tailscale 或自建 Headscale / DERP，照常连主机的 <code>100.x.y.z</code> 即可。</p>
+<p>Dropping the backend simplifies the whole trust model. Official Claude Code, Codex, Antigravity (<code>agy</code>), and Grok CLIs keep running on your own computer, IP address, and official login session, so Roamtty never touches model traffic or account tokens. Nothing listens on a public TCP port beyond your existing SSH service—the Rust host plugin <code>roamtty-desktop</code> is launched on demand over SSH for desktop or voice sessions and exits when idle. Networking stays decoupled too: connect over LAN at home, or pair with Tailscale or self-hosted Headscale / DERP to reach your machine’s <code>100.x.y.z</code> address over cellular without port forwarding.</p>
 
-<h2 id="client-layers">客户端分层：纯逻辑核心与原生渲染解耦</h2>
+<h2 id="client-layers">Client layering: UI-free protocol cores and native rendering</h2>
 
-<p>架构确定之后，下一步要解决的是双端一致性和维护成本。Android 和 iOS 两端都采用原生开发，同时严格把<strong>不依赖 UI 的协议与传输核心</strong>和<strong>平台界面 / 硬件编解码层</strong>拆开。两端的纯逻辑模块共用同一套二进制协议黄金样本，直接在宿主机环境跑一致性测试，确保每一帧字节级对齐。</p>
+<p>Building native clients for two platforms can drift quickly unless protocol logic is kept clean. Both Android and iOS follow strict downward layering: platform-independent transport and media protocol cores carry zero UI dependencies and verify wire compatibility against shared binary golden test vectors on host machines.</p>
 
 <div class="table-wrap"><table>
 <thead>
-<tr><th>分层</th><th>Android（Kotlin）</th><th>iOS（Swift）</th></tr>
+<tr><th>Layer</th><th>Android (Kotlin)</th><th>iOS (Swift)</th></tr>
 </thead>
 <tbody>
-<tr><td>界面与终端渲染</td><td>Jetpack Compose + 裁剪版 Termux 终端核心（无 JNI/本地进程，专门适配中文 IME 组合态）</td><td>SwiftUI + UIKit + 定制 SwiftTerm 终端视图</td></tr>
-<tr><td>SSH / mosh / 文件</td><td>纯 JVM 传输模块（JSch SSH/SFTP、原生 mosh v2、本地回环端口隧道）</td><td>纯 SwiftPM 传输模块（libssh2 + 独立会话堆回收、原生 mosh v2、本地端口隧道）</td></tr>
-<tr><td>桌面与语音协议</td><td>纯 JVM 协议核心（UDP、AES-128-GCM、RS-FEC、GCC、Opus + RED 语音管线）</td><td>纯 SwiftPM 协议核心（与 Android 共用同一套二进制协议黄金样本）</td></tr>
-<tr><td>媒体硬件加速</td><td><code>MediaCodec</code> 硬件 H.264 解码直出 <code>SurfaceView</code> + Opus 音频播放</td><td><code>VideoToolbox</code>（<code>AVSampleBufferDisplayLayer</code>）硬件 H.264 解码 + Opus 播放</td></tr>
-<tr><td>凭据与元数据</td><td>Room + Android Keystore（AES-256-GCM + AAD 绑定）</td><td>SQLite（排除备份）+ 仅限本机 iOS Keychain</td></tr>
+<tr><td>UI &amp; Terminal</td><td>Jetpack Compose + trimmed Termux emulator/view (no JNI or local shell, tuned for CJK IME composition)</td><td>SwiftUI + UIKit + customized SwiftTerm view</td></tr>
+<tr><td>SSH / mosh / Files</td><td>Pure JVM transport module (JSch SSH/SFTP, native mosh v2, loopback port tunnel)</td><td>Pure SwiftPM transport module (libssh2 with per-session heap reclamation, native mosh v2, loopback tunnel)</td></tr>
+<tr><td>Desktop &amp; Voice Protocol</td><td>Pure JVM core (UDP, AES-128-GCM, RS-FEC, GCC, Opus + RED voice pipeline)</td><td>Pure SwiftPM core (byte-identical wire protocol &amp; golden tests)</td></tr>
+<tr><td>Hardware Media</td><td><code>MediaCodec</code> H.264 decode to <code>SurfaceView</code> + Opus playback</td><td><code>VideoToolbox</code> (<code>AVSampleBufferDisplayLayer</code>) H.264 decode + Opus playback</td></tr>
+<tr><td>Vault &amp; Storage</td><td>Room + Android Keystore (AES-256-GCM with AAD binding)</td><td>SQLite (backup-excluded) + this-device-only iOS Keychain</td></tr>
 </tbody>
 </table></div>
 
-<p>手机终端平时最容易卡死的场景，其实是 AI Agent 一口气刷出几千行 diff 或测试日志。为了在这种高吞吐输出下既不掉帧也不 OOM，客户端在读写两端都做了背压和上限控制：IO 线程每次按不超过 8 KiB 分块读取远端输出，在渲染层消化完之前挂起等待，避免队列无限膨胀，每个终端独立维护 10,000 行滚动缓冲；输入队列则限制在 64 项以内（单次原始写入不超过 256 KiB），窗口尺寸（PTY resize）变更会先合并去抖再异步发往主机。</p>
-<p>中文输入法和系统后台限制也分别做了针对性适配。拼音组合态留在本地编辑缓冲区，只有确认上屏后才会写入远端 SSH，避免半截候选字把命令行搅乱；连续长按退格会自动转换成清行控制，不会把滚屏历史误删。后台行为则顺应两个系统的机制：Android 只要还有活跃会话就启动前台服务并持有 <code>PARTIAL_WAKE_LOCK</code>，关掉最后一个会话立即释放；iOS 受系统后台网络挂起限制，干脆把任务保活完全交给远端 <code>tmux</code> / <code>psmux</code>，切回前台时自动重附着。</p>
+<p>The fastest way to freeze a mobile terminal is letting an AI agent dump thousands of lines of diffs or test output at once. To stay responsive without dropping frames or running out of memory, the terminal pipeline enforces strict bounds and backpressure: IO threads read output in chunks of at most 8 KiB and suspend until the parser consumes them, each terminal caps scrollback at 10,000 lines, input queues are bounded (64 items, raw writes ≤ 256 KiB), and PTY resize events are coalesced off the UI thread.</p>
+<p>Mobile keyboards and OS lifecycles also need careful handling. Composing text for CJK and predictive IMEs stays in a local buffer until committed so partial composition never corrupts remote prompts, and held backspace streams translate cleanly into line-clear sequences without eating scrollback. In the background, Android keeps a foreground service with a partial wake lock only while active connections exist and releases it the moment the last session closes; iOS respects OS suspension and delegates process survival to remote <code>tmux</code> / <code>psmux</code>, reattaching automatically when you return.</p>
 
-<h2 id="session-roaming">会话保活与弱网漫游：SSH + tmux / psmux + mosh</h2>
+<h2 id="session-roaming">Session persistence and roaming: SSH + tmux / psmux + mosh</h2>
 
-<p>聊完手机端怎么稳住渲染，接下来就是移动网络最棘手的问题：进电梯、Wi-Fi 切 5G、锁屏，都会让普通 TCP 连接说断就断。Roamtty 把“任务不断”和“连接不断”拆成两层分别处理：</p>
+<p>Once client rendering is solid, mobile networks become the main obstacle: elevators, Wi-Fi handoffs, and screen locks tear down TCP constantly. Roamtty splits process survival from transport continuity:</p>
 <ul>
-<li><strong>任务层保活（tmux / psmux）</strong>：POSIX 主机通过 <code>tmux new-session -A -D -s roamtty-&lt;id&gt;</code> 管理持久会话（Windows 对应 <code>psmux</code>），单台主机最多维护 8 个独立会话。手机本地只保存会话标题、模式和远端会话名，不落盘终端输出和命令历史。</li>
-<li><strong>传输层漫游（原生 mosh v2）</strong>：只要主机装了 <code>mosh-server</code>，客户端会先借 SSH 拿到临时 UDP 端口（60000–61000）和 128 位随机密钥，随后切到加密 UDP 同步最新屏幕状态。切网换 IP 后无需重新握手；若 8 秒收不到 UDP 回应则自动回退 SSH。</li>
-<li><strong>切网探活、安全 SFTP 与端口隧道</strong>：系统网络一变化，客户端就会主动发空通道探活，及时清掉僵死连接。浏览和传文件时，每次复用活跃连接开一条短生命周期 SFTP 通道，上传先写随机临时文件再原子重命名，下载则校验字节完整性；点终端里的 <code>localhost</code> 地址时，会在本机回环拉起临时 SSH 端口转发隧道（<code>PortTunnel</code>），不用暴露服务器端口就能直接预览网页。</li>
+<li><strong>Process survival (tmux / psmux)</strong>: On POSIX hosts, Roamtty attaches <code>tmux new-session -A -D -s roamtty-&lt;id&gt;</code> (and <code>psmux</code> on Windows), persisting up to 8 independent sessions per host. The phone stores only session titles, modes, and remote names—never terminal history or drafts.</li>
+<li><strong>Transport roaming (native mosh v2)</strong>: When <code>mosh-server</code> is present, SSH bootstraps a UDP port (60000–61000) and a fresh 128-bit session key, then hands off to encrypted UDP state sync. IP changes roam without re-handshaking; if UDP receives no reply for 8 seconds, Roamtty falls back to SSH automatically (full protocol walkthrough in <a href="/blog/how-mosh-works/">How mosh works</a>).</li>
+<li><strong>Fast probes, atomic SFTP, and port tunnels</strong>: Network transitions trigger a quick probe to discard dead sockets promptly. File browsing opens short-lived SFTP channels on the active session, uploads via temporary files with atomic rename, and checks byte counts on download. Tapping a remote <code>localhost</code> link spins up an on-demand SSH loopback tunnel (<code>PortTunnel</code>) for mobile web preview without opening host ports.</li>
 </ul>
 
-<p>如果想进一步了解 mosh 的数据报加密、状态同步（SSP）与漫游细节，可以单独看《<a href="/blog/how-mosh-works/">mosh 是怎么工作的</a>》。</p>
+<h2 id="agent-hooks">AI agent state and quotas: read-only, passive, zero credential access</h2>
 
-<h2 id="agent-hooks">AI Agent 状态解析与额度统计：只读、被动、不碰凭据</h2>
-
-<p>终端稳了之后，手机上同时盯好几个 AI 任务又冒出新问题：怎么在不劫持 CLI、不代理模型请求、也不读认证文件的前提下，把各个会话自动分成“待确认 / 运行中 / 已完成”，还能在角落里看到上下文进度和 5 小时 / 周额度？</p>
+<p>With sessions staying alive reliably, tracking several agents at once raises a trickier problem: how do you sort tasks into <em>Needs you / Running / Done</em> and show context usage plus 5-hour and weekly quotas without proxying API traffic or touching auth files?</p>
 
 <figure class="diagram">
-<svg class="wide" viewBox="0 0 760 248" role="img" aria-label="AI Agent 状态与配额数据流：官方 CLI 触发轻量 Hook 写入 tmux 选项与本地配额缓存，Roamtty 通过 SSH 只读轮询">
+<svg class="wide" viewBox="0 0 760 248" role="img" aria-label="AI agent state and quota pipeline: official CLIs trigger lightweight hooks into tmux options and local quota cache, read passively over SSH">
 <defs>
 <marker id="a2-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
 <marker id="a2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
 </defs>
 <rect class="group" x="10" y="12" width="450" height="224" rx="14"/>
-<text class="bold" x="235" y="36" text-anchor="middle">你的主机（仅由 Roamtty 启动的会话生效）</text>
+<text class="bold" x="235" y="36" text-anchor="middle">Your Host (Scoped to Roamtty-launched sessions)</text>
 
 <rect class="box" x="24" y="54" width="176" height="72" rx="10"/>
-<text class="bold" x="112" y="80" text-anchor="middle">官方 AI CLI</text>
+<text class="bold" x="112" y="80" text-anchor="middle">Official AI CLIs</text>
 <text class="muted" x="112" y="100" text-anchor="middle">Claude · Codex</text>
 <text class="muted" x="112" y="116" text-anchor="middle">agy · Grok</text>
 
 <line class="line-acc" x1="202" y1="90" x2="226" y2="90" marker-end="url(#a2-a)"/>
 
 <rect class="hl" x="230" y="54" width="216" height="72" rx="10"/>
-<text class="bold" x="338" y="78" text-anchor="middle">官方 Hook 回调</text>
+<text class="bold" x="338" y="78" text-anchor="middle">Official Hook Events</text>
 <text class="mono" x="338" y="98" text-anchor="middle">agent-hook.sh</text>
-<text class="muted" x="338" y="116" text-anchor="middle">事件状态 · statusLine 配额</text>
+<text class="muted" x="338" y="116" text-anchor="middle">Status · statusLine quotas</text>
 
 <line class="line" x1="338" y1="128" x2="338" y2="152" marker-end="url(#a2-h)"/>
 
 <rect class="box" x="24" y="156" width="192" height="64" rx="10"/>
-<text class="bold" x="120" y="180" text-anchor="middle">本地只读记录</text>
-<text class="muted" x="120" y="200" text-anchor="middle">CLI 会话转录 · 非敏感配置</text>
+<text class="bold" x="120" y="180" text-anchor="middle">Local Transcripts</text>
+<text class="muted" x="120" y="200" text-anchor="middle">Read-only logs · No secrets</text>
 
 <rect class="box" x="230" y="156" width="216" height="64" rx="10"/>
-<text class="bold" x="338" y="180" text-anchor="middle">tmux 选项与配额缓存</text>
+<text class="bold" x="338" y="180" text-anchor="middle">tmux Options &amp; Cache</text>
 <text class="mono" x="338" y="200" text-anchor="middle">@roamtty_* · quota-*.json</text>
 
 <line class="line-acc" x1="450" y1="188" x2="520" y2="188" marker-end="url(#a2-a)"/>
-<text class="muted" x="485" y="176" text-anchor="middle">SSH 轮询</text>
+<text class="muted" x="485" y="176" text-anchor="middle">SSH poll</text>
 <text class="muted" x="485" y="206" text-anchor="middle">3–10 s</text>
 
 <rect class="group" x="526" y="12" width="224" height="224" rx="14"/>
-<text class="bold" x="638" y="36" text-anchor="middle">Roamtty 客户端</text>
+<text class="bold" x="638" y="36" text-anchor="middle">Roamtty Client</text>
 <rect class="box" x="540" y="54" width="196" height="50" rx="10"/>
-<text class="bold" x="638" y="76" text-anchor="middle">会话分组卡片</text>
-<text class="muted" x="638" y="94" text-anchor="middle">待确认 / 运行中 / 已完成</text>
+<text class="bold" x="638" y="76" text-anchor="middle">Session Cards</text>
+<text class="muted" x="638" y="94" text-anchor="middle">Needs you / Running / Done</text>
 <rect class="box" x="540" y="114" width="196" height="48" rx="10"/>
-<text class="bold" x="638" y="136" text-anchor="middle">任务提醒通知</text>
-<text class="muted" x="638" y="152" text-anchor="middle">点击直达对应会话</text>
+<text class="bold" x="638" y="136" text-anchor="middle">Task Alerts</text>
+<text class="muted" x="638" y="152" text-anchor="middle">Tap to jump into session</text>
 <rect class="hl" x="540" y="172" width="196" height="48" rx="10"/>
-<text class="bold" x="638" y="194" text-anchor="middle">上下文与 5h/周额度</text>
-<text class="muted" x="638" y="210" text-anchor="middle">无额外模型调用</text>
+<text class="bold" x="638" y="194" text-anchor="middle">Context &amp; Quotas</text>
+<text class="muted" x="638" y="210" text-anchor="middle">Zero extra API calls</text>
 </svg>
 
-<svg class="tall" viewBox="0 0 360 440" role="img" aria-label="AI Agent 状态与配额数据流：官方 CLI 触发轻量 Hook 写入 tmux 选项与本地配额缓存，Roamtty 通过 SSH 只读轮询">
+<svg class="tall" viewBox="0 0 360 440" role="img" aria-label="AI agent state and quota pipeline: official CLIs trigger lightweight hooks into tmux options and local quota cache, read passively over SSH">
 <defs>
 <marker id="a2m-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
 <marker id="a2m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
 </defs>
 <rect class="group" x="10" y="10" width="340" height="240" rx="14"/>
-<text class="bold" x="180" y="34" text-anchor="middle">你的主机（只读 · 不碰凭据）</text>
+<text class="bold" x="180" y="34" text-anchor="middle">Your Host (Read-only · Zero Credentials)</text>
 <rect class="box" x="24" y="48" width="312" height="48" rx="10"/>
-<text class="bold" x="180" y="70" text-anchor="middle">官方 AI CLI（Claude / Codex / agy / Grok）</text>
-<text class="muted" x="180" y="88" text-anchor="middle">原地运行，触发官方事件与 statusLine Hook</text>
+<text class="bold" x="180" y="70" text-anchor="middle">Official CLIs (Claude / Codex / agy / Grok)</text>
+<text class="muted" x="180" y="88" text-anchor="middle">Run natively; emit official hook &amp; statusLine events</text>
 <line class="line-acc" x1="180" y1="98" x2="180" y2="118" marker-end="url(#a2m-a)"/>
 <rect class="hl" x="24" y="122" width="312" height="46" rx="10"/>
 <text class="mono" x="180" y="144" text-anchor="middle">~/.roamtty/agent-hook.sh</text>
-<text class="muted" x="180" y="160" text-anchor="middle">写入 tmux 会话选项，被动缓存 5h/7d 配额</text>
+<text class="muted" x="180" y="160" text-anchor="middle">Writes tmux options &amp; caches 5h/7d quotas</text>
 <line class="line" x1="180" y1="170" x2="180" y2="188" marker-end="url(#a2m-h)"/>
 <rect class="box" x="24" y="192" width="312" height="46" rx="10"/>
-<text class="mono" x="180" y="214" text-anchor="middle">@roamtty_* · quota-*.json · 本地转录</text>
-<text class="muted" x="180" y="230" text-anchor="middle">Agent 退出即清理状态，不访问认证文件</text>
+<text class="mono" x="180" y="214" text-anchor="middle">@roamtty_* · quota-*.json · Transcripts</text>
+<text class="muted" x="180" y="230" text-anchor="middle">Cleared on agent exit; never touches auth files</text>
 
 <line class="line-acc" x1="180" y1="252" x2="180" y2="294" marker-end="url(#a2m-a)"/>
-<text class="acc bold" x="192" y="278" text-anchor="start">SSH 只读轮询（3–10 s）</text>
+<text class="acc bold" x="192" y="278" text-anchor="start">Read-only SSH poll (3–10 s)</text>
 
 <rect class="group" x="10" y="298" width="340" height="132" rx="14"/>
-<text class="bold" x="180" y="322" text-anchor="middle">Roamtty 手机端</text>
+<text class="bold" x="180" y="322" text-anchor="middle">Roamtty Mobile App</text>
 <rect class="box" x="24" y="336" width="150" height="78" rx="10"/>
-<text class="bold" x="99" y="364" text-anchor="middle">分组卡片与通知</text>
-<text class="muted" x="99" y="388" text-anchor="middle">待确认 · 允许 · 追问</text>
+<text class="bold" x="99" y="364" text-anchor="middle">Cards &amp; Alerts</text>
+<text class="muted" x="99" y="388" text-anchor="middle">Allow · Reply · Jump</text>
 <rect class="hl" x="186" y="336" width="150" height="78" rx="10"/>
-<text class="bold" x="261" y="364" text-anchor="middle">上下文与配额</text>
-<text class="muted" x="261" y="388" text-anchor="middle">5h / 7d 实时进度</text>
+<text class="bold" x="261" y="364" text-anchor="middle">Context &amp; Quotas</text>
+<text class="muted" x="261" y="388" text-anchor="middle">5h / 7d live bars</text>
 </svg>
-<figcaption>图 2：AI Agent 状态与额度采集路径。所有信息来自官方 Hook 回调与本地只读记录，不接触凭据。</figcaption>
+<figcaption>Figure 2: Read-only agent state and quota flow using official CLI hooks and local transcripts.</figcaption>
 </figure>
 
-<p>我们没有去走脆弱的“刮终端 ANSI 输出猜状态”老路，而是完全利用各家 CLI 官方开放的 Hook 和本地只读记录：</p>
-<p>首先，<strong>Hook 严格限定作用域</strong>。只有经由 Roamtty 启动的会话才会挂载 <code>~/.roamtty/agent-hook.sh</code>（Claude Code 经 <code>--settings</code> 传入，Codex、Grok 和 Antigravity 通过环境变量 <code>ROAMTTY_AGENT</code> 限定，不会污染你平时在电脑上自己开的终端）。每当任务进入运行、等待审批或完成阶段，Hook 就把状态、工具名和简短摘要写进该 <code>tmux</code> 会话的用户选项，Agent 退出时顺手清空。</p>
-<p>其次，<strong>配额与用量完全走被动缓存和只读解析</strong>。5 小时与 7 天额度由官方 <code>statusLine</code> 回调被动写入 <code>~/.roamtty/quota-*.json</code>（如果你原本配了自己的 <code>statusLine</code>，脚本会透传保留）；上下文窗口占比以及主机 7 天 / 30 天用量，则由只读脚本扫描本地会话转录文件汇总，绝不额外发模型请求，也不会碰任何私钥或 OAuth Token。</p>
-<p>最后，手机端只需每 3–10 秒执行一次极轻量的 <code>tmux display-message</code> 读出这些会话选项，既省电，也避免了刮屏解析带来的各种误判。</p>
+<p>Rather than scraping brittle ANSI escape sequences off the screen, Roamtty combines official CLI hooks with read-only local logs.</p>
+<p>First, hooks are tightly scoped: only sessions launched from Roamtty wire in <code>~/.roamtty/agent-hook.sh</code> (Claude Code via <code>--settings</code>; Codex, Grok, and Antigravity gated behind <code>ROAMTTY_AGENT</code>, leaving your desktop shells untouched). As tasks move between running, waiting for approval, and finished, the hook writes status, active tool, and a short summary into that <code>tmux</code> session’s options and clears them on exit.</p>
+<p>Second, quotas and token counts stay passive and read-only. Five-hour and seven-day limits arrive from each CLI’s official <code>statusLine</code> hook into <code>~/.roamtty/quota-*.json</code> (forwarding any existing user <code>statusLine</code> untouched). Context usage and 7d/30d token breakdowns are tallied read-only from local transcripts—never issuing extra model calls and never touching private keys or OAuth files.</p>
+<p>Finally, the phone reads those tmux options every 3–10 seconds with a tiny <code>tmux display-message</code> call, saving battery and avoiding screen-scraping false positives.</p>
 
-<h2 id="live-voice">终端一键实时语音：Opus + RED 全双工直连</h2>
+<h2 id="live-voice">In-terminal live voice: full-duplex Opus + RED direct to your host</h2>
 
-<p>解决了“看得清状态”，下一个瓶颈是手机上的输入效率。外出散步或通勤时，在 Antigravity CLI（<code>agy</code>）或 Codex CLI 终端里点一下操作栏的电话图标，就能直接进入全双工语音对话。整条链路同样直连你自己的主机，不经过第三方中继，也不落盘录音。</p>
+<p>Once status tracking is handled, the next mobile bottleneck is typing. Inside an Antigravity (<code>agy</code>) or Codex CLI terminal, tapping the phone icon opens a full-duplex conversation straight to your own machine—with no audio relay in between and no recordings written to disk.</p>
 
 <figure class="diagram">
-<svg class="wide" viewBox="0 0 760 250" role="img" aria-label="实时语音全双工管线：手机麦克风经 Opus 与 RED 冗余走加密 UDP 直连主机无头语音守护进程，桥接本地 agy 或 codex app-server">
+<svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Full-duplex live voice pipeline: phone mic encodes Opus with RED over encrypted UDP directly to the headless host daemon bridging agy or Codex">
 <defs>
 <marker id="a3-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
 <marker id="a3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
 </defs>
 <rect class="group" x="10" y="14" width="214" height="222" rx="14"/>
-<text class="bold" x="117" y="38" text-anchor="middle">手机语音引擎</text>
+<text class="bold" x="117" y="38" text-anchor="middle">Phone Voice Engine</text>
 <rect class="box" x="22" y="54" width="190" height="72" rx="10"/>
-<text class="bold" x="117" y="78" text-anchor="middle">上行采集与编码</text>
-<text class="muted" x="117" y="96" text-anchor="middle">16 kHz / 20 ms 帧 · DSP</text>
+<text class="bold" x="117" y="78" text-anchor="middle">Uplink Capture &amp; Codec</text>
+<text class="muted" x="117" y="96" text-anchor="middle">16 kHz / 20 ms · DSP</text>
 <text class="muted" x="117" y="114" text-anchor="middle">Opus VOIP · RED · DTX</text>
 <rect class="hl" x="22" y="140" width="190" height="82" rx="10"/>
-<text class="bold" x="117" y="164" text-anchor="middle">下行播放与抗抖动</text>
-<text class="muted" x="117" y="182" text-anchor="middle">自适应语音抖动缓冲</text>
-<text class="muted" x="117" y="198" text-anchor="middle">WSOLA 保音高平滑收敛</text>
-<text class="muted" x="117" y="214" text-anchor="middle">打断即刻清空旧帧</text>
+<text class="bold" x="117" y="164" text-anchor="middle">Downlink Playback</text>
+<text class="muted" x="117" y="182" text-anchor="middle">Adaptive jitter buffer</text>
+<text class="muted" x="117" y="198" text-anchor="middle">Pitch-preserving WSOLA</text>
+<text class="muted" x="117" y="214" text-anchor="middle">Instant barge-in flush</text>
 
 <line class="line-acc" x1="216" y1="88" x2="500" y2="88" marker-end="url(#a3-a)"/>
-<text class="acc bold" x="358" y="76" text-anchor="middle">MIC_OPUS（上行 + 包内 RED）</text>
-<text class="muted" x="358" y="106" text-anchor="middle">AES-128-GCM 加密 UDP · 自动漫游</text>
+<text class="acc bold" x="358" y="76" text-anchor="middle">MIC_OPUS (uplink + RED)</text>
+<text class="muted" x="358" y="106" text-anchor="middle">AES-128-GCM UDP · Seamless roaming</text>
 
 <line class="line-acc" x1="500" y1="168" x2="216" y2="168" marker-end="url(#a3-a)"/>
-<text class="acc bold" x="358" y="156" text-anchor="middle">SPK_OPUS（下行 + 丢包统计）</text>
-<text class="muted" x="358" y="186" text-anchor="middle">UDP 不可达自动回退 SSH</text>
+<text class="acc bold" x="358" y="156" text-anchor="middle">SPK_OPUS (downlink + stats)</text>
+<text class="muted" x="358" y="186" text-anchor="middle">Auto SSH fallback if UDP blocked</text>
 
 <rect class="group" x="496" y="14" width="254" height="222" rx="14"/>
-<text class="bold" x="623" y="38" text-anchor="middle">你的主机（无头桥接）</text>
+<text class="bold" x="623" y="38" text-anchor="middle">Your Host (Headless Bridge)</text>
 <rect class="hl" x="510" y="54" width="226" height="72" rx="10"/>
 <text class="mono" x="623" y="78" text-anchor="middle">roamtty-desktop voice</text>
-<text class="muted" x="623" y="96" text-anchor="middle">独立会话守护 · 0600 权限 Socket</text>
-<text class="muted" x="623" y="114" text-anchor="middle">断线 300 s 内支持 --resume 续连</text>
+<text class="muted" x="623" y="96" text-anchor="middle">Per-session daemon · 0600 socket</text>
+<text class="muted" x="623" y="114" text-anchor="middle">300 s --resume across drops</text>
 <line class="line" x1="564" y1="128" x2="564" y2="148" marker-start="url(#a3-h)" marker-end="url(#a3-h)"/>
 <line class="line" x1="682" y1="128" x2="682" y2="148" marker-start="url(#a3-h)" marker-end="url(#a3-h)"/>
 <rect class="box" x="510" y="152" width="108" height="70" rx="10"/>
 <text class="bold" x="564" y="178" text-anchor="middle">agy /voice</text>
-<text class="muted" x="564" y="198" text-anchor="middle">127.0.0.1 桥接</text>
+<text class="muted" x="564" y="198" text-anchor="middle">127.0.0.1</text>
 <rect class="box" x="628" y="152" width="108" height="70" rx="10"/>
 <text class="bold" x="682" y="178" text-anchor="middle">Codex CLI</text>
 <text class="muted" x="682" y="198" text-anchor="middle">app-server</text>
 </svg>
 
-<svg class="tall" viewBox="0 0 360 448" role="img" aria-label="实时语音全双工管线：手机麦克风经 Opus 与 RED 冗余走加密 UDP 直连主机无头语音守护进程，桥接本地 agy 或 codex app-server">
+<svg class="tall" viewBox="0 0 360 448" role="img" aria-label="Full-duplex live voice pipeline: phone mic encodes Opus with RED over encrypted UDP directly to the headless host daemon bridging agy or Codex">
 <defs>
 <marker id="a3m-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
 <marker id="a3m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
 </defs>
 <rect class="group" x="10" y="10" width="340" height="128" rx="14"/>
-<text class="bold" x="180" y="34" text-anchor="middle">手机语音引擎</text>
+<text class="bold" x="180" y="34" text-anchor="middle">Phone Voice Engine</text>
 <rect class="box" x="24" y="48" width="150" height="76" rx="10"/>
-<text class="bold" x="99" y="72" text-anchor="middle">上行采集</text>
+<text class="bold" x="99" y="72" text-anchor="middle">Uplink</text>
 <text class="muted" x="99" y="92" text-anchor="middle">16 kHz / 20 ms</text>
 <text class="muted" x="99" y="110" text-anchor="middle">Opus + RED + DTX</text>
 <rect class="hl" x="186" y="48" width="150" height="76" rx="10"/>
-<text class="bold" x="261" y="72" text-anchor="middle">下行播放</text>
-<text class="muted" x="261" y="92" text-anchor="middle">抖动缓冲 + WSOLA</text>
-<text class="muted" x="261" y="110" text-anchor="middle">打断即清旧帧</text>
+<text class="bold" x="261" y="72" text-anchor="middle">Downlink</text>
+<text class="muted" x="261" y="92" text-anchor="middle">Jitter + WSOLA</text>
+<text class="muted" x="261" y="110" text-anchor="middle">Barge-in flush</text>
 
 <line class="line-acc" x1="92" y1="140" x2="92" y2="232" marker-end="url(#a3m-a)"/>
 <line class="line-acc" x1="268" y1="232" x2="268" y2="140" marker-end="url(#a3m-a)"/>
 <rect class="box" x="106" y="156" width="148" height="60" rx="10"/>
-<text class="acc bold" x="180" y="180" text-anchor="middle">加密 UDP / SSH</text>
-<text class="muted" x="180" y="200" text-anchor="middle">AES-128-GCM · 漫游</text>
+<text class="acc bold" x="180" y="180" text-anchor="middle">Encrypted UDP / SSH</text>
+<text class="muted" x="180" y="200" text-anchor="middle">AES-128-GCM · Roaming</text>
 
 <rect class="group" x="10" y="236" width="340" height="202" rx="14"/>
-<text class="bold" x="180" y="260" text-anchor="middle">你的主机（无头守护进程）</text>
+<text class="bold" x="180" y="260" text-anchor="middle">Your Host (Headless Daemon)</text>
 <rect class="hl" x="24" y="274" width="312" height="64" rx="10"/>
 <text class="mono" x="180" y="298" text-anchor="middle">roamtty-desktop voice</text>
-<text class="muted" x="180" y="320" text-anchor="middle">无需图形桌面权限 · 300 s 断线可续连</text>
+<text class="muted" x="180" y="320" text-anchor="middle">No GUI perms needed · 300 s --resume</text>
 <line class="line" x1="99" y1="340" x2="99" y2="358" marker-start="url(#a3m-h)" marker-end="url(#a3m-h)"/>
 <line class="line" x1="261" y1="340" x2="261" y2="358" marker-start="url(#a3m-h)" marker-end="url(#a3m-h)"/>
 <rect class="box" x="24" y="362" width="150" height="62" rx="10"/>
 <text class="bold" x="99" y="388" text-anchor="middle">agy /voice</text>
-<text class="muted" x="99" y="408" text-anchor="middle">本机回环音频桥</text>
+<text class="muted" x="99" y="408" text-anchor="middle">127.0.0.1 bridge</text>
 <rect class="box" x="186" y="362" width="150" height="62" rx="10"/>
 <text class="bold" x="261" y="388" text-anchor="middle">Codex CLI</text>
-<text class="muted" x="261" y="408" text-anchor="middle">app-server 套接字</text>
+<text class="muted" x="261" y="408" text-anchor="middle">app-server socket</text>
 </svg>
-<figcaption>图 3：全双工实时语音管线。音频在手机与你的主机之间直连，桥接本地官方 CLI。</figcaption>
+<figcaption>Figure 3: Full-duplex live voice pipeline between your phone and your host’s local AI CLIs.</figcaption>
 </figure>
 
-<p>主机端的 <code>roamtty-desktop voice</code> 是一个彻底无头的子命令，不依赖图形桌面、录屏权限或 H.264 编码库，所以纯命令行的 Linux 服务器照样能用。每个语音会话都跑在独立守护进程里（Unix Socket 权限设为 <code>0600</code>），一边接手机音频，一边在主机本地桥接 <code>agy /voice</code> 或 <code>codex app-server</code> 控制套接字。切网或短时断线时，守护进程会保留会话最多 300 秒供客户端通过 <code>--resume</code> 续连；主动挂断则立刻释放端口退出。</p>
-<p>传输和听感上，整条管线都是按蜂窝弱网打磨的。上行把麦克风切成 20 ms 的 Opus VOIP 帧，根据两端每 250 ms 互报的丢包率、抖动和最大连续丢包动态调节码率与包内 RED 冗余份数，安静时切入 DTX 省流量。下行配有自适应语音抖动缓冲，网络卡顿积压出延迟时，用保音高 WSOLA 算法做 10%–15% 的无感时间压缩慢慢追平，听不出卡顿或爆音。一旦你开口插话打断 AI，服务端立即发 <code>SPK_CLEAR</code> 并递增帧代数 <code>turn_gen</code>，手机端会立刻把乱序晚到的旧语音包直接扔掉。</p>
+<p>On the host, <code>roamtty-desktop voice</code> runs completely headlessly without display capture, screen-recording permissions, or video codecs, so command-line Linux servers support live voice too. Each voice call runs inside a private daemon (with a <code>0600</code> Unix socket) that bridges Antigravity over loopback audio or attaches directly to Codex’s local <code>codex app-server</code> control socket. Across brief network drops, the daemon stays alive for up to 300 seconds so the phone can reattach via <code>--resume</code>; hanging up terminates it immediately.</p>
+<p>The audio pipeline itself is tuned for uneven cellular links. Uplink microphone audio encodes into 20 ms Opus VOIP frames with adaptive in-packet RED redundancy driven by 250 ms loss and jitter feedback, dropping into DTX during silence to save data. Downlink audio passes through an adaptive speech jitter buffer using pitch-preserving WSOLA time compression (10–15%) to absorb spikes without clicks. When you interrupt the agent mid-sentence, the host sends <code>SPK_CLEAR</code> and increments a 4-bit <code>turn_gen</code> counter so stale out-of-order packets are dropped on arrival.</p>
 
-<h2 id="remote-desktop">远程桌面与画中画小窗：不监听公网端口的流媒体管线</h2>
+<h2 id="remote-desktop">Remote desktop and PiP: streaming without a listening TCP port</h2>
 
-<p>最后一个绕不开的场景，是 AI Agent 跑 Computer Use 或浏览器自动化时撞上登录页、OAuth 授权或二次验证。为了让这件事不用切去 VNC 或 RDP，Roamtty 把可拖动的远程桌面画中画和全屏接管做进了同一个主机插件 <code>roamtty-desktop</code> 里。它用 Rust 写成，编译成单个可执行文件，整个过程不监听任何公网 TCP 端口：</p>
+<p>The last piece that text terminals cannot solve is graphical logins: when a Computer Use agent hits OAuth, a CAPTCHA, or 2FA, you need a screen. Roamtty floats a draggable remote desktop PiP (or full-screen view) powered by the same single-binary Rust plugin, <code>roamtty-desktop</code>, without opening a single listening TCP port.</p>
 
-<p>每次打开桌面时，手机经现有 SSH 通道直接执行 <code>roamtty-desktop serve</code>，握手和控制指令走这条通道的 <code>stdin</code> / <code>stdout</code>。每个平台对应的插件版本和 SHA-256 哈希都预置在客户端里，首次自动安装会先校验哈希再原子替换（如果主机本身连不上外网下载，手机会代下经 SFTP 传上去，同样过一遍哈希校验）。</p>
-<p>采集和编码直接调各操作系统的原生接口：Linux X11 用 MIT-SHM / DAMAGE / XFIXES / XTEST（wlroots 系 Wayland 用 <code>wlr-screencopy</code> 加虚拟键鼠）配合 OpenH264；macOS 13+ 通过经 Apple 公证的 LaunchAgent 调用 ScreenCaptureKit、VideoToolbox 硬件编码与 CGEvent；Windows 10/11 使用 DXGI、Media Foundation 硬件 H.264（或 OpenH264）和 SendInput，管理员安装系统服务后连锁屏与登录界面也能直接操作。桌面系统声音则同步编码为 48 kHz 立体声 Opus 回传。</p>
-<p>画面数据走的是自研加密 UDP 通道。SSH 握手阶段会协商一把一次性 128 位密钥和一个 60000–61000 之间的临时 UDP 端口，所有数据报用 <code>AES-128-GCM</code> 加密并带 1024 滑动窗口防重放。视频帧切片后叠加 GF(2<sup>8</sup>) Cauchy Reed-Solomon 前向纠错（5%–30% 自适应冗余），RTT 低于 40 ms 时辅以 NACK 补包，再由简化版 GCC 拥塞控制与发送平滑（pacing）动态调码率和清晰度阶梯；画面静止 300 ms 后自动补一帧高码率清晰帧（refine），保证终端和编辑器里的小字保持锐利。</p>
-<p>输入事件则按语义分道传输：鼠标移动和滚轮走轻量不可靠帧，新包直接覆盖旧位置；键盘按键、点击与文本输入按序号可靠投递并保序，避免松键早于按键到达造成粘键。UDP 静默 3 秒自动回退 SSH，网络切换自动漫游；收起小窗或切出桌面立刻发 <code>PAUSE</code> 停掉主机采集编码，30 秒内切回来可以通过 <code>--resume</code> 瞬连。</p>
+<p>Opening the desktop view runs <code>roamtty-desktop serve</code> over your existing SSH connection, carrying the handshake and control frames on that channel’s <code>stdin</code> and <code>stdout</code>. Every platform binary’s version and SHA-256 digest are pinned inside the app and verified before atomic installation—if the host lacks outbound access to fetch the binary, the phone downloads it, uploads it over SFTP, and runs the same SHA-256 verification.</p>
+<p>Capture and encoding talk straight to each OS’s native APIs: Linux X11 (MIT-SHM / DAMAGE / XFIXES / XTEST) and wlroots Wayland (<code>wlr-screencopy</code> plus virtual input) with OpenH264; macOS 13+ through an Apple-notarized LaunchAgent using ScreenCaptureKit, VideoToolbox hardware encoding, and CGEvent; and Windows 10/11 using DXGI, Media Foundation hardware H.264 (or OpenH264), and SendInput, with an optional system service that reaches the lock and sign-in screens. System audio streams alongside video as 48 kHz stereo Opus.</p>
+<p>Media packets travel over an encrypted UDP channel negotiated during the SSH handshake—using a fresh 128-bit session key and an ephemeral port in 60000–61000. Datagrams are sealed with <code>AES-128-GCM</code> and a 1024-packet replay window. Video frames are sliced with adaptive GF(2<sup>8</sup>) Cauchy Reed-Solomon FEC (5–30% parity), supplemented by NACK recovery under 40 ms RTT, paced by simplified GCC congestion control across quality tiers, and followed 300 ms after motion stops by a high-bitrate refine frame so editor text stays sharp.</p>
+<p>Input splits cleanly by priority: pointer motion and scroll events supersede stale packets, whereas key presses, clicks, text, and config frames retransmit reliably in strict sequence so key-up never overtakes key-down. If UDP goes silent for 3 seconds, streaming falls back to SSH; hardware decoders (<code>MediaCodec</code> / <code>VideoToolbox</code>) render directly to native surfaces; and dismissing the view sends <code>PAUSE</code> immediately to stop host capture, with 30-second <code>--resume</code> reconnects.</p>
 
-<h2 id="security">安全与隐私边界</h2>
+<h2 id="security">Security and privacy boundaries</h2>
 
-<p>回过头看，纯本地架构最大的好处就是信任模型足够小，所有敏感数据都只留在你自己的手机和自己的电脑之间，容易逐条核查：</p>
+<p>Keeping everything local leaves a small, auditable trust boundary—sensitive data stays strictly between your phone and your own computer:</p>
 <ul>
-<li><strong>没有后端，也没有遥测</strong>：无账号体系、无云同步、无广告，也不集成第三方统计分析 SDK。</li>
-<li><strong>严格 TOFU 主机指纹钉扎</strong>：首次连接必须人工核对服务器公钥的 SHA-256 指纹；一旦指纹发生变化，客户端直接阻断登录、不给“跳过校验”按钮，必须确认无误后通过“重新核验”手动清除旧指纹。</li>
-<li><strong>本机硬件密钥库加密</strong>：Android 使用不可导出的 Android Keystore 密钥做 AES-256-GCM 加密，并用 AAD 绑定主机 ID 与字段用途防止跨主机替换；iOS 存在仅限本机且不同步 iCloud 的 Keychain（<code>afterFirstUnlockThisDeviceOnly</code>）中。私钥口令只驻留内存，永不落盘。</li>
-<li><strong>应用层细节加固</strong>：禁用系统云备份和明文 HTTP，阻断远端终端通过 OSC 52 静默改写手机剪贴板；本地日志不记录密码、像素、剪贴板内容或终端输出。</li>
-<li><strong>二进制完整性校验</strong>：主机端插件与编码库在安装和加载前都会核对客户端内预置的 SHA-256 哈希，不执行未校验的二进制文件。</li>
+<li><strong>No backend, accounts, or telemetry</strong>: No analytics SDKs, no ads, and no third-party relay servers.</li>
+<li><strong>Strict TOFU host-key pinning</strong>: Unknown SHA-256 host fingerprints require explicit confirmation; changed host keys block login immediately with no skip toggle until you clear the pin via <em>Verify again</em>.</li>
+<li><strong>Hardware-backed local vault</strong>: Android encrypts stored credentials with a non-exportable Android Keystore AES-256-GCM key bound via AAD to host ID and field purpose; iOS stores secrets in non-syncing, this-device-only Keychain entries (<code>afterFirstUnlockThisDeviceOnly</code>). Private-key passphrases stay in memory only.</li>
+<li><strong>Defense-in-depth hardening</strong>: Cloud backups and cleartext HTTP are disabled, remote OSC 52 clipboard writes are blocked, and local logs omit passwords, screen pixels, clipboard contents, and terminal output.</li>
+<li><strong>Pinned plugin integrity</strong>: Host plugins and codec libraries are verified against pinned SHA-256 digests before installation or execution.</li>
 </ul>
 
-<p>如果你想看看这些模块串在一起实际用起来是什么效果，可以直接看<a href="/#demo">首页的 85 秒实机演示</a>，或者继续翻<a href="/docs/">使用文档</a>和《<a href="/blog/self-hosted-derp/">自建 DERP 中继教程</a>》。</p>
+<p>To see all of these pieces running together, watch the <a href="/#demo">85-second real demo</a> on the home page, or continue with the <a href="/docs/">documentation</a> and our <a href="/blog/self-hosted-derp/">self-hosted DERP guide</a>.</p>
 
-<h2 id="faq">常见问题</h2>
-<details><summary>Roamtty 有没有云端中继服务器，会不会上传我的 SSH 密钥？</summary>
-<p>没有。Roamtty 零后端、无账号体系，私钥与密码仅加密存在 Android Keystore（AES-256-GCM）或仅限本机的 iOS Keychain 中，终端、语音与远程桌面数据全部在手机和你的主机之间端到端直连。</p></details>
-<details><summary>开启远程桌面或实时语音会在主机上常驻监听端口吗？</summary>
-<p>不会。主机端单文件 Rust 插件 <code>roamtty-desktop</code> 经过 SHA-256 校验，仅在需要时经由已认证的 SSH 会话按需拉起并协商临时 AES-128-GCM 加密 UDP 端口，UDP 不通时 3 秒内自动回退 SSH，主机不暴露常驻监听 TCP 端口。</p></details>
-<details><summary>Roamtty 怎么统计 AI 状态和 5 小时/周额度，会碰我的 Token 吗？</summary>
-<p>状态卡片与配额面板仅通过 SSH 被动读取官方 CLI 本地日志与只读状态钩子，不发额外模型请求，也不读取或上传任何 OAuth Token 与 API Key。</p></details>
+<h2 id="faq">FAQ</h2>
+<details><summary>Does Roamtty run any cloud relay server or store my SSH keys?</summary>
+<p>No. Roamtty has zero backend servers and no user accounts. Private keys and passwords stay encrypted inside Android Keystore (AES-256-GCM) or device-only iOS Keychain, and every terminal, voice, and desktop packet travels directly between your phone and your host.</p></details>
+<details><summary>Does remote desktop or live voice open a permanent listening port on my host?</summary>
+<p>No. The SHA-256-verified <code>roamtty-desktop</code> binary starts on demand over your authenticated SSH session, negotiates an ephemeral AES-128-GCM UDP session key, and falls back to SSH within 3 seconds if UDP is blocked—leaving zero always-on listening TCP ports.</p></details>
+<details><summary>How does Roamtty detect AI agent status and quotas without reading my API keys?</summary>
+<p>Roamtty reads passive, read-only status hooks and local usage logs on your host over SSH without ever requesting extra model completions or inspecting OAuth tokens or API credentials.</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/build-mobile-apps-on-phone/">只带一部手机，如何开发和迭代手机 App</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/how-mosh-works/">mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</a></li></ul></section></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/build-mobile-apps-on-phone/">Building and Shipping Mobile Apps From Your Phone</a></li><li><a href="/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways</a></li><li><a href="/blog/how-mosh-works/">How Mosh Works: Client, Server, and Protocols</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
-<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

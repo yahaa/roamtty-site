@@ -1,109 +1,109 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Computer Use 遇登录/2FA 怎么办：桌面画中画 · Roamtty</title>
-<meta name="description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。">
+<title>OAuth &amp; 2FA Logins for Mobile AI Agents via PiP · Roamtty</title>
+<meta name="description" content="What to do when a mobile AI agent stops on a login, CAPTCHA, or 2FA prompt—and how to finish sign-in over SSH with Desktop PiP without exposing VNC or RDP.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
-<link rel="alternate" hreflang="zh" href="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
-<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/mobile-computer-use-2fa-login/">
-<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/mobile-computer-use-2fa-login/">
-<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/mobile-computer-use-2fa-login/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="AI Computer Use 遇登录/2FA 怎么办：桌面画中画 · Roamtty">
-<meta property="og:description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="OAuth &amp; 2FA Logins for Mobile AI Agents via PiP · Roamtty">
+<meta property="og:description" content="What to do when a mobile AI agent stops on a login, CAPTCHA, or 2FA prompt—and how to finish sign-in over SSH with Desktop PiP without exposing VNC or RDP.">
 <meta property="og:url" content="https://roamtty.com/blog/mobile-computer-use-2fa-login/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Computer Use 遇登录/2FA 怎么办：桌面画中画 · Roamtty">
-<meta name="twitter:description" content="外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。">
+<meta name="twitter:title" content="OAuth &amp; 2FA Logins for Mobile AI Agents via PiP · Roamtty">
+<meta name="twitter:description" content="What to do when a mobile AI agent stops on a login, CAPTCHA, or 2FA prompt—and how to finish sign-in over SSH with Desktop PiP without exposing VNC or RDP.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战", "item": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}]}, {"@type": "BlogPosting", "headline": "手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战", "description": "外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。", "url": "https://roamtty.com/blog/mobile-computer-use-2fa-login/", "wordCount": 1324, "datePublished": "2026-12-04", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "在画中画里输入密码和验证码安全吗？AI 会看到吗？", "acceptedAnswer": {"@type": "Answer", "text": "键鼠输入直接注入到你主机的系统桌面，密码框依然是星号掩码，不会写入 AI CLI 的对话历史。画面和输入流量在手机与你自己的主机之间经 SSH 或 AES-128-GCM 加密 UDP 点对点传输，没有中间服务器。"}}, {"@type": "Question", "name": "电脑放在家里或公司内网，画中画也能连上吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。只要手机能通过 SSH 连上这台主机（比如搭配 Tailscale 走内网地址），远程桌面画中画就能直接工作，不需要往公网暴露任何端口。"}}, {"@type": "Question", "name": "如果只是想看前端开发页面，有必要开远程桌面吗？", "acceptedAnswer": {"@type": "Answer", "text": "没必要。纯看本地网页效果时，直接点终端里的 localhost 链接走 SSH 隧道在手机浏览器打开更轻快（几种做法对比见《手机预览远程 localhost 网页》）；只有需要操作主机桌面软件，或者替 Agent 过登录和弹窗时，才需要拉出远程桌面。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "OAuth & 2FA Logins for Mobile AI Agents via PiP", "item": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}]}, {"@type": "BlogPosting", "headline": "OAuth & 2FA Logins for Mobile AI Agents via PiP", "description": "What to do when a mobile AI agent stops on a login, CAPTCHA, or 2FA prompt—and how to finish sign-in over SSH with Desktop PiP without exposing VNC or RDP.", "url": "https://roamtty.com/blog/mobile-computer-use-2fa-login/", "wordCount": 735, "datePublished": "2026-12-04", "dateModified": "2026-12-07", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mobile-computer-use-2fa-login/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the AI agent see passwords I type into the floating desktop?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keystrokes go straight to your host’s OS desktop inside masked password fields and never enter the CLI prompt history. Video and input traffic remain encrypted directly between your phone and your host."}}, {"@type": "Question", "name": "Does floating desktop PiP work over Tailscale without public ports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anywhere your phone can reach the host over SSH—including over Tailscale—remote desktop PiP works with no public TCP ports exposed."}}, {"@type": "Question", "name": "When should I use localhost port preview instead of remote desktop PiP?", "acceptedAnswer": {"@type": "Answer", "text": "If you only want to check a web app UI in your phone browser, tap any localhost link to open an SSH port tunnel (four methods compared). Use remote desktop PiP when you need to interact with the host’s own browser or GUI to unblock an agent."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/" aria-current="page">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/blog/mobile-computer-use-2fa-login/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/mobile-computer-use-2fa-login/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why-pip">为什么把远程桌面直接放进终端画中画</a></li><li><a href="#workflow">从手机完整跑通一次带登录的 Computer Use 任务</a></li><li><a href="#os-support">各系统主机的支持情况</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#why-pip">Why put remote desktop inside the terminal as Picture-in-Picture?</a></li><li><a href="#workflow">Walking through a login handoff from your phone</a></li><li><a href="#os-support">Supported host desktops</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
-<p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战</h1>
-<p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17" width="1200" height="630" fetchpriority="high" alt="手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战"></figure>
-<p>手机指挥 AI Agent 跑浏览器自动化遇到 <strong>OAuth 授权、验证码或 2FA 二次验证</strong>时，最稳妥的做法是在当前终端上方拉出经 SSH 按需启动的<strong>无边框远程桌面画中画</strong>亲自输入凭据，既不用把密码贴进 AI 对话，也不必往公网暴露 VNC 或 RDP 端口：</p>
-<blockquote>“浏览器弹出 OAuth 授权 / 图形验证码 / 手机 2FA 二次验证，请你先完成登录，好了告诉我继续。”</blockquote>
-<p>如果手里只有一个纯文本 SSH 客户端，流程到这一步就只能停住。你肯定不愿意把账号密码和动态验证码贴进对话里交给模型，也不大可能为了点两下确认按钮，专门在路由器上往公网暴露 VNC 或 RDP 端口。</p>
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>OAuth &amp; 2FA Logins for Mobile AI Agents via PiP</h1>
+<p class="meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-mobile-computer-use-2fa-login.jpg?v=691a1ddd17" width="1200" height="630" fetchpriority="high" alt="OAuth &amp; 2FA Logins for Mobile AI Agents via PiP"></figure>
+<p>When a mobile AI or Computer Use agent pauses on an <strong>OAuth consent screen, CAPTCHA, or 2FA login</strong>, the safest way through is floating an SSH-bootstrapped <strong>remote desktop Picture-in-Picture (PiP)</strong> window directly over your terminal so you can type credentials into your host browser yourself—without pasting secrets into an LLM prompt or exposing VNC/RDP ports.</p>
+<blockquote>“The browser needs OAuth sign-in, a CAPTCHA, or 2FA verification. Please log in and let me know when to continue.”</blockquote>
+<p>If all you have on your phone is a plain SSH client, you are stuck until you get back to a laptop. You obviously do not want to paste passwords or 2FA codes into an LLM prompt, and opening VNC or RDP ports to the public internet just to click two buttons is not an appealing trade-off either.</p>
 
-<h2 id="why-pip">为什么把远程桌面直接放进终端画中画</h2>
+<h2 id="why-pip">Why put remote desktop inside the terminal as Picture-in-Picture?</h2>
 <div class="pair">
 <div>
-<p>算一下时间分配就清楚了：手机远程开发时，九成时间都在盯终端日志、看 diff 和批命令，只有最后那一成卡在图形界面上——比如点一下 OAuth 同意按钮、过个验证码，或者看一眼桌面浏览器里的真实页面。为了这几秒钟切去单独的远程桌面 App，重新连一遍主机再切回终端对照提示，来回折腾非常出戏。</p>
-<p>在 Roamtty 里，我们把远程桌面直接收进了终端右侧的操作栏。平时不占地方，需要点一下图形界面时再拉出来：</p>
+<p>In real remote coding, roughly ninety percent of your time is spent reading terminal logs, reviewing diffs, and approving shell commands. Only the last ten percent needs a real screen—clicking an OAuth consent button, solving a verification step, or glancing at a desktop browser. Leaving the terminal for a separate VNC or RDP app, reconnecting to the same host, and flipping back and forth breaks your rhythm.</p>
+<p>Roamtty puts remote desktop directly inside the terminal’s right-side action bar so it stays out of the way until you need it:</p>
 <ul>
-<li><strong>轻点展开无边框画中画小窗</strong>：不用离开当前终端，一块带视频内浮层控件、可拖动缩放的实时桌面画面会浮在命令行上方，边看 Agent 提示边点完登录。</li>
-<li><strong>长按切全屏操作</strong>：碰到表单项多或者需要看多个窗口时，长按桌面图标就能切到全屏横竖屏操作。完事关掉画面，客户端会立刻通知主机暂停采集编码，不在后台白白耗电和占 CPU。</li>
-<li><strong>不监听任何公网 TCP 端口</strong>：主机端的 Rust 插件 <code>roamtty-desktop</code> 直接由现有 SSH 连接按需启动，不用提前在主机上常驻 VNC / RDP 服务，也不用在路由器里做端口映射（流媒体细节见《<a href="/blog/roamtty-architecture/#remote-desktop">远程桌面流媒体架构</a>》）。</li>
+<li><strong>Tap for borderless floating PiP</strong>: A draggable, resizable live H.264 view with an auto-hiding in-video HUD floats right above the terminal. You can read what the agent is waiting for while clicking through the login window above it.</li>
+<li><strong>Long-press for full screen</strong>: When a page has dense controls or multiple windows, hold the desktop button for full-screen portrait or landscape control. Dismissing the view immediately sends <code>PAUSE</code> so your computer stops capturing and encoding.</li>
+<li><strong>No listening TCP ports</strong>: The single-binary Rust host plugin (<code>roamtty-desktop</code>) starts on demand over your existing SSH session—no always-on VNC server, no RDP daemon, and no router port forwarding (details in the <a href="/blog/roamtty-architecture/#remote-desktop">streaming pipeline section</a>).</li>
 </ul>
 </div>
 <figure>
-<img src="/assets/screens/pip-zh.webp?v=01dce26af0" width="900" height="2000" loading="lazy" alt="Roamtty 实机截图：终端上方悬浮无边框远程桌面画中画，用于亲自完成浏览器 OAuth 与 2FA 登录">
-<figcaption>实机界面：不离开终端直接拉出无边框画中画接管浏览器登录。</figcaption>
+<img src="/assets/screens/pip-en.webp?v=241faec10d" width="900" height="2000" loading="lazy" alt="Roamtty borderless remote desktop PiP floating above an AI CLI terminal for completing OAuth and 2FA sign-in">
+<figcaption>Real device capture: complete browser logins inside a borderless PiP window without leaving your terminal.</figcaption>
 </figure>
 </div>
 
-<h2 id="workflow">从手机完整跑通一次带登录的 Computer Use 任务</h2>
-<p>把画中画接进日常工作流之后，整个接管过程大概十几秒就能走完：</p>
+<h2 id="workflow">Walking through a login handoff from your phone</h2>
+<p>With PiP available inside the terminal, getting an agent past a login prompt takes only a few seconds:</p>
 <ol class="steps">
-<li><strong>在终端里启动 Agent</strong>：照常在 Roamtty 中运行 Claude Code、Codex 或 Antigravity（<code>agy</code>），让它去执行端到端测试或网页操作。</li>
-<li><strong>等提醒介入</strong>：Agent 碰到登录页或 OAuth 弹窗停下来时，点一下系统通知就能直接回到对应会话。</li>
-<li><strong>拉出小窗亲手登录</strong>：轻点右侧小幽灵，再点显示器图标弹出远程桌面画中画（第一次打开会自动经 SSH 部署主机插件并核对 SHA-256）。账号密码、验证码和 2FA 都由你自己直接输进桌面浏览器，<strong>凭据不会进入 AI 的对话上下文</strong>。</li>
-<li><strong>收起小窗交回 Agent</strong>：确认页面跳转进登录后，把画中画关掉，在下面终端里回一句“已登录，继续”，Agent 就会顺着当前的浏览器登录态继续往下跑。</li>
+<li><strong>Start the agent as usual</strong>: Run Claude Code, Codex, or Antigravity (<code>agy</code>) inside Roamtty to handle browser tests or Computer Use tasks.</li>
+<li><strong>Jump in when alerted</strong>: When the agent pauses on an OAuth screen or 2FA challenge, tap the notification to open that session.</li>
+<li><strong>Sign in yourself via PiP</strong>: Tap the ghost, then tap the monitor icon to float your desktop (on first use, Roamtty installs the SHA-256-verified host plugin over SSH automatically). Type your credentials or approve 2FA straight into your computer’s browser—<strong>nothing enters the AI prompt</strong>.</li>
+<li><strong>Hand control back</strong>: Close the PiP window and tell the agent “Signed in, continue.” It picks up immediately inside the authenticated browser session.</li>
 </ol>
 
-<h2 id="os-support">各系统主机的支持情况</h2>
-<p>画中画背后依赖主机系统的原生抓屏和输入接口，目前三大桌面系统都已经支持，首次使用时的前置要求略有差别：</p>
+<h2 id="os-support">Supported host desktops</h2>
+<p>Desktop streaming relies on native OS capture and input APIs across all three major desktop platforms:</p>
 <div class="table-wrap"><table>
 <thead>
-<tr><th>主机系统</th><th>采集与编码方式</th><th>使用说明</th></tr>
+<tr><th>Host OS</th><th>Capture &amp; encoding</th><th>Notes</th></tr>
 </thead>
 <tbody>
-<tr><td>Linux（X11 / wlroots Wayland）</td><td>MIT-SHM / <code>wlr-screencopy</code> + OpenH264</td><td>支持 Ubuntu / Debian 的 X11 桌面，以及 sway、Hyprland 等 wlroots 合成器</td></tr>
-<tr><td>macOS 13+</td><td>ScreenCaptureKit + VideoToolbox 硬件编码</td><td>经 Apple 公证的 LaunchAgent，首次需授予录屏与辅助功能权限</td></tr>
-<tr><td>Windows 10 / 11</td><td>DXGI + Media Foundation 硬件 H.264 + SendInput</td><td>管理员安装系统服务后，连重启后的锁屏和登录界面也能远程解锁</td></tr>
+<tr><td>Linux (X11 / wlroots Wayland)</td><td>MIT-SHM / <code>wlr-screencopy</code> + OpenH264</td><td>Works on Ubuntu/Debian X11 and wlroots compositors such as sway and Hyprland</td></tr>
+<tr><td>macOS 13+</td><td>ScreenCaptureKit + VideoToolbox HW encode</td><td>Apple-notarized LaunchAgent; grant Screen Recording and Accessibility permissions once</td></tr>
+<tr><td>Windows 10 / 11</td><td>DXGI + Media Foundation HW H.264 + SendInput</td><td>Optional admin system service also reaches the lock and sign-in screens</td></tr>
 </tbody>
 </table></div>
 
-<h2 id="faq">常见问题</h2>
-<details><summary>在画中画里输入密码和验证码安全吗？AI 会看到吗？</summary>
-<p>键鼠输入直接注入到你主机的系统桌面，密码框依然是星号掩码，不会写入 AI CLI 的对话历史。画面和输入流量在手机与你自己的主机之间经 SSH 或 AES-128-GCM 加密 UDP 点对点传输，没有中间服务器。</p></details>
-<details><summary>电脑放在家里或公司内网，画中画也能连上吗？</summary>
-<p>可以。只要手机能通过 SSH 连上这台主机（比如搭配 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 走内网地址），远程桌面画中画就能直接工作，不需要往公网暴露任何端口。</p></details>
-<details><summary>如果只是想看前端开发页面，有必要开远程桌面吗？</summary>
-<p>没必要。纯看本地网页效果时，直接点终端里的 <code>localhost</code> 链接走 SSH 隧道在手机浏览器打开更轻快（几种做法对比见《<a href="/blog/preview-remote-localhost-on-phone/">手机预览远程 localhost 网页</a>》）；只有需要操作主机桌面软件，或者替 Agent 过登录和弹窗时，才需要拉出远程桌面。</p></details>
+<h2 id="faq">FAQ</h2>
+<details><summary>Can the AI agent see passwords I type into the floating desktop?</summary>
+<p>No. Keystrokes go straight to your host’s OS desktop inside masked password fields and never enter the CLI prompt history. Video and input traffic remain encrypted directly between your phone and your host.</p></details>
+<details><summary>Does floating desktop PiP work over Tailscale without public ports?</summary>
+<p>Yes. Anywhere your phone can reach the host over SSH—including over <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a>—remote desktop PiP works with no public TCP ports exposed.</p></details>
+<details><summary>When should I use localhost port preview instead of remote desktop PiP?</summary>
+<p>If you only want to check a web app UI in your phone browser, tap any <code>localhost</code> link to open an SSH port tunnel (<a href="/blog/preview-remote-localhost-on-phone/">four methods compared</a>). Use remote desktop PiP when you need to interact with the host’s own browser or GUI to unblock an agent.</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：几种图形方案对比</a></li><li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">Remote Desktop for Mobile AI Coding: 4 Options</a></li><li><a href="/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways</a></li><li><a href="/blog/roamtty-architecture/">How Roamtty Works: Local-Only AI Terminal Architecture</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
-<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

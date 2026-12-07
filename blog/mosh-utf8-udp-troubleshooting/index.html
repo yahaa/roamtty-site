@@ -1,112 +1,109 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>mosh 连不上排查：UTF-8、UDP 端口与 PATH · Roamtty</title>
-<meta name="description" content="手机 SSH 切到 mosh 报错或卡住怎么办？逐项排查 5 个最常见原因：UTF-8 locale 缺失、UDP 60000-61000 拦截、macOS PATH、tmux 滚屏与残留进程。">
+<title>Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH · Roamtty</title>
+<meta name="description" content="SSH connects on mobile, but mosh hangs or errors? Fix the 5 common causes: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle hosts.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/">
-<link rel="alternate" hreflang="zh" href="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/">
-<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/">
-<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/mosh-utf8-udp-troubleshooting/">
-<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/mosh-utf8-udp-troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="mosh 连不上排查：UTF-8、UDP 端口与 PATH · Roamtty">
-<meta property="og:description" content="手机 SSH 切到 mosh 报错或卡住怎么办？逐项排查 5 个最常见原因：UTF-8 locale 缺失、UDP 60000-61000 拦截、macOS PATH、tmux 滚屏与残留进程。">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH · Roamtty">
+<meta property="og:description" content="SSH connects on mobile, but mosh hangs or errors? Fix the 5 common causes: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle hosts.">
 <meta property="og:url" content="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="mosh 连不上排查：UTF-8、UDP 端口与 PATH · Roamtty">
-<meta name="twitter:description" content="手机 SSH 切到 mosh 报错或卡住怎么办？逐项排查 5 个最常见原因：UTF-8 locale 缺失、UDP 60000-61000 拦截、macOS PATH、tmux 滚屏与残留进程。">
+<meta name="twitter:title" content="Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH · Roamtty">
+<meta name="twitter:description" content="SSH connects on mobile, but mosh hangs or errors? Fix the 5 common causes: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle hosts.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复", "item": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}]}, {"@type": "BlogPosting", "headline": "mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复", "description": "手机 SSH 切到 mosh 报错或卡住怎么办？逐项排查 5 个最常见原因：UTF-8 locale 缺失、UDP 60000-61000 拦截、macOS PATH、tmux 滚屏与残留进程。", "url": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/", "wordCount": 1387, "datePublished": "2026-12-03", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "公司 Wi-Fi 把所有外部 UDP 端口都封了，mosh 还能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "直连 UDP 肯定过不去。通常有两个办法：一是走 Tailscale（直连不通时会自动经 TCP/443 的 DERP 中继转发，延迟高的话可以参考《自建 DERP 中继教程》）；二是使用带自动回退的客户端，比如 Roamtty 在 8 秒收不到 UDP 回包后会自动切回 SSH。"}}, {"@type": "Question", "name": "防火墙一定要把 60000–61000 这一千个 UDP 端口全放开吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。每个并发 mosh 会话只占一个 UDP 端口，个人开发机同时开不了那么多会话。只放行 60000:60020/udp，并在启动参数里用 mosh-server -p 60000:60020 限定范围就完全够用了。"}}, {"@type": "Question", "name": "Windows 主机也能用 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "原生 Windows OpenSSH 没有内置 mosh-server。日常连原生 Windows 建议走 SSH 配合 psmux（Roamtty 原生支持保活），如果项目本来就跑在 WSL2 的 Ubuntu 里，那可以直接在 WSL2 中装 mosh 和 tmux。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Fix Mosh Errors: UTF-8, UDP Ports & macOS PATH", "item": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}]}, {"@type": "BlogPosting", "headline": "Fix Mosh Errors: UTF-8, UDP Ports & macOS PATH", "description": "SSH connects on mobile, but mosh hangs or errors? Fix the 5 common causes: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle hosts.", "url": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/", "wordCount": 761, "datePublished": "2026-12-03", "dateModified": "2026-12-07", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use mosh on corporate Wi-Fi that blocks all outbound UDP?", "acceptedAnswer": {"@type": "Answer", "text": "Direct UDP will not get through. You can either route over Tailscale (which falls back to TCP/443 DERP relays—see our self-hosted DERP guide) or rely on a client like Roamtty that automatically drops back to SSH after 8 seconds."}}, {"@type": "Question", "name": "Do I really need to open all 1,000 ports (60000–61000)?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each concurrent mosh session uses a single UDP port. On a personal dev box, opening 60000:60020/udp and starting the server with mosh-server -p 60000:60020 is more than enough."}}, {"@type": "Question", "name": "Does mosh work natively on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Native Windows OpenSSH does not ship with mosh-server. For native Windows hosts, stick with SSH plus psmux (supported directly in Roamtty); if your workflow lives in WSL2 Ubuntu, you can install mosh and tmux inside WSL2 as usual."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/" aria-current="page">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/blog/mosh-utf8-udp-troubleshooting/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/mosh-utf8-udp-troubleshooting/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#utf8">1. 报错：mosh-server did not find a UTF-8 locale</a></li><li><a href="#udp-firewall">2. SSH 能登进去，但 mosh 卡住没反应：UDP 60000–61000 被挡</a></li><li><a href="#path">3. macOS 或非标准路径报错：mosh-server: command not found</a></li><li><a href="#tmux-scroll">4. 连上之后不能往上滑看历史输出</a></li><li><a href="#zombie">5. 服务器上残留了一堆闲置的 mosh-server 进程</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#utf8">1. Error: mosh-server did not find a UTF-8 locale</a></li><li><a href="#udp-firewall">2. SSH connects, then mosh hangs: UDP 60000–61000 blocked</a></li><li><a href="#path">3. macOS error: mosh-server: command not found</a></li><li><a href="#tmux-scroll">4. Cannot scroll up to see earlier output</a></li><li><a href="#zombie">5. Lingering idle mosh-server processes</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
-<p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</h1>
-<p class="meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a" width="1200" height="630" fetchpriority="high" alt="mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复"></figure>
-<p>普通 SSH 秒连、一开 <strong><code>mosh</code> 就报错或黑屏卡住</strong>，绝大多数集中在五个原因：缺少 <strong>UTF-8 locale</strong>、防火墙拦截 <strong>UDP 60000–61000</strong>、macOS 非交互 SSH 的 Homebrew <code>PATH</code> 缺失、未套 <code>tmux</code> 导致无法滚屏，或残留 <code>mosh-server</code> 进程。按下面顺序逐项核对，两分钟内即可定位修复。</p>
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH</h1>
+<p class="meta"><time datetime="2026-12-03">December 3, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-mosh-utf8-udp-troubleshooting.jpg?v=5312870c1a" width="1200" height="630" fetchpriority="high" alt="Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH"></figure>
+<p>When plain SSH connects immediately but <strong><code>mosh</code> errors out or hangs on a blank screen</strong>, the cause is almost always one of five host issues: a missing <strong>UTF-8 locale</strong>, a firewall blocking <strong>UDP 60000–61000</strong>, macOS Homebrew missing from non-interactive <code>PATH</code>, missing <code>tmux</code> scrollback, or stale orphaned <code>mosh-server</code> processes. Checking them in order below resolves almost every failure in two minutes.</p>
 
-<h2 id="utf8">1. 报错：mosh-server did not find a UTF-8 locale</h2>
-<p><code>mosh-server</code> 启动时会硬性检查系统有没有可用的 UTF-8 语言环境。很多最小化安装的云镜像（Ubuntu、Debian 或精简容器）出厂只带了 <code>POSIX</code> 和 <code>C</code>，一启动就会直接退出：</p>
-<pre><code># 先看看机器上现有的 UTF-8 locale
+<h2 id="utf8">1. Error: mosh-server did not find a UTF-8 locale</h2>
+<p><code>mosh-server</code> refuses to start without a UTF-8 locale. Stripped-down cloud images (Ubuntu, Debian, or minimal containers) often ship with only <code>POSIX</code> and <code>C</code> installed:</p>
+<pre><code># Check which UTF-8 locales exist on the host
 locale -a | grep -i utf
 
-# Ubuntu / Debian 补装并生成 en_US.UTF-8
+# Generate en_US.UTF-8 on Ubuntu / Debian
 sudo apt update &amp;&amp; sudo apt install -y locales
 sudo locale-gen en_US.UTF-8
 sudo update-locale LANG=en_US.UTF-8</code></pre>
-<p>如果不想改整台机器的默认语言，也可以看一眼列表里有没有自带的 <code>C.UTF-8</code>（较新的 Linux 发行版一般都内置了）。在 Roamtty 里连接时，客户端会自动依次试探 <code>en_US.UTF-8</code>、<code>C.UTF-8</code> 和主机默认环境，省得每次手工传参。</p>
+<p>If you would rather not change the system-wide default, check whether <code>C.UTF-8</code> is already listed—most recent Linux distributions include it. Roamtty automatically tries <code>en_US.UTF-8</code>, <code>C.UTF-8</code>, and the host default when bootstrapping <code>mosh-server</code>.</p>
 
-<h2 id="udp-firewall">2. SSH 能登进去，但 mosh 卡住没反应：UDP 60000–61000 被挡</h2>
-<p>这是因为 mosh 的连接分成两段：先走 TCP 22 端口借 SSH 登录、交换临时密钥，紧接着终端画面就会切到 <strong>UDP 60000–61000</strong>（具体握手过程见《<a href="/blog/how-mosh-works/">mosh 是怎么工作的</a>》）。所以你能看到登录成功，可一旦路上任何一层防火墙拦住了这段 UDP 端口，画面就会停住不动：</p>
-<pre><code># Ubuntu UFW 放行 UDP 60000-61000
+<h2 id="udp-firewall">2. SSH connects, then mosh hangs: UDP 60000–61000 blocked</h2>
+<p>Mosh works in two phases: it uses SSH over TCP port 22 to authenticate and exchange a temporary session key, then moves all terminal traffic to <strong>UDP 60000–61000</strong> (see <a href="/blog/how-mosh-works/">How mosh works</a>). That is why login succeeds and the screen then stalls whenever any firewall along the path drops UDP:</p>
+<pre><code># Ubuntu UFW
 sudo ufw allow 60000:61000/udp
 
-# CentOS / Rocky / Fedora firewalld
+# Fedora / Rocky / RHEL firewalld
 sudo firewall-cmd --permanent --add-port=60000-61000/udp
 sudo firewall-cmd --reload</code></pre>
-<p>如果机器是阿里云、腾讯云、AWS 或 GCP 的云主机，别忘了同步去网页控制台的<strong>安全组</strong>里放行入站 <code>UDP 60000–61000</code>——很多人改完系统里的 <code>ufw</code> 还是不通，往往就漏在这一层。</p>
-<p>还有一种更省事的绕法：如果手机和主机本来就接在同一个 <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 网络里，直接连 <code>100.x.y.z</code> 内网地址，UDP 流量全走隧道内部，不用往公网安全组开端口。另外，Roamtty 在等不到 UDP 回应超过 8 秒时会自动回退到普通 SSH，不会让你对着黑屏干等。</p>
+<p>If your machine runs on AWS, GCP, DigitalOcean, or Hetzner, remember to allow inbound <code>UDP 60000–61000</code> in the cloud provider’s <strong>security group</strong> as well—updating <code>ufw</code> alone is the most common miss.</p>
+<p>If you already use <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a>, connecting to the host’s private <code>100.x.y.z</code> IP avoids opening public UDP ports altogether. And if UDP is blocked on the network you are currently on, Roamtty waits 8 seconds before falling back to SSH automatically so you are never left staring at a dead prompt.</p>
 
-<h2 id="path">3. macOS 或非标准路径报错：mosh-server: command not found</h2>
-<p>在 Apple Silicon 的 Mac 上用 Homebrew 装完 <code>mosh</code>，程序默认躺在 <code>/opt/homebrew/bin/mosh-server</code>。你自己在 Mac 终端里直接敲能找到，是因为交互式 shell 读了 <code>~/.zshrc</code>；但手机经 SSH 远程执行单条命令时走的是非交互式 shell，默认 <code>PATH</code> 里根本没有 Homebrew 目录，于是就报找不到命令：</p>
-<pre><code># 先确认本机 mosh-server 在哪
+<h2 id="path">3. macOS error: mosh-server: command not found</h2>
+<p>On Apple Silicon Macs, Homebrew installs <code>mosh-server</code> under <code>/opt/homebrew/bin</code>. Interactive terminals find it via <code>~/.zshrc</code>, but remote non-interactive SSH commands skip <code>~/.zshrc</code> and miss Homebrew on <code>PATH</code>:</p>
+<pre><code># Confirm where mosh-server lives
 which mosh-server
 
-# 做法 A：把 Homebrew 路径写进非交互 shell 也会读取的 ~/.zshenv
-echo 'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"' &gt;&gt; ~/.zshenv
+# Add Homebrew to ~/.zshenv, which non-interactive zsh shells load
+echo 'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"' &gt;&gt; ~/.zshenv</code></pre>
+<p>If the macOS firewall is turned on, also check System Settings → Network → Firewall to make sure incoming connections for <code>mosh-server</code> are allowed.</p>
 
-# 做法 B：或者直接建一条软链到 /usr/local/bin
-sudo ln -sf /opt/homebrew/bin/mosh-server /usr/local/bin/mosh-server</code></pre>
-<p>顺手到 macOS 的“系统设置 → 网络 → 防火墙”里瞄一眼，如果开启了系统防火墙，要确保允许 <code>mosh-server</code> 接收传入连接。</p>
-
-<h2 id="tmux-scroll">4. 连上之后不能往上滑看历史输出</h2>
-<p>这其实不是配置错了，而是 mosh 协议本身的设计取舍：它只同步“当前这一屏的状态”，不负责传输滚出屏幕的历史字节流。想在手机上顺畅回看长日志和 diff，标准做法是始终把它套在 <strong><code>tmux</code></strong> 外面，把滚动历史交给 <code>tmux</code> 维护：</p>
-<pre><code># 写进 ~/.tmux.conf，开启触屏/滚轮回看并拉长缓冲
+<h2 id="tmux-scroll">4. Cannot scroll up to see earlier output</h2>
+<p>This is not a broken setting—mosh deliberately syncs only the currently visible screen rather than a byte-stream scrollback buffer. Always wrap your session in <strong><code>tmux</code></strong> so the host maintains scrollback history for you:</p>
+<pre><code># ~/.tmux.conf: enable touch/wheel scrollback and a deeper buffer
 set -g mouse on
 set -g history-limit 50000</code></pre>
-<p>用 Roamtty 的 <code>tmux</code> 模式时，滚屏和触屏上下滑会自动配好。想看完整的 tmux + mosh 搭配方案，可以接着看《<a href="/blog/mosh-tmux-phone/">mosh 与 tmux 配置指南</a>》，或者直接用<a href="/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>拼一套完整命令。</p>
+<p>In Roamtty’s tmux mode, mouse scrolling and touch gestures work automatically. For the complete pairing setup, see the <a href="/blog/mosh-tmux-phone/">mosh and tmux guide</a>, or generate copy-paste commands in the <a href="/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>.</p>
 
-<h2 id="zombie">5. 服务器上残留了一堆闲置的 mosh-server 进程</h2>
-<p>刚配通那几天反复切网测试，或者中途换过客户端，服务器上常会留下好几个早就不用的 <code>mosh-server</code> 进程，各自占着一个 UDP 端口。随时可以用 <code>ps aux | grep mosh-server</code> 查一下，或者在主机环境里配置 <code>MOSH_SERVER_NETWORK_TMOUT</code> 限制空闲超时。在 Roamtty 的 tmux 模式下，客户端会默认给每次启动的 <code>mosh-server</code> 设好 15 分钟空闲自动退出，既清理端口，也不影响留在 <code>tmux</code> 里的任务。</p>
+<h2 id="zombie">5. Lingering idle mosh-server processes</h2>
+<p>After a few rounds of testing disconnects, you may find several abandoned <code>mosh-server</code> daemons holding open UDP ports. Check them with <code>ps aux | grep mosh-server</code> and set <code>MOSH_SERVER_NETWORK_TMOUT</code> so idle servers exit on their own. In tmux mode, Roamtty passes a 15-minute idle timeout to <code>mosh-server</code> automatically, cleaning up unused UDP sockets while your <code>tmux</code> sessions keep running untouched.</p>
 
-<h2 id="faq">常见问题</h2>
-<details><summary>公司 Wi-Fi 把所有外部 UDP 端口都封了，mosh 还能用吗？</summary>
-<p>直连 UDP 肯定过不去。通常有两个办法：一是走 Tailscale（直连不通时会自动经 TCP/443 的 DERP 中继转发，延迟高的话可以参考《<a href="/blog/self-hosted-derp/">自建 DERP 中继教程</a>》）；二是使用带自动回退的客户端，比如 Roamtty 在 8 秒收不到 UDP 回包后会自动切回 SSH。</p></details>
-<details><summary>防火墙一定要把 60000–61000 这一千个 UDP 端口全放开吗？</summary>
-<p>不需要。每个并发 mosh 会话只占一个 UDP 端口，个人开发机同时开不了那么多会话。只放行 <code>60000:60020/udp</code>，并在启动参数里用 <code>mosh-server -p 60000:60020</code> 限定范围就完全够用了。</p></details>
-<details><summary>Windows 主机也能用 mosh 吗？</summary>
-<p>原生 Windows OpenSSH 没有内置 <code>mosh-server</code>。日常连原生 Windows 建议走 SSH 配合 <code>psmux</code>（Roamtty 原生支持保活），如果项目本来就跑在 WSL2 的 Ubuntu 里，那可以直接在 WSL2 中装 <code>mosh</code> 和 <code>tmux</code>。</p></details>
+<h2 id="faq">FAQ</h2>
+<details><summary>Can I use mosh on corporate Wi-Fi that blocks all outbound UDP?</summary>
+<p>Direct UDP will not get through. You can either route over Tailscale (which falls back to TCP/443 DERP relays—see our <a href="/blog/self-hosted-derp/">self-hosted DERP guide</a>) or rely on a client like Roamtty that automatically drops back to SSH after 8 seconds.</p></details>
+<details><summary>Do I really need to open all 1,000 ports (60000–61000)?</summary>
+<p>No. Each concurrent mosh session uses a single UDP port. On a personal dev box, opening <code>60000:60020/udp</code> and starting the server with <code>mosh-server -p 60000:60020</code> is more than enough.</p></details>
+<details><summary>Does mosh work natively on Windows?</summary>
+<p>Native Windows OpenSSH does not ship with <code>mosh-server</code>. For native Windows hosts, stick with SSH plus <code>psmux</code> (supported directly in Roamtty); if your workflow lives in WSL2 Ubuntu, you can install <code>mosh</code> and <code>tmux</code> inside WSL2 as usual.</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/blog/how-mosh-works/">mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li></ul></section></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: Mosh &amp; tmux Guide</a></li><li><a href="/blog/how-mosh-works/">How Mosh Works: Client, Server, and Protocols</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + Mosh on Your Phone</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
-<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

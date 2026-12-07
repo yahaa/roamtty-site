@@ -1,85 +1,85 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>自建 DERP 中继：Tailscale 与 Headscale · Roamtty</title>
-<meta name="description" content="在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。">
+<title>Self-Hosting a Tailscale &amp; Headscale DERP Relay · Roamtty</title>
+<meta name="description" content="Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/blog/self-hosted-derp/">
-<link rel="alternate" hreflang="zh" href="https://roamtty.com/blog/self-hosted-derp/">
-<link rel="alternate" hreflang="en" href="https://roamtty.com/en/blog/self-hosted-derp/">
-<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/blog/self-hosted-derp/">
-<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/self-hosted-derp/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/self-hosted-derp/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/self-hosted-derp/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="自建 DERP 中继：Tailscale 与 Headscale · Roamtty">
-<meta property="og:description" content="在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Self-Hosting a Tailscale &amp; Headscale DERP Relay · Roamtty">
+<meta property="og:description" content="Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.">
 <meta property="og:url" content="https://roamtty.com/blog/self-hosted-derp/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="自建 DERP 中继：Tailscale 与 Headscale · Roamtty">
-<meta name="twitter:description" content="在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。">
+<meta name="twitter:title" content="Self-Hosting a Tailscale &amp; Headscale DERP Relay · Roamtty">
+<meta name="twitter:description" content="Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "item": "https://roamtty.com/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "description": "在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。", "url": "https://roamtty.com/blog/self-hosted-derp/", "wordCount": 2347, "datePublished": "2026-10-16", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自建 DERP 服务器能看到我的 SSH 或终端明文吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。所有流量在离开你的手机和电脑前就已经经过 WireGuard 端到端加密，DERP 中继只负责转发密文数据包。"}}, {"@type": "Question", "name": "为什么 DERP 域名在 Cloudflare 必须关掉橙色云代理？", "acceptedAnswer": {"@type": "Answer", "text": "DERP 需要升级原生 HTTPS 连接并配合 3478 端口的 UDP STUN 探测，套用 CDN 或反向代理会直接导致握手失败，因此域名解析必须保持“仅 DNS（灰色云）”。"}}, {"@type": "Question", "name": "国内云服务器没有 80/443 端口也能自建 DERP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。把 derper 监听改到自定义高位端口（如 33445）并配置自定义证书（无域名时可用自签证书配合 InsecureForTests: true），同时放行对应的 STUN UDP 端口即可。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Self-Hosting a Tailscale & Headscale DERP Relay", "item": "https://roamtty.com/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "Self-Hosting a Tailscale & Headscale DERP Relay", "description": "Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.", "url": "https://roamtty.com/blog/self-hosted-derp/", "wordCount": 1566, "datePublished": "2026-10-16", "dateModified": "2026-12-07", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a self-hosted DERP server read my SSH or terminal traffic?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tailscale and Headscale wrap all packets in end-to-end WireGuard encryption before they ever leave your devices; the DERP server only forwards encrypted ciphertext when direct UDP cannot punch through NAT."}}, {"@type": "Question", "name": "Why must Cloudflare proxy (orange cloud) be disabled for DERP?", "acceptedAnswer": {"@type": "Answer", "text": "DERP upgrades raw HTTPS connections and pairs with UDP STUN probes on port 3478. Cloudflare’s HTTP reverse proxy breaks both behaviors, so the DNS record for your relay hostname must stay DNS-only (grey cloud)."}}, {"@type": "Question", "name": "Can I run a private DERP node without opening ports 80 and 443?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bind derper to any custom high HTTPS port (such as 33445) with your own TLS certificate—or a self-signed certificate paired with InsecureForTests: true for IP-only servers—and open your chosen STUN UDP port."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/" aria-current="page">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/blog/self-hosted-derp/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/self-hosted-derp/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#choose">先按现有架构选对路子</a></li><li><a href="#prepare">准备工作与两个最容易踩的坑</a></li><li><a href="#derper">部署独立 derper（Ubuntu / Debian）</a></li><li><a href="#tailscale">接入 Tailscale 官方服务</a></li><li><a href="#headscale-embedded">Headscale 方案一：直接开启内置 DERP</a></li><li><a href="#headscale-derper">Headscale 方案二：挂载独立 derper</a></li><li><a href="#check">怎么确认已经生效</a></li><li><a href="#china">国内服务器：高位端口与无域名 IP 方案</a></li><li><a href="#faq">常见问题排查</a></li><li><a href="#qa">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#choose">Pick the setup that matches your network</a></li><li><a href="#prepare">Prerequisites and two common pitfalls</a></li><li><a href="#derper">Deploy standalone derper (Ubuntu / Debian)</a></li><li><a href="#tailscale">Add the relay to Tailscale</a></li><li><a href="#headscale-embedded">Headscale option 1: enable embedded DERP</a></li><li><a href="#headscale-derper">Headscale option 2: attach a standalone derper</a></li><li><a href="#check">Verify the relay is actually used</a></li><li><a href="#china">High ports and IP-only relays</a></li><li><a href="#faq">Troubleshooting</a></li><li><a href="#qa">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
-<p class="crumb"><a href="/blog/">← 全部文章</a></p>
-<h1>自建 DERP 中继：Tailscale 与 Headscale 实操教程</h1>
-<p class="meta"><time datetime="2026-10-16">2026 年 10 月 16 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-self-hosted-derp.jpg?v=877471fa84" width="1200" height="630" fetchpriority="high" alt="自建 DERP 中继：Tailscale 与 Headscale 实操教程"></figure>
-<p>要把 Tailscale 或 Headscale 在严格 NAT 下的中继延迟从 200–500 ms 压到几十毫秒，只需在就近的 1 核 VPS 上部署官方 <code>derper</code>（或开启 Headscale 内置 DERP）并加上 <code>-verify-clients</code> 鉴权防蹭网。Tailscale 会优先尝试 UDP 打洞直连，只有打不通时才退回端到端 WireGuard 加密的 DERP 中继。</p>
-<p>动手之前，可以先在终端跑一句 <code>tailscale status</code> 看看自己平时是不是经常走中继：输出里写着 <code>relay "tok"</code> 之类代表正在经中继转发，显示 <code>direct ...</code> 则是已经直连。</p>
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>Self-Hosting a Tailscale &amp; Headscale DERP Relay</h1>
+<p class="meta"><time datetime="2026-10-16">October 16, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-self-hosted-derp.jpg?v=877471fa84" width="1200" height="630" fetchpriority="high" alt="Self-Hosting a Tailscale &amp; Headscale DERP Relay"></figure>
+<p>To drop Tailscale or Headscale relayed latency from 200–500 ms down to tens of milliseconds, deploy your own <code>derper</code> binary on a nearby 1 vCPU VPS (or enable Headscale’s embedded DERP) and lock access with <code>-verify-clients</code>. Tailscale always attempts direct UDP first and falls back to end-to-end WireGuard-encrypted DERP relays only when strict NAT blocks hole-punching.</p>
+<p>Before setting one up, run <code>tailscale status</code> to see how often you actually hit a relay: <code>relay "tok"</code> means traffic is relayed, whereas <code>direct ...</code> means a direct peer-to-peer path is active.</p>
 
-<h2 id="choose">先按现有架构选对路子</h2>
-<p>自建 DERP 有三种常见搭法，取决于你用的是 Tailscale 官方控制面还是自建 Headscale：</p>
+<h2 id="choose">Pick the setup that matches your network</h2>
+<p>There are three common ways to wire in a self-hosted relay depending on whether you use Tailscale’s hosted control plane or Headscale:</p>
 <div class="table-wrap"><table>
 <thead>
-<tr><th>当前架构</th><th>对应步骤</th></tr>
+<tr><th>Your setup</th><th>Path to follow</th></tr>
 </thead>
 <tbody>
-<tr><td>Tailscale 官方服务</td><td><a href="#derper">部署独立 derper</a> → <a href="#tailscale">在策略文件里添加 derpMap</a></td></tr>
-<tr><td>Headscale（和控制面跑在同一台 VPS）</td><td>直接<a href="#headscale-embedded">开启 Headscale 内置 DERP</a>，最省事</td></tr>
-<tr><td>Headscale（单独另买一台近岸中继）</td><td><a href="#derper">部署独立 derper</a> → <a href="#headscale-derper">写入 derp.yaml 接入</a></td></tr>
+<tr><td>Tailscale hosted control plane</td><td><a href="#derper">Deploy standalone derper</a> → <a href="#tailscale">add derpMap to your policy</a></td></tr>
+<tr><td>Headscale (same VPS)</td><td><a href="#headscale-embedded">Enable Headscale’s embedded DERP</a> directly</td></tr>
+<tr><td>Headscale (separate relay server)</td><td><a href="#derper">Deploy standalone derper</a> → <a href="#headscale-derper">reference it in derp.yaml</a></td></tr>
 </tbody>
 </table></div>
 
-<h2 id="prepare">准备工作与两个最容易踩的坑</h2>
-<p>中继服务器配置要求很低，1 核 1G 内存、带公网 IP 的普通 VPS 就绰绰有余，关键是把网络入口清理干净：</p>
+<h2 id="prepare">Prerequisites and two common pitfalls</h2>
+<p>A relay barely uses CPU or RAM—a 1 vCPU / 1 GB VPS with a public IP is plenty—as long as the network path in front of it stays clean:</p>
 <ul>
-<li><strong>不要套 CDN、反向代理或负载均衡</strong>：DERP 协议在 HTTPS 之上做了自定义协议升级，还会复用 STUN 探测。如果你用 Cloudflare 管理域名，对应的 DNS 记录务必点成<strong>仅 DNS（灰色云）</strong>，开了橙色云代理会直接连不上。</li>
-<li><strong>放行所需端口</strong>：标准部署需要入站放行 TCP 443（DERP）、TCP 80（自动签发证书与连通探测）、UDP 3478（STUN 打洞辅助）以及 ICMP。如果你用的是未备案的国内云主机，80 和 443 被拦截，直接跳过默认端口看文末的<a href="#china">国内高位端口方案</a>。</li>
+<li><strong>No CDN, reverse proxy, or load balancer in front</strong>: DERP upgrades raw HTTPS connections and pairs with UDP STUN probes. If your domain sits on Cloudflare, set the DNS record to <strong>DNS only (grey cloud)</strong>; orange-cloud proxying breaks DERP immediately.</li>
+<li><strong>Open the required ports</strong>: Standard setups need inbound TCP 443 (DERP), TCP 80 (ACME certificate issuance and checks), UDP 3478 (STUN), and ICMP. If ports 80 and 443 are blocked on your host (common on mainland China VPSes without ICP filing), skip straight to the <a href="#china">high-port setup</a> below.</li>
 </ul>
 <pre><code>sudo ufw allow 80/tcp &amp;&amp; sudo ufw allow 443/tcp &amp;&amp; sudo ufw allow 3478/udp</code></pre>
 
-<h2 id="derper">部署独立 derper（Ubuntu / Debian）</h2>
-<p>如果选的是 Tailscale 官方服务，或者想给 Headscale 单独挂一台就近中继，按下面三步把官方的 <code>derper</code> 跑起来。</p>
+<h2 id="derper">Deploy standalone derper (Ubuntu / Debian)</h2>
+<p>For Tailscale hosted accounts—or when adding a dedicated relay node to Headscale—build and run Tailscale’s official <code>derper</code> binary in three steps.</p>
 
-<h3>1. 编译安装</h3>
-<p>先装一份较新的 Go 工具链再直接编译官方 <code>derper</code>。ARM 服务器把下载链接里的 <code>amd64</code> 换成 <code>arm64</code>；国内机器下载慢的话，可以改用 <code>golang.google.cn</code> 并加上 <code>export GOPROXY=https://goproxy.cn,direct</code>：</p>
+<h3>1. Build and install</h3>
+<p>Install a recent Go toolchain and build <code>derper</code> directly (swap <code>amd64</code> for <code>arm64</code> on ARM servers):</p>
 <pre><code>curl -fsSL https://go.dev/dl/go1.27.2.linux-amd64.tar.gz | sudo tar -C /usr/local -xz
 export PATH=$PATH:/usr/local/go/bin
 go install tailscale.com/cmd/derper@latest
 sudo install -m 755 ~/go/bin/derper /usr/local/bin/derper</code></pre>
 
-<h3>2. 交给 systemd 常驻运行</h3>
-<p>把命令里的 <code>derp.example.com</code> 换成你解析到这台 VPS 的域名，<code>derper</code> 会自动向 Let's Encrypt 申请证书并续期：</p>
+<h3>2. Run under systemd</h3>
+<p>Replace <code>derp.example.com</code> with your relay’s DNS name. With ports 80 and 443 open, <code>derper</code> automatically obtains and renews its Let’s Encrypt certificate:</p>
 <pre><code>sudo tee /etc/systemd/system/derper.service &gt; /dev/null &lt;&lt;'EOF'
 [Unit]
 Description=Tailscale DERP server
@@ -95,18 +95,18 @@ RestartSec=5
 WantedBy=multi-user.target
 EOF
 sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now derper
-curl https://derp.example.com   # 返回内容里看到 "This is a Tailscale DERP server" 就说明跑起来了</code></pre>
+curl https://derp.example.com   # should return a page containing "This is a Tailscale DERP server"</code></pre>
 
-<h3 id="verify-clients">3. 加上鉴权，别让陌生人白蹭流量</h3>
-<p>默认跑起来的 <code>derper</code> 谁都能连，公网扫到端口的人可能会拿你的 VPS 当免费中继把流量跑干。上线前务必在 <code>ExecStart</code> 末尾补上客户端校验，然后重启服务：</p>
+<h3 id="verify-clients">3. Restrict the relay to your own devices</h3>
+<p>By default, a public <code>derper</code> accepts traffic from anyone who finds it, which can quietly burn through your VPS bandwidth. Before putting it into daily use, append client verification to <code>ExecStart</code> and restart:</p>
 <ul>
-<li><strong>Tailscale 官方服务</strong>：先在这台 VPS 上装好 Tailscale 并登录同一个账号（记得去后台把这台机器的密钥过期关掉，免得半年后突然鉴权全断），再追加 <code>-verify-clients</code>。</li>
-<li><strong>Headscale</strong>：直接指向控制面的校验接口，追加 <code>-verify-client-url=https://hs.example.com/verify -verify-client-url-fail-open=false</code>。</li>
+<li><strong>Tailscale hosted</strong>: Install Tailscale on this VPS and sign it in to the same account (disable key expiry in the admin console so verification does not break months later), then append <code>-verify-clients</code>.</li>
+<li><strong>Headscale</strong>: Point verification at your control server by appending <code>-verify-client-url=https://hs.example.com/verify -verify-client-url-fail-open=false</code>.</li>
 </ul>
 <pre><code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart derper</code></pre>
 
-<h2 id="tailscale">接入 Tailscale 官方服务</h2>
-<p><code>derper</code> 跑稳之后，打开 Tailscale 后台的 <strong>Access controls → JSON 编辑器</strong>，在最外层补上 <code>derpMap</code>，保存后几秒钟就会同步到所有设备：</p>
+<h2 id="tailscale">Add the relay to Tailscale</h2>
+<p>Open the Tailscale admin console, go to <strong>Access controls → JSON editor</strong>, and add a top-level <code>derpMap</code> block. Saving pushes the new map out to your devices within seconds:</p>
 <pre><code>{
   "derpMap": {
     "Regions": {
@@ -124,10 +124,10 @@ curl https://derp.example.com   # 返回内容里看到 "This is a Tailscale DER
     }
   }
 }</code></pre>
-<p>自建区域 ID 约定放在 900–999 之间；如果改用了非默认端口，在节点对象里补上 <code>"DERPPort"</code> 和 <code>"STUNPort"</code>。默认情况下官方节点会保留作后备——除非你有明确理由，否则不建议加 <code>"OmitDefaultRegions": true</code>，万一这台自建 VPS 抽风，留着官方节点兜底至少不会全网失联。</p>
+<p>Custom regions use IDs 900–999. If you run on custom ports, include <code>"DERPPort"</code> and <code>"STUNPort"</code> on the node object. Tailscale keeps its default hosted relays as fallbacks unless you set <code>"OmitDefaultRegions": true</code>—leaving the defaults enabled is usually safer so a single VPS reboot never cuts off your whole tailnet.</p>
 
-<h2 id="headscale-embedded">Headscale 方案一：直接开启内置 DERP</h2>
-<p>如果你本来就自建了 Headscale，而且 Headscale 所在这台机器本身延迟就不错，完全没必要再单独编译 <code>derper</code>。直接复用 <code>server_url</code> 现有的域名和 HTTPS 证书，编辑 <code>/etc/headscale/config.yaml</code> 并放行 UDP 3478 即可：</p>
+<h2 id="headscale-embedded">Headscale option 1: enable embedded DERP</h2>
+<p>If you run Headscale on a VPS that already has good latency to your devices, you can skip compiling <code>derper</code> completely. Headscale’s embedded DERP reuses your <code>server_url</code> domain and TLS certificate—just enable it in <code>/etc/headscale/config.yaml</code> and open UDP 3478:</p>
 <pre><code>derp:
   server:
     enabled: true
@@ -140,14 +140,14 @@ curl https://derp.example.com   # 返回内容里看到 "This is a Tailscale DER
     automatically_add_embedded_derp_region: true
     ipv4: 203.0.113.10
   urls:
-    - https://controlplane.tailscale.com/derpmap/default   # VPS 访问不了官方列表时改成 []
+    - https://controlplane.tailscale.com/derpmap/default   # set to [] if unreachable
   paths: []
   auto_update_enabled: true
   update_frequency: 3h</code></pre>
 <pre><code>sudo ufw allow 3478/udp &amp;&amp; sudo systemctl restart headscale</code></pre>
 
-<h2 id="headscale-derper">Headscale 方案二：挂载独立 derper</h2>
-<p>如果 Headscale 在海外，你想另外在国内或近岸加一台独立中继，先把上面的 <code>derper</code> 部署好，然后在 Headscale 主机新建 <code>/etc/headscale/derp.yaml</code>（注意 YAML 里的键名必须全部小写）：</p>
+<h2 id="headscale-derper">Headscale option 2: attach a standalone derper</h2>
+<p>When Headscale lives in another region and you want a closer relay node, deploy <code>derper</code> on the closer VPS and define it in <code>/etc/headscale/derp.yaml</code> (note that all keys in Headscale’s YAML file must be lowercase):</p>
 <pre><code>regions:
   900:
     regionid: 900
@@ -160,69 +160,69 @@ curl https://derp.example.com   # 返回内容里看到 "This is a Tailscale DER
         ipv4: 203.0.113.10
         stunport: 3478
         derpport: 443</code></pre>
-<p>接着在 <code>/etc/headscale/config.yaml</code> 的 <code>derp.paths</code> 中填上 <code>[/etc/headscale/derp.yaml]</code>，重启 Headscale 就会下发给各个客户端。</p>
+<p>Add <code>/etc/headscale/derp.yaml</code> under <code>derp.paths</code> in <code>config.yaml</code> and restart Headscale.</p>
 
-<h2 id="check">怎么确认已经生效</h2>
-<p>配完之后别光凭感觉，在手机或电脑上跑下面三条命令验证一遍：</p>
-<pre><code>tailscale netcheck            # 确认列表里出现了自建节点，而且延迟最低
-tailscale debug derp myderp   # 检查 TLS 证书和 STUN 是否都正常
-tailscale ping 100.64.0.2     # 观察先走 DERP 握手、随后切到直连的过程</code></pre>
-<p>确认正常后，Roamtty 这边不需要改任何设置，照常连接主机的 <code>100.x.y.z</code> 地址就会自动享受到更低延迟。</p>
+<h2 id="check">Verify the relay is actually used</h2>
+<p>Run three quick checks from your laptop or phone to confirm the new relay is healthy and preferred:</p>
+<pre><code>tailscale netcheck            # verify your custom region appears with the lowest latency
+tailscale debug derp myderp   # test TLS and STUN end to end
+tailscale ping 100.64.0.2     # watch the handshake move from DERP to direct</code></pre>
+<p>Nothing needs to change inside Roamtty—keep connecting to your host’s <code>100.x.y.z</code> IP and traffic automatically picks up the lower-latency relay.</p>
 
-<h2 id="china">国内服务器：高位端口与无域名 IP 方案</h2>
-<p>在国内云主机上部署时，未备案域名往往用不了 80 和 443 端口。避开这两个端口有两个常见做法。</p>
+<h2 id="china">High ports and IP-only relays</h2>
+<p>If your VPS blocks ports 80 and 443—or if you do not want to attach a domain name—you have two clean alternatives.</p>
 
-<h3>1. 换高位端口，用 DNS 验证签证书</h3>
-<p>既然 80 端口不通，Let's Encrypt 的 HTTP 验证就走不了，改用 <code>acme.sh</code> 走 Cloudflare DNS 验证签证书，再把 <code>derper</code> 监听改到自定义高位端口（比如 TCP 33445）：</p>
+<h3>1. High port with a DNS-01 certificate</h3>
+<p>Without port 80, HTTP-01 certificate validation will not work. Issue the certificate over DNS-01 with <code>acme.sh</code> and move <code>derper</code> to a high TCP port such as 33445:</p>
 <pre><code>curl https://get.acme.sh | sh -s email=you@example.com
-export CF_Token=&lt;Cloudflare API 令牌&gt;
+export CF_Token=&lt;Cloudflare API token&gt;
 ~/.acme.sh/acme.sh --issue --server letsencrypt --dns dns_cf -d derp.example.com
 mkdir -p /etc/derper/certs
 ~/.acme.sh/acme.sh --install-cert -d derp.example.com \
   --key-file /etc/derper/certs/derp.example.com.key \
   --fullchain-file /etc/derper/certs/derp.example.com.crt \
   --reloadcmd "systemctl restart derper"</code></pre>
-<p>然后更新 <code>derper.service</code> 的 <code>ExecStart</code>（记得把 <code>-http-port</code> 设为 <code>-1</code> 关掉 80 端口），在防火墙和云安全组放行 TCP 33445 与 UDP 3478，并在 <code>derpMap</code> 或 <code>derp.yaml</code> 里同步填好端口 33445：</p>
+<p>Update <code>ExecStart</code> (setting <code>-http-port -1</code> to disable port 80), allow TCP 33445 and UDP 3478 in your firewall, and declare port 33445 in your <code>derpMap</code> or <code>derp.yaml</code>:</p>
 <pre><code>ExecStart=/usr/local/bin/derper -hostname derp.example.com -a :33445 -http-port -1 -stun-port 3478 -certmode manual -certdir /etc/derper/certs</code></pre>
 
-<h3 id="ip">2. 连域名也没有：直接用 IP 跑（Tailscale 1.82+）</h3>
-<p>如果手头只有公网 IP、不想绑定域名，从 Tailscale 1.82 开始官方支持基于自签证书的纯 IP 节点：把 <code>-hostname</code> 直接写成服务器公网 IP，启动后从日志里取出自动生成的 <code>CertName</code>，填进节点配置的 <code>CertName</code> 字段，<code>HostName</code> 填 IP 即可：</p>
+<h3 id="ip">2. No domain: IP-only mode (Tailscale 1.82+)</h3>
+<p>From Tailscale 1.82 onward, you can run a relay directly on an IP address without a domain. Pass the public IP to <code>-hostname</code>, grab the generated <code>CertName</code> from the journal logs, and place it into your node config alongside the IP as <code>HostName</code>:</p>
 <pre><code>ExecStart=/usr/local/bin/derper -hostname 203.0.113.10 -a :33445 -http-port -1 -stun-port 3478 -certmode manual -certdir /etc/derper/certs
-sudo journalctl -u derper | grep CertName   # 把输出的 CertName 复制进节点配置</code></pre>
+sudo journalctl -u derper | grep CertName   # copy CertName into your node entry</code></pre>
 
-<h2 id="faq">常见问题排查</h2>
-<p>如果 <code>netcheck</code> 结果不符合预期，可以对照下面这张表逐项排查：</p>
+<h2 id="faq">Troubleshooting</h2>
+<p>If <code>tailscale netcheck</code> does not look right, check the symptom below:</p>
 <div class="table-wrap"><table>
 <thead>
-<tr><th>现象</th><th>排查方向</th></tr>
+<tr><th>Symptom</th><th>Where to look</th></tr>
 </thead>
 <tbody>
-<tr><td><code>netcheck</code> 里根本看不到自建节点</td><td>确认策略文件已保存或 Headscale 已重启；用 <code>tailscale debug derp-map</code> 核对下发内容，Headscale 留意 <code>derp.yaml</code> 键名须全小写</td></tr>
-<tr><td>看到了节点，但延迟为空</td><td>检查防火墙、云安全组端口或证书是否有效：<code>curl -v https://derp.example.com:33445</code></td></tr>
-<tr><td>Let's Encrypt 自动签证书失败</td><td>检查域名解析、80/443 连通性，并确认 Cloudflare 没有打开橙色云代理</td></tr>
-<tr><td>加上 <code>-verify-clients</code> 后所有设备都连不上</td><td>登录中继机执行 <code>tailscale status</code>，确认它在线、密钥未过期，且和你的手机在同一个 tailnet</td></tr>
-<tr><td>Headscale 报加载 DERPMap 错误</td><td>VPS 访问不了 Tailscale 官方列表时，把 <code>config.yaml</code> 里的 <code>urls</code> 改为 <code>[]</code></td></tr>
+<tr><td>Custom relay missing from <code>netcheck</code></td><td>Verify the policy saved or Headscale restarted; inspect <code>tailscale debug derp-map</code> and confirm lowercase keys in <code>derp.yaml</code></td></tr>
+<tr><td>Relay listed without latency</td><td>Check firewall/security group rules and TLS cert with <code>curl -v https://derp.example.com:33445</code></td></tr>
+<tr><td>Let’s Encrypt fails</td><td>Confirm DNS points to the VPS, ports 80/443 are reachable, and Cloudflare is set to grey cloud (DNS only)</td></tr>
+<tr><td><code>-verify-clients</code> blocks every device</td><td>Run <code>tailscale status</code> on the relay VPS to verify it is online, unexpired, and on the same tailnet</td></tr>
+<tr><td>Headscale DERPMap error</td><td>Set <code>urls: []</code> in <code>config.yaml</code> if the server cannot reach Tailscale’s default DERP map</td></tr>
 </tbody>
 </table></div>
-<p>如果你还没开始搭建基础内网连接，可以先看<a href="/docs/#tailscale">使用文档：从外网连接</a>、《<a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh 指南</a>》或直接使用<a href="/tools/mobile-ssh-setup/">手机 SSH 一键配置生成器</a>。</p>
+<p>If you have not set up basic private networking yet, start with <a href="/docs/#tailscale">Connecting from anywhere</a>, our <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh guide</a>, or the <a href="/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>.</p>
 
-<h2 id="qa">常见问题</h2>
-<details><summary>自建 DERP 服务器能看到我的 SSH 或终端明文吗？</summary>
-<p>不能。所有流量在离开你的手机和电脑前就已经经过 WireGuard 端到端加密，DERP 中继只负责转发密文数据包。</p></details>
-<details><summary>为什么 DERP 域名在 Cloudflare 必须关掉橙色云代理？</summary>
-<p>DERP 需要升级原生 HTTPS 连接并配合 3478 端口的 UDP STUN 探测，套用 CDN 或反向代理会直接导致握手失败，因此域名解析必须保持“仅 DNS（灰色云）”。</p></details>
-<details><summary>国内云服务器没有 80/443 端口也能自建 DERP 吗？</summary>
-<p>可以。把 <code>derper</code> 监听改到自定义高位端口（如 33445）并配置自定义证书（无域名时可用自签证书配合 <code>InsecureForTests: true</code>），同时放行对应的 STUN UDP 端口即可。</p></details>
+<h2 id="qa">FAQ</h2>
+<details><summary>Can a self-hosted DERP server read my SSH or terminal traffic?</summary>
+<p>No. Tailscale and Headscale wrap all packets in end-to-end WireGuard encryption before they ever leave your devices; the DERP server only forwards encrypted ciphertext when direct UDP cannot punch through NAT.</p></details>
+<details><summary>Why must Cloudflare proxy (orange cloud) be disabled for DERP?</summary>
+<p>DERP upgrades raw HTTPS connections and pairs with UDP STUN probes on port 3478. Cloudflare’s HTTP reverse proxy breaks both behaviors, so the DNS record for your relay hostname must stay DNS-only (grey cloud).</p></details>
+<details><summary>Can I run a private DERP node without opening ports 80 and 443?</summary>
+<p>Yes. Bind <code>derper</code> to any custom high HTTPS port (such as 33445) with your own TLS certificate—or a self-signed certificate paired with <code>InsecureForTests: true</code> for IP-only servers—and open your chosen STUN UDP port.</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/alternatives/">客户端对比</a><a href="/support/">常见问题</a></p></aside>
-<section class="related"><h2>相关阅读</h2><ul><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li><li><a href="/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li></ul></section></div>
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + Mosh on Your Phone</a></li><li><a href="/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: Mosh &amp; tmux Guide</a></li><li><a href="/blog/mosh-utf8-udp-troubleshooting/">Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
-<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

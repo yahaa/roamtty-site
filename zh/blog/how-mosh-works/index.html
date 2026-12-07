@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty</title>
+<meta name="description" content="用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/blog/how-mosh-works/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/how-mosh-works/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/how-mosh-works/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/how-mosh-works/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty">
+<meta property="og:description" content="用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。">
+<meta property="og:url" content="https://roamtty.com/zh/blog/how-mosh-works/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议 · Roamtty">
+<meta name="twitter:description" content="用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "item": "https://roamtty.com/zh/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "mosh 是怎么工作的：图解客户端、服务器和它们之间的协议", "description": "用七张图讲清楚 mosh 的底层原理：怎么借 SSH 换密钥并切到加密 UDP，数据报层如何实现切网漫游，SSP 为何只同步最新屏幕，以及本地预测回显。", "url": "https://roamtty.com/zh/blog/how-mosh-works/", "wordCount": 4028, "datePublished": "2026-10-18", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么 Wi-Fi 切 5G 时 SSH 会卡死，而 mosh 能无缝续连？", "acceptedAnswer": {"@type": "Answer", "text": "普通 SSH 绑定在单条 TCP 连接和固定客户端 IP 上，切网后字节流立刻中断；mosh 基于加密 UDP 与屏幕状态同步协议（SSP），只要服务端收到来自新 IP 的合法认证数据包，就会自动切到新地址继续同步画面。"}}, {"@type": "Question", "name": "用了 mosh 还需要配 tmux 吗？", "acceptedAnswer": {"@type": "Answer", "text": "需要。mosh 解决的是弱网和切网时的链路漫游，而 tmux 负责在手机 App 被杀后台或连接超时后保住远端进程并提供完整滚动历史，两者搭配才最稳。"}}, {"@type": "Question", "name": "mosh 需要服务器放行哪些端口？", "acceptedAnswer": {"@type": "Answer", "text": "mosh 先经普通 SSH 端口（默认 TCP 22）拉起 mosh-server 并协商一次性密钥，之后通信使用 UDP 60000–61000 区间的一个端口（走 Tailscale 内网时通常无需额外开防火墙）。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="lang" href="/blog/how-mosh-works/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#overview">整体结构：两个程序、两条通道</a></li><li><a href="#bootstrap">第一步：借 SSH 登录，拿到端口和密钥</a></li><li><a href="#layers">协议分几层</a></li><li><a href="#datagram">数据报层：加密、序号、测速和漫游</a></li><li><a href="#ssp">状态同步协议 SSP：只追最新的屏幕</a></li><li><a href="#predict">本地预测回显：高延迟下也能跟手打字</a></li><li><a href="#tradeoffs">这套设计带来的取舍</a></li><li><a href="#roamtty">Roamtty 里的 mosh 实现</a></li><li><a href="#faq">常见问题</a></li><li><a href="#references">参考资料</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
+<h1>mosh 是怎么工作的：图解客户端、服务器和它们之间的协议</h1>
+<p class="meta"><time datetime="2026-10-18">2026 年 10 月 18 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43" width="1200" height="630" fetchpriority="high" alt="mosh 是怎么工作的：图解客户端、服务器和它们之间的协议"></figure>
+<p>把 SSH 和 mosh 放在一起看，最根本的差别其实只有一句话：<strong>SSH 传输的是字节流，而 mosh 同步的是屏幕状态</strong>。普通 SSH 把远端吐出的每一个字节按顺序塞进 TCP 管道，网络一抖动或换了 IP 就会僵死；mosh 则在服务器上维护一份真实的终端屏幕，客户端手里拿着一份副本，两端不停对齐最新画面。哪怕中途切网、锁屏或者丢包，会话依然稳稳在线。</p>
+
+<h2 id="overview">整体结构：两个程序、两条通道</h2>
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 720 290" role="img" aria-label="mosh 整体结构：手机上的 mosh-client 和服务器上的 mosh-server 通过加密 UDP 交换按键和屏幕差分，SSH 只在开头用一次">
+<defs>
+<marker id="o-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="o-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="10" y="10" width="230" height="270" rx="14"/>
+<text class="bold" x="125" y="34" text-anchor="middle">手机 / 电脑</text>
+<rect class="hl" x="28" y="50" width="194" height="136" rx="10"/>
+<text class="bold" x="125" y="78" text-anchor="middle">mosh-client</text>
+<text class="muted" x="125" y="106" text-anchor="middle">一份屏幕副本</text>
+<text class="muted" x="125" y="128" text-anchor="middle">本地预测回显</text>
+<text class="muted" x="125" y="150" text-anchor="middle">心跳 · 重传 · 漫游</text>
+<line class="line" x1="125" y1="190" x2="125" y2="210" marker-start="url(#o-h)" marker-end="url(#o-h)"/>
+<rect class="box" x="28" y="214" width="194" height="50" rx="10"/>
+<text x="125" y="236" text-anchor="middle">终端界面</text>
+<text class="muted" x="125" y="254" text-anchor="middle">键盘输入 · 屏幕显示</text>
+<rect class="group" x="480" y="10" width="230" height="270" rx="14"/>
+<text class="bold" x="595" y="34" text-anchor="middle">服务器</text>
+<rect class="hl" x="498" y="50" width="194" height="136" rx="10"/>
+<text class="bold" x="595" y="78" text-anchor="middle">mosh-server</text>
+<text class="muted" x="595" y="106" text-anchor="middle">真正的屏幕状态</text>
+<text class="muted" x="595" y="128" text-anchor="middle">内置终端模拟器</text>
+<text class="muted" x="595" y="150" text-anchor="middle">监听 UDP 60001 起</text>
+<line class="line" x1="595" y1="190" x2="595" y2="210" marker-start="url(#o-h)" marker-end="url(#o-h)"/>
+<rect class="box" x="498" y="214" width="194" height="50" rx="10"/>
+<text x="595" y="236" text-anchor="middle">shell / tmux / vim</text>
+<text class="muted" x="595" y="254" text-anchor="middle">跑在伪终端 pty 里</text>
+<line class="line-acc" x1="226" y1="100" x2="492" y2="100" marker-end="url(#o-a)"/>
+<text x="360" y="90" text-anchor="middle">按键 · 窗口大小</text>
+<text class="acc bold" x="360" y="125" text-anchor="middle">加密 UDP（SSP 协议）</text>
+<line class="line-acc" x1="492" y1="140" x2="226" y2="140" marker-end="url(#o-a)"/>
+<text x="360" y="162" text-anchor="middle">屏幕差分</text>
+<line class="line dash" x1="226" y1="239" x2="492" y2="239" marker-end="url(#o-h)"/>
+<text class="muted" x="360" y="230" text-anchor="middle">SSH：只在开头登录一次</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 520" role="img" aria-label="mosh 整体结构：手机上的 mosh-client 和服务器上的 mosh-server 通过加密 UDP 交换按键和屏幕差分，SSH 只在开头用一次">
+<defs><marker id="om-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker><marker id="om-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker></defs>
+<rect class="group" x="10" y="10" width="340" height="150" rx="14"/>
+<text class="bold" x="180" y="34" text-anchor="middle">手机 / 电脑</text>
+<rect class="hl" x="24" y="46" width="190" height="100" rx="10"/>
+<text class="bold" x="119" y="72" text-anchor="middle">mosh-client</text>
+<text class="muted" x="119" y="96" text-anchor="middle">一份屏幕副本</text>
+<text class="muted" x="119" y="116" text-anchor="middle">本地预测回显</text>
+<text class="muted" x="119" y="136" text-anchor="middle">心跳 · 重传 · 漫游</text>
+<line class="line" x1="216" y1="96" x2="234" y2="96" marker-start="url(#om-h)" marker-end="url(#om-h)"/>
+<rect class="box" x="236" y="46" width="100" height="100" rx="10"/>
+<text x="286" y="90" text-anchor="middle">终端界面</text>
+<text class="muted" x="286" y="112" text-anchor="middle">键盘 · 屏幕</text>
+<rect class="group" x="10" y="360" width="340" height="150" rx="14"/>
+<text class="bold" x="180" y="384" text-anchor="middle">服务器</text>
+<rect class="hl" x="24" y="396" width="190" height="100" rx="10"/>
+<text class="bold" x="119" y="422" text-anchor="middle">mosh-server</text>
+<text class="muted" x="119" y="446" text-anchor="middle">真正的屏幕状态</text>
+<text class="muted" x="119" y="466" text-anchor="middle">内置终端模拟器</text>
+<text class="muted" x="119" y="486" text-anchor="middle">监听 UDP 60001 起</text>
+<line class="line" x1="216" y1="446" x2="234" y2="446" marker-start="url(#om-h)" marker-end="url(#om-h)"/>
+<rect class="box" x="236" y="396" width="100" height="100" rx="10"/>
+<text x="286" y="430" text-anchor="middle">shell</text>
+<text x="286" y="450" text-anchor="middle">tmux · vim</text>
+<text class="muted" x="286" y="474" text-anchor="middle">跑在 pty 里</text>
+<line class="line-acc" x1="60" y1="148" x2="60" y2="392" marker-end="url(#om-a)"/>
+<line class="line-acc" x1="96" y1="392" x2="96" y2="148" marker-end="url(#om-a)"/>
+<text x="112" y="232" text-anchor="start">↓ 按键 · 窗口大小</text>
+<text x="112" y="256" text-anchor="start">↑ 屏幕差分</text>
+<text class="acc bold" x="112" y="284" text-anchor="start">加密 UDP（SSP 协议）</text>
+<line class="line dash" x1="286" y1="148" x2="286" y2="392" marker-end="url(#om-h)"/>
+<text class="muted" x="276" y="330" text-anchor="end">SSH：只在开头登录一次</text>
+</svg>
+<figcaption>图 1：mosh 的两端。SSH 只负责“开门”，之后的终端流量全部走加密 UDP。</figcaption>
+</figure>
+<p>具体拆开看，干活的是两个成对的程序：服务器上的 <strong><code>mosh-server</code></strong> 在伪终端（pty）里起一个 shell，并用内置的终端模拟器实时算出当前的真实屏幕；手机或电脑上的 <strong><code>mosh-client</code></strong> 负责把你的按键发过去，再把收到的屏幕差分应用到本地副本上画出来。</p>
+<p>平时敲 <code>mosh user@server</code> 时，外层脚本会先借 SSH 登录一次，把 <code>mosh-server</code> 拉起来，紧接着就把控制权交给 <code>mosh-client</code>。整个过程不需要 root 权限，也不用提前在服务器上配置常驻守护进程。</p>
+
+<h2 id="bootstrap">第一步：借 SSH 登录，拿到端口和密钥</h2>
+<p>很多人第一次听 mosh 会好奇：它改走 UDP 之后，账号密码和公钥认证是怎么做的？答案很巧妙——mosh 压根没有自己重造认证体系，而是借现成的 SSH 开门。</p>
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 720 400" role="img" aria-label="mosh 启动时序：客户端用 SSH 登录并运行 mosh-server new，服务器回 MOSH CONNECT 端口和密钥，SSH 退出后改走 UDP">
+<defs>
+<marker id="b-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="b-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="box" x="40" y="12" width="140" height="38" rx="8"/>
+<text class="bold" x="110" y="36" text-anchor="middle">mosh（客户端）</text>
+<rect class="box" x="290" y="12" width="140" height="38" rx="8"/>
+<text class="bold" x="360" y="36" text-anchor="middle">sshd</text>
+<rect class="box" x="540" y="12" width="140" height="38" rx="8"/>
+<text class="bold" x="610" y="36" text-anchor="middle">mosh-server</text>
+<line class="line dash" x1="110" y1="50" x2="110" y2="392"/>
+<line class="line dash" x1="360" y1="50" x2="360" y2="262"/>
+<line class="line dash" x1="610" y1="120" x2="610" y2="392"/>
+<line class="line" x1="112" y1="88" x2="356" y2="88" marker-end="url(#b-h)"/>
+<text x="234" y="78" text-anchor="middle">① ssh user@server</text>
+<text class="muted" x="234" y="106" text-anchor="middle">TCP 22，普通的 SSH 登录</text>
+<line class="line" x1="362" y1="132" x2="606" y2="132" marker-end="url(#b-h)"/>
+<text x="484" y="122" text-anchor="middle">② 运行 mosh-server new</text>
+<rect class="hl" x="530" y="148" width="160" height="50" rx="8"/>
+<text class="muted" x="610" y="168" text-anchor="middle">绑定 UDP 端口</text>
+<text class="muted" x="610" y="187" text-anchor="middle">生成 128 位随机密钥</text>
+<line class="line" x1="606" y1="226" x2="114" y2="226" marker-end="url(#b-h)"/>
+<rect class="knock" x="340" y="201" width="40" height="20"/>
+<rect class="knock" x="340" y="231" width="40" height="18"/>
+<text class="mono" x="360" y="216" text-anchor="middle">③ MOSH CONNECT 60001 4NeCCgvZFe2RnPgrcU1PQw</text>
+<text class="muted" x="360" y="244" text-anchor="middle">经 SSH 通道送回，别人看不到</text>
+<path class="line" d="M352,256L368,272M368,256L352,272"/>
+<text class="muted" x="380" y="290" text-anchor="start">④ SSH 退出，mosh-server 转入后台</text>
+<line class="line-acc" x1="112" y1="330" x2="606" y2="330" marker-end="url(#b-a)"/>
+<text class="acc" x="360" y="320" text-anchor="middle">⑤ 第一个加密 UDP 包（用拿到的密钥）</text>
+<line class="line-acc" x1="606" y1="372" x2="114" y2="372" marker-end="url(#b-a)"/>
+<text class="acc" x="360" y="362" text-anchor="middle">⑥ 屏幕状态……之后只走 UDP</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 444" role="img" aria-label="mosh 启动时序：客户端用 SSH 登录并运行 mosh-server new，服务器回 MOSH CONNECT 端口和密钥，SSH 退出后改走 UDP">
+<defs><marker id="bm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker><marker id="bm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker></defs>
+<rect class="box" x="10" y="10" width="100" height="36" rx="8"/>
+<text class="bold" x="60" y="33" text-anchor="middle">客户端</text>
+<rect class="box" x="130" y="10" width="100" height="36" rx="8"/>
+<text class="bold" x="180" y="33" text-anchor="middle">sshd</text>
+<rect class="box" x="250" y="10" width="100" height="36" rx="8"/>
+<text class="bold" x="300" y="33" text-anchor="middle">mosh-server</text>
+<line class="line dash" x1="60" y1="46" x2="60" y2="436"/>
+<line class="line dash" x1="180" y1="46" x2="180" y2="290"/>
+<line class="line dash" x1="300" y1="146" x2="300" y2="436"/>
+<line class="line" x1="62" y1="86" x2="176" y2="86" marker-end="url(#bm-h)"/>
+<text x="120" y="76" text-anchor="middle">① ssh 登录</text>
+<text class="muted" x="120" y="104" text-anchor="middle">TCP 22</text>
+<line class="line" x1="182" y1="140" x2="296" y2="140" marker-end="url(#bm-h)"/>
+<text x="240" y="130" text-anchor="middle">② mosh-server new</text>
+<rect class="hl" x="225" y="154" width="130" height="46" rx="8"/>
+<text class="muted" x="290" y="173" text-anchor="middle">绑定 UDP 端口</text>
+<text class="muted" x="290" y="191" text-anchor="middle">生成随机密钥</text>
+<rect class="knock" x="170" y="208" width="20" height="38"/>
+<rect class="knock" x="170" y="258" width="20" height="18"/>
+<text class="mono" x="180" y="222" text-anchor="middle">③ MOSH CONNECT 60001</text>
+<text class="mono" x="180" y="240" text-anchor="middle">4NeCCgvZFe2RnPgrcU1PQw</text>
+<line class="line" x1="296" y1="250" x2="64" y2="250" marker-end="url(#bm-h)"/>
+<text class="muted" x="180" y="270" text-anchor="middle">经 SSH 通道送回</text>
+<path class="line" d="M172,290L188,306M188,290L172,306"/>
+<text class="muted" x="180" y="330" text-anchor="middle">④ SSH 退出，mosh-server 转入后台</text>
+<line class="line-acc" x1="62" y1="376" x2="296" y2="376" marker-end="url(#bm-a)"/>
+<text class="acc" x="180" y="364" text-anchor="middle">⑤ 第一个加密 UDP 包</text>
+<line class="line-acc" x1="296" y1="420" x2="64" y2="420" marker-end="url(#bm-a)"/>
+<text class="acc" x="180" y="408" text-anchor="middle">⑥ 屏幕状态……之后只走 UDP</text>
+</svg>
+<figcaption>图 2：启动过程。端口和密钥搭 SSH 的便车送到客户端，登录认证完全复用 SSH。</figcaption>
+</figure>
+<pre><code>ssh -t user@server -- mosh-server new -s -l LANG=en_US.UTF-8
+# 服务器绑定 60000–61000 空闲 UDP 端口、生成随机 AES-128 密钥并返回：
+# MOSH CONNECT 60001 4NeCCgvZFe2RnPgrcU1PQw
+MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
+<p>这一步走完，所有身份认证都已经由 SSH 安全完成，新生成的 128 位一次性会话密钥也只经由加密的 SSH 通道传回客户端。随后这条 SSH 连接直接退出，<code>mosh-server</code> 转入后台，安静地等待客户端用这把密钥发来第一个合法的 UDP 数据包。</p>
+
+<h2 id="layers">协议分几层</h2>
+<p>SSH 退场之后，剩下的交互全部跑在裸 UDP 上。因为没有 TCP 替它管可靠性和拥塞，mosh 自己在上面叠了四层很薄的协议：最底层的数据报层负责加密、防篡改和切网漫游；往上是压缩与分片；再往上是核心的状态同步协议 SSP；最顶层就是终端按键和屏幕画面。</p>
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 720 330" role="img" aria-label="mosh 协议栈，从上到下：用户输入流和屏幕状态、SSP 传输指令、zlib 压缩与分片、加密数据报层、UDP">
+<rect class="box" x="20" y="20" width="150" height="50" rx="8"/>
+<text class="bold" x="95" y="50" text-anchor="middle">同步的对象</text>
+<rect class="box" x="180" y="20" width="255" height="50" rx="8"/>
+<text x="307" y="41" text-anchor="middle">用户输入流（客户端 → 服务器）</text>
+<text class="muted" x="307" y="60" text-anchor="middle">每个按键都必须送到</text>
+<rect class="box" x="445" y="20" width="255" height="50" rx="8"/>
+<text x="572" y="41" text-anchor="middle">屏幕状态（服务器 → 客户端）</text>
+<text class="muted" x="572" y="60" text-anchor="middle">中间画面可以跳过</text>
+<rect class="hl" x="20" y="80" width="150" height="50" rx="8"/>
+<text class="bold" x="95" y="110" text-anchor="middle">传输层 SSP</text>
+<rect class="hl" x="180" y="80" width="520" height="50" rx="8"/>
+<text class="mono" x="440" y="101" text-anchor="middle">Instruction { old_num, new_num, ack_num, throwaway_num, diff }</text>
+<text class="muted" x="440" y="120" text-anchor="middle">“把你手里的第 old_num 号状态，用 diff 变成第 new_num 号”</text>
+<rect class="box" x="20" y="140" width="150" height="50" rx="8"/>
+<text class="bold" x="95" y="170" text-anchor="middle">压缩与分片</text>
+<rect class="box" x="180" y="140" width="520" height="50" rx="8"/>
+<text x="440" y="170" text-anchor="middle">protobuf 编码 → zlib 压缩 → 切成几百字节的小片，避免 IP 分片</text>
+<rect class="box" x="20" y="200" width="150" height="50" rx="8"/>
+<text class="bold" x="95" y="230" text-anchor="middle">数据报层</text>
+<rect class="box" x="180" y="200" width="520" height="50" rx="8"/>
+<text x="440" y="221" text-anchor="middle">AES-128-OCB 加密认证 · 序号 · 时间戳测往返时间</text>
+<text class="muted" x="440" y="240" text-anchor="middle">认准最新合法包的来源地址，实现漫游</text>
+<rect class="group" x="20" y="260" width="680" height="50" rx="8"/>
+<text class="bold" x="360" y="290" text-anchor="middle">UDP / IP</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 422" role="img" aria-label="mosh 协议栈，从上到下：用户输入流和屏幕状态、SSP 传输指令、zlib 压缩与分片、加密数据报层、UDP">
+<rect class="box" x="10" y="10" width="165" height="74" rx="8"/>
+<text class="bold" x="92" y="34" text-anchor="middle">用户输入流</text>
+<text class="muted" x="92" y="54" text-anchor="middle">客户端 → 服务器</text>
+<text class="muted" x="92" y="72" text-anchor="middle">每个按键都要送到</text>
+<rect class="box" x="185" y="10" width="165" height="74" rx="8"/>
+<text class="bold" x="267" y="34" text-anchor="middle">屏幕状态</text>
+<text class="muted" x="267" y="54" text-anchor="middle">服务器 → 客户端</text>
+<text class="muted" x="267" y="72" text-anchor="middle">中间画面可以跳过</text>
+<rect class="hl" x="10" y="94" width="340" height="92" rx="8"/>
+<text class="bold" x="180" y="116" text-anchor="middle">传输层 SSP</text>
+<text class="mono" x="180" y="138" text-anchor="middle">old_num · new_num · ack_num</text>
+<text class="mono" x="180" y="158" text-anchor="middle">throwaway_num · diff</text>
+<text class="muted" x="180" y="178" text-anchor="middle">把第 old_num 号状态用 diff 变成 new_num 号</text>
+<rect class="box" x="10" y="196" width="340" height="66" rx="8"/>
+<text class="bold" x="180" y="220" text-anchor="middle">压缩与分片</text>
+<text class="muted" x="180" y="244" text-anchor="middle">protobuf → zlib → 几百字节的小片</text>
+<rect class="box" x="10" y="272" width="340" height="86" rx="8"/>
+<text class="bold" x="180" y="296" text-anchor="middle">数据报层</text>
+<text class="muted" x="180" y="318" text-anchor="middle">AES-128-OCB 加密 · 序号 · 时间戳</text>
+<text class="muted" x="180" y="340" text-anchor="middle">认准最新合法包的来源地址（漫游）</text>
+<rect class="group" x="10" y="368" width="340" height="44" rx="8"/>
+<text class="bold" x="180" y="395" text-anchor="middle">UDP / IP</text>
+</svg>
+<figcaption>图 3：mosh 的协议栈。没有 TCP，可靠性由上面的 SSP 自己负责。</figcaption>
+</figure>
+
+<p>下面顺着协议栈从底往上，先看数据报层是怎么同时搞定加密和漫游的。</p>
+
+<h2 id="datagram">数据报层：加密、序号、测速和漫游</h2>
+<h3>一个 UDP 包里有什么</h3>
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 720 210" role="img" aria-label="mosh UDP 包格式：8 字节方向位加序号明文，加密的时间戳、回应时间戳、分片头和分片数据，最后是 16 字节认证标签">
+<text class="muted" x="70" y="34" text-anchor="middle">明文</text>
+<path class="line" d="M12,44V40H128V44"/>
+<text class="acc" x="370" y="34" text-anchor="middle">加密（AES-128-OCB）</text>
+<path class="line-acc" d="M132,44V40H608V44"/>
+<text class="muted" x="660" y="34" text-anchor="middle">认证</text>
+<path class="line" d="M612,44V40H708V44"/>
+<rect class="box" x="10" y="52" width="120" height="50"/>
+<text class="bold" x="70" y="76" text-anchor="middle">nonce</text>
+<text class="muted" x="70" y="94" text-anchor="middle">8 字节</text>
+<rect class="hl" x="130" y="52" width="80" height="50"/>
+<text class="bold" x="170" y="76" text-anchor="middle">时间戳</text>
+<text class="muted" x="170" y="94" text-anchor="middle">2 字节</text>
+<rect class="hl" x="210" y="52" width="90" height="50"/>
+<text class="bold" x="255" y="76" text-anchor="middle">回应时间戳</text>
+<text class="muted" x="255" y="94" text-anchor="middle">2 字节</text>
+<rect class="hl" x="300" y="52" width="110" height="50"/>
+<text class="bold" x="355" y="76" text-anchor="middle">分片头</text>
+<text class="muted" x="355" y="94" text-anchor="middle">10 字节</text>
+<rect class="hl" x="410" y="52" width="200" height="50"/>
+<text class="bold" x="510" y="76" text-anchor="middle">分片数据</text>
+<text class="muted" x="510" y="94" text-anchor="middle">压缩后的 Instruction</text>
+<rect class="box" x="610" y="52" width="100" height="50"/>
+<text class="bold" x="660" y="76" text-anchor="middle">标签</text>
+<text class="muted" x="660" y="94" text-anchor="middle">16 字节</text>
+<text class="muted" x="70" y="128" text-anchor="middle">最高位：方向</text>
+<text class="muted" x="70" y="146" text-anchor="middle">其余 63 位：序号</text>
+<text class="muted" x="170" y="128" text-anchor="middle">发送时刻</text>
+<text class="muted" x="170" y="146" text-anchor="middle">（毫秒）</text>
+<text class="muted" x="255" y="128" text-anchor="middle">对方的时间戳</text>
+<text class="muted" x="255" y="146" text-anchor="middle">+ 停留时间</text>
+<text class="muted" x="355" y="128" text-anchor="middle">指令编号</text>
+<text class="muted" x="355" y="146" text-anchor="middle">片号 · 末片标记</text>
+<text class="muted" x="510" y="128" text-anchor="middle">一条指令可能</text>
+<text class="muted" x="510" y="146" text-anchor="middle">拆成好几片</text>
+<text class="muted" x="660" y="128" text-anchor="middle">改动任何一位</text>
+<text class="muted" x="660" y="146" text-anchor="middle">都会校验失败</text>
+<text x="360" y="190" text-anchor="middle">收到包先验标签：不是用会话密钥加密的，直接丢弃，不回任何东西。</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 384" role="img" aria-label="mosh UDP 包格式：8 字节方向位加序号明文，加密的时间戳、回应时间戳、分片头和分片数据，最后是 16 字节认证标签">
+<rect class="hl" x="10" y="12" width="16" height="16" rx="3"/>
+<text class="muted" x="32" y="25" text-anchor="start">加密（AES-128-OCB）</text>
+<rect class="box" x="214" y="12" width="16" height="16" rx="3"/>
+<text class="muted" x="236" y="25" text-anchor="start">明文 / 认证标签</text>
+<rect class="box" x="10" y="44" width="130" height="46"/>
+<text class="bold" x="75" y="64" text-anchor="middle">nonce</text>
+<text class="muted" x="75" y="82" text-anchor="middle">8 字节</text>
+<text class="muted" x="152" y="72" text-anchor="start">最高位：方向；其余 63 位：序号</text>
+<rect class="hl" x="10" y="90" width="130" height="46"/>
+<text class="bold" x="75" y="110" text-anchor="middle">时间戳</text>
+<text class="muted" x="75" y="128" text-anchor="middle">2 字节</text>
+<text class="muted" x="152" y="118" text-anchor="start">发送时刻（毫秒）</text>
+<rect class="hl" x="10" y="136" width="130" height="46"/>
+<text class="bold" x="75" y="156" text-anchor="middle">回应时间戳</text>
+<text class="muted" x="75" y="174" text-anchor="middle">2 字节</text>
+<text class="muted" x="152" y="164" text-anchor="start">对方的时间戳 + 停留时间</text>
+<rect class="hl" x="10" y="182" width="130" height="46"/>
+<text class="bold" x="75" y="202" text-anchor="middle">分片头</text>
+<text class="muted" x="75" y="220" text-anchor="middle">10 字节</text>
+<text class="muted" x="152" y="210" text-anchor="start">指令编号 · 片号 · 末片标记</text>
+<rect class="hl" x="10" y="228" width="130" height="46"/>
+<text class="bold" x="75" y="248" text-anchor="middle">分片数据</text>
+<text class="muted" x="75" y="266" text-anchor="middle">不定长</text>
+<text class="muted" x="152" y="256" text-anchor="start">压缩后的 Instruction，可拆成多片</text>
+<rect class="box" x="10" y="274" width="130" height="46"/>
+<text class="bold" x="75" y="294" text-anchor="middle">标签</text>
+<text class="muted" x="75" y="312" text-anchor="middle">16 字节</text>
+<text class="muted" x="152" y="302" text-anchor="start">改动任何一位都会校验失败</text>
+<text x="180" y="350" text-anchor="middle">收到包先验标签：</text>
+<text x="180" y="370" text-anchor="middle">验不过直接丢弃，不回任何东西。</text>
+</svg>
+<figcaption>图 4：mosh 数据报的格式。除了开头 8 字节，其余内容都被加密。</figcaption>
+</figure>
+<p>把这几个字段串起来看，设计得非常紧凑：开头的 8 字节 <strong>nonce</strong> 最高位区分发送方向（客户端 0、服务器 1），剩下 63 位严格单调递增，既保证密文不重用，也用来判断哪个包更新；两个<strong>时间戳</strong>字段互相回显并扣掉本机停留时间，不用额外发探测包就能持续算出往返延迟（RTT）和重传超时；最后的 16 字节<strong>认证标签</strong>由 AES-128-OCB 一步生成，同时完成加密和防篡改，只要验签不过就直接静默丢弃。</p>
+<h3>漫游：服务器只认最新的合法包</h3>
+<p>有了单调递增的序号和强认证标签，切网不断线的“漫游”实现起来反而简单得惊人：</p>
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 720 270" role="img" aria-label="漫游：手机从 Wi-Fi 换到蜂窝网络，新地址发来的合法包序号更大，服务器改往新地址回包">
+<defs>
+<marker id="r-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="r-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="box" x="20" y="100" width="110" height="70" rx="12"/>
+<text class="bold" x="75" y="130" text-anchor="middle">手机</text>
+<text class="muted" x="75" y="150" text-anchor="middle">mosh-client</text>
+<rect class="box" x="590" y="100" width="110" height="70" rx="12"/>
+<text class="bold" x="645" y="130" text-anchor="middle">服务器</text>
+<text class="muted" x="645" y="150" text-anchor="middle">mosh-server</text>
+<g class="faded">
+<rect class="box" x="270" y="20" width="180" height="54" rx="27"/>
+<text class="bold" x="360" y="43" text-anchor="middle">Wi-Fi</text>
+<text class="muted" x="360" y="62" text-anchor="middle">出口 203.0.113.7</text>
+<line class="line dash" x1="130" y1="115" x2="268" y2="56"/>
+<line class="line dash" x1="452" y1="56" x2="588" y2="115" marker-end="url(#r-h)"/>
+</g>
+<text class="muted" x="360" y="100" text-anchor="middle">旧路径：走出 Wi-Fi 就不通了</text>
+<rect class="hl" x="270" y="190" width="180" height="54" rx="27"/>
+<text class="bold" x="360" y="213" text-anchor="middle">蜂窝网络</text>
+<text class="muted" x="360" y="232" text-anchor="middle">出口 198.51.100.24</text>
+<line class="line-acc" x1="132" y1="155" x2="266" y2="210" marker-end="url(#r-a)"/>
+<line class="line-acc" x1="454" y1="210" x2="588" y2="155" marker-end="url(#r-a)"/>
+<text class="acc" x="198" y="214" text-anchor="end">序号 1042</text>
+<text class="acc" x="360" y="160" text-anchor="middle">通过认证 + 序号最大 → 改往新地址回包</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 452" role="img" aria-label="漫游：手机从 Wi-Fi 换到蜂窝网络，新地址发来的合法包序号更大，服务器改往新地址回包">
+<defs><marker id="rm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker><marker id="rm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker></defs>
+<rect class="box" x="125" y="10" width="110" height="60" rx="12"/>
+<text class="bold" x="180" y="36" text-anchor="middle">手机</text>
+<text class="muted" x="180" y="56" text-anchor="middle">mosh-client</text>
+<rect class="box" x="125" y="330" width="110" height="60" rx="12"/>
+<text class="bold" x="180" y="356" text-anchor="middle">服务器</text>
+<text class="muted" x="180" y="376" text-anchor="middle">mosh-server</text>
+<g class="faded">
+<rect class="box" x="10" y="160" width="150" height="54" rx="27"/>
+<text class="bold" x="85" y="183" text-anchor="middle">Wi-Fi</text>
+<text class="muted" x="85" y="202" text-anchor="middle">出口 203.0.113.7</text>
+<line class="line dash" x1="140" y1="72" x2="85" y2="158"/>
+<line class="line dash" x1="85" y1="216" x2="140" y2="328" marker-end="url(#rm-h)"/>
+</g>
+<text class="muted" x="10" y="110" text-anchor="start">旧路径：已不通</text>
+<rect class="hl" x="200" y="160" width="150" height="54" rx="27"/>
+<text class="bold" x="275" y="183" text-anchor="middle">蜂窝网络</text>
+<text class="muted" x="275" y="202" text-anchor="middle">出口 198.51.100.24</text>
+<line class="line-acc" x1="220" y1="72" x2="273" y2="156" marker-end="url(#rm-a)"/>
+<line class="line-acc" x1="275" y1="218" x2="222" y2="326" marker-end="url(#rm-a)"/>
+<text class="acc" x="262" y="118" text-anchor="start">序号 1042</text>
+<text class="acc" x="180" y="420" text-anchor="middle">通过认证 + 序号最大</text>
+<text class="acc" x="180" y="440" text-anchor="middle">→ 改往新地址回包</text>
+</svg>
+<figcaption>图 5：漫游。服务器不记“连接”，只记“最近一次收到合法新包的地址”。</figcaption>
+</figure>
+<p>服务器根本不把会话绑死在某个 IP 上，它只记住一条规则：<strong>只要收到一个验签通过、而且序号比之前都大的包，就把回包目标切到这个新地址</strong>。攻击者伪造的包过不了认证标签，截获重放的旧包序号又不够大，既安全又不需要重新握手。</p>
+<p>为了在手机静置时保住路由器的 NAT 映射，客户端空闲时每 <strong>3 秒</strong>发一次心跳；如果超过 <strong>10 秒</strong>收不到任何回包，它会主动换一个新的本地 UDP 端口继续发，绕开已经失效的 NAT 表项。</p>
+
+<h2 id="ssp">状态同步协议 SSP：只追最新的屏幕</h2>
+<p>数据报层解决的是“IP 变了依然能通”，但真正让弱网终端变得跟手的，是往上一层的状态同步协议（SSP）。</p>
+<h3>为什么 TCP 字节流不适合弱网终端</h3>
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 720 330" role="img" aria-label="对比：SSH 的 TCP 字节流里输出排队，必须按顺序全部送达；mosh 只把客户端持有的 1 号屏幕直接更新到最新的 5 号屏幕，中间画面跳过">
+<defs>
+<marker id="s-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="s-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<text class="bold" x="20" y="30">SSH 跑在 TCP 上：字节流，按顺序一个都不能少</text>
+<rect class="box" x="20" y="48" width="100" height="60" rx="10"/>
+<text x="70" y="83" text-anchor="middle">客户端</text>
+<rect class="box" x="600" y="48" width="100" height="60" rx="10"/>
+<text x="650" y="83" text-anchor="middle">服务器</text>
+<rect class="group" x="132" y="60" width="456" height="36" rx="6"/>
+<rect class="hl" x="142" y="66" width="40" height="24" rx="4"/><text class="mono" x="162" y="83" text-anchor="middle">1</text>
+<rect class="hl" x="190" y="66" width="40" height="24" rx="4"/><text class="mono" x="210" y="83" text-anchor="middle">2</text>
+<rect class="hl" x="238" y="66" width="40" height="24" rx="4"/><text class="mono" x="258" y="83" text-anchor="middle">3</text>
+<rect class="hl" x="286" y="66" width="40" height="24" rx="4"/><text class="mono" x="306" y="83" text-anchor="middle">4</text>
+<rect class="hl" x="334" y="66" width="40" height="24" rx="4"/><text class="mono" x="354" y="83" text-anchor="middle">5</text>
+<rect class="hl" x="382" y="66" width="40" height="24" rx="4"/><text class="mono" x="402" y="83" text-anchor="middle">6</text>
+<rect class="hl" x="430" y="66" width="40" height="24" rx="4"/><text class="mono" x="450" y="83" text-anchor="middle">7</text>
+<rect class="hl" x="478" y="66" width="40" height="24" rx="4"/><text class="mono" x="498" y="83" text-anchor="middle">8</text>
+<rect class="hl" x="526" y="66" width="52" height="24" rx="4"/><text class="mono" x="552" y="83" text-anchor="middle">…</text>
+<line class="line" x1="586" y1="112" x2="134" y2="112" marker-end="url(#s-h)"/>
+<text class="muted" x="360" y="134" text-anchor="middle">cat 一个大日志：几 MB 输出已经在管道和缓冲区里排队，按 Ctrl-C 后还得等它们全部送完</text>
+<text class="bold" x="20" y="182">mosh：服务器只把对方手里的状态直接改到最新</text>
+<rect class="box" x="20" y="200" width="100" height="70" rx="10"/>
+<text x="70" y="230" text-anchor="middle">客户端</text>
+<text class="muted" x="70" y="252" text-anchor="middle">持有 #1</text>
+<rect class="group" x="370" y="194" width="330" height="116" rx="12"/>
+<text class="muted" x="535" y="300" text-anchor="middle">服务器上的屏幕，每次输出都生成新状态</text>
+<rect class="box" x="385" y="210" width="50" height="40" rx="4"/><text class="mono" x="410" y="235" text-anchor="middle">#1</text>
+<g class="faded">
+<rect class="box" x="447" y="210" width="50" height="40" rx="4"/><text class="mono" x="472" y="235" text-anchor="middle">#2</text>
+<rect class="box" x="509" y="210" width="50" height="40" rx="4"/><text class="mono" x="534" y="235" text-anchor="middle">#3</text>
+<rect class="box" x="571" y="210" width="50" height="40" rx="4"/><text class="mono" x="596" y="235" text-anchor="middle">#4</text>
+</g>
+<rect class="hl" x="633" y="210" width="50" height="40" rx="4"/><text class="mono acc" x="658" y="235" text-anchor="middle">#5</text>
+<text class="muted" x="534" y="272" text-anchor="middle">#2–#4 不用发</text>
+<line class="line-acc" x1="362" y1="230" x2="126" y2="230" marker-end="url(#s-a)"/>
+<text class="acc" x="244" y="220" text-anchor="middle">diff：#1 → #5</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 400" role="img" aria-label="对比：SSH 的 TCP 字节流里输出排队，必须按顺序全部送达；mosh 只把客户端持有的 1 号屏幕直接更新到最新的 5 号屏幕，中间画面跳过">
+<defs><marker id="sm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker><marker id="sm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker></defs>
+<text class="bold" x="10" y="24" text-anchor="start">SSH（TCP）：字节流，一个都不能少</text>
+<rect class="box" x="10" y="40" width="70" height="50" rx="8"/>
+<text x="45" y="70" text-anchor="middle">客户端</text>
+<rect class="box" x="280" y="40" width="70" height="50" rx="8"/>
+<text x="315" y="70" text-anchor="middle">服务器</text>
+<rect class="group" x="88" y="50" width="184" height="30" rx="6"/>
+<rect class="hl" x="96" y="55" width="28" height="20" rx="4"/><text class="mono" x="110" y="70" text-anchor="middle">1</text>
+<rect class="hl" x="132" y="55" width="28" height="20" rx="4"/><text class="mono" x="146" y="70" text-anchor="middle">2</text>
+<rect class="hl" x="168" y="55" width="28" height="20" rx="4"/><text class="mono" x="182" y="70" text-anchor="middle">3</text>
+<rect class="hl" x="204" y="55" width="28" height="20" rx="4"/><text class="mono" x="218" y="70" text-anchor="middle">4</text>
+<rect class="hl" x="240" y="55" width="28" height="20" rx="4"/><text class="mono" x="254" y="70" text-anchor="middle">…</text>
+<line class="line" x1="270" y1="100" x2="92" y2="100" marker-end="url(#sm-h)"/>
+<text class="muted" x="180" y="124" text-anchor="middle">cat 大日志：几 MB 输出已在排队，</text>
+<text class="muted" x="180" y="144" text-anchor="middle">按 Ctrl-C 后还得等它们送完</text>
+<text class="bold" x="10" y="186" text-anchor="start">mosh：直接改到最新状态</text>
+<rect class="group" x="10" y="200" width="340" height="98" rx="12"/>
+<rect class="box" x="27" y="212" width="50" height="36" rx="4"/><text class="mono" x="52" y="235" text-anchor="middle">#1</text>
+<g class="faded"><rect class="box" x="91" y="212" width="50" height="36" rx="4"/><text class="mono" x="116" y="235" text-anchor="middle">#2</text>
+</g>
+<g class="faded"><rect class="box" x="155" y="212" width="50" height="36" rx="4"/><text class="mono" x="180" y="235" text-anchor="middle">#3</text>
+</g>
+<g class="faded"><rect class="box" x="219" y="212" width="50" height="36" rx="4"/><text class="mono" x="244" y="235" text-anchor="middle">#4</text>
+</g>
+<rect class="hl" x="283" y="212" width="50" height="36" rx="4"/><text class="mono acc" x="308" y="235" text-anchor="middle">#5</text>
+<text class="muted" x="150" y="268" text-anchor="middle">#2–#4 不用发</text>
+<text class="muted" x="180" y="288" text-anchor="middle">服务器上的屏幕，每次输出一个新状态</text>
+<line class="line-acc" x1="308" y1="250" x2="308" y2="336" marker-end="url(#sm-a)"/>
+<text class="acc" x="298" y="322" text-anchor="end">diff：#1 → #5</text>
+<rect class="box" x="10" y="340" width="340" height="50" rx="10"/>
+<text x="180" y="362" text-anchor="middle">客户端</text>
+<text class="muted" x="180" y="380" text-anchor="middle">持有 #1，收到后变成 #5</text>
+</svg>
+<figcaption>图 6：字节流必须一个不落地按顺序送达；状态同步只关心“对方手里是哪一版、最新是哪一版”。</figcaption>
+</figure>
+<p>在弱网下连过 SSH 的人肯定遇到过这种尴尬：一不小心 <code>cat</code> 了一个几十兆的日志，哪怕立刻狂按 <code>Ctrl-C</code>，终端依然要刷上半分钟才停下来。原因在于 TCP 必须把已经塞进缓冲区的每一个旧字节按顺序送到，后面的中断反馈全被堵在后面。SSP 换了一种思路——给服务器的每次屏幕状态编上版本号，只计算“客户端手里那版 → 服务器最新版”之间的最小差分。中间的过渡画面直接跳过，路上丢掉的旧包也无需死磕重传，下一次差分自然就把它盖过去了。</p>
+<h3>一条 Instruction 里带了哪些字段</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>字段</th><th>作用</th></tr>
+</thead>
+<tbody>
+<tr><td><code>old_num</code> / <code>new_num</code></td><td>这次差分的基准版本和目标版本</td></tr>
+<tr><td><code>diff</code></td><td>具体的状态差分内容（为空时顺便充当心跳或确认包）</td></tr>
+<tr><td><code>ack_num</code> / <code>throwaway_num</code></td><td>捎带确认自己已经收到哪一版，并通知对方可以丢掉更早的旧基准</td></tr>
+<tr><td><code>protocol_version</code> / <code>chaff</code></td><td>协议版本（2），以及防止按包长推测按键的随机填充</td></tr>
+</tbody>
+</table></div>
+<h3>发送节奏与两个方向的差异</h3>
+<p>SSP 会根据实时测出的 RTT 自动控制发送节奏，间隔取半个 RTT 并限制在 <strong>20–250 ms</strong> 之间，既不会把慢网打满，也能跟上快网刷新；空闲时则退回每 3 秒一次心跳。</p>
+<p>值得注意的是，上下行同步的对象并不对称：<strong>客户端到服务器</strong>传的是你的按键流（<code>Keystroke</code>）和窗口尺寸变化，每个按键都关乎命令对错，不能跳过；<strong>服务器到客户端</strong>传的则是更新画面所需的最小转义序列（<code>HostBytes</code>）和确认标记 <code>EchoAck</code>，只要最终画面一致，中间一闪而过的帧完全可以略过。</p>
+
+<h2 id="predict">本地预测回显：高延迟下也能跟手打字</h2>
+<p>哪怕已经换成了状态同步，物理往返延迟依然存在。当延迟涨到 200 ms 以上时，你每敲一个字母都要等一会儿才在屏幕上冒出来，手感会非常割裂。mosh 客户端为此做了一层<strong>本地预测回显</strong>：敲下普通可见字符时，先把它画在临时的覆盖层上（延迟高时会带一条下划线，提醒你这是客户端猜的），再等服务器在收到按键约 50 ms 后带回的 <code>EchoAck</code> 校对。</p>
+<p>如果服务器真实屏幕上确实出现了同样的字符，下划线去掉、预测转正；要是猜错了——最典型的就是输入密码时服务器根本不回显——预测字符会立刻撤回。遇到回车、<code>Esc</code> 或 <code>Ctrl</code> 组合键则会开启新的预测轮次（epoch），不管客户端怎么猜，最终画面永远以服务器为准。</p>
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 720 222" role="img" aria-label="预测回显的三种情况：先显示带下划线的预测字符；服务器确认后去掉下划线；猜错时撤回，以服务器屏幕为准">
+<text class="bold" x="120" y="24" text-anchor="middle">① 按下 l、s</text>
+<rect class="term" x="10" y="38" width="220" height="90" rx="10"/>
+<text class="term-text" x="26" y="90" textLength="36" lengthAdjust="spacingAndGlyphs">$ ls</text>
+<line class="line-acc" x1="44" y1="96" x2="62" y2="96"/>
+<rect x="64" y="76" width="9" height="18" fill="#e8e6ef" opacity="0.8"/>
+<text class="muted" x="120" y="152" text-anchor="middle">还没收到回显，先画上去</text>
+<text class="muted" x="120" y="172" text-anchor="middle">网慢时加下划线提示“这是猜的”</text>
+<text class="bold" x="360" y="24" text-anchor="middle">② 服务器确认</text>
+<rect class="term" x="250" y="38" width="220" height="90" rx="10"/>
+<text class="term-text" x="266" y="90" textLength="36" lengthAdjust="spacingAndGlyphs">$ ls</text>
+<rect x="304" y="76" width="9" height="18" fill="#e8e6ef" opacity="0.8"/>
+<text class="muted" x="360" y="152" text-anchor="middle">服务器的屏幕里也出现了 ls</text>
+<text class="muted" x="360" y="172" text-anchor="middle">下划线去掉，预测转正</text>
+<text class="bold" x="600" y="24" text-anchor="middle">③ 猜错了，比如输入密码</text>
+<rect class="term" x="490" y="38" width="220" height="90" rx="10"/>
+<text class="term-text" x="506" y="90" textLength="90" lengthAdjust="spacingAndGlyphs">Password:</text>
+<rect x="605" y="76" width="9" height="18" fill="#e8e6ef" opacity="0.8"/>
+<text class="muted" x="600" y="152" text-anchor="middle">服务器确认收到了按键，屏幕上却没有</text>
+<text class="muted" x="600" y="172" text-anchor="middle">撤回预测，一切以服务器为准</text>
+<text x="360" y="212" text-anchor="middle">靠 EchoAck 判断：输入送达约 50 毫秒后，服务器屏幕上该出现的回显应该已经出现了。</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 344" role="img" aria-label="预测回显的三种情况：先显示带下划线的预测字符；服务器确认后去掉下划线；猜错时撤回，以服务器屏幕为准">
+<rect class="term" x="10" y="10" width="150" height="70" rx="10"/>
+<text class="term-text" x="24" y="52" textLength="36" lengthAdjust="spacingAndGlyphs">$ ls</text>
+<line class="line-acc" x1="42" y1="58" x2="60" y2="58"/>
+<rect x="62" y="38" width="9" height="18" fill="#e8e6ef" opacity="0.8"/>
+<text class="bold" x="172" y="28" text-anchor="start">① 按下 l、s</text>
+<text class="muted" x="172" y="52" text-anchor="start">还没收到回显，先画上去</text>
+<text class="muted" x="172" y="72" text-anchor="start">网慢时加下划线：这是猜的</text>
+<rect class="term" x="10" y="106" width="150" height="70" rx="10"/>
+<text class="term-text" x="24" y="148" textLength="36" lengthAdjust="spacingAndGlyphs">$ ls</text>
+<rect x="62" y="134" width="9" height="18" fill="#e8e6ef" opacity="0.8"/>
+<text class="bold" x="172" y="124" text-anchor="start">② 服务器确认</text>
+<text class="muted" x="172" y="148" text-anchor="start">服务器屏幕里也有 ls</text>
+<text class="muted" x="172" y="168" text-anchor="start">下划线去掉，预测转正</text>
+<rect class="term" x="10" y="202" width="150" height="70" rx="10"/>
+<text class="term-text" x="24" y="244" textLength="81" lengthAdjust="spacingAndGlyphs">Password:</text>
+<rect x="114" y="230" width="9" height="18" fill="#e8e6ef" opacity="0.8"/>
+<text class="bold" x="172" y="220" text-anchor="start">③ 猜错了（如输入密码）</text>
+<text class="muted" x="172" y="244" text-anchor="start">按键已确认，屏幕上却没有</text>
+<text class="muted" x="172" y="264" text-anchor="start">撤回预测，以服务器为准</text>
+<text x="180" y="312" text-anchor="middle">靠 EchoAck 判断：</text>
+<text x="180" y="332" text-anchor="middle">输入送达约 50 毫秒后，回显应已出现</text>
+</svg>
+<figcaption>图 7：预测回显。猜对了让打字跟手，猜错了也只是短暂闪一下，最终屏幕总是服务器那一份。</figcaption>
+</figure>
+
+<h2 id="tradeoffs">这套设计带来的取舍</h2>
+<p>理解了前面的机制，日常用 mosh 时碰到的几条限制其实也就顺理成章了——它们几乎全是为了换取弱网漫游而主动做的取舍：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>限制</th><th>背后原因与常见对策</th></tr>
+</thead>
+<tbody>
+<tr><td>没有本地滚动历史</td><td>SSP 只同步当前这一屏，不传滚出屏幕的历史输出；搭配 <code>tmux</code> 即可补齐</td></tr>
+<tr><td>不支持端口、X11 或 agent 转发</td><td>SSH 引导完就退出了，后面的 UDP 协议只传终端状态；需要转发时另开普通 SSH</td></tr>
+<tr><td>需要放行 UDP 60000–61000</td><td>每个会话占一个 UDP 端口；如果两端走了 Tailscale 隧道可以免配公网防火墙</td></tr>
+<tr><td>残留进程与 UTF-8 要求</td><td>配好 <code>MOSH_SERVER_NETWORK_TMOUT</code> 和 UTF-8 locale 即可避免</td></tr>
+</tbody>
+</table></div>
+<p>如果你想一步步配好服务器、或者正在排查连不上的报错，可以接着看《<a href="/zh/blog/mosh-tmux-phone/">mosh 与 tmux 配置指南</a>》和《<a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>》。</p>
+
+<h2 id="roamtty">Roamtty 里的 mosh 实现</h2>
+<p>Roamtty 在 Android（Kotlin）和 iOS（Swift）两端都原生实现了 mosh v2 客户端，直接对接服务器上的官方 <code>mosh-server</code>，不需要装自定义服务端。使用时会默认套上 <code>tmux</code> 补齐滚动历史，遇到封禁 UDP 的网络等待 8 秒无回应就自动回退到普通 SSH（目前版本暂未开启本地预测回显）。具体默认行为可以看《<a href="/zh/blog/mosh-tmux-phone/#roamtty">配置指南里的说明</a>》。</p>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>为什么 Wi-Fi 切 5G 时 SSH 会卡死，而 mosh 能无缝续连？</summary>
+<p>普通 SSH 绑定在单条 TCP 连接和固定客户端 IP 上，切网后字节流立刻中断；mosh 基于加密 UDP 与屏幕状态同步协议（SSP），只要服务端收到来自新 IP 的合法认证数据包，就会自动切到新地址继续同步画面。</p></details>
+<details><summary>用了 mosh 还需要配 tmux 吗？</summary>
+<p>需要。mosh 解决的是弱网和切网时的链路漫游，而 <code>tmux</code> 负责在手机 App 被杀后台或连接超时后保住远端进程并提供完整滚动历史，两者搭配才最稳。</p></details>
+<details><summary>mosh 需要服务器放行哪些端口？</summary>
+<p>mosh 先经普通 SSH 端口（默认 TCP 22）拉起 <code>mosh-server</code> 并协商一次性密钥，之后通信使用 UDP 60000–61000 区间的一个端口（走 Tailscale 内网时通常无需额外开防火墙）。</p></details>
+
+<h2 id="references">参考资料</h2>
+<ul>
+<li>Keith Winstein、Hari Balakrishnan，<a href="https://mosh.org/mosh-paper.pdf">Mosh: An Interactive Remote Shell for Mobile Clients</a>（USENIX ATC 2012）</li>
+<li><a href="https://mosh.org/">mosh 官网</a>与<a href="https://github.com/mobile-shell/mosh">源码</a></li>
+</ul>
+
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">85 秒实机演示 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li><li><a href="/zh/blog/roamtty-architecture/">Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

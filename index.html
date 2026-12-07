@@ -1,62 +1,62 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）</title>
-<meta name="description" content="纯本地直连的 Android 与 iPhone 手机终端，原机运行 Claude Code、Codex、Antigravity（agy）、Grok、OpenCode 与 Pi 官方 CLI，无中转不怕封号；支持实时语音、无边框远程桌面画中画、tmux/mosh、SFTP、端口预览与 5 种界面语言。">
+<title>Roamtty — Mobile SSH &amp; Mosh Terminal for AI Agents</title>
+<meta name="description" content="Local-only iOS &amp; Android SSH/mosh terminal for Claude Code, Codex, agy, OpenCode &amp; Pi CLIs. Live voice, borderless desktop PiP, zero ban risk. $0.99 once.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/">
-<link rel="alternate" hreflang="zh" href="https://roamtty.com/">
-<link rel="alternate" hreflang="en" href="https://roamtty.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://roamtty.com/en/">
-<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/feed.xml">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）">
-<meta property="og:description" content="纯本地直连的 Android 与 iPhone 手机终端，原机运行 Claude Code、Codex、Antigravity（agy）、Grok、OpenCode 与 Pi 官方 CLI，无中转不怕封号；支持实时语音、无边框远程桌面画中画、tmux/mosh、SFTP、端口预览与 5 种界面语言。">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Roamtty — Mobile SSH &amp; Mosh Terminal for AI Agents">
+<meta property="og:description" content="Local-only iOS &amp; Android SSH/mosh terminal for Claude Code, Codex, agy, OpenCode &amp; Pi CLIs. Live voice, borderless desktop PiP, zero ban risk. $0.99 once.">
 <meta property="og:url" content="https://roamtty.com/">
-<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）">
-<meta name="twitter:description" content="纯本地直连的 Android 与 iPhone 手机终端，原机运行 Claude Code、Codex、Antigravity（agy）、Grok、OpenCode 与 Pi 官方 CLI，无中转不怕封号；支持实时语音、无边框远程桌面画中画、tmux/mosh、SFTP、端口预览与 5 种界面语言。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "WebSite", "@id": "https://roamtty.com/#website", "name": "Roamtty", "alternateName": ["Roamtty App", "roamtty.com"], "url": "https://roamtty.com/", "inLanguage": ["zh-CN", "en"], "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "MobileApplication", "@id": "https://roamtty.com/#app", "name": "Roamtty", "url": "https://roamtty.com/", "description": "纯本地直连的 Android 与 iPhone 手机终端，原机运行 Claude Code、Codex、Antigravity（agy）、Grok、OpenCode 与 Pi 官方 CLI，无中转不怕封号；支持实时语音、无边框远程桌面画中画、tmux/mosh、SFTP、端口预览与 5 种界面语言。", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android 8.0+, iOS 16+", "softwareRequirements": "Android 8.0+ or iOS 16+", "inLanguage": ["zh-CN", "zh-Hant", "en", "ja", "ko"], "image": "https://roamtty.com/assets/icon-512.png", "screenshot": ["https://roamtty.com/assets/screens/pip-zh.webp", "https://roamtty.com/assets/screens/toolbar-zh.webp", "https://roamtty.com/assets/screens/monitor-zh.webp", "https://roamtty.com/assets/screens/sessions-zh.webp"], "offers": {"@type": "Offer", "price": "0.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "installUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "downloadUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "featureList": ["AI coding agents (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi)", "Full-duplex live voice (Antigravity CLI & Codex CLI)", "tmux/psmux session persistence and mosh UDP roaming", "Remote desktop with borderless in-video HUD Picture-in-Picture over SSH/UDP", "SFTP file preview and localhost port preview", "5 interface languages (Simplified/Traditional Chinese, English, Japanese, Korean)"], "publisher": {"@id": "https://roamtty.com/#organization"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "VideoObject", "name": "Roamtty 85 秒实机演示：手机直连原机运行 AI CLI、实时语音与远程桌面", "description": "实机演示 Roamtty 纯本地直连主机运行 Claude Code、Codex、Antigravity（agy）官方 CLI、6 项终端操作栏、实时语音、远程桌面画中画与主机监控。", "thumbnailUrl": "https://roamtty.com/assets/video/site-demo-zh.webp", "contentUrl": "https://roamtty.com/assets/video/site-demo-zh.mp4", "embedUrl": "https://roamtty.com/#demo", "uploadDate": "2026-12-02T00:00:00Z", "duration": "PT1M25S", "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<meta name="twitter:title" content="Roamtty — Mobile SSH &amp; Mosh Terminal for AI Agents">
+<meta name="twitter:description" content="Local-only iOS &amp; Android SSH/mosh terminal for Claude Code, Codex, agy, OpenCode &amp; Pi CLIs. Live voice, borderless desktop PiP, zero ban risk. $0.99 once.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "WebSite", "@id": "https://roamtty.com/#website", "name": "Roamtty", "alternateName": ["Roamtty App", "roamtty.com"], "url": "https://roamtty.com/", "inLanguage": ["en", "zh-CN"], "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "MobileApplication", "@id": "https://roamtty.com/#app", "name": "Roamtty", "url": "https://roamtty.com/", "description": "Local-only iOS & Android SSH/mosh terminal for Claude Code, Codex, agy, OpenCode & Pi CLIs. Live voice, borderless desktop PiP, zero ban risk. $0.99 once.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android 8.0+, iOS 16+", "softwareRequirements": "Android 8.0+ or iOS 16+", "inLanguage": ["zh-CN", "zh-Hant", "en", "ja", "ko"], "image": "https://roamtty.com/assets/icon-512.png", "screenshot": ["https://roamtty.com/assets/screens/pip-en.webp", "https://roamtty.com/assets/screens/toolbar-en.webp", "https://roamtty.com/assets/screens/monitor-en.webp", "https://roamtty.com/assets/screens/sessions-en.webp"], "offers": {"@type": "Offer", "price": "0.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "installUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "downloadUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "featureList": ["AI coding agents (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi)", "Full-duplex live voice (Antigravity CLI & Codex CLI)", "tmux/psmux session persistence and mosh UDP roaming", "Remote desktop with borderless in-video HUD Picture-in-Picture over SSH/UDP", "SFTP file preview and localhost port preview", "5 interface languages (Simplified/Traditional Chinese, English, Japanese, Korean)"], "publisher": {"@id": "https://roamtty.com/#organization"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "VideoObject", "name": "Roamtty 85-Second Real Demo: Mobile AI CLIs, Live Voice & Floating Desktop PiP", "description": "Real-device walkthrough of Roamtty driving official Claude Code, Codex and Antigravity CLIs directly on your PC with the 6-tool Terminal Action Bar, live voice, floating desktop PiP and host monitor.", "thumbnailUrl": "https://roamtty.com/assets/video/site-demo-en.webp", "contentUrl": "https://roamtty.com/assets/video/site-demo-en.mp4", "embedUrl": "https://roamtty.com/#demo", "uploadDate": "2026-12-02T00:00:00Z", "duration": "PT1M25S", "inLanguage": "en", "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/#features">功能</a><a class="opt keep" href="/docs/">文档</a><a class="opt keep" href="/blog/">博客</a><a class="opt" href="/support/">支持</a><a class="opt" href="/privacy/">隐私</a><a class="lang" href="/en/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <section class="hero">
 <div class="wrap">
 <div>
-<span class="eyebrow">Android · iPhone · 纯本地直连</span>
-<h1>Roamtty<br><em>专为 AI Agent 打造的<br>手机终端</em></h1>
-<p class="lede">外出不带电脑，用手机直连回你自己的电脑，继续放心使用 <strong>Claude Code、Codex、Antigravity（agy）、Grok、OpenCode 与 Pi 官方 CLI</strong>——原机、原 IP、原登录态，不经第三方代理或云端中转，不必担心被封号。</p>
+<span class="eyebrow">Android · iPhone · Local-Only</span>
+<h1>Roamtty<br><em>The mobile terminal built for AI Agents</em></h1>
+<p class="lede">Leave your laptop behind and keep using official <strong>Claude Code, Codex, Antigravity (agy), Grok, OpenCode &amp; Pi CLIs</strong> straight on your own machine—same computer, same IP, same official login, with zero cloud relay or proxy ban risk.</p>
 <div class="trust-pills">
-<span>原机原 IP 跑官方 CLI</span>
-<span>无中转不碰 Token，不怕封号</span>
-<span>终端实时语音 + 远程桌面小窗</span>
+<span>Official CLIs on your own host</span>
+<span>No relay or proxy ban risk</span>
+<span>Live voice + desktop PiP</span>
 </div>
-<div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a></div>
-<div class="beta-bar"><span class="beta-label">测试版尝鲜：</span><a class="beta-pill" href="https://play.google.com/apps/testing/com.roamtty.app">Google Play 公开测试 →</a><a class="beta-pill" href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测 →</a></div>
-<p class="hero-note"><strong>Google Play 与 App Store 均已上架 · 美区 US$0.99 一次买断 · 无订阅</strong><br>其他地区以当地商店价格为准（中国大陆 App Store 暂未提供）。需自备可 SSH 连接的主机与官方 AI 工具，不含模型额度。<a href="#demo">观看 85 秒实机演示&nbsp;↓</a> · <a href="#why-safe">为什么不怕封号&nbsp;→</a></p>
-<p class="hero-note">Android 8.0+ · iOS 16+ · 无账号、无广告、无遥测 · <a href="/support/#before-you-buy">购买前了解&nbsp;→</a></p>
+<div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div>
+<div class="beta-bar"><span class="beta-label">Beta tracks:</span><a class="beta-pill" href="https://play.google.com/apps/testing/com.roamtty.app">Google Play Testing →</a><a class="beta-pill" href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight Beta →</a></div>
+<p class="hero-note"><strong>Live on Google Play &amp; App Store · US$0.99 one-time · No subscription</strong><br>Local prices vary (not yet on the App Store in mainland China). Bring your own SSH host and official AI tools; model quotas are not included. <a href="#demo">Watch 85s real demo&nbsp;↓</a> · <a href="#why-safe">Why no ban risk&nbsp;→</a></p>
+<p class="hero-note">Android 8.0+ · iOS 16+ · No accounts, ads or telemetry · <a href="/support/#before-you-buy">Before you buy&nbsp;→</a></p>
 </div>
-<div class="hero-stage" role="group" aria-label="Roamtty 多界面实机展示：主机监控与 AI 用量、终端远程桌面画中画、6 项终端操作栏">
-<figure class="device hero-phone phone-left"><img src="/assets/screens/monitor-zh.webp?v=f61bc174db" width="900" height="2000" alt="Roamtty 主机详情页：AI Token 用量统计与 CPU、内存、磁盘实时监控"></figure>
-<figure class="device hero-phone phone-right"><img src="/assets/screens/toolbar-zh.webp?v=8497a0ceff" width="900" height="2000" alt="Roamtty 官方 CLI 终端与右侧展开的 6 项竖排终端操作栏"></figure>
-<figure class="device hero-phone phone-center"><img src="/assets/screens/pip-zh.webp?v=01dce26af0" width="900" height="2000" alt="Roamtty 官方 CLI 终端内浮动 Ubuntu 远程桌面画中画小窗" fetchpriority="high"></figure>
+<div class="hero-stage" role="group" aria-label="Roamtty multi-screen preview: live host monitor and AI usage, terminal with floating remote desktop PiP, and the 6-tool Terminal Action Bar">
+<figure class="device hero-phone phone-left"><img src="/assets/screens/monitor-en.webp?v=2ba2a9a31d" width="900" height="2000" alt="Roamtty host details with AI token usage breakdown and live CPU, memory and disk monitor"></figure>
+<figure class="device hero-phone phone-right"><img src="/assets/screens/toolbar-en.webp?v=f069ebbeea" width="900" height="2000" alt="Roamtty official CLI terminal with the 6-tool vertical Terminal Action Bar expanded"></figure>
+<figure class="device hero-phone phone-center"><img src="/assets/screens/pip-en.webp?v=241faec10d" width="900" height="2000" alt="Roamtty official CLI terminal with a floating Ubuntu remote desktop PiP window" fetchpriority="high"></figure>
 </div>
 </div>
 </section>
@@ -64,34 +64,34 @@
 <section class="block alt demo-block" id="demo">
 <div class="wrap">
 <div class="section-head">
-<h2>85 秒看懂外出如何继续开发</h2>
-<p>直连原电脑跑官方 CLI · 6 项终端操作栏 · agy &amp; Codex 实机语音 · 桌面画中画接管登录 · 统一文件与主机监控。</p>
+<h2>85-second real demo away from your desk</h2>
+<p>Official CLIs on your own machine · 6-tool Terminal Action Bar · live agy &amp; Codex voice · floating desktop PiP · unified files &amp; host monitor.</p>
 </div>
-<figure class="demo-video"><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/video/site-demo-zh.webp?v=f2a30d7cc3" aria-label="Roamtty 85 秒最新实机演示视频：直连原电脑运行多 AI Agent 官方 CLI、6 项终端操作栏与会话切换浮窗、agy 与 Codex 实机全双工语音、终端桌面画中画与全屏接管登录、统一文件面板与任意文件附件、7 天 AI Token 用量与主机监控、横竖屏自适应"><source src="/assets/video/site-demo-zh.mp4?v=d9f75147c2" type="video/mp4"></video></figure>
+<figure class="demo-video"><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/video/site-demo-en.webp?v=4b1363048a" aria-label="Roamtty 85-second real demo showing official multi-agent CLIs on your own host, the 6-tool Terminal Action Bar and session switcher popover, live full-duplex voice for agy and Codex, floating remote desktop PiP and full-screen takeover, unified files and any-file attachment, 7-day AI token usage and host monitor, and landscape mode"><source src="/assets/video/site-demo-en.mp4?v=0ccc4436d4" type="video/mp4"></video></figure>
 </div>
 </section>
 
 <section class="block" id="screens">
 <div class="wrap">
 <div class="section-head">
-<h2>核心界面一览</h2>
-<p>以下均为 Roamtty 实机界面截图（6 大官方 CLI 直连、6 项终端操作栏、实时语音、无边框桌面画中画、5h / 周额度、运行中跑马灯与统一文件面板）。</p>
+<h2>Core highlights</h2>
+<p>Real-device Roamtty captures — 6 official CLIs, 6-tool Terminal Action Bar, live voice, borderless desktop PiP HUD, 5h/weekly quotas, running-session marquee and unified files.</p>
 </div>
 <div class="shots posters">
-<figure class="shot"><img src="/assets/screens/store-01-zh.webp?v=9dc9b55159" width="1080" height="2160" loading="lazy" alt="直连原电脑启动 Claude、Codex、Grok、Antigravity、OpenCode 与 Pi 官方 CLI，顶部一键继续已有会话"><figcaption>6 大官方 CLI 直连，继续会话置顶</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/store-02-zh.webp?v=92c4123bc8" width="1080" height="2160" loading="lazy" alt="6 项终端操作栏：会话切换浮窗、远程桌面、实时语音、统一文件、图片附件与终端设置"><figcaption>6 项终端操作栏，常用能力一触即达</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/store-03-zh.webp?v=7b61b9d9f1" width="1080" height="2160" loading="lazy" alt="终端内一键发起 agy 与 Codex 实机全双工语音对话"><figcaption>终端内一键实时语音对话</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/store-04-zh.webp?v=c998f58c75" width="1080" height="2160" loading="lazy" alt="终端无边框远程桌面画中画视频内浮层控件与全屏 Ubuntu 远程桌面"><figcaption>无边框桌面画中画与全屏接管</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/store-05-zh.webp?v=8459da3e7e" width="1080" height="2160" loading="lazy" alt="右上角上下文使用进度及 5 小时与周额度明细"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/store-06-zh.webp?v=087f5ebb81" width="1080" height="2160" loading="lazy" alt="多会话并行、运行中分组与 Agent 图标跑马灯、mosh tmux 断网续连"><figcaption>运行中专属高亮，多会话一目了然</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/store-07-zh.webp?v=8aba1fcd04" width="1080" height="2160" loading="lazy" alt="统一文件面板合并浏览、上传与批量下载，附件支持插图或发任意文件"><figcaption>统一文件面板与任意文件附件</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/store-08-zh.webp?v=5e531ed59d" width="1080" height="2160" loading="lazy" alt="AI Token 用量统计与 CPU 内存磁盘每 3 秒实时监控"><figcaption>AI Token 用量与实时主机监控</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-01-en.webp?v=083e4c258b" width="1080" height="2160" loading="lazy" alt="Launch official Claude, Codex, Grok, Antigravity, OpenCode and Pi CLIs directly on your own PC with Continue Session at the top"><figcaption>6 official CLIs &amp; quick resume</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-02-en.webp?v=ac21a1e375" width="1080" height="2160" loading="lazy" alt="6-tool Terminal Action Bar: session switcher popover, desktop PiP, live voice, unified files, attachments and settings"><figcaption>6-tool Terminal Action Bar</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-03-en.webp?v=ecd1efc029" width="1080" height="2160" loading="lazy" alt="One-tap real-time full-duplex voice dialogue inside agy and Codex terminals"><figcaption>Live voice coding in terminal</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-04-en.webp?v=78341473ad" width="1080" height="2160" loading="lazy" alt="Borderless remote desktop PiP with in-video HUD over terminal and full-screen Ubuntu desktop"><figcaption>Borderless PiP HUD &amp; full desktop</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-05-en.webp?v=26f16be383" width="1080" height="2160" loading="lazy" alt="Top-right context progress indicator with 5-hour and weekly quota details"><figcaption>Context progress &amp; 5h/weekly quotas</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-06-en.webp?v=3d55fb586d" width="1080" height="2160" loading="lazy" alt="Parallel sessions highlighting running agents with animated marquee rings and mosh tmux auto-reconnect"><figcaption>Running spotlight &amp; live rails</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-07-en.webp?v=ddfe6eaa5e" width="1080" height="2160" loading="lazy" alt="Unified files sheet for browsing, uploading and batch downloads plus any-file attachment"><figcaption>Unified files &amp; any-file attach</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/store-08-en.webp?v=69ca465e79" width="1080" height="2160" loading="lazy" alt="AI token usage breakdown and live CPU, RAM and disk monitor"><figcaption>Token usage &amp; server health</figcaption></figure>
 </div>
 <div class="shots wide">
-<figure class="shot"><img src="/assets/screens/desktop-landscape-zh.webp?v=6462fd9aa6" width="1600" height="720" loading="lazy" alt="横屏 Ubuntu 桌面"><figcaption>横屏桌面：Ubuntu</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/windows-landscape-zh.webp?v=a039ade2d2" width="1600" height="720" loading="lazy" alt="横屏 Windows 桌面"><figcaption>横屏桌面：Windows</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/terminal-landscape-zh.webp?v=87b7bc2c16" width="1600" height="720" loading="lazy" alt="横屏终端"><figcaption>横屏终端</figcaption></figure>
-<figure class="shot"><img src="/assets/screens/sessions-landscape-zh.webp?v=08da9279d6" width="1600" height="720" loading="lazy" alt="横屏会话列表"><figcaption>横屏会话列表</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/desktop-landscape-en.webp?v=2c50f1c879" width="1600" height="720" loading="lazy" alt="Landscape Ubuntu desktop"><figcaption>Landscape desktop: Ubuntu</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Landscape Windows desktop"><figcaption>Landscape desktop: Windows</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/terminal-landscape-en.webp?v=95632d5121" width="1600" height="720" loading="lazy" alt="Landscape terminal"><figcaption>Landscape terminal</figcaption></figure>
+<figure class="shot"><img src="/assets/screens/sessions-landscape-en.webp?v=efa04df8d6" width="1600" height="720" loading="lazy" alt="Landscape session list"><figcaption>Landscape session list</figcaption></figure>
 </div>
 </div>
 </section>
@@ -99,34 +99,34 @@
 <section class="block alt" id="features">
 <div class="wrap">
 <div class="section-head">
-<h2>为手机上的官方 AI CLI 而打磨</h2>
-<p>所有 AI 工具留在你自己的电脑里，Roamtty 把终端、多 Agent、语音、文件和远程桌面收进同一个客户端。</p>
+<h2>Built for official AI CLIs on a phone</h2>
+<p>Your AI tools stay on your own computer. Roamtty brings terminal, multi-agent cards, live voice, files and remote desktop into one app.</p>
 </div>
 <div class="grid">
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></span>
-<h3>官方 AI Agent 会话与配额</h3><p>一键启动 Claude Code、Codex、Grok、Antigravity CLI、OpenCode 与 Pi，新建会话顶部可快速继续已有会话，可选计划/只读、普通或 YOLO 权限。会话按待确认 / 运行中（Agent 图标跑马灯高亮）/ 已完成分组，卡片直接“允许”或“追问”，终端右上角显示上下文进度环，点开自动刷新配额并支持一键 <code>/compact</code>。</p></div>
+<h3>Official AI agent sessions &amp; quotas</h3><p>Launch Claude Code, Codex, Grok, Antigravity CLI, OpenCode or Pi—with Continue Session pinned at the top and Plan/Read-only, Standard or YOLO permissions. Cards group by needs you / running (spotlighted with an animated marquee ring) / done with quick Allow and Reply; tap the top-right context ring to refresh quotas and run one-tap <code>/compact</code>.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
-<h3>终端一键实时语音（agy &amp; Codex）</h3><p>在 Antigravity CLI（<code>agy</code>）与 Codex CLI 终端中，轻点右侧小幽灵展开操作栏，点电话图标即可开启全双工语音，支持静音及扬声器 / 听筒 / 蓝牙切换；Opus + RED 经加密 UDP / SSH 直连你的主机，不经中继、不存录音。</p></div>
+<h3>Live voice for Antigravity &amp; Codex</h3><p>Inside an Antigravity (<code>agy</code>) or Codex CLI terminal, tap the ghost on the right edge and hit the phone icon for full-duplex voice with mute and speaker/earpiece/Bluetooth routing—encrypted Opus + RED direct to your host, no relay.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-<h3>远程桌面与无边框画中画</h3><p>专为 Agent Computer Use 需要登录账号、OAuth 授权或二次验证等场景打造：支持 Linux / macOS / Windows，终端内一键打开无边框视频内浮层画中画小窗（仅在打开它的会话显示，轻点呼出控件、自动隐藏）或切全屏接管，登完交回 Agent 继续运行。<a href="/docs/#desktop">查看说明</a></p></div>
+<h3>Borderless remote desktop &amp; PiP</h3><p>Built for Computer Use agents that hit account logins, OAuth or 2FA prompts: Linux, macOS 13+ and Windows 10/11 with H.264 + Opus. Pop a borderless in-video HUD PiP window scoped to the opening terminal—tap to reveal controls, auto-hides out of the way—or go full screen, sign in, and hand control right back. <a href="/docs/#desktop">Guide</a></p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M9 11V6a3 3 0 0 1 6 0v8"/><path d="M15 11.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L5 15a1.8 1.8 0 0 1 3-2l1 1.5"/></svg></span>
-<h3>6 项终端操作栏与小幽灵</h3><p>轻点小幽灵展开竖排操作栏：活动会话浮窗、桌面画中画/长按全屏、实时语音、统一文件/长按快传、插图/长按发任意文件与终端设置；按住小幽灵弹出快捷键环，双击 Tab、三击粘贴、捏合缩放。</p></div>
+<h3>6-tool Terminal Action Bar &amp; ghost</h3><p>Tap the ghost for 6 vertical tools: active session switcher popover, Desktop PiP (hold for full screen), live voice, unified files (hold to quick-upload), photo/any-file attach, and terminal settings. Hold the ghost for an agent-aware shortcut ring.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg></span>
-<h3>tmux / psmux 会话保持</h3><p>每台主机最多 8 个独立远端会话。断网、锁屏或关掉应用后任务继续运行，回来自动重附着。</p></div>
+<h3>tmux / psmux persistence</h3><p>Up to 8 independent remote sessions per host. Tasks survive screen locks and network drops, then reattach automatically.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
-<h3>mosh 无感漫游</h3><p>装有 mosh 时优先走加密 UDP，Wi-Fi 与蜂窝切换不断线，8 秒无回应自动回退 SSH。应用内一键安装插件。</p></div>
+<h3>mosh roaming</h3><p>Uses encrypted UDP across Wi-Fi and cellular switches and falls back to SSH after 8 seconds. Install tmux and mosh in one tap.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
-<h3>任务通知</h3><p>Agent 等你确认或完成一轮时发送提醒，点按通知直接进入对应会话。</p></div>
+<h3>Task notifications</h3><p>Get alerted when an agent waits for approval or finishes a turn; tap to jump straight into its session.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"/><path d="M12 11v5M9.5 13.5L12 16l2.5-2.5"/></svg></span>
-<h3>统一文件面板与端口预览</h3><p>终端内一页完成远程浏览、代码/Markdown/图片预览、上传与批量下载（长按快捷上传），附件按钮支持插图或发任意文件入 CLI；点击 <code>localhost</code> 链接经 SSH 隧道直接预览远端 Web 服务。</p></div>
+<h3>Unified files &amp; port preview</h3><p>Browse repos, preview syntax-highlighted code/Markdown/images, upload and batch download in one sheet (long-press to quick-upload), attach photos or any file into the CLI, and tap any <code>localhost</code> link to preview dev servers over SSH.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
-<h3>主机监控</h3><p>实时查看 CPU、内存、磁盘、网络、GPU、高占用进程、监听端口与 AI 用量。</p></div>
+<h3>Host monitor</h3><p>Live CPU, memory, disk, network, GPU, top processes, listening ports and AI usage quotas.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9a9 9 0 0 0 0 6M21 9a9 9 0 0 1 0 6"/></svg></span>
-<h3>横竖屏自适应</h3><p>旋转手机自动重排终端、桌面和会话卡片，横屏视野更宽敞，并带一键隐藏键盘按钮。</p></div>
+<h3>Landscape &amp; portrait</h3><p>Rotate anytime for wider terminal lines, side-by-side session cards and a dedicated landscape hide-keyboard button.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-<h3>外网安全直连</h3><p>搭配 Tailscale 或自建 Headscale / DERP，从蜂窝网络直连家里或公司电脑，无需暴露公网端口。<a href="/docs/#tailscale">组网教程</a></p></div>
+<h3>Reach home safely</h3><p>Pair with Tailscale or self-hosted Headscale / DERP to connect over cellular without exposing SSH to the internet. <a href="/docs/#tailscale">Guide</a></p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-<h3>安全默认</h3><p>首次连接核对 SHA-256 主机指纹，变更即强制拦截；凭据由本机硬件密钥库加密保存，私钥口令永不落盘。</p></div>
+<h3>Secure by default</h3><p>Strict TOFU SHA-256 fingerprint pinning blocks changed host keys. Credentials live in hardware-backed local storage; key passphrases are never saved.</p></div>
 </div>
 </div>
 </section>
@@ -134,27 +134,27 @@
 <section class="block" id="why-safe">
 <div class="wrap">
 <div class="section-head">
-<h2>外出用手机，为什么不用担心被封号？</h2>
-<p>第三方云端套壳、API 中转站与共享 IP 沙箱容易触发官方风控。Roamtty 不托管账号、不代理流量，只把手机安全连回你原来的电脑。</p>
+<h2>Why you don’t have to worry about account bans</h2>
+<p>Third-party cloud wrappers, API relays and shared-IP sandboxes trigger account risk flags. Roamtty never touches your tokens or model traffic—it only connects your phone back to your own computer.</p>
 </div>
 <div class="grid">
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-<h3>官方 CLI 原地运行</h3><p>Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI 始终跑在你自己的电脑里，保持原机环境、原出口 IP 与官方登录态，零改包、零代理。</p></div>
+<h3>Official CLIs stay put</h3><p>Official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs keep running natively on your own computer—preserving your real IP, local environment and official login session with zero wrapping or proxying.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-<h3>无后端，绝不碰你的 Token</h3><p>Roamtty 没有服务器，也不中转任何模型请求。手机通过 SSH / 加密 UDP 端到端直连你的主机，不读取、不上传、不转发账号凭据与 OAuth Token。</p></div>
+<h3>No backend, never sees tokens</h3><p>Roamtty has no backend server and never proxies model calls. Encrypted SSH and UDP connect directly to your host without reading, uploading or relaying credentials or OAuth tokens.</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-<h3>不带电脑也能走完完整流程</h3><p>手机上审 diff、用 agy &amp; Codex 实时语音聊需求；Computer Use 遇到账号登录或二次验证时，在终端里拉出远程桌面小窗亲自登录，再交回 Agent 继续跑。</p></div>
+<h3>Complete mobile workflow</h3><p>Review diffs in a touch terminal, talk live with agy &amp; Codex, and pop a floating remote desktop PiP whenever Computer Use hits a login or 2FA prompt—sign in yourself, then hand control right back.</p></div>
 </div>
-<p class="scroll-hint" aria-hidden="true">← 左右滑动查看完整对比 →</p>
+<p class="scroll-hint" aria-hidden="true">← Swipe table to compare →</p>
 <div class="compare-wrap">
 <table class="compare-table">
 <thead>
-<tr><th>外出使用方式</th><th>CLI 运行环境与 IP</th><th>账号风控 / 封号风险</th><th>能力完整度</th></tr>
+<tr><th>Mobile approach</th><th>Where CLIs &amp; traffic run</th><th>Account ban risk</th><th>Workflow coverage</th></tr>
 </thead>
 <tbody>
-<tr><td>云端套壳 / 第三方中转 App</td><td>云端共享服务器或代理 IP</td><td><span class="warn">高：易触发共享 IP / Token 转发风控</span></td><td>受限，无法访问本机项目与本地工具</td></tr>
-<tr><td>单一厂商官方手机 App</td><td>厂商云端沙箱</td><td>低（仅限该厂商）</td><td>仅支持单一模型，缺终端、多 Agent 与主机桌面</td></tr>
-<tr class="is-roamtty"><td>Roamtty（纯本地直连）</td><td>你自己的电脑 · 原机原 IP 原登录态</td><td><span class="ok">纯官方原环境：无中转、无代理、不碰 Token</span></td><td>Claude / Codex / agy / Grok / OpenCode / Pi + 实时语音 + 远程桌面登录 + SFTP / 端口预览</td></tr>
+<tr><td>Cloud wrappers / API relays</td><td>Shared cloud servers or proxy IPs</td><td><span class="warn">High: shared IPs &amp; token forwarding flags</span></td><td>Limited; disconnected from your local workspace</td></tr>
+<tr><td>Single-vendor mobile app</td><td>Vendor cloud sandbox</td><td>Low (single vendor only)</td><td>One model only; no local terminal, multi-agent or host GUI</td></tr>
+<tr class="is-roamtty"><td>Roamtty (local-only direct)</td><td>Your own computer · original IP &amp; login</td><td><span class="ok">Native official setup: no relay, no proxy, zero token access</span></td><td>Claude / Codex / agy / Grok / OpenCode / Pi + live voice + desktop PiP logins + SFTP / localhost</td></tr>
 </tbody>
 </table>
 </div>
@@ -164,14 +164,14 @@
 <section class="block alt">
 <div class="wrap">
 <div class="section-head">
-<h2>Android 与 iPhone，同一套体验</h2>
-<p>双端原生实现，功能同步更新，支持深浅色主题与简体中文、繁體中文、English、日本語、한국어 5 种语言。</p>
+<h2>One experience on Android and iPhone</h2>
+<p>Native Kotlin and Swift apps with feature parity, polished light &amp; dark themes, in English, Simplified Chinese, Traditional Chinese, Japanese, and Korean.</p>
 </div>
 <div class="platforms">
-<div class="platform"><h3>Android</h3><p class="req">Android 8.0+ · <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> · <a href="https://play.google.com/apps/testing/com.roamtty.app">公开测试版</a></p>
-<ul><li>Android Keystore（AES-256-GCM）硬件加密保存凭据</li><li>前台服务维持后台连接，断开最后一个会话自动释放</li><li>系统分享直接上传图片至会话</li></ul></div>
-<div class="platform"><h3>iPhone</h3><p class="req">iOS 16+ · <a href="https://apps.apple.com/app/id6826986771">App Store</a> · <a href="https://testflight.apple.com/join/RcxqAPJq">TestFlight 公测</a></p>
-<ul><li>仅限本设备的 iOS Keychain 保存凭据，排除系统备份</li><li>下载文件直接进入系统“文件”App（我的 iPhone › Roamtty）</li><li>通过系统分享扩展上传照片、文件和文本</li></ul></div>
+<div class="platform"><h3>Android</h3><p class="req">Android 8.0+ · <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> · <a href="https://play.google.com/apps/testing/com.roamtty.app">Public Testing</a></p>
+<ul><li>Credentials encrypted via Android Keystore (AES-256-GCM)</li><li>Foreground service keeps active connections alive and stops when closed</li><li>Upload images straight from the share sheet</li></ul></div>
+<div class="platform"><h3>iPhone</h3><p class="req">iOS 16+ · <a href="https://apps.apple.com/app/id6826986771">App Store</a> · <a href="https://testflight.apple.com/join/RcxqAPJq">TestFlight Beta</a></p>
+<ul><li>Credentials stored in this-device-only Keychain, excluded from backups</li><li>Downloaded files appear in the Files app (On My iPhone › Roamtty)</li><li>Share photos, files and text directly via the Share Extension</li></ul></div>
 </div>
 </div>
 </section>
@@ -179,46 +179,46 @@
 <section class="block" id="privacy">
 <div class="wrap">
 <div class="section-head">
-<h2>纯本地，零后端直连</h2>
-<p>无后端服务器、无账号体系。所有连接只发往你自己添加的主机，凭据仅存于本机硬件密钥库。</p>
+<h2>Local-only, zero backend</h2>
+<p>No backend server and no accounts. Traffic goes strictly to your own hosts, with credentials kept in hardware-backed local storage.</p>
 </div>
 <ul class="checks">
-<li>无需注册账号，不接管任何 AI 账号 Token</li>
-<li>无广告、无统计分析、无遥测</li>
-<li>首次连接核对 SHA-256 指纹，变动即拦截</li>
-<li>密码仅按需加密保存，私钥口令永不落盘</li>
-<li>终端与语音仅直连主机，不经中继服务器</li>
-<li>一次买断，无内购、无订阅</li>
+<li>No account needed; never touches AI tokens</li>
+<li>No ads, analytics or telemetry</li>
+<li>Strict SHA-256 host fingerprint pinning</li>
+<li>Optional encrypted passwords; passphrases never saved</li>
+<li>Terminal and voice stay direct to your host</li>
+<li>One-time purchase; no subscriptions</li>
 </ul>
-<p style="margin-top:24px"><a href="/blog/roamtty-architecture/">架构与实现原理 →</a> · <a href="/privacy/">阅读隐私政策 →</a> · <a href="/docs/">查看使用文档 →</a> · <a href="/support/">支持与常见问题 →</a></p>
+<p style="margin-top:24px"><a href="/blog/roamtty-architecture/">Architecture deep dive →</a> · <a href="/privacy/">Read the privacy policy →</a> · <a href="/docs/">Documentation →</a> · <a href="/support/">Support &amp; FAQ →</a></p>
 </div>
 </section>
 
 <section class="block alt cta">
 <div class="wrap narrow">
-<h2>开始使用与实用指南</h2>
-<p>准备服务器、启动官方 CLI、远程桌面与 Tailscale / Headscale 组网，全部写在使用文档和博客里。</p>
+<h2>Get started &amp; guides</h2>
+<p>Server setup, official CLI workflows, localhost preview, remote desktop and Tailscale networking.</p>
 <ul class="guides">
-<li><a href="/blog/build-mobile-apps-on-phone/">只带一部手机，如何开发和迭代手机 App（图文实战）</a></li>
-<li><a href="/blog/roamtty-architecture/">Roamtty 架构与实现原理：AI Agent、语音与远程桌面</a></li>
-<li><a href="/blog/antigravity-cli-on-phone/">手机用 Antigravity CLI（agy）与实时语音实操指南</a></li>
-<li><a href="/blog/codex-cli-on-phone/">手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南</a></li>
-<li><a href="/blog/mobile-computer-use-2fa-login/">手机跑 AI Computer Use 遇到登录或 2FA 怎么办：桌面画中画实战</a></li>
-<li><a href="/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li>
-<li><a href="/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li>
-<li><a href="/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比（Termius、Blink、Moshi）</a></li>
-<li><a href="/alternatives/">客户端替代方案对比（Termius / Blink / Moshi）</a></li>
-<li><a href="/tools/mobile-ssh-setup/">免费工具：手机 SSH / mosh / tmux 一键配置生成器</a></li>
+<li><a href="/blog/build-mobile-apps-on-phone/">Building and shipping mobile apps from your phone</a></li>
+<li><a href="/blog/roamtty-architecture/">How Roamtty works: local-only architecture deep dive</a></li>
+<li><a href="/blog/antigravity-cli-on-phone/">Antigravity CLI (agy) on your phone with live voice</a></li>
+<li><a href="/blog/codex-cli-on-phone/">Running OpenAI Codex CLI from your phone on Linux &amp; Mac</a></li>
+<li><a href="/blog/mobile-computer-use-2fa-login/">Handling OAuth &amp; 2FA logins for mobile Computer Use</a></li>
+<li><a href="/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on your phone compared</a></li>
+<li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Pocket dev machine: Tailscale + SSH + tmux + mosh</a></li>
+<li><a href="/blog/mobile-ssh-clients-compared/">2026 mobile SSH clients compared (Termius, Blink, Moshi)</a></li>
+<li><a href="/alternatives/">Alternatives to Termius, Blink Shell &amp; Moshi</a></li>
+<li><a href="/tools/mobile-ssh-setup/">Free tool: Mobile SSH / mosh / tmux setup generator</a></li>
 </ul>
-<p style="margin-top:24px"><a href="/docs/">使用文档</a> · <a href="/blog/">全部博客</a> · <a href="/alternatives/">替代方案</a> · <a href="/tools/mobile-ssh-setup/">SSH 配置工具</a> · <a href="/support/">支持与常见问题</a></p>
+<p style="margin-top:24px"><a href="/docs/">Documentation</a> · <a href="/blog/">All blog posts</a> · <a href="/alternatives/">Alternatives</a> · <a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a> · <a href="/support/">Support &amp; FAQ</a></p>
 </div>
 </section>
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/docs/">使用文档</a><a href="/blog/">博客</a><a href="/alternatives/">客户端替代</a><a href="/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/support/">支持与联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
 </body>
 </html>

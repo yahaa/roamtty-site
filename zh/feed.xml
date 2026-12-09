@@ -5,14 +5,22 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-07T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构</title>
+    <link href="https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"/>
+    <id>https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。</summary>
+  </entry>
   <entry>
     <title>2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</title>
     <link href="https://roamtty.com/zh/blog/mobile-ssh-clients-compared/"/>
     <id>https://roamtty.com/zh/blog/mobile-ssh-clients-compared/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <summary>对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。</summary>
   </entry>
   <entry>
@@ -28,7 +36,7 @@
     <link href="https://roamtty.com/zh/blog/codex-cli-on-phone/"/>
     <id>https://roamtty.com/zh/blog/codex-cli-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <summary>在 iPhone 或 Android 上直接操作自己电脑或 Linux 服务器上的官方 OpenAI Codex CLI：SSH + tmux + mosh 配置与全双工实时语音做法。</summary>
   </entry>
   <entry>

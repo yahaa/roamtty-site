@@ -5,14 +5,22 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-07T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Roamtty Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards</title>
+    <link href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"/>
+    <id>https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.</summary>
+  </entry>
   <entry>
     <title>2026 Mobile SSH Clients: Termius, Blink, Moshi &amp; Roamtty</title>
     <link href="https://roamtty.com/blog/mobile-ssh-clients-compared/"/>
     <id>https://roamtty.com/blog/mobile-ssh-clients-compared/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <summary>Compare Termius, Blink Shell, Moshi, TermRover, Prompt 3, ConnectBot, Termux, and Roamtty on pricing, mosh roaming, AI CLI workflows, and remote desktop.</summary>
   </entry>
   <entry>
@@ -28,7 +36,7 @@
     <link href="https://roamtty.com/blog/codex-cli-on-phone/"/>
     <id>https://roamtty.com/blog/codex-cli-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <summary>Run official OpenAI Codex CLI on a Linux server, Mac, or Windows PC from iPhone or Android using SSH, tmux, mosh, and full-duplex live voice.</summary>
   </entry>
   <entry>
@@ -36,7 +44,7 @@
     <link href="https://roamtty.com/blog/claude-code-codex-on-phone/"/>
     <id>https://roamtty.com/blog/claude-code-codex-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <summary>Compare official remote control, vendor cloud sandboxes, and direct SSH + tmux + mosh for driving Claude Code, Codex, and Antigravity (agy) from your phone.</summary>
   </entry>
   <entry>
@@ -124,7 +132,7 @@
     <link href="https://roamtty.com/blog/self-hosted-derp/"/>
     <id>https://roamtty.com/blog/self-hosted-derp/</id>
     <published>2026-10-16T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <summary>Deploy your own derper or enable Headscale’s embedded DERP, lock access to your own devices, and handle high ports or IP-only servers.</summary>
   </entry>
 </feed>

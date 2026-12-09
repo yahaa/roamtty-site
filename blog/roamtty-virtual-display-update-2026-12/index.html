@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roamtty Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards</title>
+<meta name="description" content="Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=46d239eb67">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Roamtty Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards">
+<meta property="og:description" content="Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.">
+<meta property="og:url" content="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roamtty Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards">
+<meta name="twitter:description" content="Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty Dec 2026: Virtual Display, OS Unlock & S3 Cards", "item": "https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"}]}, {"@type": "BlogPosting", "headline": "Roamtty Dec 2026: Virtual Display, OS Unlock & S3 Cards", "description": "Roamtty iOS 1.0.11, Android 0.1.13 & desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.", "url": "https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/", "wordCount": 1556, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I upgrade my host to roamtty-desktop v0.9.22 for Virtual Display?", "acceptedAnswer": {"@type": "Answer", "text": "You do not need to run any manual commands. After updating Roamtty to iOS 1.0.11 or Android 0.1.13, opening Remote Desktop on a host automatically detects the older plugin, downloads the SHA-256-verified v0.9.22 binary over SSH, and switches seamlessly. On Windows, re-run roamtty-desktop.exe install as Administrator if you want lock-screen and Winlogon unlock support."}}, {"@type": "Question", "name": "Does SSH-only OS Unlock send my computer’s password over UDP or store it on a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty has zero backend servers. Saved passwords stay encrypted in your phone’s hardware-backed iOS Keychain or Android Keystore, require device biometric authentication before sending, and UNLOCK frames are blocked from UDP—they travel exclusively inside your verified SSH session."}}, {"@type": "Question", "name": "Can I still switch back to my physical monitor when Virtual Display is enabled?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap the floating Ghost in fullscreen desktop mode, open the Display popover, and switch between Virtual display and your physical monitor(s) anytime—or pull specific windows from your main monitor straight into the virtual display from the Windows popover."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/roamtty-virtual-display-update-2026-12/" hreflang="zh" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#virtual-display">Virtual Display, 2D PiP &amp; Liquid Glass Dock</a></li><li><a href="#os-unlock">3-Tier SSH-Only OS Unlock &amp; One-Tap Lock Screen</a></li><li><a href="#cards">S3 Single-Row Session Cards &amp; Fixed-Order Host Cards</a></li><li><a href="#quick-commands">Refreshed 7-Agent Quick Commands</a></li><li><a href="#quotas-reliability">Live Quotas, Windows PowerShell Metrics &amp; Reliability</a></li><li><a href="#versions">Release Summary &amp; Full Baseline</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>Roamtty Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards</h1>
+<p class="meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7" width="1200" height="630" fetchpriority="high" alt="Roamtty Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards"></figure>
+<p>The December 2026 Roamtty release—<strong>iOS 1.0.11</strong>, <strong>Android 0.1.13</strong>, and host plugin <strong><code>roamtty-desktop</code> v0.9.22</strong>—introduces phone-fitted Virtual Displays across macOS, Linux X11, and Windows, freely 2D-resizable terminal PiP, a right-edge liquid glass floating dock with 4-tier FPS and one-tap Lock Screen, biometric 3-tier SSH-only OS unlock, single-row S3 session cards, fixed-order host screen cards, and refreshed 7-agent quick commands.</p>
+
+<h2 id="virtual-display">Virtual Display, 2D PiP &amp; Liquid Glass Dock</h2>
+<div class="pair">
+<div>
+<p>Controlling a 16:9 or ultrawide desktop monitor from a vertical phone screen forces constant pinching and panning. With <code>roamtty-desktop</code> <strong>v0.9.22</strong>, Roamtty now spins up an independent <strong>Virtual Display</strong> matched to your phone’s aspect ratio and pixel density on <strong>macOS 13+</strong>, <strong>Linux X11</strong> (atomic RandR), and <strong>Windows 10/11</strong> (IddCx with bundled signed MttVDD fallback and HiDPI scaling).</p>
+<ul>
+<li><strong>Instant startup &amp; clean teardown</strong>: launches directly via <code>--virtual</code> before Frame #0, lets you switch between Virtual Display and physical monitors in the <strong>Display</strong> popover (with <code>Large / Std / Small</code> scale presets), and tears down cleanly via <code>REQ_CLOSE</code> on disconnect.</li>
+<li><strong>Multi-window pull</strong>: open the left-side <strong>Windows</strong> popover to inspect windows sitting on your main monitor, check individual apps (or Select All), and pull them straight onto your phone’s virtual display—even exiting fullscreen spaces cleanly on macOS.</li>
+<li><strong>Free 2D PiP &amp; in-video HUD</strong>: drag any corner of the borderless floating PiP window over your terminal to resize freely in 2D; virtual display resolution stays dynamically synced even while your software keyboard is open. Tap the video for auto-hiding HUD controls, or long-press the terminal desktop button for immersive full screen.</li>
+<li><strong>Redesigned right-edge floating capsule dock</strong>: tapping the fullscreen Ghost opens a liquid glass capsule dock (matched to the terminal dock’s <code>48dp</code>/<code>48pt</code> ergonomics, switching to two columns in landscape) with <strong>Display</strong>, <strong>Windows</strong>, <strong>Keyboard</strong>, <strong>Files</strong>, one-tap <strong>Lock Screen</strong>, and <strong>Settings</strong>—featuring <strong>4-tier FPS</strong> (<code>30 / 60 / 90 / 120</code>), automatic viewport panning above the keyboard, and iOS left-edge swipe-back in fullscreen virtual display mode.</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/pip-en.webp?v=87621f2146" width="900" height="2000" loading="lazy" alt="Roamtty terminal with freely 2D-resizable borderless Virtual Display Picture-in-Picture window">
+<figcaption>Real device capture: borderless terminal PiP with dynamic Virtual Display sync, or long-press for full screen.</figcaption>
+</figure>
+</div>
+
+<h2 id="os-unlock">3-Tier SSH-Only OS Unlock &amp; One-Tap Lock Screen</h2>
+<div class="pair">
+<div>
+<p>A locked Mac, Ubuntu workstation, or Windows PC at home used to stop remote desktop sessions cold—especially when display sleep prevented frames from arriving. Release <code>v0.9.22</code> adds end-to-end lock/unlock control designed around strict local-only security:</p>
+<ul>
+<li><strong>Tier 1 — Clear Liquid Glass biometric orb</strong>: when the host reports a locked screen (even before video Frame #0 arrives), a <code>44×44</code> frosted biometric orb appears at the bottom. Authenticate with Face ID, Touch ID, or Android Biometrics to send either your saved SSH password or an optional per-host lock-screen password/PIN stored in device Keychain / Keystore.</li>
+<li><strong>Tier 2 — Inline password pill</strong>: if no credential is saved, biometrics are unavailable, or wrong-attempt fuse protection trips, the orb morphs smoothly into a Sequoia-style inline glass password pill with wrong-password shake feedback and emerald unlock confirmation.</li>
+<li><strong>Tier 3 — Manual send &amp; one-tap Lock</strong>: trigger <strong>Type system password</strong> anytime from Settings, or tap the dock’s <strong>Lock Screen</strong> button to invoke native OS lock (<code>ACTION_LOCK_SCREEN</code>) across macOS, Linux, and Windows before leaving your session.</li>
+</ul>
+<p><strong>Strictly SSH-only</strong>: <code>UNLOCK (0x09)</code> frames are blocked from UDP at the transport layer and travel exclusively over your verified SSH channel. Host plugins harden cold lock-screen wake/focus on macOS, wake the GNOME compositor after X11 lock, and preserve service ACLs on Windows (<code>roamtty-desktop.exe install</code>). See the full <a href="/docs/#desktop">Virtual Display &amp; remote desktop docs</a> or <a href="/blog/mobile-computer-use-2fa-login/">2FA takeover guide</a>.</p>
+</div>
+<figure>
+<img src="/assets/screens/desktop-en.webp?v=5a5f84823e" width="720" height="1600" loading="lazy" alt="Roamtty immersive fullscreen remote desktop with right-edge floating glass controls">
+<figcaption>Immersive fullscreen desktop with right-edge liquid glass dock, 4-tier FPS, one-tap Lock Screen, and SSH-only OS unlock.</figcaption>
+</figure>
+</div>
+
+<h2 id="cards">S3 Single-Row Session Cards &amp; Fixed-Order Host Cards</h2>
+<p>Both primary tabs were tightened for rapid one-handed scanning across parallel coding agents and multi-host setups:</p>
+<ul>
+<li><strong>Single-row compact Session Cards (S3)</strong>: each agent card now pairs status + elapsed time on the left with pure-text context usage + cumulative token total on the right in one clean monospace line. Redundant <code>mosh</code>/<code>tmux</code> tags, bottom progress rails, session-list voice badges, and inline action buttons were removed so tapping anywhere opens the session directly. Active tasks stay spotlighted in the <strong>Running</strong> section with terracotta comet marquee rings.</li>
+<li><strong>Steady 16:9 Host Screen Cards</strong>: all host cards now share a uniform <code>1dp</code>/<code>1pt</code> resting border (thickening to <code>2dp</code>/<code>2pt</code> green or amber when a desktop stream is live). Headless CLI servers now display OS-tinted chromatic wave backdrops with a crisp <code>&gt;_</code> terminal badge instead of flat placeholders, and the host list stays in your <strong>fixed saved order</strong>—no more jumping around by recency.</li>
+</ul>
+<div class="figs">
+<figure><img src="/assets/screens/sessions-en.webp?v=1dba5faa80" width="900" height="2000" loading="lazy" alt="Roamtty S3 single-row compact session cards with running comet marquee rings"><figcaption>S3 single-row session cards &amp; Running spotlight</figcaption></figure>
+<figure><img src="/assets/screens/hosts-en.webp?v=4e75f4e71e" width="900" height="2000" loading="lazy" alt="Roamtty 16:9 host screen cards in fixed saved order with uniform borders and headless chromatic waves"><figcaption>Fixed-order 16:9 host cards &amp; headless waves</figcaption></figure>
+</div>
+
+<h2 id="quick-commands">Refreshed 7-Agent Quick Commands</h2>
+<div class="pair">
+<div>
+<p>Holding the right-edge Ghost opens context-aware quick commands tailored to whichever coding CLI is in the foreground. We audited all <strong>7 agent command sets</strong> against each CLI’s real defaults over mobile SSH and <code>tmux</code>—standardizing every set to 7 items with <code>⇧Tab</code> anchored straight left (index 3) and <code>^C</code> right below it (index 4), while eliminating single <code>^B</code> bindings (tmux prefix collisions) and remote-clipboard chords (blocked by Roamtty’s OSC 52 guard). Labels and descriptions were refreshed across all 5 UI languages (<code>en</code>, <code>zh-Hans</code>, <code>zh-Hant</code>, <code>ja</code>, <code>ko</code>).</p>
+</div>
+<figure>
+<img src="/assets/screens/ring-en.webp?v=24b20978f4" width="900" height="2000" loading="lazy" alt="Roamtty refreshed 7-item quick commands around the floating Ghost button">
+<figcaption>Unified 7-item radial ring centered on Shift+Tab and Ctrl+C across all 7 coding CLIs.</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Foreground CLI</th><th>7-Item Ring (Top → Bottom)</th><th>Key SSH / tmux Cleanup</th></tr>
+</thead>
+<tbody>
+<tr><td>Claude Code</td><td><code>^T</code> · <code>^O</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^R</code> · <code>⌥P</code></td><td>Replaced tmux-conflicting <code>^B</code> with prompt history <code>^R</code></td></tr>
+<tr><td>Codex CLI</td><td><code>^T</code> · <code>^R</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>⌥.</code> · <code>⌥,</code></td><td>Dropped OSC 52 copy <code>^O</code>; added reasoning effort <code>⌥.</code> / <code>⌥,</code></td></tr>
+<tr><td>Grok CLI</td><td><code>^T</code> · <code>^P</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^R</code> · <code>^L</code></td><td>Added <code>Esc²</code> rewind, session picker <code>^R</code>, and clear <code>^L</code></td></tr>
+<tr><td>Gemini CLI</td><td><code>^T</code> · <code>^O</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^Y</code> · <code>^R</code></td><td>Aligned <code>⇧Tab</code> / <code>^C</code> center and added prompt history <code>^R</code></td></tr>
+<tr><td>Antigravity CLI (<code>agy</code>)</td><td><code>^O</code> · <code>^R</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>⌥M</code> · <code>⌥J</code></td><td>Added queue toggle <code>⌥M</code> and pending-subagent jump <code>⌥J</code></td></tr>
+<tr><td>OpenCode</td><td><code>^P</code> · <code>^T</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>F2</code> · <code>^O</code></td><td>Build/Plan <code>⇧Tab</code>, recent model <code>F2</code>, session picker <code>^O</code></td></tr>
+<tr><td>Pi</td><td><code>^L</code> · <code>^P</code> · <code>^O</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^T</code> · <code>⌥↵</code></td><td>Model picker <code>^L</code>, thinking level <code>⇧Tab</code>, queued follow-up <code>⌥↵</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="quotas-reliability">Live Quotas, Windows PowerShell Metrics &amp; Reliability</h2>
+<ul>
+<li><strong>Accurate live quotas &amp; <code>CODEX_HOME</code></strong>: Codex quota and transcript discovery now honor custom <code>CODEX_HOME</code> paths, and opening the context/usage sheet refreshes live Codex and macOS SSH <code>agy</code> quotas accurately on view.</li>
+<li><strong>Native Windows PowerShell host monitor on iOS</strong>: iPhone host details now collect native Windows CPU, memory, disk, network, and process metrics over PowerShell SSH—matching Linux and macOS monitor parity.</li>
+<li><strong>Agent &amp; tmux robustness</strong>: tmux agent metadata options are now read raw without format expansion, preserving <code>agy</code> swarm background state cleanly.</li>
+<li><strong>Transport &amp; voice resilience</strong>: deep code-review fixes landed monotonic state numbering on mosh partial range ACKs with fast sub-second RTO retries within the 10 s stall window, live terminal-size sync on mosh/SSH startup and reconnect, and full-duplex voice call preservation across transient tmux terminal drops.</li>
+</ul>
+
+<h2 id="versions">Release Summary &amp; Full Baseline</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Component</th><th>Version</th><th>Highlights</th></tr>
+</thead>
+<tbody>
+<tr><td>Roamtty for iOS</td><td><code>1.0.11</code></td><td>Virtual Display, 2D PiP, liquid glass dock &amp; OS unlock, S3 cards, fixed-order host cards, native Windows PowerShell host metrics, 7-agent rings, mosh/voice/quota fixes</td></tr>
+<tr><td>Roamtty for Android</td><td><code>0.1.13</code></td><td>Virtual Display, 2D PiP, liquid glass dock &amp; OS unlock, S3 cards, fixed-order host cards, 7-agent rings, mosh/voice/quota fixes</td></tr>
+<tr><td><code>roamtty-desktop</code> plugin</td><td><code>v0.9.22</code></td><td>macOS / Linux X11 / Windows virtual display, Windows HiDPI &amp; MttVDD fallback, multi-window pull, native <code>ACTION_LOCK_SCREEN</code>, SSH-only <code>UNLOCK</code>, <code>REQ_CLOSE</code> teardown</td></tr>
+</tbody>
+</table></div>
+<p>Everything builds on Roamtty’s local-only foundation: <strong>6 launchable official CLIs</strong> (Claude Code, Codex, Grok, Antigravity <code>agy</code>, OpenCode, Pi) with <strong>Continue session</strong> pinned at the top, full-duplex 20 ms Opus + RED live voice for <code>agy</code> &amp; Codex, 5 UI languages, <strong>US$0.99 one-time purchase</strong> on Google Play and the App Store with zero subscriptions, zero accounts, and zero cloud relays. Need setup commands for a new host? Try our <a href="/tools/mobile-ssh-setup/">Mobile SSH / Mosh / tmux Setup Generator</a> or review the <a href="/docs/">full documentation</a> and <a href="/support/">Support &amp; FAQ</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>How do I upgrade my host to roamtty-desktop v0.9.22 for Virtual Display?</summary>
+<p>You do not need to run any manual commands. After updating Roamtty to iOS 1.0.11 or Android 0.1.13, opening Remote Desktop on a host automatically detects the older plugin, downloads the SHA-256-verified <code>v0.9.22</code> binary over SSH, and switches seamlessly. On Windows, re-run <code>roamtty-desktop.exe install</code> as Administrator if you want lock-screen and Winlogon unlock support.</p></details>
+<details><summary>Does SSH-only OS Unlock send my computer’s password over UDP or store it on a server?</summary>
+<p>No. Roamtty has zero backend servers. Saved passwords stay encrypted in your phone’s hardware-backed iOS Keychain or Android Keystore, require device biometric authentication before sending, and <code>UNLOCK</code> frames are blocked from UDP—they travel exclusively inside your verified SSH session.</p></details>
+<details><summary>Can I still switch back to my physical monitor when Virtual Display is enabled?</summary>
+<p>Yes. Tap the floating Ghost in fullscreen desktop mode, open the <strong>Display</strong> popover, and switch between <strong>Virtual display</strong> and your physical monitor(s) anytime—or pull specific windows from your main monitor straight into the virtual display from the <strong>Windows</strong> popover.</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch 85s demo →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">Remote Desktop for Mobile AI Coding: 4 Options</a></li><li><a href="/blog/mobile-computer-use-2fa-login/">OAuth &amp; 2FA Logins for Mobile AI Agents via PiP</a></li><li><a href="/blog/roamtty-architecture/">How Roamtty Works: Local-Only AI Terminal Architecture</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

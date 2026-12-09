@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty Documentation: SSH, Mosh, tmux, Live Voice &amp; Desktop</title>
-<meta name="description" content="Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and remote desktop.">
+<meta name="description" content="Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/docs/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/docs/">
@@ -19,16 +19,16 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Roamtty Documentation: SSH, Mosh, tmux, Live Voice &amp; Desktop">
-<meta property="og:description" content="Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and remote desktop.">
+<meta property="og:description" content="Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.">
 <meta property="og:url" content="https://roamtty.com/docs/">
 <meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roamtty Documentation: SSH, Mosh, tmux, Live Voice &amp; Desktop">
-<meta name="twitter:description" content="Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and remote desktop.">
+<meta name="twitter:description" content="Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "item": "https://roamtty.com/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "description": "Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and remote desktop.", "url": "https://roamtty.com/docs/", "dateModified": "2026-12-07", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Optional: print SHA-256 fingerprints on your host", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "Self-hosted Headscale (no Tailscale account)", "acceptedAnswer": {"@type": "Answer", "text": "Requires a VPS with a public IP, domain (hs.example.com), and TCP 80 / 443 open: wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb Edit /etc/headscale/config.yaml: server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # must differ from server_url Proxy HTTPS with Caddy (/etc/caddy/Caddyfile): hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h Host: sudo tailscale up --login-server https://hs.example.com --authkey <key> Phone: set custom server https://hs.example.com in Tailscale and complete registration."}}, {"@type": "Question", "name": "Self-hosted DERP relay (lower latency)", "acceptedAnswer": {"@type": "Answer", "text": "With Headscale, enable its embedded DERP directly in config.yaml and allow UDP 3478: derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] For Tailscale hosted accounts or standalone relays (including high-port and IP-only setups), see Self-hosting a DERP relay."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "item": "https://roamtty.com/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "description": "Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.", "url": "https://roamtty.com/docs/", "dateModified": "2026-12-10", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Optional: print SHA-256 fingerprints on your host", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "Self-hosted Headscale (no Tailscale account)", "acceptedAnswer": {"@type": "Answer", "text": "Requires a VPS with a public IP, domain (hs.example.com), and TCP 80 / 443 open: wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb Edit /etc/headscale/config.yaml: server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # must differ from server_url Proxy HTTPS with Caddy (/etc/caddy/Caddyfile): hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h Host: sudo tailscale up --login-server https://hs.example.com --authkey <key> Phone: set custom server https://hs.example.com in Tailscale and complete registration."}}, {"@type": "Question", "name": "Self-hosted DERP relay (lower latency)", "acceptedAnswer": {"@type": "Answer", "text": "With Headscale, enable its embedded DERP directly in config.yaml and allow UDP 3478: derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] For Tailscale hosted accounts or standalone relays (including high-port and IP-only setups), see Self-hosting a DERP relay."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
 <li><a href="#sessions">Sessions</a></li>
 <li><a href="#terminal">Terminal gestures &amp; action bar</a></li>
 <li><a href="#files">Files, monitor &amp; port preview</a></li>
-<li><a href="#desktop">Remote desktop &amp; PiP</a></li>
+<li><a href="#desktop">Virtual Display &amp; remote desktop</a></li>
 <li><a href="#settings">Settings &amp; help</a></li>
 <li><a href="#background">Background &amp; lock screen</a></li>
 <li><a href="#tailscale">Connecting from anywhere</a></li>
@@ -83,7 +83,7 @@
 <p>Install <code>claude</code>, <code>codex</code>, <code>grok</code>, <code>agy</code>, <code>opencode</code>, or <code>pi</code> from their official docs and <strong>sign in once on the host</strong>. Roamtty does not include model quotas and never touches your accounts or API keys.</p>
 <p>Install <code>tmux</code> (<code>psmux</code> on Windows) and <code>mosh</code> directly from the host card’s <strong>⋮ → Install plugins</strong> sheet (uses the system package manager on Linux, Homebrew/MacPorts on macOS, and winget for <code>psmux</code> on Windows).</p>
 </div>
-<figure><img src="/assets/screens/hosts-en.webp?v=ffe8058d93" width="900" height="1600" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
+<figure><img src="/assets/screens/hosts-en.webp?v=4e75f4e71e" width="900" height="2000" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
 </div>
 
 <h2 id="hosts">Add a host</h2>
@@ -93,7 +93,7 @@
 <li><strong>Auth</strong>: password (encrypted locally only when checked), private key (Ed25519 or RSA in OpenSSH/PEM format; encrypted keys work and passphrases are never saved), or keyboard-interactive login.</li>
 <li><strong>Session mode</strong>: leave on <strong>tmux</strong> (automatically uses <code>psmux</code> on native Windows hosts).</li>
 <li><strong>Host fingerprint</strong>: verify the SHA-256 fingerprint on first connect. Later changes block login until you confirm via <strong>Verify again…</strong> in the host menu. On iPhone, allow iOS Local Network permission when prompted for LAN hosts.</li>
-<li><strong>Status &amp; latency</strong>: host cards display the OS icon, reachability, and DNS + TCP latency. Tap a card for live host details, or tap <strong>⋮</strong> to open a shell, browse files, launch an agent, install plugins, edit, or delete.</li>
+<li><strong>Host screen cards &amp; order</strong>: 16:9 host cards stay in your fixed saved order (no recency jumping) with uniform <code>1dp</code>/<code>1pt</code> borders (<code>2dp</code>/<code>2pt</code> green or amber when desktop is live), OS-tinted chromatic wave backdrops with a <code>&gt;_</code> terminal badge for headless hosts, reachability, and DNS + TCP latency. Tap a desktop preview to open Remote Desktop, tap the bottom strip for live host details, or tap <strong>⋮</strong> to open a shell, browse files, launch an agent, install plugins, edit, or delete.</li>
 </ul>
 <details><summary>Optional: print SHA-256 fingerprints on your host</summary>
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
@@ -106,33 +106,32 @@
 <div class="pair"><div>
 <p>Tap <strong>+</strong> to open New Session: <strong>Continue session</strong> sits at the top to jump straight back into running remote tmux sessions, or pick an agent (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi), host, working directory, and permission mode (your last selection is remembered):</p>
 <ul>
-<li><strong>Plan / Read-only</strong>: Claude Code and Antigravity outline a plan before editing; Codex and Grok start in a read-only sandbox.</li>
+<li><strong>Plan / Read-only</strong>: Claude Code, Antigravity, and OpenCode outline a plan before editing; Codex, Grok, and Pi start in read-only mode.</li>
 <li><strong>Standard</strong>: asks before modifying files or running commands.</li>
 <li><strong>YOLO</strong>: skips confirmations; use only in trusted environments or isolated branches.</li>
 </ul>
-<p><strong>Context ring, compact &amp; quotas</strong>: a circular context indicator sits in the top-right corner of agent terminals (neutral gray below 75%, amber at 75–89%, coral-red at 90%+). Tap it to inspect the active model and reasoning effort, context window usage (including Claude Code, Codex, Antigravity, OpenCode, and Pi), session token totals, and 5-hour / 7-day remaining quotas (automatically refreshed when opened, including live <code>agy</code> quota), or trigger <code>/compact</code> in one tap. Host details also display a 7-day / 30-day AI usage summary at the top.</p>
-<p><strong>Live voice (Antigravity &amp; Codex)</strong>: inside an <code>agy</code> or Codex CLI terminal, tap the ghost on the right edge and hit the <strong>phone icon</strong> for full-duplex live voice. Audio streams as 20 ms Opus frames with adaptive RED over encrypted UDP directly to your host (falling back to SSH if UDP is blocked)—no relay, no recordings saved, instant barge-in interruption, and 300-second reconnects across brief drops.</p>
+<p><strong>Context ring, compact &amp; quotas</strong>: a circular context indicator sits in the top-right corner of agent terminals (neutral gray below 75%, amber at 75–89%, coral-red at 90%+). Tap it to inspect the active model and reasoning effort, context window usage (Claude Code, Codex, Antigravity, OpenCode, and Pi), session token totals, and 5-hour / 7-day remaining quotas—honoring <code>CODEX_HOME</code> and refreshing live Codex and macOS SSH <code>agy</code> quotas automatically on view—or trigger <code>/compact</code> in one tap. Host details also display a 7-day / 30-day AI usage summary at the top.</p>
+<p><strong>Live voice (Antigravity &amp; Codex)</strong>: inside an <code>agy</code> or Codex CLI terminal, tap the ghost on the right edge and hit the <strong>phone icon</strong> for full-duplex live voice. Audio streams as 20 ms Opus frames with adaptive RED over encrypted UDP directly to your host (falling back to SSH if UDP is blocked)—no relay, no recordings saved, instant barge-in interruption, survival across transient tmux terminal drops, and 300-second reconnects across brief drops.</p>
 <p>During a call, a micro-pill below the ghost shows live call status and timer (listening, AI speaking, muted, or unstable link). Tap it to open the call popover for <strong>Mute</strong>, <strong>Speaker / Earpiece / Bluetooth</strong> route switching, opening the dock, or hanging up. Works on headless Linux servers with no GUI. See <a href="/blog/voice-ai-coding-on-phone/">Voice coding on your phone</a>.</p>
 </div>
 <figure><img src="/assets/screens/agent-en.webp?v=d0b894b1c3" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-en.webp?v=ccf2ecbae6" width="900" height="2000" loading="lazy" alt="New session picker with Continue Session at top and Claude, Codex, Grok, Antigravity, OpenCode and Pi CLIs"><figcaption>New session · 6 official CLIs</figcaption></figure>
+<figure><img src="/assets/screens/launch-en.webp?v=4f04dc06c3" width="900" height="2000" loading="lazy" alt="New session picker with Continue Session at top and Claude, Codex, Grok, Antigravity, OpenCode and Pi CLIs"><figcaption>New session · 6 official CLIs</figcaption></figure>
 <figure><img src="/assets/screens/voice-en.webp?v=145c0167aa" width="900" height="2000" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
 <figure><img src="/assets/screens/usage-en.webp?v=50cd93cd5e" width="900" height="2000" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
 </div>
 
 <h2 id="sessions">Sessions</h2>
 <div class="pair"><div>
-<p>The home screen groups active sessions into <strong>Needs you</strong>, <strong>Running</strong> (spotlighted in its own active section with an animated terracotta marquee ring around running agent logos), and <strong>Done</strong> (sorted newest-created first within each group so cards stay steady), keeping up to 8 persistent sessions per host:</p>
+<p>The home screen spotlights <strong>Running</strong> sessions (with animated terracotta comet marquee rings around active agent logos) alongside <strong>Needs you</strong> and <strong>Done</strong> groups (sorted newest-created first within each group so cards stay steady), keeping up to 8 persistent sessions per host:</p>
 <ul>
-<li>Tap <strong>Allow</strong> on waiting cards to approve without opening the terminal, or tap <strong>Reply</strong> on finished cards to send a follow-up.</li>
-<li>Each agent card includes a footer showing context usage, cumulative tokens, and a color-coded progress rail. Active voice calls show a live phone badge on the card, session switcher, and drawer.</li>
+<li><strong>Single-row compact cards</strong>: each card pairs status + elapsed time on the left with pure-text context usage + cumulative tokens on the right in one clean row—free of <code>mosh</code>/<code>tmux</code> tags, bottom progress rails, or inline action buttons—so tapping anywhere opens the session directly.</li>
 <li>Long-press a card to <strong>Rename</strong> (leave empty to restore the automatic title), <strong>Close</strong> (ends the remote tmux session), or force-remove offline cards.</li>
-<li>When <code>mosh</code> is installed on the host, terminals prefer encrypted UDP and fall back to SSH after 8 seconds if blocked.</li>
+<li>When <code>mosh</code> is installed on the host, terminals prefer encrypted UDP with monotonic state tracking, fast RTO retries, automatic terminal-size sync on startup/reconnect, and 8-second SSH fallback if blocked.</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-en.webp?v=e17683be19" width="900" height="2000" loading="lazy" alt="Session list"><figcaption>Session states &amp; actions</figcaption></figure>
+<figure><img src="/assets/screens/sessions-en.webp?v=1dba5faa80" width="900" height="2000" loading="lazy" alt="Session list with single-row compact cards and running marquee spotlight"><figcaption>Session states &amp; compact cards</figcaption></figure>
 </div>
 
 <h2 id="terminal">Terminal gestures &amp; action bar</h2>
@@ -152,10 +151,10 @@
 </tbody>
 </table></div>
 <p>An <strong>Esc</strong> key sits at the end of the cursor row and turns into <strong>Enter</strong> when you pause typing (staying anchored smoothly even in hidden-cursor TUIs like Pi). Typing a <code>/</code> slash command also surfaces <code>↑</code> / <code>↓</code> / <code>←</code> keys around the ghost. Landscape mode adds a dedicated hide-keyboard button on the left.</p>
-<p>The floating <strong>ghost</strong> on the right edge fades out smoothly when idle and returns on touch. <strong>Hold the ghost</strong> for a radial shortcut ring tailored to the foreground program (Claude Code, Codex, Grok, Antigravity, Gemini, or <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code> in a plain shell). <strong>Tap the ghost</strong> to expand the vertical <strong>Terminal Action Bar</strong> (automatically arranges into a two-column pill in landscape when space permits):</p>
+<p>The floating <strong>ghost</strong> on the right edge fades out smoothly when idle and returns on touch. <strong>Hold the ghost</strong> for context-aware quick commands tailored to the foreground program: refreshed 7-item command sets across all 7 coding CLIs (<strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Grok</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity CLI</strong>, <strong>OpenCode</strong>, and <strong>Pi</strong>) centered on <code>⇧Tab</code> and <code>^C</code> without tmux <code>^B</code> or OSC 52 conflicts, or <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code> in a plain shell. <strong>Tap the ghost</strong> to expand the vertical <strong>Terminal Action Bar</strong> (automatically arranges into a two-column pill in landscape when space permits):</p>
 <ul>
-<li><strong>Session switcher popover</strong>: see all active sessions and live call indicators across hosts, jump between sessions, open host details, restart, or close.</li>
-<li><strong>Remote desktop</strong>: tap for a movable Picture-in-Picture desktop window over the terminal; long-press for full screen.</li>
+<li><strong>Session switcher popover</strong>: see all active sessions across hosts, jump between sessions, open host details, restart, or close.</li>
+<li><strong>Remote desktop</strong>: tap for a freely 2D-resizable Picture-in-Picture desktop window over the terminal; long-press for immersive full screen.</li>
 <li><strong>Live voice</strong>: start or control full-duplex voice calls inside <code>agy</code> and Codex terminals.</li>
 <li><strong>Unified files</strong>: tap to browse, upload, and batch download in one sheet; long-press to quick-upload directly. Active transfer progress appears in a unified top capsule.</li>
 <li><strong>Photo &amp; any-file attachment</strong>: tap to pick photos, or long-press to pick any local file—uploaded to <code>/tmp</code> with its remote path pasted straight into the prompt.</li>
@@ -163,8 +162,8 @@
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/terminal-en.webp?v=235b287c6e" width="900" height="2000" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
-<figure><img src="/assets/screens/ring-en.webp?v=9a221ac158" width="900" height="2000" loading="lazy" alt="Shortcut ring"><figcaption>Hold ghost: shortcut ring</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-en.webp?v=f069ebbeea" width="900" height="2000" loading="lazy" alt="Terminal Action Bar"><figcaption>Tap ghost: action bar</figcaption></figure>
+<figure><img src="/assets/screens/ring-en.webp?v=24b20978f4" width="900" height="2000" loading="lazy" alt="Quick commands"><figcaption>Hold ghost: quick commands</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-en.webp?v=8f1a8babc6" width="900" height="2000" loading="lazy" alt="Terminal Action Bar"><figcaption>Tap ghost: action bar</figcaption></figure>
 <figure><img src="/assets/screens/commands-en.webp?v=e364ca1525" width="720" height="1600" loading="lazy" alt="Common commands"><figcaption>Common commands (shell)</figcaption></figure>
 </div>
 
@@ -172,19 +171,24 @@
 <ul>
 <li><strong>SFTP file browser</strong>: syntax-highlighted code, Markdown and image previews (double-tap text or tap images for full screen), in-file search, new folder, rename, delete, copy path, single and batch downloads, plus launching a terminal or AI agent in the current folder.</li>
 <li><strong>System share upload</strong>: share photos or files from other apps straight into a Roamtty session. On iPhone, the Share Extension supports photos, files, and text (up to 20 items / 64 MiB per batch), and downloads land in the Files app under <em>On My iPhone › Roamtty</em>.</li>
-<li><strong>Host monitor</strong>: tap any host for its top AI usage summary plus live CPU, memory, disk, network, GPU, top processes, and listening ports refreshed every 3 seconds.</li>
+<li><strong>Host monitor</strong>: tap any host card’s bottom strip for its top AI usage summary plus live CPU, memory, disk, network, GPU, top processes, and listening ports refreshed every 3 seconds—with native Windows PowerShell host metrics alongside Linux and macOS.</li>
 <li><strong>Port preview</strong>: tap any <code>localhost</code> link in terminal output or a listening port in Host details to preview local web servers over an on-demand SSH tunnel (<a href="/blog/preview-remote-localhost-on-phone/">four approaches compared</a>).</li>
 </ul>
 <div class="figs">
 <figure><img src="/assets/screens/port-preview-en.webp?v=8f95256469" width="720" height="1600" loading="lazy" alt="Localhost port preview"><figcaption>Port preview</figcaption></figure>
 <figure><img src="/assets/screens/files-en.webp?v=8468729e75" width="900" height="2000" loading="lazy" alt="File browser"><figcaption>File browser</figcaption></figure>
 <figure><img src="/assets/screens/markdown-en.webp?v=7ee13567a0" width="720" height="1600" loading="lazy" alt="Markdown preview"><figcaption>Markdown preview</figcaption></figure>
-<figure><img src="/assets/screens/monitor-en.webp?v=2ba2a9a31d" width="900" height="2000" loading="lazy" alt="Host monitor"><figcaption>Host monitor</figcaption></figure>
+<figure><img src="/assets/screens/monitor-en.webp?v=50642ca602" width="900" height="2000" loading="lazy" alt="Host monitor"><figcaption>Host monitor</figcaption></figure>
 <figure><img src="/assets/screens/plugins-en.webp?v=afacf3c8af" width="720" height="1600" loading="lazy" alt="Install plugins"><figcaption>Install plugins</figcaption></figure>
 </div>
 
-<h2 id="desktop">Remote desktop &amp; PiP</h2>
-<p>When a Computer Use agent stops on an account login, OAuth prompt, 2FA check, or visual review, tap the desktop icon in the terminal for a borderless <strong>Picture-in-Picture window</strong> with an in-video overlay HUD (tap to show controls, auto-hides, and stays scoped to the terminal session that opened it)—or long-press it (or tap Desktop on a session card / host page) for <strong>full screen</strong> (walkthrough in <a href="/blog/mobile-computer-use-2fa-login/">Handling OAuth and 2FA logins</a>). First use auto-installs the SHA-256-verified Rust plugin <code>roamtty-desktop</code> over SSH with zero listening TCP ports, and automatically updates outdated versions. Connections stay warm in the background (10-minute default, configurable in Settings) and resume in roughly 1 second.</p>
+<h2 id="desktop">Virtual Display &amp; remote desktop</h2>
+<p>When a Computer Use agent stops on an account login, OAuth prompt, 2FA check, or visual review, tap the desktop icon in the terminal for a borderless, <strong>freely 2D-resizable Picture-in-Picture window</strong> with an in-video overlay HUD (tap to show controls, auto-hides, stays scoped to the opening terminal, and keeps Virtual Display resolution synced even while the keyboard is open)—or long-press it (or tap a 16:9 host screen preview) for <strong>immersive full screen</strong>. First use auto-installs the SHA-256-verified Rust plugin <code>roamtty-desktop</code> (<code>v0.9.22</code>) over SSH with zero listening TCP ports, and automatically updates outdated versions. Connections stay warm in the background (10-minute default, configurable in Settings) and resume in roughly 1 second. See also <a href="/blog/roamtty-virtual-display-update-2026-12/">Virtual Display &amp; Dec 2026 update notes</a> and <a href="/blog/mobile-computer-use-2fa-login/">Handling OAuth and 2FA logins</a>.</p>
+<ul>
+<li><strong>Independent Virtual Display (<code>v0.9.22</code>)</strong>: creates a phone-fitted virtual monitor on <strong>macOS 13+</strong>, <strong>Linux X11</strong>, and <strong>Windows 10/11</strong> with HiDPI scaling, <code>Large / Std / Small</code> scale presets, direct <code>--virtual</code> startup, physical/virtual switching in Display or Settings, multi-window pull from your main display, and clean <code>REQ_CLOSE</code> teardown.</li>
+<li><strong>Right-Edge Liquid Glass Floating Dock</strong>: tap the fullscreen Ghost to open the liquid glass capsule dock with 6 controls—<strong>Display</strong> (virtual/physical switch + scale popover), <strong>Windows</strong> (All Windows, Show Desktop, and multi-select main-display window pull popover), <strong>Keyboard</strong> (IME + physical HID keys + iOS hardware keyboard, with auto-pan keeping active inputs above the keyboard), <strong>Files</strong>, one-tap <strong>Lock Screen</strong>, and <strong>Settings</strong> (Touch vs Trackpad mode, <strong>4-tier FPS</strong> <code>30 / 60 / 90 / 120</code>, Auto/Smooth/Clear/Original quality, system audio, clipboard sync, View-only mode, floating virtual mouse, draggable live network stats, and lock on disconnect).</li>
+<li><strong>3-Tier SSH-Only OS Unlock</strong>: unlock a locked macOS, Linux, or Windows screen straight from your phone—even before a video frame arrives—over strictly SSH-only <code>UNLOCK</code>: tap the bottom <strong>Clear Liquid Glass biometric orb</strong> (Face ID / Touch ID / Android Biometrics using your saved SSH password or an optional per-host lock-screen password/PIN), morph into the inline password pill for manual input, or send your password manually from Settings.</li>
+</ul>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>Gesture</th><th>Result (Touch / Trackpad mode)</th></tr>
@@ -196,24 +200,23 @@
 <tr><td>1-finger / 2-finger hold &amp; drag</td><td>Left drag / right drag</td></tr>
 <tr><td>1-finger / 2-finger slide</td><td>In Touch mode: 1-finger scrolls (or pans when zoomed); 2-finger always scrolls the remote window</td></tr>
 <tr><td>Pinch / 2-finger double tap</td><td>Local zoom up to 5× / toggle 2.5× zoom</td></tr>
-<tr><td>Inward swipe from picture edge</td><td>Push cursor to host Dock / hot corner (swiping from black letterbox bars triggers system Back)</td></tr>
+<tr><td>Inward swipe from picture edge</td><td>Push cursor to host Dock / hot corner (swiping from black letterbox bars—or left edge in iOS virtual fullscreen—triggers Back)</td></tr>
 <tr><td>3-finger up / down / left-right</td><td>All windows / Show desktop / Switch desktop spaces</td></tr>
 </tbody>
 </table></div>
-<p>The toolbar includes <strong>Actions</strong> (Touch vs Trackpad mode, send/get clipboard, system audio, View-only mode, floating virtual mouse, draggable live network stats overlay, FPS and Auto/Smooth/Clear/Original quality, multi-display switcher, lock host on disconnect, files), <strong>Keyboard</strong> (IME text input, physical HID keys, plus hardware keyboard support on iOS), <strong>Show desktop</strong>, and <strong>All windows</strong>.</p>
 <ul>
-<li><strong>Linux</strong>: X11 and wlroots Wayland compositors (<code>sway</code>, <code>Hyprland</code>, <code>labwc</code>, <code>river</code>). GNOME/KDE Wayland are not supported yet.</li>
-<li><strong>macOS 13+</strong>: grant <em>Roamtty Desktop</em> Screen &amp; System Audio Recording and Accessibility in System Settings → Privacy &amp; Security on first launch.</li>
-<li><strong>Windows 10 1903+ / 11</strong>: requires a signed-in desktop session; running <code>roamtty-desktop.exe install</code> as Administrator installs a system service that also reaches lock and sign-in screens.</li>
+<li><strong>Linux</strong>: X11 (full virtual display, multi-window pull, lock screen, and OS unlock) and wlroots Wayland compositors (<code>sway</code>, <code>Hyprland</code>, <code>labwc</code>, <code>river</code>) for physical capture. GNOME/KDE Wayland are not supported yet.</li>
+<li><strong>macOS 13+</strong>: grant <em>Roamtty Desktop</em> Screen &amp; System Audio Recording and Accessibility in System Settings → Privacy &amp; Security on first launch. Supports virtual display, multi-window pull, one-tap lock screen, and cold lock-screen unlock.</li>
+<li><strong>Windows 10 1903+ / 11</strong>: requires a signed-in desktop session (supports IddCx / bundled signed MttVDD virtual display with HiDPI scaling); running <code>roamtty-desktop.exe install</code> as Administrator installs a system service (preserving ACLs) for lock-screen and Winlogon unlock access.</li>
 </ul>
 <p>Streaming prefers encrypted UDP (60000–61000) with Reed-Solomon FEC and falls back to SSH within 3 seconds. One phone controls a host at a time.</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-en.webp?v=241faec10d" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
-<figure><img src="/assets/screens/desktop-en.webp?v=3479ef8139" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
+<figure><img src="/assets/screens/pip-en.webp?v=87621f2146" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
+<figure><img src="/assets/screens/desktop-en.webp?v=5a5f84823e" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
 </div>
 <div class="figs wide">
-<figure><img src="/assets/screens/desktop-landscape-en.webp?v=2c50f1c879" width="1600" height="720" loading="lazy" alt="Landscape desktop"><figcaption>Landscape desktop</figcaption></figure>
+<figure><img src="/assets/screens/desktop-landscape-en.webp?v=ffeca625c2" width="1600" height="720" loading="lazy" alt="Landscape desktop"><figcaption>Landscape desktop</figcaption></figure>
 <figure><img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Windows desktop"><figcaption>Windows desktop</figcaption></figure>
 </div>
 

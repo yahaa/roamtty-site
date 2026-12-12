@@ -5,7 +5,7 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
   <entry>
     <title>Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构</title>
@@ -28,7 +28,7 @@
     <link href="https://roamtty.com/zh/blog/mobile-computer-use-2fa-login/"/>
     <id>https://roamtty.com/zh/blog/mobile-computer-use-2fa-login/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。</summary>
   </entry>
   <entry>
@@ -76,7 +76,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-architecture/"/>
     <id>https://roamtty.com/zh/blog/roamtty-architecture/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。</summary>
   </entry>
   <entry>
@@ -100,7 +100,7 @@
     <link href="https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面怎么办？对比 VNC/RDP、RustDesk、Moonlight 与基于 SSH 引导的远程桌面方案。</summary>
   </entry>
   <entry>

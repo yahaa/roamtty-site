@@ -5,7 +5,7 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
   <entry>
     <title>Roamtty Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards</title>
@@ -28,7 +28,7 @@
     <link href="https://roamtty.com/blog/mobile-computer-use-2fa-login/"/>
     <id>https://roamtty.com/blog/mobile-computer-use-2fa-login/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>What to do when a mobile AI agent stops on a login, CAPTCHA, or 2FA prompt—and how to finish sign-in over SSH with Desktop PiP without exposing VNC or RDP.</summary>
   </entry>
   <entry>
@@ -76,7 +76,7 @@
     <link href="https://roamtty.com/blog/roamtty-architecture/"/>
     <id>https://roamtty.com/blog/roamtty-architecture/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>Inside Roamtty’s zero-backend architecture: native Android/iOS cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port remote desktop PiP.</summary>
   </entry>
   <entry>
@@ -100,7 +100,7 @@
     <link href="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>Need a desktop browser, OAuth popup, or simulator while coding on your phone? Compare VNC/RDP, RustDesk, Moonlight, and SSH-bootstrapped remote desktop.</summary>
   </entry>
   <entry>

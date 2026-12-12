@@ -32,7 +32,7 @@ Keep official CLIs installed and signed in on your own Mac, Linux, or Windows ho
 
 # Roamtty
 
-> Local-only iOS & Android SSH/mosh terminal for Claude Code, Codex, agy, OpenCode & Pi CLIs. Live voice, Virtual Display desktop & PiP. $0.99 once.
+> Resume coding sessions on iPhone or Android over SSH or mosh. Talk to Codex, send screenshots and use your phone as a touchscreen for your computer.
 
 ## Product Facts (Verified)
 
@@ -51,7 +51,7 @@ Keep official CLIs installed and signed in on your own Mac, Linux, or Windows ho
 
 ## English Pages
 
-- [Roamtty — Mobile SSH & Mosh Terminal for AI Agents](https://roamtty.com/): Local-only iOS & Android SSH/mosh terminal for Claude Code, Codex, agy, OpenCode & Pi CLIs. Live voice, Virtual Display desktop & PiP. $0.99 once.
+- [Roamtty — Mobile SSH & Mosh Terminal for AI Agents](https://roamtty.com/): Resume coding sessions on iPhone or Android over SSH or mosh. Talk to Codex, send screenshots and use your phone as a touchscreen for your computer.
 - [Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop](https://roamtty.com/docs/): Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.
 - [Roamtty Support & FAQ: Direct CLI, Pricing & Beta](https://roamtty.com/support/): Roamtty help center: local-only CLI safety, iOS/Android & TestFlight links, mosh/tmux troubleshooting, and contact details.
 - [Terms of Use · Roamtty](https://roamtty.com/terms/): Roamtty terms of use.
@@ -80,7 +80,7 @@ Keep official CLIs installed and signed in on your own Mac, Linux, or Windows ho
 
 ## 中文页面 (Simplified Chinese)
 
-- [Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）](https://roamtty.com/zh/): 纯本地直连的 Android 与 iPhone 手机终端，原机运行 Claude Code、Codex、Antigravity（agy）、Grok、OpenCode 与 Pi 官方 CLI，无中转不怕封号；支持实时语音、手机虚拟屏远程桌面与画中画、tmux/mosh、SFTP、端口预览与 5 种界面语言。
+- [Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）](https://roamtty.com/zh/): 用 Roamtty 在 iPhone 或 Android 手机上通过 SSH 继续电脑里的 AI 编程会话。给 Codex 发截图，用语音改代码，把手机变成电脑的触摸屏，亲自确认登录与授权。
 - [Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面](https://roamtty.com/zh/docs/): Roamtty 完整使用文档：主机准备与认证、官方 AI Agent 与额度/语音、单行紧凑会话卡片、7-Agent 快捷指令、统一文件与端口预览、手机虚拟屏远程桌面与 Tailscale 组网。
 - [Roamtty 支持与常见问题：防封号、下载与公测](https://roamtty.com/zh/support/): Roamtty 帮助中心：原机直连防封号原理、Android 与 iPhone 下载及 TestFlight 公测、mosh/tmux 排错与联系方式。
 - [使用条款 · Roamtty](https://roamtty.com/zh/terms/): Roamtty 使用条款。

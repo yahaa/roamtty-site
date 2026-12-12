@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roamtty 更新日志：iOS、Android 与桌面插件版本记录</title>
+<meta name="description" content="Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 抗抖动低延迟、精简主机卡片与高频排序。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/changelog/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/changelog/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/changelog/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Roamtty 更新日志：iOS、Android 与桌面插件版本记录">
+<meta property="og:description" content="Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 抗抖动低延迟、精简主机卡片与高频排序。">
+<meta property="og:url" content="https://roamtty.com/zh/changelog/">
+<meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roamtty 更新日志：iOS、Android 与桌面插件版本记录">
+<meta name="twitter:description" content="Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 抗抖动低延迟、精简主机卡片与高频排序。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "item": "https://roamtty.com/zh/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "description": "Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 抗抖动低延迟、精简主机卡片与高频排序。", "url": "https://roamtty.com/zh/changelog/", "dateModified": "2026-12-13", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "主机端如何从 roamtty-desktop v0.9.22 升级到 v0.9.32？", "acceptedAnswer": {"@type": "Answer", "text": "无需手动执行命令。手机升级到 iOS 1.0.12 或 Android 0.1.14 后，打开远程桌面或实时语音会自动检测旧插件，经 SSH 下载并核验 SHA-256 的 v0.9.32 二进制文件原子替换（主机无外网时由手机代下经 SFTP 传上去）。"}}, {"@type": "Question", "name": "如果商店还在审核中，怎么提前装到 iOS 1.0.12 或 Android 0.1.14？", "acceptedAnswer": {"@type": "Answer", "text": "App Store 与 Google Play 审核通过后会自动推送更新；你也可以直接通过公开测试渠道加入 iOS TestFlight 公测 或 Google Play 公开测试 提前体验。"}}, {"@type": "Question", "name": "升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 tmux / psmux 任务也不会中断。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="lang" href="/changelog/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录">
+<details class="toc-fold">
+<summary class="toc-title">目录</summary>
+<ol>
+<li><a href="#summary">版本总览</a></li>
+<li><a href="#v2026-12-13">iOS 1.0.12 · Android 0.1.14 · v0.9.32</a></li>
+<li><a href="#v2026-12-10">iOS 1.0.11 · Android 0.1.13 · v0.9.22</a></li>
+<li><a href="#earlier">早期核心能力基线</a></li>
+<li><a href="#faq">常见问题</a></li>
+</ol>
+</details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script>
+</nav>
+
+<div class="docs-body">
+<h1>Roamtty 更新日志</h1>
+<p class="meta">iOS 16+ · Android 8.0+ · 主机插件 <code>roamtty-desktop</code>（macOS 13+、Linux X11/Wayland、Windows 10/11）。</p>
+
+<p>本页持续记录 <strong>Roamtty iOS</strong>、<strong>Roamtty Android</strong> 与主机端插件 <strong><code>roamtty-desktop</code></strong> 经核实的历次版本差异。最新版本——<strong>iOS 1.0.12</strong>、<strong>Android 0.1.14</strong> 与 <strong><code>roamtty-desktop</code> v0.9.32</strong>——新增电脑 <code>tmux</code> 多窗口无感续接、GNOME / KDE Wayland 远程桌面与 Linux 中日韩文输入、虚拟屏默认主屏、5G 弱网抗抖动低延迟优化、精简 OS 主机卡片及常用高频优先排序。</p>
+
+<h2 id="summary">版本总览</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>发布日期</th><th>iOS</th><th>Android</th><th><code>roamtty-desktop</code></th><th>核心变更</th></tr>
+</thead>
+<tbody>
+<tr><td>2026-12-13</td><td><code>1.0.12</code></td><td><code>0.1.14</code></td><td><code>v0.9.32</code></td><td>桌面 <code>tmux</code> 多窗口无感续接、GNOME/KDE Wayland 与 Linux 中文输入、虚拟屏默认主屏、5G 抗抖动低延迟、主机 CPU/内存限流、<code>16:7.2</code> 精简主机卡片、高频排序与 iPad 双列网格</td></tr>
+<tr><td>2026-12-10</td><td><code>1.0.11</code></td><td><code>0.1.13</code></td><td><code>v0.9.22</code></td><td>独立虚拟屏（macOS/Linux X11/Windows）、自由 2D 画中画、液态玻璃悬浮坞、三层纯 SSH 生物识别解锁、S3 单行会话卡片与 7-Agent 快捷指令</td></tr>
+<tr><td>2026-11 — 12</td><td><code>1.0.x</code></td><td><code>0.1.x</code></td><td><code>v0.9.x</code></td><td>6 大官方 AI CLI（Claude Code、Codex、Grok、Antigravity <code>agy</code>、OpenCode、Pi）、<code>agy</code> 与 Codex 全双工实时语音、原生 mosh v2、SFTP 与 <code>localhost</code> 预览、5 种界面语言</td></tr>
+</tbody>
+</table></div>
+<p>想看本次大版本的技术拆解与实机截图？阅读《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a>》，或查阅<a href="/zh/docs/">完整使用文档</a>与<a href="/zh/support/">支持与常见问题</a>。</p>
+
+<h2 id="v2026-12-13">iOS 1.0.12 · Android 0.1.14 · <code>roamtty-desktop</code> v0.9.32（2026-12-13）</h2>
+<p>本版本汇总自 <code>iOS 1.0.11</code> / <code>Android 0.1.13</code> 以来两端合入的 12 项迭代，以及主机插件从 <code>v0.9.23</code> 到 <code>v0.9.32</code> 的 10 次升级。客户端已同步提交 <a href="https://apps.apple.com/app/id6826986771">App Store</a>、<a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a>、<a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a>与 <a href="https://play.google.com/apps/testing/com.roamtty.app">Google Play 公开测试</a>（审核通过后自动推送），<code>roamtty-desktop</code> <code>v0.9.32</code> 二进制已发布并支持应用内 SSH 自动升级。</p>
+
+<h3>桌面 <code>tmux</code> Agent 无感续接与多窗口隔离</h3>
+<ul>
+<li><strong>零侵入续接电脑已有会话</strong>：在电脑终端里直接跑着的 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode、Pi 会话，出门后点 <strong>+ → 继续会话</strong>即可只读识别其 Agent 图标、运行状态、<code>❯</code> 提问、回复摘要、本轮耗时、上下文环与累计 Token——既不要求改动电脑使用习惯，也不会自动在手机首页乱建卡片。</li>
+<li><strong>多窗口 <code>tmux</code> 独立锁定（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）</strong>：电脑上的多窗口会话（如常驻 <code>main</code>）会在继续会话里按不可变 <code>#{window_id}</code> 逐窗列出，并通过带 <code>destroy-unattached on</code> 的临时视图组（<code>roamtty-w-...</code>）接入，手机与电脑互不抢焦点，关闭手机视图也不会杀掉原会话。</li>
+<li><strong>重启自动续接原对话</strong>：重启 Agent 时自动读取保存的 <code>@roamtty_session</code> / <code>@roamtty_codex_thread</code>，优先带原对话 ID 恢复上下文（覆盖全部 6 款官方 CLI）。</li>
+<li><strong>OpenCode、<code>agy</code> 与通知去重</strong>：修复 OpenCode v2 长多工具回合下的提示词与耗时提取；为 <code>agy statusline</code> 增加约 5 ms 零 fork 的纯 POSIX <code>/bin/sh</code> 缓存快路径消除重绘超时；严格过滤轮询超时与切窗造成的误报，对每轮完成通知去重。</li>
+</ul>
+
+<h3>虚拟屏默认主屏、GNOME / KDE Wayland 与 Linux 中文输入</h3>
+<ul>
+<li><strong>虚拟屏默认提升为系统主屏（<code>v0.9.23</code>–<code>v0.9.25</code>）</strong>：开启虚拟屏后默认自动成为系统主显示器，macOS 程序坞、Windows 完整任务栏与 Linux 面板直接显示在手机画面上；可在<strong>显示</strong>浮窗随时开关（<code>--no-virtual-primary</code>），断开时自动还原物理显示器布局，界面名称统一简化为<strong>虚拟屏</strong>。</li>
+<li><strong>新增 GNOME 与 KDE Wayland 后端（<code>v0.9.26</code>–<code>v0.9.27</code>）</strong>：在原有 X11 与 wlroots（<code>sway</code>、<code>Hyprland</code>、<code>labwc</code>、<code>river</code>）基础上，新增原生 GNOME Mutter 后端（支持 1×/2× HiDPI 虚拟主屏、PAM 锁屏解锁、窗口桥接与物理屏热切换）与标准 <code>xdg-desktop-portal</code> Wayland 后端（支持 KDE Plasma 6 等桌面，首次授权后持久化 <code>0600</code> 权限 <code>restore_token</code> 免重复弹窗）。</li>
+<li><strong>Linux 中日韩文 / Unicode 输入与剪贴板加固（<code>v0.9.30</code>）</strong>：完整打通 Linux Wayland（通过 GNOME Shell <code>roamtty-bridge</code> <code>CommitText</code> 及保留原剪贴板的智能粘贴兜底）与 X11（<code>UTF8_STRING</code> 同步粘贴并自动恢复原剪贴板）下的中/日/韩文与 Emoji 输入，避免触发 XKB 重载或 Mutter 崩溃。</li>
+</ul>
+
+<h3>5G 弱网韧性、操作低延迟与主机低占用</h3>
+<ul>
+<li><strong>主机资源安全与防泄漏（<code>v0.9.28</code>）</strong>：消除 Windows / macOS 空闲与暂停态 500 Hz 忙轮询，用 D-Bus <code>LockedHint</code> 替代 1 Hz <code>loginctl</code> 子进程频繁拉起，增加日志限速与轮转截断，修复 PipeWire / Portal 线程泄漏并限制 RTT 缓存上限。</li>
+<li><strong>跨运营商 5G 锯齿抖动抗干扰（<code>v0.9.29</code>、<code>v0.9.31</code>）</strong>：在 GCC 拥塞控制中区分无丢包 5G 调度锯齿抖动与真实排队拥塞，带滞回保住 30–60 fps 流畅档位；按 RTT 动态调整 UDP <code>max_in_flight</code>（4–8 帧）；移动端解码前突发队列从 4 帧扩至 12 帧，UDP 乱序重排窗口升级为多帧 RTT 自适应（<code>+2..+6</code> 帧、<code>45–160 ms</code>）。</li>
+<li><strong>更低触控延迟与快速丢包修复（<code>v0.9.29</code>、<code>v0.9.32</code>）</strong>：新增输入事件即时唤醒抓帧、零重排 H.264 SPS VUI、直通帧节奏器、越序即时 NACK 与尾部快修、<code>min_parity = 2</code> Cauchy RS-FEC 与 <code>need + 1</code> 冗余补包、单向黑洞检测，以及三通道优先级非阻塞 SSH 回退写入器。</li>
+<li><strong>实时语音切网不断话</strong>：<code>--resume</code> 跨切网保留已协商 Opus 参数，在 15 秒内切网窗口缓存最多 5 秒下行 TTS 与 3 秒上行语音，恢复即开启 <code>RED-1</code> 冗余并搭配分级 WSOLA 追赶与扬声器回声门限；同时移除了远程桌面上的被动弱网气泡与角标打扰（仅在主动开启“显示网络状态”时展示）。</li>
+</ul>
+
+<h3>首页卡片、高频排序、终端交互与 iPad 双列布局</h3>
+<ul>
+<li><strong>远程桌面手势互换</strong>：终端操作栏中轻点显示器图标直接进入全屏远程桌面，长按切换悬浮画中画小窗（开启时带状态徽章）。</li>
+<li><strong>高频常用优先排序</strong>：首页会话列表、主机列表与新建会话面板按 14 天半衰期高频算法自动将常用项排在前面（兼顾活跃会话加权），并保持<strong>运行中</strong>分区与<strong>继续会话</strong>入口固定置顶。</li>
+<li><strong><code>16:7.2</code> 精简 OS 主机卡片与 iPad 双列网格</strong>：主机卡片改为更紧凑的 <code>16:7.2</code> 比例与柔和 OS 专属静态渐变封面，底部条左侧放 <code>40dp</code>/<code>40pt</code> 全彩系统徽标，离线主机不再灰化变暗（仅以左上角“离线”胶囊标示）；iPad 端首页会话与主机列表统一上限为清爽的<strong>双列网格</strong>。</li>
+<li><strong>终端细节与添加主机自动装插件</strong>：会话卡片提示词前缀改为紧凑等宽 <code>❯</code>；终端默认光标切换为 <code>2dp</code> 细胶囊竖线；终端设置改为左侧对齐圆角浮窗并内置字号步进器；添加主机默认开启幂等自动安装 <code>tmux</code>（Windows 为 <code>psmux</code>）与 <code>mosh</code>；小幽灵 7 项快捷指令为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code>）恢复专用问题回答快捷键。</li>
+</ul>
+
+<h2 id="v2026-12-10">iOS 1.0.11 · Android 0.1.13 · <code>roamtty-desktop</code> v0.9.22（2026-12-10）</h2>
+<p>重大版本升级，带来独立虚拟屏、纯 SSH 生物识别系统解锁与紧凑会话卡片。完整说明见《<a href="/zh/blog/roamtty-virtual-display-update-2026-12/">Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构</a>》。</p>
+<ul>
+<li><strong>独立虚拟屏与自由 2D 画中画</strong>：覆盖 macOS 13+、Linux X11 与 Windows 10/11（IddCx + 内置签名 MttVDD 兜底与 HiDPI 缩放），支持主屏窗口批量移入、无边框 2D 缩放画中画，以及右侧液态玻璃胶囊坞（4 档帧率 <code>30/60/90/120</code> + 一键锁屏 <code>ACTION_LOCK_SCREEN</code>）。</li>
+<li><strong>三层纯 SSH 系统解锁</strong>：清透液态玻璃生物识别球（Face ID / Touch ID / Android 生物识别）、内联密码胶囊与手动发送密码，协议层严禁走 UDP，仅经验证指纹的 SSH 通道传输。</li>
+<li><strong>S3 单行会话卡片与 7-Agent 快捷指令</strong>：单行并排呈现状态耗时与上下文 / 累计 Token，重整 7 款 AI CLI 快捷指令消除 tmux <code>^B</code> 冲突，iOS 补齐 Windows PowerShell 主机监控并支持 <code>CODEX_HOME</code> 实时配额。</li>
+</ul>
+
+<h2 id="earlier">早期核心能力基线（2026-11 — 2026-12）</h2>
+<ul>
+<li><strong>6 大官方 AI CLI</strong>：原机直连启动 Claude Code、OpenAI Codex CLI、Grok CLI、Antigravity CLI（<code>agy</code>）、OpenCode 与 Pi，被动读取 5 小时 / 周额度并支持一键 <code>/compact</code>。</li>
+<li><strong>全双工实时语音</strong>：20 ms Opus + 自适应 RED 直连主机 <code>agy</code> 与 Codex CLI，支持无头 Linux 服务器与 300 秒断线续连。</li>
+<li><strong>纯本地安全基线</strong>：Kotlin / Swift 原生 mosh v2（8 秒自动回退 SSH）、严格 SHA-256 TOFU 主机指纹钉扎、Android Keystore / 仅限本机 iOS Keychain 硬件加密、SFTP 统一文件面板、<code>localhost</code> 端口预览与 5 种界面语言，美区 US$0.99 一次买断且零后端服务器。</li>
+</ul>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>主机端如何从 roamtty-desktop v0.9.22 升级到 v0.9.32？</summary>
+<p>无需手动执行命令。手机升级到 iOS 1.0.12 或 Android 0.1.14 后，打开远程桌面或实时语音会自动检测旧插件，经 SSH 下载并核验 SHA-256 的 <code>v0.9.32</code> 二进制文件原子替换（主机无外网时由手机代下经 SFTP 传上去）。</p></details>
+<details><summary>如果商店还在审核中，怎么提前装到 iOS 1.0.12 或 Android 0.1.14？</summary>
+<p>App Store 与 Google Play 审核通过后会自动推送更新；你也可以直接通过公开测试渠道加入 <a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a> 或 <a href="https://play.google.com/apps/testing/com.roamtty.app">Google Play 公开测试</a> 提前体验。</p></details>
+<details><summary>升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？</summary>
+<p>不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 <code>tmux</code> / <code>psmux</code> 任务也不会中断。</p></details>
+</div>
+</div></article>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

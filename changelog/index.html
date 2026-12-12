@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roamtty Changelog: iOS, Android &amp; Desktop Plugin Releases</title>
+<meta name="description" content="Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/changelog/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/changelog/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/changelog/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Roamtty Changelog: iOS, Android &amp; Desktop Plugin Releases">
+<meta property="og:description" content="Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.">
+<meta property="og:url" content="https://roamtty.com/changelog/">
+<meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roamtty Changelog: iOS, Android &amp; Desktop Plugin Releases">
+<meta name="twitter:description" content="Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=e3142be1f3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty Changelog: iOS, Android & Desktop Plugin Releases", "item": "https://roamtty.com/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty Changelog: iOS, Android & Desktop Plugin Releases", "description": "Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.", "url": "https://roamtty.com/changelog/", "dateModified": "2026-12-13", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=e3142be1f3", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I upgrade my host from roamtty-desktop v0.9.22 to v0.9.32?", "acceptedAnswer": {"@type": "Answer", "text": "No manual command is needed. Once your phone updates to iOS 1.0.12 or Android 0.1.14, opening Remote Desktop or Live Voice automatically checks the installed host plugin, downloads the SHA-256-verified v0.9.32 binary over SSH (or uploads via SFTP if your host has no internet), and upgrades atomically."}}, {"@type": "Question", "name": "How can I install iOS 1.0.12 or Android 0.1.14 if the store rollout is still in review?", "acceptedAnswer": {"@type": "Answer", "text": "App Store and Google Play updates appear automatically once review finishes. You can also test builds through the public iOS TestFlight and Google Play Testing tracks."}}, {"@type": "Question", "name": "Will upgrading reset my saved hosts, SSH keys, or tmux sessions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Saved hosts, hardware-backed credentials, SHA-256 host fingerprints, and existing SessionJournal records stay intact across upgrades, and running tmux / psmux sessions on your computers keep running undisturbed."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/changelog/" hreflang="zh" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents">
+<details class="toc-fold">
+<summary class="toc-title">Contents</summary>
+<ol>
+<li><a href="#summary">Release overview</a></li>
+<li><a href="#v2026-12-13">iOS 1.0.12 · Android 0.1.14 · v0.9.32</a></li>
+<li><a href="#v2026-12-10">iOS 1.0.11 · Android 0.1.13 · v0.9.22</a></li>
+<li><a href="#earlier">Earlier foundation</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ol>
+</details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script>
+</nav>
+
+<div class="docs-body">
+<h1>Roamtty Changelog</h1>
+<p class="meta">iOS 16+ · Android 8.0+ · Host plugin <code>roamtty-desktop</code> (macOS 13+, Linux X11/Wayland, Windows 10/11).</p>
+
+<p>This changelog tracks verified updates across <strong>Roamtty for iOS</strong>, <strong>Roamtty for Android</strong>, and the SSH-bootstrapped host plugin <strong><code>roamtty-desktop</code></strong>. The latest release—<strong>iOS 1.0.12</strong>, <strong>Android 0.1.14</strong>, and <strong><code>roamtty-desktop</code> v0.9.32</strong>—adds zero-config desktop <code>tmux</code> multi-window agent continuation, GNOME and KDE Wayland remote desktop with CJK input, virtual primary display promotion, 5G weak-network resilience, slim OS host cards, and frecency ranking.</p>
+
+<h2 id="summary">Release overview</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Release date</th><th>iOS</th><th>Android</th><th><code>roamtty-desktop</code></th><th>Headline changes</th></tr>
+</thead>
+<tbody>
+<tr><td>2026-12-13</td><td><code>1.0.12</code></td><td><code>0.1.14</code></td><td><code>v0.9.32</code></td><td>Desktop <code>tmux</code> multi-window continuation, GNOME/KDE Wayland &amp; CJK input, Virtual Primary Display, 5G jitter &amp; low-latency tuning, host CPU/memory caps, slim <code>16:7.2</code> OS host cards, frecency ranking, iPad 2-column grids</td></tr>
+<tr><td>2026-12-10</td><td><code>1.0.11</code></td><td><code>0.1.13</code></td><td><code>v0.9.22</code></td><td>Independent Virtual Display (macOS/Linux X11/Windows), 2D-resizable PiP, liquid glass floating dock, 3-tier SSH-only biometric OS unlock, S3 single-row session cards, 7-agent quick commands</td></tr>
+<tr><td>2026-11 — 12</td><td><code>1.0.x</code></td><td><code>0.1.x</code></td><td><code>v0.9.x</code></td><td>6 official AI CLIs (Claude Code, Codex, Grok, Antigravity <code>agy</code>, OpenCode, Pi), full-duplex <code>agy</code> &amp; Codex live voice (Opus + RED), native mosh v2, unified SFTP &amp; <code>localhost</code> preview, 5 UI languages</td></tr>
+</tbody>
+</table></div>
+<p>Looking for a deep dive on the latest release? Read <a href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 &amp; 0.1.14: Wayland, tmux Continuation &amp; 5G</a>, or jump straight to the <a href="/docs/">documentation</a> and <a href="/support/">Support &amp; FAQ</a>.</p>
+
+<h2 id="v2026-12-13">iOS 1.0.12 · Android 0.1.14 · <code>roamtty-desktop</code> v0.9.32 (2026-12-13)</h2>
+<p>Incremental release covering 12 merged updates since <code>iOS 1.0.11</code> / <code>Android 0.1.13</code> and 10 host plugin releases from <code>v0.9.23</code> through <code>v0.9.32</code>. Available on <a href="https://apps.apple.com/app/id6826986771">App Store</a>, <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a>, <a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a>, and <a href="https://play.google.com/apps/testing/com.roamtty.app">Google Play Testing</a> (rolling out as store review completes; <code>roamtty-desktop</code> <code>v0.9.32</code> binaries are live and auto-installed over SSH).</p>
+
+<h3>Desktop <code>tmux</code> continuation &amp; multi-window isolation</h3>
+<ul>
+<li><strong>Zero-intrusion desktop agent continuation</strong>: attach any unhooked desktop <code>tmux</code> session running Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode, or Pi via <strong>+ → Continue session</strong> with full mobile card parity (agent icon, live status, <code>❯</code> prompt, reply preview, turn duration, context ring, and cumulative tokens)—without changing desktop shell configs or auto-spawning unwanted mobile cards.</li>
+<li><strong>Multi-window <code>tmux</code> pinning (<code>&lt;session&gt;:@&lt;window_id&gt;</code>)</strong>: multi-window desktop sessions expand per window using immutable <code>#{window_id}</code> targets and attach through temporary grouped view sessions (<code>roamtty-w-...</code> with <code>destroy-unattached on</code>), so mobile and computer never yank each other’s active window and closing a mobile view never kills the parent session.</li>
+<li><strong>Context-preserving agent restart</strong>: restarting an agent session reads saved <code>@roamtty_session</code> / <code>@roamtty_codex_thread</code> identifiers before respawning the pane and automatically resumes the active conversation across all 6 CLIs.</li>
+<li><strong>OpenCode, <code>agy</code> &amp; alert reliability</strong>: fixed OpenCode <code>session_v2</code> user prompt and duration extraction across long multi-tool turns; added a zero-fork POSIX <code>/bin/sh</code> (~5 ms) cache fast path for <code>agy statusline</code> to prevent redraw timeouts; deduplicated turn-done notifications and suppressed spurious idle/window-switch alerts.</li>
+</ul>
+
+<h3>Virtual Primary Display, GNOME / KDE Wayland &amp; Linux CJK input</h3>
+<ul>
+<li><strong>Virtual Display promoted to OS primary by default (<code>v0.9.23</code>–<code>v0.9.25</code>)</strong>: macOS Dock, Windows full taskbar, and Linux panels now appear directly on your phone’s Virtual Display by default, with a per-host toggle in the Display popover (<code>--no-virtual-primary</code>) and full physical monitor layout restoration on disconnect. Label unified as <strong>Virtual Display</strong> (<code>虚拟屏</code>).</li>
+<li><strong>GNOME &amp; KDE Wayland backends (<code>v0.9.26</code>–<code>v0.9.27</code>)</strong>: added native GNOME Mutter (<code>RecordVirtual</code> 1×/2× HiDPI virtual primary display, PAM lock-screen unlock, window bridge, physical-monitor rebind) and standard <code>xdg-desktop-portal</code> Wayland support (KDE Plasma 6 and other Wayland desktops with persistent <code>0600</code> <code>restore_token</code> after one-time approval), alongside existing X11 and wlroots (<code>sway</code>, <code>Hyprland</code>, <code>labwc</code>, <code>river</code>) backends.</li>
+<li><strong>Linux CJK / Unicode input &amp; clipboard sync (<code>v0.9.30</code>)</strong>: full Chinese, Japanese, Korean, and Emoji input on Linux Wayland (via GNOME Shell <code>roamtty-bridge</code> <code>CommitText</code> + clipboard-preserving smart paste fallback) and X11 (<code>UTF8_STRING</code> clipboard-synchronized smart paste with automatic clipboard restore), avoiding XKB reloads and Mutter keymap crashes.</li>
+</ul>
+
+<h3>Weak-network 5G resilience, low latency &amp; host resource safety</h3>
+<ul>
+<li><strong>Host CPU, memory &amp; log caps (<code>v0.9.28</code>)</strong>: eliminated 500 Hz idle/paused capture busy-spins on Windows/macOS, replaced 1 Hz <code>loginctl</code> subprocess forks with cached D-Bus <code>LockedHint</code> queries, bounded rotating logs with duplicate suppression, fixed PipeWire/portal thread leaks, and capped UDP RTT history buffers.</li>
+<li><strong>Cross-carrier 5G jitter &amp; cellular burst resilience (<code>v0.9.29</code>, <code>v0.9.31</code>)</strong>: distinguished zero-loss 5G sawtooth jitter from real queue congestion in GCC to preserve the 30–60 fps auto ladder with hysteresis, scaled UDP <code>max_in_flight</code> (4–8 frames) by RTT, raised mobile <code>VideoFrameQueue</code> capacity from 4 to 12 frames, and upgraded UDP reorder hold to bounded multi-frame (<code>+2..+6</code>, RTT-adaptive <code>45–160 ms</code>).</li>
+<li><strong>Lower input-to-photon latency &amp; faster recovery (<code>v0.9.29</code>, <code>v0.9.32</code>)</strong>: added input-triggered capture wakeup, zero-reorder H.264 SPS VUI, direct frame pacer, immediate overtaken NACK + fast tail repair, <code>min_parity = 2</code> Cauchy RS-FEC with <code>need + 1</code> spare NACK shards, asymmetric black-hole detection, and a non-blocking 3-lane priority SSH fallback writer with bitrate cap.</li>
+<li><strong>Voice handover continuity</strong>: preserved negotiated Opus across <code>--resume</code>, buffered up to 5 s of downlink TTS audio across <code>&lt;15 s</code> handovers and 3.0 s of uplink speech across reconnects, armed <code>RED-1</code> on resume, and added tiered WSOLA catch-up plus a speakerphone echo gate. Removed passive poor-network warning badges and pet bubbles so the screen stays quiet unless network stats are explicitly enabled.</li>
+</ul>
+
+<h3>Home cards, frecency ranking, terminal UX &amp; iPad layout</h3>
+<ul>
+<li><strong>Swapped terminal desktop gesture</strong>: tapping the monitor icon in the Terminal Action Bar now opens fullscreen Remote Desktop directly; long-pressing toggles the floating Picture-in-Picture mini-window (with active badge).</li>
+<li><strong>Frecency ranking</strong>: frequently used sessions, hosts, and AI agents automatically rise to the top using 14-day half-life decay with a bounded active-session bonus, keeping <strong>Running</strong> and <strong>Continue session</strong> pinned first.</li>
+<li><strong>Slim <code>16:7.2</code> ethereal OS host cards</strong>: replaced changing live desktop thumbnails and loud headless waves with a calm fixed ethereal OS backdrop, a crisp <code>40dp</code>/<code>40pt</code> bottom OS badge, a compact desktop entry hint scrim, and full-color offline rendering (indicated strictly by the offline pill). On iPad, Home Sessions and Hosts grids cap cleanly at <strong>2 columns</strong>.</li>
+<li><strong>Terminal polish &amp; auto-install plugins</strong>: replaced chat-style prompt prefixes on session cards with a compact monospace <code>❯</code> CLI chevron; switched the default terminal cursor to a slim <code>2dp</code> pill-rounded bar; redesigned Terminal Settings into a left-anchored popover with an inline font stepper; enabled default-on idempotent auto-install of <code>tmux</code> (<code>psmux</code> on Windows) and <code>mosh</code> in Add Host; and restored dedicated answer shortcuts for Codex (<code>⇧←</code> / <code>⇧→</code>) and Antigravity (<code>^K</code>) in the 7-item Ghost shortcut ring.</li>
+</ul>
+
+<h2 id="v2026-12-10">iOS 1.0.11 · Android 0.1.13 · <code>roamtty-desktop</code> v0.9.22 (2026-12-10)</h2>
+<p>Major release introducing phone-fitted virtual displays, biometric SSH-only OS unlock, and redesigned home cards. Full breakdown in <a href="/blog/roamtty-virtual-display-update-2026-12/">Dec 2026: Virtual Display, OS Unlock &amp; S3 Cards</a>.</p>
+<ul>
+<li><strong>Independent Virtual Display &amp; 2D PiP</strong>: phone-fitted virtual displays on macOS 13+, Linux X11, and Windows 10/11 (IddCx + bundled signed MttVDD fallback &amp; HiDPI scaling), multi-window pull from main display, freely 2D-resizable borderless PiP, and right-edge liquid glass floating dock with 4-tier FPS (<code>30/60/90/120</code>) and one-tap Lock Screen (<code>ACTION_LOCK_SCREEN</code>).</li>
+<li><strong>3-tier SSH-only OS unlock</strong>: Clear Liquid Glass biometric orb (Face ID / Touch ID / Android Biometrics), inline Sequoia-style password pill, and manual password send—strictly blocked from UDP and carried only over verified SSH.</li>
+<li><strong>S3 single-row session cards &amp; 7-agent quick commands</strong>: paired status + elapsed time with context usage + cumulative tokens on one clean row; audited all 7 CLI quick-command rings for mobile SSH and <code>tmux</code>; added native Windows PowerShell host metrics on iOS and <code>CODEX_HOME</code>-aware live quotas.</li>
+</ul>
+
+<h2 id="earlier">Earlier foundation (2026-11 — 2026-12)</h2>
+<ul>
+<li><strong>6 official AI CLIs</strong>: native local-only launch for Claude Code, OpenAI Codex CLI, Grok CLI, Antigravity CLI (<code>agy</code>), OpenCode, and Pi with passive 5-hour / 7-day quota sheets and one-tap <code>/compact</code>.</li>
+<li><strong>Full-duplex live voice</strong>: direct 20 ms Opus + adaptive RED audio between your phone and host <code>agy</code> / Codex CLI, including headless Linux servers and 300 s reconnects.</li>
+<li><strong>Core transport &amp; security</strong>: native Kotlin &amp; Swift mosh v2 (8 s SSH fallback), strict SHA-256 TOFU host pinning, hardware-backed Android Keystore / device-only iOS Keychain, unified SFTP file browser, <code>localhost</code> SSH tunnel preview, and 5 UI languages (EN, ZH-CN, ZH-Hant, JA, KO) at US$0.99 one-time with zero backend servers.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>How do I upgrade my host from roamtty-desktop v0.9.22 to v0.9.32?</summary>
+<p>No manual command is needed. Once your phone updates to iOS 1.0.12 or Android 0.1.14, opening Remote Desktop or Live Voice automatically checks the installed host plugin, downloads the SHA-256-verified <code>v0.9.32</code> binary over SSH (or uploads via SFTP if your host has no internet), and upgrades atomically.</p></details>
+<details><summary>How can I install iOS 1.0.12 or Android 0.1.14 if the store rollout is still in review?</summary>
+<p>App Store and Google Play updates appear automatically once review finishes. You can also test builds through the public <a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a> and <a href="https://play.google.com/apps/testing/com.roamtty.app">Google Play Testing</a> tracks.</p></details>
+<details><summary>Will upgrading reset my saved hosts, SSH keys, or tmux sessions?</summary>
+<p>No. Saved hosts, hardware-backed credentials, SHA-256 host fingerprints, and existing <code>SessionJournal</code> records stay intact across upgrades, and running <code>tmux</code> / <code>psmux</code> sessions on your computers keep running undisturbed.</p></details>
+</div>
+</div></article>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

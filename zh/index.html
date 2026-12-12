@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）</title>
-<meta name="description" content="用 Roamtty 在 iPhone 或 Android 手机上通过 SSH 继续电脑里的 AI 编程会话。给 Codex 发截图，用语音改代码，把手机变成电脑的触摸屏，亲自确认登录与授权。">
+<meta name="description" content="用 Roamtty 在 iPhone / Android 上通过 SSH 与 mosh 续接电脑里的 Claude Code、Codex 与 agy 会话，支持实时语音、虚拟主屏远程桌面与 Wayland，美区 US$0.99 一次买断。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/zh/">
 <link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/">
@@ -19,16 +19,16 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）">
-<meta property="og:description" content="用 Roamtty 在 iPhone 或 Android 手机上通过 SSH 继续电脑里的 AI 编程会话。给 Codex 发截图，用语音改代码，把手机变成电脑的触摸屏，亲自确认登录与授权。">
+<meta property="og:description" content="用 Roamtty 在 iPhone / Android 上通过 SSH 与 mosh 续接电脑里的 Claude Code、Codex 与 agy 会话，支持实时语音、虚拟主屏远程桌面与 Wayland，美区 US$0.99 一次买断。">
 <meta property="og:url" content="https://roamtty.com/zh/">
 <meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roamtty：专为 AI Agent 打造的手机终端（SSH · mosh · 远程桌面）">
-<meta name="twitter:description" content="用 Roamtty 在 iPhone 或 Android 手机上通过 SSH 继续电脑里的 AI 编程会话。给 Codex 发截图，用语音改代码，把手机变成电脑的触摸屏，亲自确认登录与授权。">
+<meta name="twitter:description" content="用 Roamtty 在 iPhone / Android 上通过 SSH 与 mosh 续接电脑里的 Claude Code、Codex 与 agy 会话，支持实时语音、虚拟主屏远程桌面与 Wayland，美区 US$0.99 一次买断。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "WebSite", "@id": "https://roamtty.com/#website", "name": "Roamtty", "alternateName": ["Roamtty App", "roamtty.com"], "url": "https://roamtty.com/", "inLanguage": ["en", "zh-CN"], "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "MobileApplication", "@id": "https://roamtty.com/zh/#app", "name": "Roamtty", "url": "https://roamtty.com/zh/", "description": "用 Roamtty 在 iPhone 或 Android 手机上通过 SSH 继续电脑里的 AI 编程会话。给 Codex 发截图，用语音改代码，把手机变成电脑的触摸屏，亲自确认登录与授权。", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android 8.0+, iOS 16+", "softwareRequirements": "Android 8.0+ or iOS 16+", "inLanguage": ["zh-CN", "zh-Hant", "en", "ja", "ko"], "image": "https://roamtty.com/assets/icon-512.png", "screenshot": ["https://roamtty.com/assets/screens/showcase/iphone-agents-zh.webp?v=bc26a393b1", "https://roamtty.com/assets/screens/showcase/iphone-resume-zh.webp?v=5eeec05fda", "https://roamtty.com/assets/screens/showcase/iphone-ghost-zh.webp?v=e32116971c", "https://roamtty.com/assets/screens/showcase/iphone-attach-zh.webp?v=e032748700", "https://roamtty.com/assets/screens/showcase/iphone-authorize-zh.webp?v=49977c6a65", "https://roamtty.com/assets/screens/showcase/iphone-touch-zh.webp?v=c3dcd93d99", "https://roamtty.com/assets/screens/showcase/iphone-weak-zh.webp?v=03dc39042f", "https://roamtty.com/assets/screens/showcase/iphone-voice-zh.webp?v=9963e48828", "https://roamtty.com/assets/screens/showcase/iphone-files-zh.webp?v=936934c7f9", "https://roamtty.com/assets/screens/showcase/iphone-ai-usage-monitor-zh.webp?v=3d20cd8e54"], "offers": {"@type": "Offer", "price": "0.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "installUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "downloadUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "featureList": ["AI coding agents (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi)", "Full-duplex live voice (Antigravity CLI & Codex CLI)", "tmux/psmux session persistence and mosh UDP roaming", "Touchscreen virtual display on macOS, Windows and Linux X11, with picture in picture", "Resume a coding session from a computer and share screenshots or files", "Terminal shortcuts, SFTP file transfers, localhost link previews and token usage", "5 interface languages (Simplified/Traditional Chinese, English, Japanese, Korean)"], "publisher": {"@id": "https://roamtty.com/#organization"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "VideoObject", "name": "Roamtty 专为 AI Agent 打造的手机终端", "description": "在 Mac 上用 Codex 制作潮汐图，出门后用手机接着做。用虚拟屏确认授权，语音调整配色，打开终端链接预览并下载成品。", "thumbnailUrl": "https://roamtty.com/assets/video/site-demo-zh.webp?v=e6ee739549", "contentUrl": "https://roamtty.com/assets/video/site-demo-zh.mp4?v=675e5b3cfa", "embedUrl": "https://roamtty.com/zh/#demo", "uploadDate": "2026-12-13T00:00:00+08:00", "duration": "PT2M44.7S", "caption": ["简体中文", "English"], "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "WebSite", "@id": "https://roamtty.com/#website", "name": "Roamtty", "alternateName": ["Roamtty App", "roamtty.com"], "url": "https://roamtty.com/", "inLanguage": ["en", "zh-CN"], "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "MobileApplication", "@id": "https://roamtty.com/zh/#app", "name": "Roamtty", "url": "https://roamtty.com/zh/", "description": "用 Roamtty 在 iPhone / Android 上通过 SSH 与 mosh 续接电脑里的 Claude Code、Codex 与 agy 会话，支持实时语音、虚拟主屏远程桌面与 Wayland，美区 US$0.99 一次买断。", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android 8.0+, iOS 16+", "softwareVersion": "1.0.12 (iOS) / 0.1.14 (Android)", "releaseNotes": "https://roamtty.com/zh/changelog/", "softwareRequirements": "Android 8.0+ or iOS 16+", "inLanguage": ["zh-CN", "zh-Hant", "en", "ja", "ko"], "image": "https://roamtty.com/assets/icon-512.png", "screenshot": ["https://roamtty.com/assets/screens/showcase/iphone-agents-zh.webp?v=bc26a393b1", "https://roamtty.com/assets/screens/showcase/iphone-resume-zh.webp?v=5eeec05fda", "https://roamtty.com/assets/screens/showcase/iphone-ghost-zh.webp?v=e32116971c", "https://roamtty.com/assets/screens/showcase/iphone-attach-zh.webp?v=e032748700", "https://roamtty.com/assets/screens/showcase/iphone-authorize-zh.webp?v=49977c6a65", "https://roamtty.com/assets/screens/showcase/iphone-touch-zh.webp?v=c3dcd93d99", "https://roamtty.com/assets/screens/showcase/iphone-weak-zh.webp?v=03dc39042f", "https://roamtty.com/assets/screens/showcase/iphone-voice-zh.webp?v=9963e48828", "https://roamtty.com/assets/screens/showcase/iphone-files-zh.webp?v=936934c7f9", "https://roamtty.com/assets/screens/showcase/iphone-ai-usage-monitor-zh.webp?v=3d20cd8e54"], "offers": {"@type": "Offer", "price": "0.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "installUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "downloadUrl": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"], "featureList": ["AI coding agents (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi)", "Zero-intrusion desktop tmux multi-window continuation with immutable window pinning and context-preserving restart", "Full-duplex live voice (Antigravity CLI & Codex CLI) with 5G handover continuity", "tmux/psmux persistence, native mosh UDP roaming and idempotent plugin auto-install", "Virtual Primary Display remote desktop (roamtty-desktop v0.9.32) on macOS, Windows and Linux (X11, GNOME/KDE/wlroots Wayland) with CJK input, 5G low-latency tuning and picture in picture", "Slim OS host cards, frecency ranking, iPad 2-column grids, SFTP transfers, localhost previews and live quotas", "5 interface languages (Simplified/Traditional Chinese, English, Japanese, Korean)"], "publisher": {"@id": "https://roamtty.com/#organization"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, {"@type": "VideoObject", "name": "Roamtty 专为 AI Agent 打造的手机终端", "description": "在 Mac 上用 Codex 制作潮汐图，出门后用手机接着做。用虚拟屏确认授权，语音调整配色，打开终端链接预览并下载成品。", "thumbnailUrl": "https://roamtty.com/assets/video/site-demo-zh.webp?v=e6ee739549", "contentUrl": "https://roamtty.com/assets/video/site-demo-zh.mp4?v=675e5b3cfa", "embedUrl": "https://roamtty.com/zh/#demo", "uploadDate": "2026-12-13T00:00:00+08:00", "duration": "PT2M44.7S", "caption": ["简体中文", "English"], "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -155,11 +155,11 @@
 </div>
 <div class="grid">
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></span>
-<h3>六款助手，随时继续会话</h3><p>选择 Claude Code、Codex、Grok、Antigravity、OpenCode 或 Pi。已有任务就点「继续会话」，选中电脑和任务，接着上次的上下文工作。</p></div>
+<h3>六款助手，随时继续会话</h3><p>一键启动 Claude Code、Codex、Grok、Antigravity、OpenCode 或 Pi；也能点「继续会话」无感续接电脑上已有的多窗口 <code>tmux</code> 任务，手机与电脑互不抢焦点。</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
 <h3>直接说出要改的地方</h3><p>在 Codex 或 Antigravity 终端里点电话图标。说一句「背景换成深色，曲线颜色别动」，就能边聊边看代码变化。</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-<h3>手机就是电脑的触摸屏</h3><p>让 Windows、macOS 或 Linux X11 桌面铺满手机。单指上下滑动浏览，遇到登录或授权就自己确认。回到终端，也能留着桌面小窗。<a href="/zh/docs/#desktop">查看手势</a></p></div>
+<h3>手机就是电脑的触摸屏</h3><p>让 macOS、Windows 或 Linux（X11 与 GNOME/KDE/wlroots Wayland）虚拟屏默认成为系统主屏铺满手机，支持中文输入与单指滚动，回到终端也能留着小窗。<a href="/zh/docs/#desktop">查看手势</a></p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><path d="M9 11V6a3 3 0 0 1 6 0v8"/><path d="M15 11.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L5 15a1.8 1.8 0 0 1 3-2l1 1.5"/></svg></span>
 <h3>把屏幕留给代码</h3><p>轻点小精灵展开工具，长按并滑向快捷键，松手发送。闲置时小精灵会自动隐藏，轻点终端就能唤回。</p></div>
 <div class="feature"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg></span>
@@ -241,7 +241,7 @@
 <li>终端与语音仅直连主机，不经中继服务器</li>
 <li>一次买断，无内购、无订阅</li>
 </ul>
-<p style="margin-top:24px"><a href="/zh/blog/roamtty-architecture/">架构与实现原理 →</a> · <a href="/zh/privacy/">阅读隐私政策 →</a> · <a href="/zh/docs/">查看使用文档 →</a> · <a href="/zh/support/">支持与常见问题 →</a></p>
+<p style="margin-top:24px"><a href="/zh/blog/roamtty-architecture/">架构与实现原理 →</a> · <a href="/zh/changelog/">更新日志 →</a> · <a href="/zh/privacy/">阅读隐私政策 →</a> · <a href="/zh/docs/">查看使用文档 →</a> · <a href="/zh/support/">支持与常见问题 →</a></p>
 </div>
 </section>
 
@@ -250,7 +250,9 @@
 <h2>开始使用与实用指南</h2>
 <p>准备服务器、启动官方 CLI、远程桌面与 Tailscale / Headscale 组网，全部写在使用文档和博客里。</p>
 <ul class="guides">
-<li><a href="/zh/blog/roamtty-virtual-display-update-2026-12/">2026 年 12 月版本更新：手机虚拟屏远程桌面、系统解锁与卡片重构</a></li>
+<li><a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">iOS 1.0.12 / Android 0.1.14 更新：桌面 tmux 续接、GNOME/KDE Wayland 与 5G 低延迟</a></li>
+<li><a href="/zh/changelog/">Roamtty 更新日志：iOS、Android 与桌面插件完整版本记录</a></li>
+<li><a href="/zh/blog/roamtty-virtual-display-update-2026-12/">2026 年 12 月版本更新：虚拟屏远程桌面、系统解锁与卡片重构</a></li>
 <li><a href="/zh/blog/build-mobile-apps-on-phone/">只带一部手机，如何开发和迭代手机 App（图文实战）</a></li>
 <li><a href="/zh/blog/roamtty-architecture/">Roamtty 架构与实现原理：AI Agent、语音与远程桌面</a></li>
 <li><a href="/zh/blog/antigravity-cli-on-phone/">手机用 Antigravity CLI（agy）与实时语音实操指南</a></li>
@@ -262,13 +264,13 @@
 <li><a href="/zh/alternatives/">客户端替代方案对比（Termius / Blink / Moshi）</a></li>
 <li><a href="/zh/tools/mobile-ssh-setup/">免费工具：手机 SSH / mosh / tmux 一键配置生成器</a></li>
 </ul>
-<p style="margin-top:24px"><a href="/zh/docs/">使用文档</a> · <a href="/zh/blog/">全部博客</a> · <a href="/zh/alternatives/">替代方案</a> · <a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a> · <a href="/zh/support/">支持与常见问题</a></p>
+<p style="margin-top:24px"><a href="/zh/docs/">使用文档</a> · <a href="/zh/changelog/">更新日志</a> · <a href="/zh/blog/">全部博客</a> · <a href="/zh/alternatives/">替代方案</a> · <a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a> · <a href="/zh/support/">支持与常见问题</a></p>
 </div>
 </section>
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>

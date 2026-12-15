@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -28,26 +28,26 @@
 <meta name="twitter:title" content="Roamtty 新版：tmux 桌面续接、Wayland 与 5G 优化">
 <meta name="twitter:description" content="Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-roamtty-1-0-12-wayland-tmux-5g-update.jpg?v=cbc6c628e8">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟", "item": "https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟", "description": "Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。", "url": "https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/", "wordCount": 3053, "datePublished": "2026-12-13", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-1-0-12-wayland-tmux-5g-update.jpg?v=cbc6c628e8", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 续接电脑上已有的 tmux Claude Code / Codex 会话时，会抢电脑窗口焦点吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。点 + → 继续会话时，Roamtty 只读识别电脑上未挂 Hook 的 Agent 会话，并在多窗口 tmux 下按不可变 #{window_id} 建立独立的临时分组视图（<session>:@<window_id>）。电脑和手机各自切窗互不干扰，手机关闭视图也不会结束电脑上的原会话。"}}, {"@type": "Question", "name": "现在 Ubuntu GNOME Wayland 和 KDE Plasma 6 都能用远程桌面和中文输入了吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。随 iOS 1.0.12 和 Android 0.1.14 一起升级的 roamtty-desktop v0.9.32 已原生支持 GNOME Mutter Wayland（含 1×/2× HiDPI 虚拟主屏与 PAM 解锁）、KDE Plasma 6 xdg-desktop-portal Wayland（持久化 restore_token 免重复弹窗）、wlroots 合成器与 X11，并完整支持 Wayland / X11 下的中、日、韩文与 Emoji 输入。"}}, {"@type": "Question", "name": "插件从 v0.9.22 升到 v0.9.32，对 5G 弱网延迟和电脑 CPU 占用有多大变化？", "acceptedAnswer": {"@type": "Answer", "text": "v0.9.28–v0.9.32 先彻底消除了空闲 500 Hz 忙轮询和 1 Hz loginctl 子进程开销，再针对 5G 锯齿抖动升级了 GCC、12 帧突发队列、多帧 45–160 ms RTT 乱序缓冲、输入即刻唤醒抓帧、零重排 H.264 SPS VUI 与 min_parity = 2 RS-FEC，在跨网波动下明显更跟手、更省主机资源。"}}, {"@type": "Question", "name": "为什么 iOS 1.0.12 和 Android 0.1.14 对调了显示器按钮手势，如何获取更新？", "acceptedAnswer": {"@type": "Answer", "text": "虚拟屏默认升级为系统主屏后，全屏触控是最常用的桌面操作方式，因此改为轻点显示器直达全屏、长按切换悬浮画中画。新版已在 App Store 与 Google Play 推送更新。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟", "item": "https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟", "description": "Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。", "url": "https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/", "wordCount": 2779, "datePublished": "2026-12-13", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-1-0-12-wayland-tmux-5g-update.jpg?v=cbc6c628e8", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 续接电脑上已有的 tmux Claude Code / Codex 会话时，会抢电脑窗口焦点吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。点 + → 继续会话时，Roamtty 只读识别电脑上未挂 Hook 的 Agent 会话，并在多窗口 tmux 下按不可变 #{window_id} 建立独立的临时分组视图（<session>:@<window_id>）。电脑和手机各自切窗互不干扰，手机关闭视图也不会结束电脑上的原会话。"}}, {"@type": "Question", "name": "现在 Ubuntu GNOME Wayland 和 KDE Plasma 6 都能用远程桌面和中文输入了吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。随 iOS 1.0.12 和 Android 0.1.14 一起升级的 roamtty-desktop v0.9.32 已原生支持 GNOME Mutter Wayland（含 1×/2× HiDPI 虚拟主屏与 PAM 解锁）、KDE Plasma 6 xdg-desktop-portal Wayland（持久化 restore_token 免重复弹窗）、wlroots 合成器与 X11，并完整支持 Wayland / X11 下的中、日、韩文与 Emoji 输入。"}}, {"@type": "Question", "name": "插件从 v0.9.22 升到 v0.9.32，对 5G 弱网延迟和电脑 CPU 占用有多大变化？", "acceptedAnswer": {"@type": "Answer", "text": "v0.9.28–v0.9.32 消除了空闲 500 Hz 忙轮询和 1 Hz loginctl 子进程开销，并针对 5G 锯齿抖动升级了 GCC、12 帧突发队列、多帧 45–160 ms RTT 乱序缓冲、输入即刻唤醒抓帧、零重排 H.264 SPS VUI 与 min_parity = 2 RS-FEC，跨网波动下延迟更低，主机也更省资源。"}}, {"@type": "Question", "name": "为什么 iOS 1.0.12 和 Android 0.1.14 对调了显示器按钮手势，如何获取更新？", "acceptedAnswer": {"@type": "Answer", "text": "虚拟屏默认升级为系统主屏后，全屏触控是最常用的桌面操作方式，因此改为轻点显示器直达全屏、长按切换悬浮画中画。新版已在 App Store 与 Google Play 推送更新。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="lang" href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
-<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#delta">相对 iOS 1.0.11 / Android 0.1.13 的核心差异</a></li><li><a href="#tmux-continue">零侵入续接电脑 tmux 多窗口与 Agent 会话</a></li><li><a href="#wayland-primary">GNOME / KDE Wayland、虚拟主屏与 Linux 中文输入</a></li><li><a href="#cellular-latency">5G 跨网抗抖动、低延迟与主机零空转</a></li><li><a href="#ux-ipad">精简主机卡片、高频排序、终端细节与 iPad 双列网格</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#delta">相对 iOS 1.0.11 / Android 0.1.13 的主要变化</a></li><li><a href="#tmux-continue">直接续接电脑 tmux 多窗口与 Agent 会话</a></li><li><a href="#wayland-primary">GNOME / KDE Wayland、虚拟主屏与 Linux 中文输入</a></li><li><a href="#cellular-latency">5G 跨网抗抖动、低延迟与主机零空转</a></li><li><a href="#ux-ipad">精简主机卡片、高频排序、终端细节与 iPad 双列网格</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
 <div class="docs-body">
 <p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
 <h1>Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</h1>
 <p class="meta"><time datetime="2026-12-13">2026 年 12 月 13 日</time></p>
 <figure class="post-cover"><img src="/assets/og/blog-roamtty-1-0-12-wayland-tmux-5g-update.jpg?v=cbc6c628e8" width="1200" height="630" fetchpriority="high" alt="Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟"></figure>
-<p><strong>Roamtty iOS 1.0.12</strong>、<strong>Android 0.1.14</strong> 与主机插件 <strong><code>roamtty-desktop</code> v0.9.32</strong> 承接上一轮 12 月虚拟屏大版本（<code>1.0.11</code> / <code>0.1.13</code> / <code>v0.9.22</code>），集中落地四项核心升级：零侵入的电脑桌面 <code>tmux</code> 多窗口无感续接、完整支持 GNOME 与 KDE Wayland 的虚拟主屏及 Linux 中日韩文输入、跨运营商 5G 弱网抗抖动低延迟与主机低占用加固，以及 <code>16:7.2</code> 精简 OS 主机卡片、高频优先排序与 iPad 双列网格。</p>
+<p><strong>Roamtty iOS 1.0.12</strong>、<strong>Android 0.1.14</strong> 与主机插件 <strong><code>roamtty-desktop</code> v0.9.32</strong> 接续 12 月虚拟屏更新（<code>1.0.11</code> / <code>0.1.13</code> / <code>v0.9.22</code>），新增电脑桌面 <code>tmux</code> 多窗口直接续接、GNOME 与 KDE Wayland 原生支持、Linux 中日韩文输入，以及默认作为系统主屏的虚拟屏。本次也针对跨运营商 5G 抖动和主机空闲 CPU 做了调优，并更新了 <code>16:7.2</code> 精简主机卡片、高频优先排序与 iPad 双列网格。</p>
 
-<h2 id="delta">相对 iOS 1.0.11 / Android 0.1.13 的核心差异</h2>
-<p>如果你看过上一篇《<a href="/zh/blog/roamtty-virtual-display-update-2026-12/">12 月 10 日虚拟屏大版本说明</a>》，下表直接列出本次双端新版与主机插件从 <code>v0.9.23</code> 演进到 <code>v0.9.32</code> 的全部增量差异。完整历史版本时间线已同步归档在长期维护的《<a href="/zh/changelog/">Roamtty 更新日志</a>》。</p>
+<h2 id="delta">相对 iOS 1.0.11 / Android 0.1.13 的主要变化</h2>
+<p>如果你看过《<a href="/zh/blog/roamtty-virtual-display-update-2026-12/">12 月 10 日虚拟屏更新说明</a>》，下面对照本次双端新版和主机插件从 <code>v0.9.23</code> 到 <code>v0.9.32</code> 的变化，更早的版本记录见《<a href="/zh/changelog/">Roamtty 更新日志</a>》。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>模块</th><th>上一版（<code>1.0.11</code> / <code>0.1.13</code> / <code>v0.9.22</code>）</th><th>最新版（<code>1.0.12</code> / <code>0.1.14</code> / <code>v0.9.32</code>）</th></tr>
@@ -62,15 +62,13 @@
 </tbody>
 </table></div>
 
-<h2 id="tmux-continue">零侵入续接电脑 <code>tmux</code> 多窗口与 Agent 会话</h2>
+<h2 id="tmux-continue">直接续接电脑 <code>tmux</code> 多窗口与 Agent 会话</h2>
 <div class="pair">
 <div>
-<p>日常开发里，很多人都是在电脑终端里先跑着 Claude Code、Codex 或 Antigravity（<code>agy</code>）——而且经常全放在一个叫 <code>main</code> 的多窗口 <code>tmux</code> 会话里。升级到 <code>1.0.12</code> 与 <code>0.1.14</code> 后，出门完全不用改电脑习惯，也不用提前配任何 Shell 包装脚本：</p>
-<ul>
-<li><strong>未挂 Hook 的桌面 Agent 也能完整识别</strong>：点 <strong>+ → 继续会话</strong>附着电脑上已有的 <code>tmux</code> 会话时，Roamtty 会只读检测全部 6 款官方 CLI（Claude Code、Codex、<code>agy</code>、Grok、OpenCode、Pi），直接还原 Agent 图标、运行态、<code>❯</code> 提问、回复摘要、本轮耗时、上下文环与累计 Token。同时电脑上新开窗口绝不会往手机首页乱塞卡片，只在你主动附着后才创建。</li>
-<li><strong>多窗口 <code>tmux</code> 独立锁定（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）</strong>：多窗口会话在继续会话列表里会按不可变 <code>#{window_id}</code> 逐窗展开，接入时自动建立带 <code>destroy-unattached on</code> 的临时分组视图（<code>roamtty-w-&lt;base&gt;-&lt;winId&gt;</code>）。电脑切窗口不会把手机画面拽跑，手机关闭视图也不会误杀电脑上的原会话。</li>
-<li><strong>重启续接原对话与通知去重</strong>：重启会话时先读取保存的 <code>@roamtty_session</code> / <code>@roamtty_codex_thread</code> 再重建窗格，优先恢复原有对话上下文；同步修复了 OpenCode <code>session_v2</code> 多工具长回合下的提问与耗时识别，为 <code>agy statusline</code> 加入约 5 ms 零 fork 的纯 POSIX <code>/bin/sh</code> 缓存快路径防止超时报错，并对任务完成通知做了跨切窗/轮询抖动去重。</li>
-</ul>
+<p>日常开发里，很多人会先在电脑终端跑起 Claude Code、Codex 或 Antigravity（<code>agy</code>），而且经常全放在同一个叫 <code>main</code> 的多窗口 <code>tmux</code> 会话里。升级到 <code>1.0.12</code> 和 <code>0.1.14</code> 后，出门不用改电脑上的使用习惯，也不用提前装 Shell 包装脚本。</p>
+<p>点 <strong>+ → 继续会话</strong>附着电脑上已有的 <code>tmux</code> 会话时，Roamtty 会只读检测全部 6 款官方 CLI（Claude Code、Codex、<code>agy</code>、Grok、OpenCode、Pi），直接显示 Agent 图标、运行态、<code>❯</code> 提问、回复摘要、本轮耗时、上下文环和累计 Token。电脑上新开窗口不会往手机首页乱塞卡片，只在你主动附着后才创建。</p>
+<p>多窗口 <code>tmux</code> 会话在列表里按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）逐窗展开，接入时建立带 <code>destroy-unattached on</code> 的临时分组视图（<code>roamtty-w-&lt;base&gt;-&lt;winId&gt;</code>）。电脑切窗口不会把手机画面拽跑，手机关闭视图也不会误杀电脑上的原会话。</p>
+<p>重启会话时会先读取保存的 <code>@roamtty_session</code> 或 <code>@roamtty_codex_thread</code> 再重建窗格，优先恢复原有对话上下文。同时修复了 OpenCode <code>session_v2</code> 多工具长回合下的提问与耗时识别，给 <code>agy statusline</code> 加上约 5 ms 零 fork 的纯 POSIX <code>/bin/sh</code> 缓存快路径防止超时报错，并对任务完成通知做了跨切窗和轮询抖动去重。</p>
 </div>
 <figure>
 <img src="/assets/screens/showcase/iphone-resume-zh.webp?v=5eeec05fda" width="1206" height="2622" loading="lazy" alt="Roamtty 在 iPhone 上续接电脑端已运行的 AI 编程 tmux 会话并完整展示运行状态与上下文">
@@ -81,16 +79,13 @@
 <h2 id="wayland-primary">GNOME / KDE Wayland、虚拟主屏与 Linux 中文输入</h2>
 <div class="pair">
 <div>
-<p>主机插件从 <code>v0.9.23</code> 迭代到 <code>v0.9.30</code>，把 Linux Wayland 与虚拟屏日常体验彻底拉齐：</p>
-<ul>
-<li><strong>虚拟屏默认提升为系统主屏（<code>v0.9.23</code>–<code>v0.9.25</code>）</strong>：在 macOS 13+、Windows 10/11 与 Linux 上，连接后<strong>虚拟屏</strong>默认直接作为系统主显示器，macOS 程序坞、Windows 完整任务栏与桌面面板都会出现在手机画面上，新打开的窗口也不必再手动从物理主屏拖过来。需要切回副屏时在<strong>显示</strong>浮窗一键关闭即可（<code>--no-virtual-primary</code>），断开连接会自动还原物理屏布局。</li>
-<li><strong>新增 GNOME Mutter 与 KDE Portal Wayland 后端（<code>v0.9.26</code>–<code>v0.9.27</code>）</strong>：Ubuntu 24.04/26.04、Fedora 等 GNOME Wayland 主机现已原生对接 <code>org.gnome.Mutter.RemoteDesktop</code> + <code>ScreenCast</code> + <code>DisplayConfig</code>，免重复授权弹窗，支持 <code>RecordVirtual</code> 1×/2× HiDPI 虚拟主屏、PAM 锁屏解锁与物理屏热切回；KDE Plasma 6 等其他 Wayland 桌面通过标准 <code>xdg-desktop-portal</code> 接入，首次授权后保存 <code>0600</code> 权限 <code>restore_token</code>，后续连接免弹窗。</li>
-<li><strong>Linux 中日韩文 / Unicode 输入与剪贴板同步（<code>v0.9.30</code>）</strong>：打通 Linux 下的中文、日文、韩文与 Emoji 输入——Wayland 通过 GNOME Shell <code>roamtty-bridge</code> <code>CommitText</code> 配合保留原剪贴板的智能粘贴兜底，X11 使用纯 Rust <code>UTF8_STRING</code> 同步传输与按窗口类型智能粘贴并自动恢复原剪贴板，彻底规避 XKB 重载丢字与 Mutter 崩溃。</li>
-</ul>
+<p>从 <code>roamtty-desktop</code> <code>v0.9.23</code> 到 <code>v0.9.25</code>，macOS 13+、Windows 10/11 和 Linux 连接后的<strong>虚拟屏</strong>默认直接设为系统主显示器，macOS 程序坞、Windows 完整任务栏和桌面面板都会出现在手机画面上，新窗口也不必再从物理主屏拖过来。想切回副屏时，在<strong>显示</strong>浮窗一键关闭即可（<code>--no-virtual-primary</code>），断开连接会自动还原物理屏布局。</p>
+<p><code>v0.9.26</code>–<code>v0.9.27</code> 补上了原生 Wayland 后端。Ubuntu 24.04/26.04、Fedora 等 GNOME Wayland 主机直接对接 <code>org.gnome.Mutter.RemoteDesktop</code>、<code>ScreenCast</code> 与 <code>DisplayConfig</code>，不用每次弹授权框，支持 <code>RecordVirtual</code> 1×/2× HiDPI 虚拟主屏、PAM 锁屏解锁和物理屏热切回；KDE Plasma 6 等其他 Wayland 桌面通过标准 <code>xdg-desktop-portal</code> 接入，首次授权后保存 <code>0600</code> 权限的 <code>restore_token</code>，之后重连不再弹窗。</p>
+<p><code>v0.9.30</code> 打通了 Linux 下的中文、日文、韩文与 Emoji 输入，避开 XKB 重载丢字和 Mutter 崩溃。Wayland 通过 GNOME Shell 的 <code>roamtty-bridge</code> <code>CommitText</code> 接口配合保留原剪贴板的智能粘贴兜底；X11 用纯 Rust <code>UTF8_STRING</code> 同步传输，按窗口类型智能粘贴并自动恢复原剪贴板。</p>
 </div>
 <figure>
 <img src="/assets/screens/showcase/iphone-touch-zh.webp?v=c3dcd93d99" width="1206" height="2622" loading="lazy" alt="Roamtty 在 iPhone 全屏触控设为系统主屏的虚拟屏桌面">
-<figcaption>虚拟屏默认成为系统主屏，单指顺滑滚动，系统程序坞、任务栏与新窗口直出手机。</figcaption>
+<figcaption>虚拟屏默认成为系统主屏，单指滚动操作，系统程序坞、任务栏与新窗口直出手机。</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table>
@@ -108,29 +103,28 @@
 <h2 id="cellular-latency">5G 跨网抗抖动、低延迟与主机零空转</h2>
 <div class="pair">
 <div>
-<p>地铁、电梯和跨运营商 5G 链路最常见的痛点并不是持续丢包，而是零丢包但呈锯齿状波动的无线调度突发延迟。<code>v0.9.28</code> 至 <code>v0.9.32</code> 与双端客户端联调重点攻克了弱网流畅度与常驻主机占用：</p>
+<p>在地铁、电梯和跨运营商 5G 网络下，卡顿很多时候不是持续丢包，而是零丢包下的锯齿状无线调度突发延迟。<code>v0.9.28</code> 到 <code>v0.9.32</code> 配合双端客户端更新，重点修了主机空闲占用和弱网抖动：</p>
 <ul>
-<li><strong>主机资源安全专项治理（<code>v0.9.28</code>）</strong>：清掉 Windows 与 macOS 空闲/暂停态 500 Hz 抓屏忙轮询，用 D-Bus <code>LockedHint</code> 取代每秒 fork 一次的 <code>loginctl</code> 轮询，给日志文件加上限速与上限截断，修复 PipeWire / Portal 线程泄漏并限制 RTT 缓存，确保插件常驻开发机也不拖慢 CPU 与内存。</li>
-<li><strong>抗 5G 锯齿抖动与蜂窝突发队列（<code>v0.9.29</code>、<code>v0.9.31</code>）</strong>：GCC 拥塞控制能够识别零丢包的无线 HARQ 锯齿抖动，避免误降码率，带向上滞回稳住 30–60 fps 流畅档位；UDP <code>max_in_flight</code> 随 RTT 在 4–8 帧间自适应扩展，移动端解码前队列从 4 帧扩至 12 帧，跨帧 UDP 乱序等待从单帧 35 ms 升级为多帧 RTT 自适应（<code>+2..+6</code> 帧、<code>45–160 ms</code>）。</li>
-<li><strong>触控即刻响应与多通道回退（<code>v0.9.29</code>、<code>v0.9.32</code>）</strong>：触控或按键输入立即唤醒抓帧，H.264 SPS VUI 标记零重排解码，直通节奏器削减排队延迟，越序包立即触发 NACK + 尾部快修；叠加 <code>min_parity = 2</code> Cauchy RS-FEC、<code>need + 1</code> 冗余补包与三通道优先级非阻塞 SSH 回退写入器（控制 &gt; 光标/音频 &gt; 视频）。</li>
-<li><strong>实时语音切网续播与安静画布</strong>：语音通话 <code>--resume</code> 保留已协商 Opus 参数，在 15 秒内 Wi-Fi / 5G 切换窗口缓冲最多 5 秒下行 AI 语音与 3 秒上行讲话，恢复即开启 <code>RED-1</code> 冗余并搭配分级 WSOLA 与扬声器回声门限；同时移除桌面上的被动弱网提示气泡与角标，只在主动打开“显示网络状态”时展示指标。</li>
+<li><code>v0.9.28</code> 去掉了 Windows 和 macOS 空闲或暂停态的 500 Hz 抓屏忙轮询，用 D-Bus <code>LockedHint</code> 替代每秒 fork 一次的 <code>loginctl</code>，给日志加上限速与大小截断，修了 PipeWire / Portal 线程泄漏并限制 RTT 缓存，常驻开发机也不拖慢 CPU 和内存。</li>
+<li><code>v0.9.29</code> 和 <code>v0.9.31</code> 让 GCC 拥塞控制区分零丢包的无线 HARQ 锯齿抖动与真实排队积压，避免误降码率，用向上滞回稳住 30–60 fps 档位；UDP <code>max_in_flight</code> 随 RTT 在 4–8 帧间自适应扩展，移动端解码前队列从 4 帧扩到 12 帧，跨帧 UDP 乱序等待从单帧 35 ms 升级为多帧 RTT 自适应（<code>+2..+6</code> 帧，<code>45–160 ms</code>）。</li>
+<li>在 <code>v0.9.29</code> 和 <code>v0.9.32</code> 中，触控或按键输入会立刻唤醒抓帧，H.264 SPS VUI 标记零重排解码，直通节奏器减少排队延迟，越序包立即触发 NACK 和尾部快修；再配上 <code>min_parity = 2</code> Cauchy RS-FEC、<code>need + 1</code> 冗余补包和三通道优先级非阻塞 SSH 回退写入器（控制 &gt; 光标/音频 &gt; 视频）。</li>
+<li>实时语音 <code>--resume</code> 会保留已协商的 Opus 参数，在 15 秒内的 Wi-Fi / 5G 切换窗口缓冲最多 5 秒下行 AI 语音和 3 秒上行讲话，恢复后马上启用 <code>RED-1</code> 冗余并搭配分级 WSOLA 与扬声器回声门限；桌面画布也去掉了被动的弱网提示气泡和角标，只在你主动打开“显示网络状态”时才显示。</li>
 </ul>
 </div>
 <figure>
 <img src="/assets/screens/showcase/iphone-weak-zh.webp?v=03dc39042f" width="1206" height="2622" loading="lazy" alt="Roamtty 在弱网与 5G 信号波动下流畅操作远程桌面">
-<figcaption>针对跨运营商 5G 锯齿抖动、突发包乱序与切网漫游专项调优，画布保持无弹窗干扰。</figcaption>
+<figcaption>针对跨运营商 5G 锯齿抖动、突发包乱序与切网漫游调优，画布不弹弱网提示干扰。</figcaption>
 </figure>
 </div>
 
 <h2 id="ux-ipad">精简主机卡片、高频排序、终端细节与 iPad 双列网格</h2>
 <div class="pair">
 <div>
-<p>除了传输与桌面引擎升级，手机与平板的日常高频交互也做了一轮减噪与顺手度打磨：</p>
 <ul>
-<li><strong>远程桌面入口手势互换</strong>：终端操作栏中<strong>轻点</strong>显示器图标直接打开全屏远程桌面，<strong>长按</strong>显示或收起悬浮画中画小窗并带激活徽章（完整对照见<a href="/zh/docs/#desktop">新版手势表</a>）。</li>
-<li><strong>高频常用自动置前</strong>：首页会话列表、主机列表与新建会话面板统一采用 14 天半衰期高频排序（叠加封顶的活跃会话加权），同时保持<strong>运行中</strong>分区与<strong>继续会话</strong>入口置顶，偶尔点一次冷门主机不会打乱日常顺序。</li>
-<li><strong><code>16:7.2</code> 精简 OS 静态主机卡片与 iPad 双列网格</strong>：告别频繁跳变的桌面缩略图和喧宾夺主的无头波浪纹，主机卡片统一升级为 <code>16:7.2</code> 柔和 OS 专属渐变封面、底栏左侧 <code>40dp</code>/<code>40pt</code> 全彩系统徽标与轻量桌面提示条，离线主机保持全彩对比度不灰化（仅由左上角“离线”胶囊标示）。iPad 端首页会话与主机列表统一封顶为清爽的<strong>双列网格</strong>。</li>
-<li><strong>终端手感与添加主机自动装插件</strong>：会话卡片提问前缀改为极简等宽 <code>❯</code>；终端默认光标切换为 <code>2dp</code> 细胶囊竖线；终端设置改为左侧对齐圆角浮窗并内置字号步进器；添加主机默认勾选幂等自动安装 <code>tmux</code>（Windows 自动对应 <code>psmux</code>）与 <code>mosh</code>；小幽灵 7 项快捷指令为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code>）恢复专用问题回答快捷键。</li>
+<li>终端操作栏对调了桌面按钮手势：<strong>轻点</strong>显示器图标直接打开全屏远程桌面，<strong>长按</strong>显示或收起悬浮画中画小窗并带激活徽章（对照见<a href="/zh/docs/#desktop">新版手势表</a>）。</li>
+<li>首页会话列表、主机列表与新建会话面板改用 14 天半衰期高频排序（叠加封顶的活跃会话加权），同时让<strong>运行中</strong>分区和<strong>继续会话</strong>入口保持置顶，偶尔点一次冷门主机不会打乱日常顺序。</li>
+<li>主机卡片换成 <code>16:7.2</code> 柔和 OS 静态渐变封面、底栏左侧 <code>40dp</code>/<code>40pt</code> 全彩系统徽标和轻量桌面提示条，替代跳变的实时缩略图与波浪纹。离线主机保持全彩对比度不灰化，只用左上角“离线”胶囊标示。iPad 端首页会话和主机列表统一封顶为<strong>双列网格</strong>。</li>
+<li>会话卡片提问前缀改为等宽 <code>❯</code>，终端默认光标换成 <code>2dp</code> 细胶囊竖线，终端设置改为左侧对齐圆角浮窗并内置字号步进器；添加主机默认勾选幂等自动安装 <code>tmux</code>（Windows 对应 <code>psmux</code>）与 <code>mosh</code>；小幽灵 7 项快捷指令为 Codex（<code>⇧←</code> / <code>⇧→</code>）和 Antigravity（<code>^K</code>）恢复了专用的问题回答快捷键。</li>
 </ul>
 </div>
 <figure>
@@ -139,7 +133,7 @@
 </figure>
 </div>
 
-<p>准备给新电脑配齐环境？可以直接用免费<a href="/zh/tools/mobile-ssh-setup/">手机 SSH / mosh / tmux 配置生成器</a>，深入了解原理可看《<a href="/zh/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》，或查看<a href="/zh/alternatives/">主流客户端对比替代方案</a>。</p>
+<p>给新电脑配置环境可以用免费的<a href="/zh/tools/mobile-ssh-setup/">手机 SSH / mosh / tmux 配置生成器</a>；想看实现细节可以读《<a href="/zh/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》，或查看<a href="/zh/alternatives/">主流客户端对比替代方案</a>。</p>
 
 <h2 id="faq">常见问题</h2>
 <details><summary>Roamtty 续接电脑上已有的 tmux Claude Code / Codex 会话时，会抢电脑窗口焦点吗？</summary>
@@ -147,16 +141,16 @@
 <details><summary>现在 Ubuntu GNOME Wayland 和 KDE Plasma 6 都能用远程桌面和中文输入了吗？</summary>
 <p>可以。随 iOS 1.0.12 和 Android 0.1.14 一起升级的 <code>roamtty-desktop</code> <code>v0.9.32</code> 已原生支持 GNOME Mutter Wayland（含 1×/2× HiDPI 虚拟主屏与 PAM 解锁）、KDE Plasma 6 <code>xdg-desktop-portal</code> Wayland（持久化 <code>restore_token</code> 免重复弹窗）、wlroots 合成器与 X11，并完整支持 Wayland / X11 下的中、日、韩文与 Emoji 输入。</p></details>
 <details><summary>插件从 v0.9.22 升到 v0.9.32，对 5G 弱网延迟和电脑 CPU 占用有多大变化？</summary>
-<p><code>v0.9.28</code>–<code>v0.9.32</code> 先彻底消除了空闲 500 Hz 忙轮询和 1 Hz <code>loginctl</code> 子进程开销，再针对 5G 锯齿抖动升级了 GCC、12 帧突发队列、多帧 <code>45–160 ms</code> RTT 乱序缓冲、输入即刻唤醒抓帧、零重排 H.264 SPS VUI 与 <code>min_parity = 2</code> RS-FEC，在跨网波动下明显更跟手、更省主机资源。</p></details>
+<p><code>v0.9.28</code>–<code>v0.9.32</code> 消除了空闲 500 Hz 忙轮询和 1 Hz <code>loginctl</code> 子进程开销，并针对 5G 锯齿抖动升级了 GCC、12 帧突发队列、多帧 <code>45–160 ms</code> RTT 乱序缓冲、输入即刻唤醒抓帧、零重排 H.264 SPS VUI 与 <code>min_parity = 2</code> RS-FEC，跨网波动下延迟更低，主机也更省资源。</p></details>
 <details><summary>为什么 iOS 1.0.12 和 Android 0.1.14 对调了显示器按钮手势，如何获取更新？</summary>
-<p>虚拟屏默认升级为系统主屏后，全屏触控是最常用的桌面操作方式，因此改为轻点显示器直达全屏、长按切换悬浮画中画。新版已在 <a href="https://apps.apple.com/app/id6826986771">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 推送更新。</p></details>
+<p>虚拟屏默认升级为系统主屏后，全屏触控是最常用的桌面操作方式，因此改为轻点显示器直达全屏、长按切换悬浮画中画。新版已在 <a href="https://apps.apple.com/app/id6826986771">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_roamtty-1-0-12-wayland-tmux-5g-update">Google Play</a> 推送更新。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_roamtty-1-0-12-wayland-tmux-5g-update"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/opencode-cli-on-phone/">手机用 OpenCode CLI：直连 SSH、tmux 与桌面会话续接</a></li><li><a href="/zh/blog/ipad-ssh-mosh-ai-coding/">iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏</a></li><li><a href="/zh/blog/roamtty-virtual-display-update-2026-12/">Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>

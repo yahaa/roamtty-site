@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mosh, UDP &amp; tmux Connection Troubleshooter · Roamtty</title>
+<meta name="description" content="Free local troubleshooter for mosh-server not found, UTF-8 locale errors, UDP 60000–61000 firewall blocks, Tailscale DERP latency &amp; detached tmux sessions.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/tools/mosh-troubleshooter/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/tools/mosh-troubleshooter/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/tools/mosh-troubleshooter/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/tools/mosh-troubleshooter/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Mosh, UDP &amp; tmux Connection Troubleshooter · Roamtty">
+<meta property="og:description" content="Free local troubleshooter for mosh-server not found, UTF-8 locale errors, UDP 60000–61000 firewall blocks, Tailscale DERP latency &amp; detached tmux sessions.">
+<meta property="og:url" content="https://roamtty.com/tools/mosh-troubleshooter/">
+<meta property="og:image" content="https://roamtty.com/assets/og/tool-mosh-troubleshooter-en.jpg?v=bfd5dd3752">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mosh, UDP &amp; tmux Connection Troubleshooter · Roamtty">
+<meta name="twitter:description" content="Free local troubleshooter for mosh-server not found, UTF-8 locale errors, UDP 60000–61000 firewall blocks, Tailscale DERP latency &amp; detached tmux sessions.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mosh-troubleshooter-en.jpg?v=bfd5dd3752">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Mosh, UDP & tmux Connection Troubleshooter", "item": "https://roamtty.com/tools/mosh-troubleshooter/"}]}, {"@type": "WebApplication", "name": "Mosh, UDP & tmux Connection Troubleshooter", "description": "Free local troubleshooter for mosh-server not found, UTF-8 locale errors, UDP 60000–61000 firewall blocks, Tailscale DERP latency & detached tmux sessions.", "url": "https://roamtty.com/tools/mosh-troubleshooter/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does SSH connect fine while Mosh says \"Nothing received from server\"?", "acceptedAnswer": {"@type": "Answer", "text": "Mosh starts mosh-server over TCP port 22, then switches the live session to encrypted UDP on ports 60000–61000. If your host firewall (UFW, firewalld, macOS firewall) or cloud security group blocks UDP 60000–61000, SSH succeeds but Mosh receives no UDP replies. Opening UDP 60000:61000 or routing over Tailscale fixes it."}}, {"@type": "Question", "name": "Why do I still need tmux if Mosh already survives network drops?", "acceptedAnswer": {"@type": "Answer", "text": "Mosh keeps the connection alive across IP changes and sleep, but if the client closes or the host finishes a long Claude Code / Codex turn while your phone is offline, tmux (or psmux on Windows) preserves the background process, scrollback history, and multi-window state so you can reattach anytime."}}, {"@type": "Question", "name": "How do I check whether Tailscale is direct or bouncing through a slow DERP relay?", "acceptedAnswer": {"@type": "Answer", "text": "Run tailscale status and tailscale ping <peer-ip> on your host. If output stays on via DERP(...) with high latency instead of switching to via <public-ip:port>, carrier symmetric NAT is blocking UDP hole-punching—consider a closer self-hosted DERP node."}}, {"@type": "Question", "name": "Does this troubleshooter upload my IP address or run commands remotely?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything on this page runs strictly inside your local browser JavaScript and outputs plain shell text for you to inspect and run yourself."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="nav-cta" href="#get-roamtty">Get App</a><a class="lang" href="/zh/tools/mosh-troubleshooter/" hreflang="zh" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#diagnose">Diagnose Your Connection Issue</a></li><li><a href="#quick-ref">Quick Reference: How Roamtty Handles Mosh Failures</a></li><li><a href="#guides">Deep-Dive Guides &amp; Related Tools</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/">← Home</a></p>
+<h1>Mosh, UDP &amp; tmux Connection Troubleshooter</h1>
+<p>Pick your exact connection symptom, host operating system, and network path to generate copy-ready diagnostic checks and fix commands for <code>mosh</code>, UDP 60000–61000 firewalls, UTF-8 locales, Tailscale relays, and persistent <code>tmux</code> sessions. Everything runs 100% locally in your browser—no IP addresses or usernames are ever uploaded.</p>
+
+<h2 id="diagnose">Diagnose Your Connection Issue</h2>
+<section class="tool-panel" aria-label="Mosh, UDP and tmux interactive troubleshooter">
+  <div class="tool-grid">
+    <div class="tool-field">
+      <label for="symptom">Symptom / Error Message</label>
+      <select id="symptom">
+        <option value="udp_timeout" selected>SSH works, but mosh hangs / falls back after 8 s (UDP blocked)</option>
+        <option value="utf8_locale">Error: "mosh-server needs a UTF-8 native locale to run"</option>
+        <option value="path_missing">Error: "mosh-server: command not found" (macOS / non-login PATH)</option>
+        <option value="tailscale_slow">High latency or stuttering over Tailscale (DERP vs Direct)</option>
+        <option value="tmux_lost">AI agent stopped or tmux session missing after disconnect</option>
+      </select>
+    </div>
+    <div class="tool-field">
+      <label for="hostOs">Host Operating System</label>
+      <select id="hostOs">
+        <option value="ubuntu" selected>Ubuntu / Debian Linux</option>
+        <option value="macos">macOS (Apple Silicon / Intel)</option>
+        <option value="fedora">Fedora / RHEL / Arch Linux</option>
+        <option value="windows">Windows 10/11 (OpenSSH + psmux / WSL2)</option>
+      </select>
+    </div>
+    <div class="tool-field">
+      <label for="network">Network Path</label>
+      <select id="network">
+        <option value="tailscale" selected>Tailscale / Headscale Tailnet</option>
+        <option value="vps">Cloud VPS (AWS / GCP / Hetzner / Public IP)</option>
+        <option value="lan">Home / Office LAN</option>
+      </select>
+    </div>
+    <div class="tool-field">
+      <label for="sshTarget">Host &amp; User (optional, local only)</label>
+      <input id="sshTarget" type="text" value="dev@100.64.0.10" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <p id="diagSummary" class="meta" style="margin:14px 0 0;font-size:13.5px;"></p>
+
+  <div class="tool-out">
+    <div class="tool-out-head">
+      <h3>1. Verify Root Cause (Read-Only Checks)</h3>
+      <button type="button" class="copy-btn" data-copy="outCheck">Copy</button>
+    </div>
+    <pre><code id="outCheck"></code></pre>
+
+    <div class="tool-out-head">
+      <h3>2. Apply Fix on Your Host</h3>
+      <button type="button" class="copy-btn" data-copy="outFix">Copy</button>
+    </div>
+    <pre><code id="outFix"></code></pre>
+
+    <div class="tool-out-head">
+      <h3>3. Verify End-to-End Recovery</h3>
+      <button type="button" class="copy-btn" data-copy="outVerify">Copy</button>
+    </div>
+    <pre><code id="outVerify"></code></pre>
+  </div>
+</section>
+
+<h2 id="quick-ref">Quick Reference: How Roamtty Handles Mosh Failures</h2>
+<ul>
+  <li><strong>Automatic 8-second SSH fallback</strong>: When a corporate firewall or carrier drops UDP 60000–61000, Roamtty switches to standard SSH automatically after 8 seconds so you are never stuck on a blank screen.</li>
+  <li><strong>10-second port roam &amp; 3-second heartbeat</strong>: Switching between Wi-Fi and 5G rebinds the encrypted UDP socket cleanly without dropping your running <code>tmux</code> session (details in <a href="/blog/how-mosh-works/">How Mosh Works</a>).</li>
+  <li><strong>Idempotent plugin auto-install</strong>: Leaving plugin auto-install enabled in Host settings installs missing <code>tmux</code>/<code>psmux</code> and <code>mosh</code> binaries cleanly on supported hosts without editing your shell dotfiles.</li>
+</ul>
+
+<h2 id="guides">Deep-Dive Guides &amp; Related Tools</h2>
+<ul>
+  <li><a href="/blog/mosh-utf8-udp-troubleshooting/">Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH</a></li>
+  <li><a href="/blog/how-mosh-works/">Mosh Protocol Explained: UDP Roaming, SSP &amp; Local Echo</a></li>
+  <li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Pocket Dev Machine: Tailscale + SSH + tmux + Mosh Guide</a></li>
+  <li><a href="/blog/self-hosted-derp/">Self-Hosting a Tailscale DERP Server (with Docker)</a></li>
+  <li><a href="/tools/mobile-ssh-setup/">Free Tool: Mobile SSH, Mosh &amp; tmux Setup Generator</a></li>
+  <li><a href="/alternatives/">Compare Mobile SSH &amp; Mosh Clients (Termius, Blink, Prompt 3, Moshi, JuiceSSH)</a></li>
+</ul>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<details><summary>Why does SSH connect fine while Mosh says "Nothing received from server"?</summary><p>Mosh starts <code>mosh-server</code> over TCP port 22, then switches the live session to encrypted UDP on ports 60000–61000. If your host firewall (UFW, firewalld, macOS firewall) or cloud security group blocks UDP 60000–61000, SSH succeeds but Mosh receives no UDP replies. Opening UDP 60000:61000 or routing over Tailscale fixes it.</p></details>
+<details><summary>Why do I still need tmux if Mosh already survives network drops?</summary><p>Mosh keeps the connection alive across IP changes and sleep, but if the client closes or the host finishes a long Claude Code / Codex turn while your phone is offline, <code>tmux</code> (or <code>psmux</code> on Windows) preserves the background process, scrollback history, and multi-window state so you can reattach anytime.</p></details>
+<details><summary>How do I check whether Tailscale is direct or bouncing through a slow DERP relay?</summary><p>Run <code>tailscale status</code> and <code>tailscale ping &lt;peer-ip&gt;</code> on your host. If output stays on <code>via DERP(...)</code> with high latency instead of switching to <code>via &lt;public-ip:port&gt;</code>, carrier symmetric NAT is blocking UDP hole-punching—consider a closer <a href="/blog/self-hosted-derp/">self-hosted DERP node</a>.</p></details>
+<details><summary>Does this troubleshooter upload my IP address or run commands remotely?</summary><p>No. Everything on this page runs strictly inside your local browser JavaScript and outputs plain shell text for you to inspect and run yourself.</p></details>
+
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var clean = function (val, fallback) {
+    var s = (val || "").replace(/[\r\n\t'"]/g, "").trim();
+    return s || fallback;
+  };
+  var hb = ["", "opt", "homebrew", "bin"].join("/");
+  var ulb = ["", "usr", "local", "bin"].join("/");
+  var etcSsh = ["", "etc", "ssh", "sshd_config"].join("/");
+
+  function render() {
+    var sym = el("symptom").value;
+    var os = el("hostOs").value;
+    var net = el("network").value;
+    var target = clean(el("sshTarget").value, "dev@100.64.0.10");
+    var hostOnly = target.indexOf("@") >= 0 ? target.split("@")[1] : target;
+
+    var summary = el("diagSummary");
+    var check = [], fix = [], verify = [];
+
+    if (os === "windows" && (sym === "udp_timeout" || sym === "utf8_locale" || sym === "path_missing")) {
+      summary.textContent = "Windows PowerShell has no native mosh-server: use OpenSSH + psmux for native Windows, or install mosh inside WSL2.";
+      check = [
+        "# Check Windows OpenSSH service and psmux availability (PowerShell)",
+        "Get-Service sshd",
+        "Get-Command psmux -ErrorAction SilentlyContinue",
+        "# If using WSL2 for native mosh:",
+        "wsl -e which mosh-server tmux"
+      ];
+      fix = [
+        "# Native Windows path (recommended with Roamtty): install psmux over SSH",
+        "winget install marlocarlo.psmux",
+        "# Keep SSH alive when idle (in Roamtty, leave host transport on SSH + psmux)",
+        "",
+        "# Or use WSL2 Ubuntu if you specifically need native mosh UDP roaming:",
+        "wsl -e sudo apt update && wsl -e sudo apt install -y mosh tmux locales",
+        "wsl -e sudo locale-gen en_US.UTF-8"
+      ];
+      verify = [
+        "ssh " + target + " 'psmux -V'",
+        "# In Roamtty: Host settings -> Transport = SSH (or connect directly to WSL2 sshd for mosh)"
+      ];
+    } else if (sym === "udp_timeout") {
+      summary.textContent = "Root cause: TCP 22 bootstrap succeeded, but UDP 60000-61000 packets are dropped by a host firewall, cloud security group, or router NAT.";
+      if (os === "ubuntu") {
+        check = [
+          "# Run on your Linux host to inspect firewall rules and mosh-server",
+          "sudo ufw status verbose",
+          "ss -lunp | grep mosh-server || echo 'No active mosh-server UDP socket'",
+          "which mosh-server && mosh-server --version"
+        ];
+        fix = net === "tailscale" ? [
+          "# Allow mosh UDP strictly on the Tailscale interface (zero public exposure)",
+          "sudo ufw allow in on tailscale0 to any port 60000:61000 proto udp",
+          "sudo ufw reload"
+        ] : [
+          "# Allow mosh UDP ports 60000:61000 in UFW",
+          "sudo ufw allow 60000:61000/udp",
+          "sudo ufw reload",
+          net === "vps" ? "# Cloud VPS: also add Inbound UDP 60000-61000 in AWS/GCP/Hetzner Security Group" : "# Home LAN: ensure client and host are on the same subnet (or switch to Tailscale)"
+        ];
+      } else if (os === "fedora") {
+        check = [
+          "sudo firewall-cmd --list-all",
+          "which mosh-server && mosh-server --version"
+        ];
+        fix = [
+          "# Open UDP 60000-61000 in firewalld permanently",
+          "sudo firewall-cmd --permanent --add-port=60000-61000/udp",
+          "sudo firewall-cmd --reload",
+          net === "vps" ? "# Cloud VPS: also allow Inbound UDP 60000-61000 in your provider's Security Group" : "# Tip: pairing with Tailscale avoids opening public firewall ports"
+        ];
+      } else {
+        check = [
+          "# Check macOS Application Firewall and mosh-server path",
+          "which mosh-server || ls -l " + hb + "/mosh-server " + ulb + "/mosh-server",
+          "sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate"
+        ];
+        fix = [
+          "# Allow mosh-server through macOS Application Firewall",
+          "MOSH_BIN=$(command -v mosh-server || echo " + hb + "/mosh-server)",
+          "sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add \"$MOSH_BIN\"",
+          "sudo /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp \"$MOSH_BIN\"",
+          "# Also check System Settings -> Privacy & Security -> Local Network (macOS 15+)"
+        ];
+      }
+      verify = [
+        "# Test mosh UDP handshake directly (should print MOSH CONNECT <port> <key>)",
+        "ssh " + target + " 'mosh-server new -s -c 256 -l LANG=en_US.UTF-8'",
+        "# From a laptop/client with mosh installed:",
+        "mosh " + target + " -- tmux new -A -s diag"
+      ];
+    } else if (sym === "utf8_locale") {
+      summary.textContent = "Root cause: non-interactive SSH shells often inherit POSIX/C locale instead of UTF-8, causing mosh-server to exit immediately.";
+      check = [
+        "# Inspect what locale a non-interactive SSH shell actually sees",
+        "ssh " + target + " 'locale && locale -a | grep -i utf'"
+      ];
+      if (os === "ubuntu") {
+        fix = [
+          "# Generate and set en_US.UTF-8 system-wide on Ubuntu/Debian",
+          "sudo apt update && sudo apt install -y locales",
+          "sudo locale-gen en_US.UTF-8",
+          "sudo update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8",
+          "# Ensure sshd accepts client locale env vars in " + etcSsh + ":",
+          "grep -q '^AcceptEnv LANG' " + etcSsh + " || echo 'AcceptEnv LANG LC_*' | sudo tee -a " + etcSsh,
+          "sudo systemctl reload ssh"
+        ];
+      } else if (os === "fedora") {
+        fix = [
+          "# Install UTF-8 glibc langpack (Fedora/RHEL) or uncomment en_US.UTF-8 in /etc/locale.gen (Arch)",
+          "sudo dnf install -y glibc-langpack-en 2>/dev/null || sudo locale-gen",
+          "sudo localectl set-locale LANG=en_US.UTF-8"
+        ];
+      } else {
+        fix = [
+          "# Add UTF-8 exports to ~/.zshenv so non-interactive SSH shells on macOS receive them",
+          "cat << 'EOF' >> ~/.zshenv",
+          "export LANG=en_US.UTF-8",
+          "export LC_ALL=en_US.UTF-8",
+          "EOF"
+        ];
+      }
+      verify = [
+        "ssh " + target + " 'LANG=en_US.UTF-8 mosh-server new -s -c 256 -l LANG=en_US.UTF-8'",
+        "# Expect: MOSH CONNECT 60001 <22-char-key> (zero locale error)"
+      ];
+    } else if (sym === "path_missing") {
+      summary.textContent = "Root cause: non-interactive SSH shells skip ~/.zshrc and ~/.bash_profile, omitting Homebrew (" + hb + ") or custom bin folders from PATH.";
+      check = [
+        "# See exact PATH seen by non-interactive SSH",
+        "ssh " + target + " 'echo $PATH; which mosh-server || true'",
+        os === "macos" ? "ssh " + target + " 'ls -l " + hb + "/mosh-server " + ulb + "/mosh-server 2>&1'" : "ssh " + target + " 'command -v mosh-server || find /usr -name mosh-server 2>/dev/null'"
+      ];
+      if (os === "macos") {
+        fix = [
+          "# Install mosh + tmux via Homebrew if missing",
+          "brew install mosh tmux",
+          "",
+          "# Expose Homebrew in ~/.zshenv (loaded by non-interactive SSH shells on macOS)",
+          "echo 'export PATH=\"" + hb + ":" + ulb + ":$PATH\"' >> ~/.zshenv"
+        ];
+      } else if (os === "ubuntu") {
+        fix = [
+          "sudo apt update && sudo apt install -y mosh tmux"
+        ];
+      } else {
+        fix = [
+          "sudo dnf install -y mosh tmux 2>/dev/null || sudo pacman -S --noconfirm mosh tmux"
+        ];
+      }
+      verify = [
+        "# Confirm non-interactive SSH resolves mosh-server cleanly",
+        "ssh " + target + " 'which mosh-server && mosh-server --version'",
+        os === "macos" ? "# Or pass explicit server path from a desktop mosh client:\nmosh --server=" + hb + "/mosh-server " + target : "# Roamtty detects standard PATH and Homebrew paths automatically."
+      ];
+    } else if (sym === "tailscale_slow") {
+      summary.textContent = "Root cause: double/carrier CGNAT often forces Tailscale onto a distant public DERP relay over TCP instead of direct WireGuard UDP.";
+      check = [
+        "# Check whether peers are direct UDP or relayed via DERP",
+        "tailscale status",
+        "tailscale netcheck",
+        "tailscale ping -c 5 " + hostOnly
+      ];
+      fix = [
+        "# 1) Confirm WireGuard UDP port 41641 is allowed on your host firewall",
+        os === "ubuntu" ? "sudo ufw allow 41641/udp" : (os === "fedora" ? "sudo firewall-cmd --permanent --add-port=41641/udp && sudo firewall-cmd --reload" : "# On macOS/Windows, ensure Tailscale is allowed in your firewall"),
+        "",
+        "# 2) If carrier CGNAT still forces a distant DERP (>120 ms), deploy a nearby custom DERP",
+        "#    Guide: https://roamtty.com/blog/self-hosted-derp/",
+        "",
+        "# 3) Keep mosh enabled: local predictive echo masks 80-200 ms cellular jitter while typing"
+      ];
+      verify = [
+        "tailscale ping -c 5 " + hostOnly,
+        "# Ideal: 'pong from ... via <ip:port> in <30ms' (direct UDP) or a low-RTT nearby DERP"
+      ];
+    } else {
+      summary.textContent = "Root cause: running AI CLIs directly in a plain SSH shell kills them on SIGHUP when the phone sleeps; wrap them in tmux (or psmux on Windows).";
+      check = os === "windows" ? [
+        "# List active psmux sessions on Windows",
+        "psmux ls"
+      ] : [
+        "# List surviving tmux sessions and windows on your host",
+        "tmux ls",
+        "tmux list-windows -a -F '#{session_name}:#{window_id} #{window_name} (#{pane_current_command})'"
+      ];
+      fix = os === "windows" ? [
+        "# Always launch your AI agent inside a named psmux session on Windows",
+        "psmux new-session -A -s ai-work",
+        "# Inside psmux: run claude / codex / opencode"
+      ] : [
+        "# 1) Keep systemd user processes alive after SSH logout (Linux)",
+        os === "macos" ? "# macOS: prevent sleep while plugged in\ncaffeinate -s -d &" : "loginctl enable-linger \"$USER\"",
+        "",
+        "# 2) Always start or reattach inside a named tmux session",
+        "tmux new-session -A -s ai-work",
+        "# Tip: in Roamtty, tap '+ -> Continue session' to attach existing desktop tmux windows without hijacking desktop focus."
+      ];
+      verify = os === "windows" ? [
+        "ssh " + target + " 'psmux ls'"
+      ] : [
+        "ssh " + target + " 'tmux ls'",
+        "# Close your phone screen for 60 s, then reopen Roamtty — your agent turn continues undisturbed."
+      ];
+    }
+
+    el("outCheck").textContent = check.join("\n");
+    el("outFix").textContent = fix.join("\n");
+    el("outVerify").textContent = verify.join("\n");
+  }
+
+  ["symptom", "hostOs", "network"].forEach(function (id) { el(id).addEventListener("change", render); });
+  el("sshTarget").addEventListener("input", render);
+
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = el(btn.getAttribute("data-copy"));
+      var text = target ? target.textContent : "";
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(area);
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP.</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_tool_mosh-troubleshooter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>US$2.99 once in the US · No subscription · 100% local keys.</strong> Android 8.0+ &amp; iOS 16+.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related comparisons & tools</h2><ul><li><a href="/tools/mobile-ssh-setup/">Mobile SSH, Mosh &amp; tmux Setup Generator</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

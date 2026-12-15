@@ -52,7 +52,7 @@
     <link href="https://roamtty.com/zh/blog/mobile-computer-use-2fa-login/"/>
     <id>https://roamtty.com/zh/blog/mobile-computer-use-2fa-login/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。</summary>
   </entry>
   <entry>
@@ -76,7 +76,7 @@
     <link href="https://roamtty.com/zh/blog/build-mobile-apps-on-phone/"/>
     <id>https://roamtty.com/zh/blog/build-mobile-apps-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。</summary>
   </entry>
   <entry>
@@ -92,7 +92,7 @@
     <link href="https://roamtty.com/zh/blog/tailscale-ssh-tmux-phone-guide/"/>
     <id>https://roamtty.com/zh/blog/tailscale-ssh-tmux-phone-guide/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>不暴露公网端口、不走第三方中转，用 Tailscale、SSH、tmux 和 mosh 把家里或公司的电脑接进手机，随时继续跑 Claude Code、Codex 与 agy。</summary>
   </entry>
   <entry>
@@ -100,7 +100,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-architecture/"/>
     <id>https://roamtty.com/zh/blog/roamtty-architecture/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。</summary>
   </entry>
   <entry>
@@ -108,7 +108,7 @@
     <link href="https://roamtty.com/zh/blog/mosh-utf8-udp-troubleshooting/"/>
     <id>https://roamtty.com/zh/blog/mosh-utf8-udp-troubleshooting/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>手机 SSH 切到 mosh 报错或卡住怎么办？逐项排查 5 个最常见原因：UTF-8 locale 缺失、UDP 60000-61000 拦截、macOS PATH、tmux 滚屏与残留进程。</summary>
   </entry>
   <entry>
@@ -116,7 +116,7 @@
     <link href="https://roamtty.com/zh/blog/voice-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/voice-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>不想在手机小键盘上敲长需求？对比系统听写、官方 App 语音模式与直连主机的全双工实时语音（agy 与 Codex CLI），附移动语音开发的实用习惯。</summary>
   </entry>
   <entry>
@@ -124,7 +124,7 @@
     <link href="https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面怎么办？对比 VNC/RDP、RustDesk、Moonlight 与基于 SSH 引导的远程桌面方案。</summary>
   </entry>
   <entry>
@@ -132,7 +132,7 @@
     <link href="https://roamtty.com/zh/blog/preview-remote-localhost-on-phone/"/>
     <id>https://roamtty.com/zh/blog/preview-remote-localhost-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>远程服务器上的前端开发服务只监听 127.0.0.1？对比绑定 0.0.0.0、SSH 本地转发、Tailscale Serve 与 Roamtty 一键端口预览的适用场景。</summary>
   </entry>
   <entry>
@@ -140,7 +140,7 @@
     <link href="https://roamtty.com/zh/blog/mosh-tmux-phone/"/>
     <id>https://roamtty.com/zh/blog/mosh-tmux-phone/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>解决手机 SSH 锁屏断线、切网重连和后台任务中断的实操指南：用 tmux 保住远端进程，用 mosh 实现加密 UDP 漫游，附配置与常见报错。</summary>
   </entry>
   <entry>

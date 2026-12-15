@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -28,13 +28,13 @@
 <meta name="twitter:title" content="Self-Host Tailscale DERP Server: derper, Docker &amp; Headscale">
 <meta name="twitter:description" content="Deploy a self-hosted Tailscale or Headscale DERP server with derper, systemd, or Docker: lock clients with -verify-clients, plus high-port and IP-only setups.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Self-Hosting a Tailscale & Headscale DERP Relay", "item": "https://roamtty.com/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "Self-Hosting a Tailscale & Headscale DERP Relay", "description": "Deploy a self-hosted Tailscale or Headscale DERP server with derper, systemd, or Docker: lock clients with -verify-clients, plus high-port and IP-only setups.", "url": "https://roamtty.com/blog/self-hosted-derp/", "wordCount": 1731, "datePublished": "2026-10-16", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a self-hosted DERP server read my SSH or terminal traffic?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tailscale and Headscale wrap all packets in end-to-end WireGuard encryption before they ever leave your devices; the DERP server only forwards encrypted ciphertext when direct UDP cannot punch through NAT."}}, {"@type": "Question", "name": "Why must Cloudflare proxy (orange cloud) be disabled for DERP?", "acceptedAnswer": {"@type": "Answer", "text": "DERP upgrades raw HTTPS connections and pairs with UDP STUN probes on port 3478. Cloudflare’s HTTP reverse proxy breaks both behaviors, so the DNS record for your relay hostname must stay DNS-only (grey cloud)."}}, {"@type": "Question", "name": "Can I run a private DERP node without opening ports 80 and 443?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bind derper to any custom high HTTPS port (such as 33445) with your own TLS certificate—or a self-signed certificate paired with InsecureForTests: true for IP-only servers—and open your chosen STUN UDP port."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Self-Hosting a Tailscale & Headscale DERP Relay", "item": "https://roamtty.com/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "Self-Hosting a Tailscale & Headscale DERP Relay", "description": "Deploy a self-hosted Tailscale or Headscale DERP server with derper, systemd, or Docker: lock clients with -verify-clients, plus high-port and IP-only setups.", "url": "https://roamtty.com/blog/self-hosted-derp/", "wordCount": 1710, "datePublished": "2026-10-16", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a self-hosted DERP server read my SSH or terminal traffic?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tailscale and Headscale wrap all packets in end-to-end WireGuard encryption before they ever leave your devices; the DERP server only forwards encrypted ciphertext when direct UDP cannot punch through NAT."}}, {"@type": "Question", "name": "Why must Cloudflare proxy (orange cloud) be disabled for DERP?", "acceptedAnswer": {"@type": "Answer", "text": "DERP upgrades raw HTTPS connections and pairs with UDP STUN probes on port 3478. Cloudflare’s HTTP reverse proxy breaks both behaviors, so the DNS record for your relay hostname must stay DNS-only (grey cloud)."}}, {"@type": "Question", "name": "Can I run a private DERP node without opening ports 80 and 443?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bind derper to a custom high HTTPS port (such as 33445) with your own TLS certificate, or a self-signed certificate with InsecureForTests: true for IP-only servers, and open your chosen STUN UDP port."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/self-hosted-derp/" hreflang="zh" lang="zh-CN">中文</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="nav-cta" href="#get-roamtty">Get App</a><a class="lang" href="/zh/blog/self-hosted-derp/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
@@ -61,15 +61,13 @@
 </table></div>
 
 <h2 id="prepare">Prerequisites and two common pitfalls</h2>
-<p>A relay barely uses CPU or RAM—a 1 vCPU / 1 GB VPS with a public IP is plenty—as long as the network path in front of it stays clean:</p>
-<ul>
-<li><strong>No CDN, reverse proxy, or load balancer in front</strong>: DERP upgrades raw HTTPS connections and pairs with UDP STUN probes. If your domain sits on Cloudflare, set the DNS record to <strong>DNS only (grey cloud)</strong>; orange-cloud proxying breaks DERP immediately.</li>
-<li><strong>Open the required ports</strong>: Standard setups need inbound TCP 443 (DERP), TCP 80 (ACME certificate issuance and checks), UDP 3478 (STUN), and ICMP. If ports 80 and 443 are blocked on your host (for example on restricted VPSes or behind ISP port filters), skip straight to the <a href="#high-port">high-port setup</a> below.</li>
-</ul>
+<p>A 1 vCPU, 1 GB VPS with a public IP is plenty for a relay, as long as two network rules hold.</p>
+<p>Do not put a CDN, reverse proxy, or load balancer in front of the relay. DERP upgrades raw HTTPS connections and pairs with UDP STUN probes. On Cloudflare, set the DNS record to DNS only (grey cloud); orange-cloud proxying breaks DERP right away.</p>
+<p>Open inbound TCP 443 (DERP), TCP 80 (ACME certificate checks), UDP 3478 (STUN), and ICMP. If your host blocks ports 80 and 443 (for example on restricted VPSes or behind ISP port filters), skip ahead to the <a href="#high-port">high-port setup</a>.</p>
 <pre><code>sudo ufw allow 80/tcp &amp;&amp; sudo ufw allow 443/tcp &amp;&amp; sudo ufw allow 3478/udp</code></pre>
 
 <h2 id="derper">Deploy standalone derper (Ubuntu / Debian)</h2>
-<p>For Tailscale hosted accounts—or when adding a dedicated relay node to Headscale—build and run Tailscale’s official <code>derper</code> binary in three steps.</p>
+<p>For Tailscale hosted accounts, or for a dedicated relay node on Headscale, build and run Tailscale’s official <code>derper</code> binary in three steps.</p>
 
 <h3>1. Build and install</h3>
 <p>Install a recent Go toolchain and build <code>derper</code> directly (swap <code>amd64</code> for <code>arm64</code> on ARM servers):</p>
@@ -98,7 +96,7 @@ sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now derper
 curl https://derp.example.com   # should return a page containing "This is a Tailscale DERP server"</code></pre>
 
 <h3 id="verify-clients">3. Restrict the relay to your own devices</h3>
-<p>By default, a public <code>derper</code> accepts traffic from anyone who finds it, which can quietly burn through your VPS bandwidth. Before putting it into daily use, append client verification to <code>ExecStart</code> and restart:</p>
+<p>By default, a public <code>derper</code> accepts traffic from anyone who finds it and can burn through your VPS bandwidth. Before using it daily, append client verification to <code>ExecStart</code> and restart:</p>
 <ul>
 <li><strong>Tailscale hosted</strong>: Install Tailscale on this VPS and sign it in to the same account (disable key expiry in the admin console so verification does not break months later), then append <code>-verify-clients</code>.</li>
 <li><strong>Headscale</strong>: Point verification at your control server by appending <code>-verify-client-url=https://hs.example.com/verify -verify-client-url-fail-open=false</code>.</li>
@@ -142,10 +140,10 @@ docker run -d --name derper --restart unless-stopped \
     }
   }
 }</code></pre>
-<p>Custom regions use IDs 900–999. If you run on custom ports, include <code>"DERPPort"</code> and <code>"STUNPort"</code> on the node object. Tailscale keeps its default hosted relays as fallbacks unless you set <code>"OmitDefaultRegions": true</code>—leaving the defaults enabled is usually safer so a single VPS reboot never cuts off your whole tailnet.</p>
+<p>Custom regions use IDs 900–999. If you run on custom ports, include <code>"DERPPort"</code> and <code>"STUNPort"</code> on the node object. Tailscale keeps its default hosted relays as fallbacks unless you set <code>"OmitDefaultRegions": true</code>. Leaving the defaults on is usually safer so a single VPS reboot never cuts off your whole tailnet.</p>
 
 <h2 id="headscale-embedded">Headscale option 1: enable embedded DERP</h2>
-<p>If you run Headscale on a VPS that already has good latency to your devices, you can skip compiling <code>derper</code> completely. Headscale’s embedded DERP reuses your <code>server_url</code> domain and TLS certificate—just enable it in <code>/etc/headscale/config.yaml</code> and open UDP 3478:</p>
+<p>If Headscale already runs on a VPS with low latency to your devices, you do not need to compile <code>derper</code>. Headscale’s embedded DERP reuses your <code>server_url</code> domain and TLS certificate: enable it in <code>/etc/headscale/config.yaml</code> and open UDP 3478:</p>
 <pre><code>derp:
   server:
     enabled: true
@@ -185,10 +183,10 @@ docker run -d --name derper --restart unless-stopped \
 <pre><code>tailscale netcheck            # verify your custom region appears with the lowest latency
 tailscale debug derp myderp   # test TLS and STUN end to end
 tailscale ping 100.64.0.2     # watch the handshake move from DERP to direct</code></pre>
-<p>Nothing needs to change inside Roamtty—keep connecting to your host’s <code>100.x.y.z</code> IP and traffic automatically picks up the lower-latency relay.</p>
+<p>You do not need to change anything in Roamtty. Keep connecting to your host’s <code>100.x.y.z</code> IP and traffic will use the lower-latency relay on its own.</p>
 
 <h2 id="high-port">High ports and IP-only relays</h2>
-<p>If your VPS blocks ports 80 and 443—or if you do not want to attach a domain name—you have two clean alternatives.</p>
+<p>If your VPS blocks ports 80 and 443, or you do not want to attach a domain name, use one of the two setups below.</p>
 
 <h3>1. High port with a DNS-01 certificate</h3>
 <p>Without port 80, HTTP-01 certificate validation will not work. Issue the certificate over DNS-01 with <code>acme.sh</code> and move <code>derper</code> to a high TCP port such as 33445:</p>
@@ -209,7 +207,7 @@ mkdir -p /etc/derper/certs
 sudo journalctl -u derper | grep CertName   # copy CertName into your node entry</code></pre>
 
 <h2 id="faq">Troubleshooting</h2>
-<p>If <code>tailscale netcheck</code> does not look right, check the symptom below:</p>
+<p>When <code>tailscale netcheck</code> looks wrong, match the symptom:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>Symptom</th><th>Where to look</th></tr>
@@ -230,14 +228,14 @@ sudo journalctl -u derper | grep CertName   # copy CertName into your node entry
 <details><summary>Why must Cloudflare proxy (orange cloud) be disabled for DERP?</summary>
 <p>DERP upgrades raw HTTPS connections and pairs with UDP STUN probes on port 3478. Cloudflare’s HTTP reverse proxy breaks both behaviors, so the DNS record for your relay hostname must stay DNS-only (grey cloud).</p></details>
 <details><summary>Can I run a private DERP node without opening ports 80 and 443?</summary>
-<p>Yes. Bind <code>derper</code> to any custom high HTTPS port (such as 33445) with your own TLS certificate—or a self-signed certificate paired with <code>InsecureForTests: true</code> for IP-only servers—and open your chosen STUN UDP port.</p></details>
+<p>Yes. Bind <code>derper</code> to a custom high HTTPS port (such as 33445) with your own TLS certificate, or a self-signed certificate with <code>InsecureForTests: true</code> for IP-only servers, and open your chosen STUN UDP port.</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$2.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP.</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_blog_self-hosted-derp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>US$2.99 once in the US · No subscription · 100% local keys.</strong> Android 8.0+ &amp; iOS 16+.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
 <section class="related"><h2>Related reading</h2><ul><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + Mosh on Your Phone</a></li><li><a href="/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: Mosh &amp; tmux Guide</a></li><li><a href="/blog/mosh-utf8-udp-troubleshooting/">Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>

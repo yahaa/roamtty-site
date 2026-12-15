@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt 3 替代方案：双端买断 SSH 与 AI 终端 · Roamtty</title>
+<meta name="description" content="对比 Panic Prompt 3（年付 $9.99 或 $49.99 买断、仅苹果生态）与 Roamtty（US$2.99 一次买断、双端原生）：mosh、AI CLI、实时语音与远程桌面。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/alternatives/prompt-3/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/alternatives/prompt-3/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/alternatives/prompt-3/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/alternatives/prompt-3/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Prompt 3 替代方案：双端买断 SSH 与 AI 终端 · Roamtty">
+<meta property="og:description" content="对比 Panic Prompt 3（年付 $9.99 或 $49.99 买断、仅苹果生态）与 Roamtty（US$2.99 一次买断、双端原生）：mosh、AI CLI、实时语音与远程桌面。">
+<meta property="og:url" content="https://roamtty.com/zh/alternatives/prompt-3/">
+<meta property="og:image" content="https://roamtty.com/assets/og/alt-prompt-3-zh.jpg?v=5c086fef77">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prompt 3 替代方案：双端买断 SSH 与 AI 终端 · Roamtty">
+<meta name="twitter:description" content="对比 Panic Prompt 3（年付 $9.99 或 $49.99 买断、仅苹果生态）与 Roamtty（US$2.99 一次买断、双端原生）：mosh、AI CLI、实时语音与远程桌面。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/alt-prompt-3-zh.jpg?v=5c086fef77">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH 与 AI 终端替代方案", "item": "https://roamtty.com/zh/alternatives/"}, {"@type": "ListItem", "position": 3, "name": "Prompt 3 替代方案：iOS 与 Android 双端买断 SSH 终端", "item": "https://roamtty.com/zh/alternatives/prompt-3/"}]}, {"@type": "Article", "headline": "Prompt 3 替代方案：iOS 与 Android 双端买断 SSH 终端", "description": "对比 Panic Prompt 3（年付 $9.99 或 $49.99 买断、仅苹果生态）与 Roamtty（US$2.99 一次买断、双端原生）：mosh、AI CLI、实时语音与远程桌面。", "url": "https://roamtty.com/zh/alternatives/prompt-3/", "wordCount": 1576, "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/alternatives/prompt-3/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/alt-prompt-3-zh.jpg?v=5c086fef77", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 真的是 US$2.99 一次买断吗？和 Prompt 3 的收费有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "是的。Roamtty 在 App Store（iPhone + iPad 通用，需海外区账号）与 Google Play 均为美区 US$2.99 一次买断，没有年费订阅也没有功能解锁内购；Prompt 3 美区为 US$9.99/年 或 US$49.99 一次买断。模型调用额度均归你自己的官方 CLI 账号所有，不含在应用价格内。"}}, {"@type": "Question", "name": "Roamtty 像 Prompt 3 一样支持 Mosh 和 Eternal Terminal 吗？", "acceptedAnswer": {"@type": "Answer", "text": "Roamtty 内置原生 mosh v2（UDP 60000–61000 被挡时 8 秒自动回退 SSH）并配合 tmux / psmux 保持会话，但不支持 Eternal Terminal（ET）。如果你的服务器环境强依赖 ET，选 Prompt 3 会更合适。"}}, {"@type": "Question", "name": "从 Prompt 3 迁到 Roamtty 需要导出云端数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。建议为手机单独生成一把 Ed25519 私钥加入电脑的 ~/.ssh/authorized_keys，在 Roamtty 中填好主机地址（或 Tailscale 内网 IP）并核对首次连接的 SHA-256 指纹即可。私钥只留在设备硬件密钥库里，手机遗失时删掉服务器对应公钥行即可撤销。"}}, {"@type": "Question", "name": "Roamtty 有类似 Prompt 3 的 macOS 桌面端吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。Roamtty 专注 iPhone、iPad 与 Android 移动端，用来直连你已经配好开发环境的 macOS、Linux 或 Windows 主机，你在电脑上继续用熟悉的原生终端即可。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/alternatives/prompt-3/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">Roamtty 与 Panic Prompt 3 核心对比</a></li><li><a href="#when-prompt3">哪些情况更适合选 Panic Prompt 3？</a></li><li><a href="#when-roamtty">为什么不少开发者选 Roamtty 替代 Prompt 3</a></li><li><a href="#desktop-voice">传统 SSH 终端之外的能力</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/alternatives/">← 全部对比</a></p>
+<h1>Prompt 3 替代方案：iOS 与 Android 双端买断 SSH 终端</h1>
+<figure class="post-cover"><img src="/assets/og/alt-prompt-3-zh.jpg?v=5c086fef77" width="1200" height="630" fetchpriority="high" alt="Prompt 3 替代方案：iOS 与 Android 双端买断 SSH 终端"></figure>
+<p><strong>Panic Prompt 3</strong> 是苹果生态里的老牌 SSH 客户端（支持 iOS、iPadOS、macOS 与 visionOS），自带 Mosh、Eternal Terminal（ET）与 Panic Sync 云同步，美区定价为年付 US$9.99 或买断 US$49.99。如果你想要更低价的一次买断、同时覆盖 iPhone / iPad 和 Android，并且主要用手机操作电脑上的 AI 编程 CLI，<strong>Roamtty</strong> 美区 <strong>US$2.99 一次买断</strong>（无订阅），内置原生 <code>mosh</code> v2、桌面 <code>tmux</code> 续接、全双工实时语音和零监听端口虚拟主屏远程桌面。</p>
+
+<h2 id="compare">Roamtty 与 Panic Prompt 3 核心对比</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>对比维度</th><th>Roamtty</th><th>Panic Prompt 3</th></tr>
+</thead>
+<tbody>
+<tr><td>支持平台</td><td><strong>iOS 16+（iPhone / iPad）与 Android 8.0+</strong></td><td>iOS、iPadOS、macOS、visionOS（无 Android）</td></tr>
+<tr><td>美区收费模式</td><td><strong>US$2.99 一次买断</strong>（双商店分别购买，无订阅）</td><td>US$9.99/年 订阅 或 US$49.99 一次买断（7 天试用）</td></tr>
+<tr><td>弱网漫游协议</td><td><strong>原生 mosh v2</strong>（8 秒自动回退 SSH）+ <code>tmux</code>/<code>psmux</code></td><td>原生 Mosh 与 Eternal Terminal（ET）</td></tr>
+<tr><td>账号与密钥存储</td><td><strong>零后端、免账号</strong>；系统硬件密钥库仅限本机存储</td><td>支持 Panic Sync / iCloud 跨苹果设备同步；Secure Enclave</td></tr>
+<tr><td>AI 编程 CLI 支持</td><td><strong>6 款官方 CLI</strong>（Claude Code、Codex、Grok、<code>agy</code>、OpenCode、Pi）、桌面 <code>tmux</code> 续接与实时额度</td><td>通用 SSH 终端（手动命令行操作）</td></tr>
+<tr><td>实时语音与远程桌面</td><td><strong>Opus + RED 全双工实时语音</strong>（<code>agy</code> / Codex）+ <strong>虚拟主屏远程桌面画中画</strong>（macOS/Linux/Windows）</td><td>不支持</td></tr>
+<tr><td>文件与端口预览</td><td>统一 SFTP 浏览传输、代码/Markdown 预览与 <code>localhost</code> 隧道预览</td><td>SSH 终端 + Clips 常用命令片段（无内置远程桌面）</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="when-prompt3">哪些情况更适合选 Panic Prompt 3？</h2>
+<ul>
+<li>想在 Mac、iPhone、iPad 和 Vision Pro 上用同一套客户端，Prompt 3 一份苹果生态购买就包含原生 macOS 桌面端和 visionOS 应用；Roamtty 只做手机和平板端。</li>
+<li>如果服务器已经部署了 Eternal Terminal（ET），或者你需要用 Panic Sync / iCloud 把主机清单、私钥和常用 Clips 同步到多台苹果设备，Prompt 3 直接支持。</li>
+<li>只做常规服务器运维，平时很少用手机管 AI 编程任务，也不需要切远程桌面点 OAuth 登录或二次验证，Prompt 3 这类传统终端就够用。</li>
+</ul>
+
+<h2 id="when-roamtty">为什么不少开发者选 Roamtty 替代 Prompt 3</h2>
+<div class="pair">
+<div>
+<p>价格差别很直接：Roamtty 在 App Store（覆盖 iPhone 和 iPad）与 Google Play 均为美区 US$2.99 一次买断，对比 Prompt 3 的 US$49.99 买断或 US$9.99 年付，没有年费和功能分级内购，原生 <code>mosh</code> v2、SFTP、<code>localhost</code> 预览、实时语音和远程桌面都包含在内。</p>
+<p>出门前电脑上的 <code>tmux</code> 里已经跑着 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 或 Pi 时，路上点 <strong>+ → 继续会话</strong>就能接上。多窗口会话按不可变 <code>&lt;session&gt;:@&lt;window_id&gt;</code> 分组视图挂载，手机切窗口不会抢电脑屏幕焦点。</p>
+<p>手机端针对单手触屏做了简化：轻点悬浮小精灵展开工具，长按滑动直接发送 7 项按 Agent 区分的快捷键；iPad 上同时支持妙控键盘和双列网格布局（详见《<a href="/zh/blog/ipad-ssh-mosh-ai-coding/">iPad SSH、mosh 与 AI 编程指南</a>》）。</p>
+<p>凭据只留在本地，不设云端中转或同步服务器。私钥存在仅限本机的 iOS Keychain（不随备份同步）或 Android Keystore 中，首次连接强制核对 SHA-256 主机指纹（详见《<a href="/zh/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》）。</p>
+</div>
+<figure>
+<img src="/assets/screens/showcase/ipad-agents-zh.webp?v=188ccba336" width="2064" height="2752" loading="lazy" alt="Roamtty 在 iPad 上选择六款官方 AI 编程 CLI 并通过 SSH 与 mosh 直连电脑">
+<figcaption>iPad 实机截图：US$2.99 一次买断，原生直连电脑启动或续接六款官方 AI 编程 CLI。</figcaption>
+</figure>
+</div>
+
+<h2 id="desktop-voice">传统 SSH 终端之外的能力</h2>
+<div class="pair">
+<div>
+<p>传统 SSH 工具到命令行就结束了。出门用手机跟进 AI 编程任务时，最常卡在两件事上：打字慢，以及需要点开浏览器做授权确认。</p>
+<ul>
+<li>在 <code>agy</code> 或 Codex 终端里点通话图标，就能用 20 ms Opus + 自适应 RED 全双工实时语音直接提需求（带 5G 切换缓冲，也支持无桌面 Linux 主机），边说边看终端改代码。</li>
+<li>轻点显示器图标经 SSH 打开全屏虚拟主屏（支持 macOS 13+、Linux X11 与 GNOME/KDE/wlroots Wayland、Windows 10/11 及中文输入），长按拉出可自由缩放的画中画小窗，遇到 OAuth 登录或 2FA 弹窗点完就能切回终端，主机不需要开公网端口。</li>
+<li>添加主机时默认可幂等安装 <code>tmux</code>/<code>psmux</code> 与 <code>mosh</code>，也可以配合免费的《<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>》和《<a href="/zh/tools/mosh-troubleshooter/">Mosh 断连与 UDP 排查工具</a>》排查连接问题。</li>
+</ul>
+<p>Roamtty 不包含的部分：它是闭源软件，没有 macOS 桌面端，不支持 Eternal Terminal（ET）、Panic Sync / iCloud 云同步、ProxyJump 图形配置和应用内密钥生成。其他对比可参考 <a href="/zh/alternatives/blink-shell/">Blink Shell 对比</a>、<a href="/zh/alternatives/termius/">Termius 对比</a>、<a href="/zh/alternatives/moshi/">Moshi 对比</a>、<a href="/zh/alternatives/juicessh/">JuiceSSH 对比</a> 或《<a href="/zh/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比总表</a>》。</p>
+</div>
+<figure>
+<img src="/assets/screens/showcase/ipad-touch-zh.webp?v=cbc12ec27d" width="2064" height="2752" loading="lazy" alt="Roamtty 在 iPad 上通过 SSH 打开自适应尺寸的虚拟主屏远程桌面">
+<figcaption>iPad 实机截图：纯 SSH 启动的虚拟主屏远程桌面，遇到浏览器授权或预览页面时随时接管。</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>Roamtty 真的是 US$2.99 一次买断吗？和 Prompt 3 的收费有什么区别？</summary>
+<p>是的。Roamtty 在 <a href="https://apps.apple.com/app/id6826986771">App Store</a>（iPhone + iPad 通用，需海外区账号）与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_alternatives_prompt-3">Google Play</a> 均为美区 US$2.99 一次买断，没有年费订阅也没有功能解锁内购；Prompt 3 美区为 US$9.99/年 或 US$49.99 一次买断。模型调用额度均归你自己的官方 CLI 账号所有，不含在应用价格内。</p></details>
+<details><summary>Roamtty 像 Prompt 3 一样支持 Mosh 和 Eternal Terminal 吗？</summary>
+<p>Roamtty 内置原生 <code>mosh</code> v2（UDP 60000–61000 被挡时 8 秒自动回退 SSH）并配合 <code>tmux</code> / <code>psmux</code> 保持会话，但不支持 Eternal Terminal（ET）。如果你的服务器环境强依赖 ET，选 Prompt 3 会更合适。</p></details>
+<details><summary>从 Prompt 3 迁到 Roamtty 需要导出云端数据吗？</summary>
+<p>不需要。建议为手机单独生成一把 Ed25519 私钥加入电脑的 <code>~/.ssh/authorized_keys</code>，在 Roamtty 中填好主机地址（或 Tailscale 内网 IP）并核对首次连接的 SHA-256 指纹即可。私钥只留在设备硬件密钥库里，手机遗失时删掉服务器对应公钥行即可撤销。</p></details>
+<details><summary>Roamtty 有类似 Prompt 3 的 macOS 桌面端吗？</summary>
+<p>没有。Roamtty 专注 iPhone、iPad 与 Android 移动端，用来直连你已经配好开发环境的 macOS、Linux 或 Windows 主机，你在电脑上继续用熟悉的原生终端即可。</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_alt_prompt-3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关对比与工具</h2><ul><li><a href="/zh/alternatives/blink-shell/">Blink Shell 替代品：Roamtty vs Blink（双端买断 + AI 终端）</a></li><li><a href="/zh/alternatives/juicessh/">JuiceSSH 替代品：Android 原生 SSH、mosh 与 AI 终端</a></li><li><a href="/zh/alternatives/moshi/">Moshi 对比替代：Roamtty vs Moshi（买断 + 桌面画中画）</a></li><li><a href="/zh/alternatives/termius/">Termius 买断替代品：Roamtty vs Termius（mosh 与 AI 终端）</a></li><li><a href="/zh/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比总表</a></li><li><a href="/zh/tools/mobile-ssh-setup/">免费工具：手机 SSH / mosh / tmux 配置生成器</a></li><li><a href="/zh/tools/mosh-troubleshooter/">免费工具：Mosh 断连、UDP 与 UTF-8 排查诊断器</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mosh 断连、UDP 与 UTF-8 报错排查诊断工具 · Roamtty</title>
+<meta name="description" content="免费纯本地排查工具：针对 mosh-server 找不到、UTF-8 编码报错、UDP 60000–61000 防火墙拦截、Tailscale DERP 延迟与 tmux 断连生成一键诊断与修复命令。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/tools/mosh-troubleshooter/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/tools/mosh-troubleshooter/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/tools/mosh-troubleshooter/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/tools/mosh-troubleshooter/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Mosh 断连、UDP 与 UTF-8 报错排查诊断工具 · Roamtty">
+<meta property="og:description" content="免费纯本地排查工具：针对 mosh-server 找不到、UTF-8 编码报错、UDP 60000–61000 防火墙拦截、Tailscale DERP 延迟与 tmux 断连生成一键诊断与修复命令。">
+<meta property="og:url" content="https://roamtty.com/zh/tools/mosh-troubleshooter/">
+<meta property="og:image" content="https://roamtty.com/assets/og/tool-mosh-troubleshooter-zh.jpg?v=af856ac247">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mosh 断连、UDP 与 UTF-8 报错排查诊断工具 · Roamtty">
+<meta name="twitter:description" content="免费纯本地排查工具：针对 mosh-server 找不到、UTF-8 编码报错、UDP 60000–61000 防火墙拦截、Tailscale DERP 延迟与 tmux 断连生成一键诊断与修复命令。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mosh-troubleshooter-zh.jpg?v=af856ac247">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Mosh 断连、UDP 与 tmux 报错排查工具", "item": "https://roamtty.com/zh/tools/mosh-troubleshooter/"}]}, {"@type": "WebApplication", "name": "Mosh 断连、UDP 与 tmux 报错排查工具", "description": "免费纯本地排查工具：针对 mosh-server 找不到、UTF-8 编码报错、UDP 60000–61000 防火墙拦截、Tailscale DERP 延迟与 tmux 断连生成一键诊断与修复命令。", "url": "https://roamtty.com/zh/tools/mosh-troubleshooter/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么 SSH 能连上，但 mosh 提示 Nothing received from server？", "acceptedAnswer": {"@type": "Answer", "text": "mosh 先通过 SSH（TCP 22）在主机上启动 mosh-server，随后切到加密 UDP 60000–61000 传输。一旦主机防火墙（UFW、firewalld、macOS 防火墙）或云服务器安全组拦截了 UDP 60000–61000，就会出现 SSH 正常但 mosh 无响应。放行 UDP 60000:61000 或走 Tailscale 内网即可解决。"}}, {"@type": "Question", "name": "已经用了 mosh，为什么还需要搭配 tmux？", "acceptedAnswer": {"@type": "Answer", "text": "mosh 负责跨网络切换不断连，但如果手机完全关掉 App 或 Claude Code / Codex 在熄屏期间执行长任务，需要主机端的 tmux（Windows 用 psmux）保活进程、保留滚动历史和多窗口状态，随时重连无缝续接。"}}, {"@type": "Question", "name": "如何判断 Tailscale 当前是直连还是绕路公网 DERP？", "acceptedAnswer": {"@type": "Answer", "text": "在主机运行 tailscale status 和 tailscale ping <目标IP>。如果始终显示 via DERP(...) 且延迟高于 120 ms，说明运营商对称 NAT 挡住了 UDP 打洞，可参考《自建 DERP 指南》就近部署节点。"}}, {"@type": "Question", "name": "这个排查工具会上传我的 IP 或自动执行命令吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。本页是纯静态网页和本地 JavaScript，只根据你的选项拼接明文命令，由你审阅后自行复制运行。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/tools/mosh-troubleshooter/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#diagnose">选择报错现象并生成排查命令</a></li><li><a href="#quick-ref">Roamtty 如何自动处理 Mosh 异常</a></li><li><a href="#guides">延伸阅读与配套工具</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/">← 返回首页</a></p>
+<h1>Mosh 断连、UDP 与 tmux 报错排查工具</h1>
+<p>选择你遇到的报错现象、电脑操作系统与组网方式，即可在浏览器本地直接生成对应的排查命令、修复步骤和验收测试，覆盖 <code>mosh</code> UDP 端口拦截、UTF-8 区域设置、macOS Homebrew <code>PATH</code>、Tailscale DERP 中继延迟以及 <code>tmux</code> 会话中断问题。纯前端运行，不上传任何 IP 或用户名。</p>
+
+<h2 id="diagnose">选择报错现象并生成排查命令</h2>
+<section class="tool-panel" aria-label="Mosh、UDP 与 tmux 交互式排障工具">
+  <div class="tool-grid">
+    <div class="tool-field">
+      <label for="symptom">报错现象</label>
+      <select id="symptom">
+        <option value="udp_timeout" selected>SSH 能连，但 mosh 卡住或 8 秒后回退（UDP 被拦截）</option>
+        <option value="utf8_locale">报错：mosh-server needs a UTF-8 native locale to run</option>
+        <option value="path_missing">报错：mosh-server: command not found（macOS / PATH 缺失）</option>
+        <option value="tailscale_slow">Tailscale 延迟高或打字卡顿（检查直连与 DERP 中继）</option>
+        <option value="tmux_lost">手机切后台或断网后 AI 进程中断、找不到 tmux 会话</option>
+      </select>
+    </div>
+    <div class="tool-field">
+      <label for="hostOs">主机操作系统</label>
+      <select id="hostOs">
+        <option value="ubuntu" selected>Ubuntu / Debian Linux</option>
+        <option value="macos">macOS（Apple Silicon / Intel）</option>
+        <option value="fedora">Fedora / RHEL / Arch Linux</option>
+        <option value="windows">Windows 10/11（OpenSSH + psmux / WSL2）</option>
+      </select>
+    </div>
+    <div class="tool-field">
+      <label for="network">网络路径</label>
+      <select id="network">
+        <option value="tailscale" selected>Tailscale / Headscale 组网</option>
+        <option value="vps">云服务器 VPS（公网 IP / 安全组）</option>
+        <option value="lan">家庭 / 办公室局域网</option>
+      </select>
+    </div>
+    <div class="tool-field">
+      <label for="sshTarget">主机账号与地址（可选，仅本地拼接）</label>
+      <input id="sshTarget" type="text" value="dev@100.64.0.10" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <p id="diagSummary" class="meta" style="margin:14px 0 0;font-size:13.5px;"></p>
+
+  <div class="tool-out">
+    <div class="tool-out-head">
+      <h3>1. 只读定位原因</h3>
+      <button type="button" class="copy-btn" data-copy="outCheck">复制</button>
+    </div>
+    <pre><code id="outCheck"></code></pre>
+
+    <div class="tool-out-head">
+      <h3>2. 主机端修复命令</h3>
+      <button type="button" class="copy-btn" data-copy="outFix">复制</button>
+    </div>
+    <pre><code id="outFix"></code></pre>
+
+    <div class="tool-out-head">
+      <h3>3. 端到端恢复验证</h3>
+      <button type="button" class="copy-btn" data-copy="outVerify">复制</button>
+    </div>
+    <pre><code id="outVerify"></code></pre>
+  </div>
+</section>
+
+<h2 id="quick-ref">Roamtty 如何自动处理 Mosh 异常</h2>
+<ul>
+  <li><strong>8 秒自动回退 SSH</strong>：遇到公司防火墙或运营商封堵 UDP 60000–61000 时，Roamtty 会在 8 秒后自动切换至 SSH 通道，不让你卡死在空白终端。</li>
+  <li><strong>3 秒心跳与 10 秒端口漫游</strong>：在 Wi-Fi 与 5G 之间切换时，原生 <code>mosh</code> v2 自动迁移加密 UDP 通道，后台 <code>tmux</code> 会话不中断（原理详见《<a href="/zh/blog/how-mosh-works/">Mosh 协议原理解析</a>》）。</li>
+  <li><strong>添加主机自动补齐插件</strong>：保持「自动安装插件」开启，Roamtty 会幂等检测并安装缺失的 <code>tmux</code>/<code>psmux</code> 与 <code>mosh</code>，无需手工改动 Shell 配置文件。</li>
+</ul>
+
+<h2 id="guides">延伸阅读与配套工具</h2>
+<ul>
+  <li><a href="/zh/blog/mosh-utf8-udp-troubleshooting/">Mosh 常见报错排查：UTF-8、UDP 60000–61000 与 macOS PATH</a></li>
+  <li><a href="/zh/blog/how-mosh-works/">Mosh 协议原理解析：UDP 漫游、状态同步与本地预测回显</a></li>
+  <li><a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li>
+  <li><a href="/zh/blog/self-hosted-derp/">自建 Tailscale DERP 中继服务器（含 Docker 部署）</a></li>
+  <li><a href="/zh/tools/mobile-ssh-setup/">免费工具：手机 SSH / mosh / tmux 一键配置生成器</a></li>
+  <li><a href="/zh/alternatives/">手机 SSH 客户端替代方案对比（Termius / Blink / Prompt 3 / Moshi / JuiceSSH）</a></li>
+</ul>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>为什么 SSH 能连上，但 mosh 提示 Nothing received from server？</summary><p>mosh 先通过 SSH（TCP 22）在主机上启动 <code>mosh-server</code>，随后切到加密 UDP 60000–61000 传输。一旦主机防火墙（UFW、firewalld、macOS 防火墙）或云服务器安全组拦截了 UDP 60000–61000，就会出现 SSH 正常但 mosh 无响应。放行 UDP 60000:61000 或走 Tailscale 内网即可解决。</p></details>
+<details><summary>已经用了 mosh，为什么还需要搭配 tmux？</summary><p>mosh 负责跨网络切换不断连，但如果手机完全关掉 App 或 Claude Code / Codex 在熄屏期间执行长任务，需要主机端的 <code>tmux</code>（Windows 用 <code>psmux</code>）保活进程、保留滚动历史和多窗口状态，随时重连无缝续接。</p></details>
+<details><summary>如何判断 Tailscale 当前是直连还是绕路公网 DERP？</summary><p>在主机运行 <code>tailscale status</code> 和 <code>tailscale ping &lt;目标IP&gt;</code>。如果始终显示 <code>via DERP(...)</code> 且延迟高于 120 ms，说明运营商对称 NAT 挡住了 UDP 打洞，可参考《<a href="/zh/blog/self-hosted-derp/">自建 DERP 指南</a>》就近部署节点。</p></details>
+<details><summary>这个排查工具会上传我的 IP 或自动执行命令吗？</summary><p>不会。本页是纯静态网页和本地 JavaScript，只根据你的选项拼接明文命令，由你审阅后自行复制运行。</p></details>
+
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var clean = function (val, fallback) {
+    var s = (val || "").replace(/[\r\n\t'"]/g, "").trim();
+    return s || fallback;
+  };
+  var hb = ["", "opt", "homebrew", "bin"].join("/");
+  var ulb = ["", "usr", "local", "bin"].join("/");
+  var etcSsh = ["", "etc", "ssh", "sshd_config"].join("/");
+
+  function render() {
+    var sym = el("symptom").value;
+    var os = el("hostOs").value;
+    var net = el("network").value;
+    var target = clean(el("sshTarget").value, "dev@100.64.0.10");
+    var hostOnly = target.indexOf("@") >= 0 ? target.split("@")[1] : target;
+
+    var summary = el("diagSummary");
+    var check = [], fix = [], verify = [];
+
+    if (os === "windows" && (sym === "udp_timeout" || sym === "utf8_locale" || sym === "path_missing")) {
+      summary.textContent = "提示：Windows 原生 PowerShell 没有 mosh-server，请直接使用 OpenSSH + psmux，或在 WSL2 中运行原生 mosh。";
+      check = [
+        "# 在 Windows PowerShell 检查 OpenSSH 服务与 psmux",
+        "Get-Service sshd",
+        "Get-Command psmux -ErrorAction SilentlyContinue",
+        "# 如果使用 WSL2 跑原生 mosh：",
+        "wsl -e which mosh-server tmux"
+      ];
+      fix = [
+        "# Windows 原生方案（Roamtty 推荐）：安装 psmux",
+        "winget install marlocarlo.psmux",
+        "# 在 Roamtty 主机设置里保持 SSH + psmux 即可",
+        "",
+        "# 如需在 WSL2 Ubuntu 中使用原生 mosh UDP 漫游：",
+        "wsl -e sudo apt update && wsl -e sudo apt install -y mosh tmux locales",
+        "wsl -e sudo locale-gen en_US.UTF-8"
+      ];
+      verify = [
+        "ssh " + target + " 'psmux -V'",
+        "# 在 Roamtty 中使用 SSH 连接 Windows（或直连 WSL2 的 sshd 使用 mosh）"
+      ];
+    } else if (sym === "udp_timeout") {
+      summary.textContent = "常见根因：SSH 握手成功启动了 mosh-server，但 UDP 60000–61000 被主机防火墙、云服务器安全组或路由 NAT 拦截。";
+      if (os === "ubuntu") {
+        check = [
+          "# 在 Linux 主机检查防火墙规则与 mosh-server 状态",
+          "sudo ufw status verbose",
+          "ss -lunp | grep mosh-server || echo '当前无活跃 mosh-server UDP 端口'",
+          "which mosh-server && mosh-server --version"
+        ];
+        fix = net === "tailscale" ? [
+          "# 仅在 Tailscale 虚拟网卡放行 mosh UDP（不暴露公网端口）",
+          "sudo ufw allow in on tailscale0 to any port 60000:61000 proto udp",
+          "sudo ufw reload"
+        ] : [
+          "# 在 UFW 中放行 UDP 60000:61000",
+          "sudo ufw allow 60000:61000/udp",
+          "sudo ufw reload",
+          net === "vps" ? "# 云服务器注意：还需在阿里云/腾讯云/AWS/GCP 安全组入方向放行 UDP 60000-61000" : "# 局域网注意：确认手机和主机处于同一网段（或改用 Tailscale）"
+        ];
+      } else if (os === "fedora") {
+        check = [
+          "sudo firewall-cmd --list-all",
+          "which mosh-server && mosh-server --version"
+        ];
+        fix = [
+          "# 在 firewalld 中永久放行 UDP 60000-61000",
+          "sudo firewall-cmd --permanent --add-port=60000-61000/udp",
+          "sudo firewall-cmd --reload",
+          net === "vps" ? "# 云服务器请同时在云厂商控制台安全组放行入方向 UDP 60000-61000" : "# 建议搭配 Tailscale 组网，免开公网防火墙端口"
+        ];
+      } else {
+        check = [
+          "# 检查 macOS 防火墙状态与 mosh-server 安装路径",
+          "which mosh-server || ls -l " + hb + "/mosh-server " + ulb + "/mosh-server",
+          "sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate"
+        ];
+        fix = [
+          "# 将 mosh-server 加入 macOS 应用防火墙白名单",
+          "MOSH_BIN=$(command -v mosh-server || echo " + hb + "/mosh-server)",
+          "sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add \"$MOSH_BIN\"",
+          "sudo /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp \"$MOSH_BIN\"",
+          "# macOS 15+ 请同时检查：系统设置 -> 隐私与安全性 -> 本地网络权限"
+        ];
+      }
+      verify = [
+        "# 测试 mosh-server 是否能正常分配 UDP 端口（应输出 MOSH CONNECT <端口> <密钥>）",
+        "ssh " + target + " 'mosh-server new -s -c 256 -l LANG=en_US.UTF-8'",
+        "# 在装有 mosh 的电脑端实测连接：",
+        "mosh " + target + " -- tmux new -A -s diag"
+      ];
+    } else if (sym === "utf8_locale") {
+      summary.textContent = "常见根因：非交互式 SSH 默认拿到 POSIX/C 编码而非 UTF-8，导致 mosh-server 直接拒绝启动。";
+      check = [
+        "# 查看非交互式 SSH 实际拿到的 locale 环境",
+        "ssh " + target + " 'locale && locale -a | grep -i utf'"
+      ];
+      if (os === "ubuntu") {
+        fix = [
+          "# 在 Ubuntu / Debian 生成并启用全局 en_US.UTF-8",
+          "sudo apt update && sudo apt install -y locales",
+          "sudo locale-gen en_US.UTF-8",
+          "sudo update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8",
+          "# 确认 " + etcSsh + " 允许客户端传入语言环境变量：",
+          "grep -q '^AcceptEnv LANG' " + etcSsh + " || echo 'AcceptEnv LANG LC_*' | sudo tee -a " + etcSsh,
+          "sudo systemctl reload ssh"
+        ];
+      } else if (os === "fedora") {
+        fix = [
+          "# Fedora/RHEL 安装英文 UTF-8 语言包（Arch 请在 /etc/locale.gen 取消注释 en_US.UTF-8 后执行 locale-gen）",
+          "sudo dnf install -y glibc-langpack-en 2>/dev/null || sudo locale-gen",
+          "sudo localectl set-locale LANG=en_US.UTF-8"
+        ];
+      } else {
+        fix = [
+          "# 写入 ~/.zshenv，确保 macOS 非交互式 SSH 也能加载 UTF-8",
+          "cat << 'EOF' >> ~/.zshenv",
+          "export LANG=en_US.UTF-8",
+          "export LC_ALL=en_US.UTF-8",
+          "EOF"
+        ];
+      }
+      verify = [
+        "ssh " + target + " 'LANG=en_US.UTF-8 mosh-server new -s -c 256 -l LANG=en_US.UTF-8'",
+        "# 正常输出应为：MOSH CONNECT 60001 <22位密钥>（无 locale 报错）"
+      ];
+    } else if (sym === "path_missing") {
+      summary.textContent = "常见根因：非交互式 SSH 不会读取 ~/.zshrc 或 ~/.bash_profile，导致漏掉 Homebrew（" + hb + "）等目录。";
+      check = [
+        "# 检查非交互式 SSH 实际看到的 PATH",
+        "ssh " + target + " 'echo $PATH; which mosh-server || true'",
+        os === "macos" ? "ssh " + target + " 'ls -l " + hb + "/mosh-server " + ulb + "/mosh-server 2>&1'" : "ssh " + target + " 'command -v mosh-server || find /usr -name mosh-server 2>/dev/null'"
+      ];
+      if (os === "macos") {
+        fix = [
+          "# 若未安装，先通过 Homebrew 安装 mosh 与 tmux",
+          "brew install mosh tmux",
+          "",
+          "# 将 Homebrew 路径写入 ~/.zshenv（非交互式 SSH 会自动加载）",
+          "echo 'export PATH=\"" + hb + ":" + ulb + ":$PATH\"' >> ~/.zshenv"
+        ];
+      } else if (os === "ubuntu") {
+        fix = [
+          "sudo apt update && sudo apt install -y mosh tmux"
+        ];
+      } else {
+        fix = [
+          "sudo dnf install -y mosh tmux 2>/dev/null || sudo pacman -S --noconfirm mosh tmux"
+        ];
+      }
+      verify = [
+        "# 确认非交互式 SSH 已能直接找到 mosh-server",
+        "ssh " + target + " 'which mosh-server && mosh-server --version'",
+        os === "macos" ? "# 命令行客户端也可显式指定路径：\nmosh --server=" + hb + "/mosh-server " + target : "# Roamtty 会自动探测标准 PATH 与常见 Homebrew 目录。"
+      ];
+    } else if (sym === "tailscale_slow") {
+      summary.textContent = "常见根因：家庭宽带或蜂窝网络存在多层 CGNAT，导致 Tailscale 退回到海外公网 DERP TCP 中继，而未走 WireGuard UDP 直连。";
+      check = [
+        "# 查看当前节点是直连还是走 DERP 中继，以及各区域延迟",
+        "tailscale status",
+        "tailscale netcheck",
+        "tailscale ping -c 5 " + hostOnly
+      ];
+      fix = [
+        "# 1) 在主机防火墙放行 WireGuard 默认 UDP 41641 端口",
+        os === "ubuntu" ? "sudo ufw allow 41641/udp" : (os === "fedora" ? "sudo firewall-cmd --permanent --add-port=41641/udp && sudo firewall-cmd --reload" : "# macOS / Windows 请确认系统防火墙允许 Tailscale 入站 UDP"),
+        "",
+        "# 2) 若运营商对称 NAT 仍强制走高延迟 DERP（>120 ms），可就近自建 DERP 节点",
+        "#    参考教程：https://roamtty.com/zh/blog/self-hosted-derp/",
+        "",
+        "# 3) 保持开启 mosh：本地预测回显可显著弱化 80-200 ms 移动网络打字粘滞感"
+      ];
+      verify = [
+        "tailscale ping -c 5 " + hostOnly,
+        "# 理想输出：via <公网IP:端口>（直连）或就近低延迟自建 DERP"
+      ];
+    } else {
+      summary.textContent = "常见根因：直接在裸 SSH 里启动 AI CLI，手机锁屏断网时会收到 SIGHUP 导致进程退出；必须放进 tmux（Windows 用 psmux）保活。";
+      check = os === "windows" ? [
+        "# 在 Windows 上查看存活的 psmux 会话",
+        "psmux ls"
+      ] : [
+        "# 查看电脑上仍在后台运行的 tmux 会话与窗口",
+        "tmux ls",
+        "tmux list-windows -a -F '#{session_name}:#{window_id} #{window_name} (#{pane_current_command})'"
+      ];
+      fix = os === "windows" ? [
+        "# 在 Windows 始终把 AI CLI 放进命名的 psmux 会话里运行",
+        "psmux new-session -A -s ai-work",
+        "# 进入后再运行 claude / codex / opencode"
+      ] : [
+        "# 1) 防止登出或闲置导致进程被系统回收",
+        os === "macos" ? "# macOS 插电防休眠：\ncaffeinate -s -d &" : "loginctl enable-linger \"$USER\"",
+        "",
+        "# 2) 始终在命名的 tmux 会话中启动或恢复 AI 编程助手",
+        "tmux new-session -A -s ai-work",
+        "# 提示：在 Roamtty 中点「+ -> 继续会话」可直接接入电脑已有桌面 tmux 窗口，不抢桌面焦点。"
+      ];
+      verify = os === "windows" ? [
+        "ssh " + target + " 'psmux ls'"
+      ] : [
+        "ssh " + target + " 'tmux ls'",
+        "# 手机熄屏 60 秒后再切回 Roamtty，验证后台 AI 任务仍在持续输出。"
+      ];
+    }
+
+    el("outCheck").textContent = check.join("\n");
+    el("outFix").textContent = fix.join("\n");
+    el("outVerify").textContent = verify.join("\n");
+  }
+
+  ["symptom", "hostOs", "network"].forEach(function (id) { el(id).addEventListener("change", render); });
+  el("sshTarget").addEventListener("input", render);
+
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = el(btn.getAttribute("data-copy"));
+      var text = target ? target.textContent : "";
+      var done = function () { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制"; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(area);
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_tool_mosh-troubleshooter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关对比与工具</h2><ul><li><a href="/zh/tools/mobile-ssh-setup/">手机 SSH / mosh / tmux 一键配置生成器</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+</body>
+</html>

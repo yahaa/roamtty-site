@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -28,13 +28,13 @@
 <meta name="twitter:title" content="手机用 Claude Code、Codex 与 agy：3 种方案 · Roamtty">
 <meta name="twitter:description" content="外出不带电脑时，在手机上使用 Claude Code、Codex 与 Antigravity（agy）的三种常见做法：官方远程控制、云端沙箱与直连本机 SSH + tmux + mosh。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-claude-code-codex-on-phone.jpg?v=c848772702">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "在手机上用 Claude Code、Codex 与 agy：三种常见方案对比", "item": "https://roamtty.com/zh/blog/claude-code-codex-on-phone/"}]}, {"@type": "BlogPosting", "headline": "在手机上用 Claude Code、Codex 与 agy：三种常见方案对比", "description": "外出不带电脑时，在手机上使用 Claude Code、Codex 与 Antigravity（agy）的三种常见做法：官方远程控制、云端沙箱与直连本机 SSH + tmux + mosh。", "url": "https://roamtty.com/zh/blog/claude-code-codex-on-phone/", "wordCount": 2160, "datePublished": "2026-12-04", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/claude-code-codex-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-claude-code-codex-on-phone.jpg?v=c848772702", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手机锁屏或切到别的 App 后，正在跑的 Claude Code / Codex 会停吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。只要命令行跑在主机的 tmux 或 psmux 里，而且电脑本身没有休眠，手机锁屏、切后台甚至直接划掉 App，远端任务都会照常往下跑。再打开连回去时，看到的就是最新进度。"}}, {"@type": "Question", "name": "用手机 SSH 连回自己电脑跑官方 CLI，会不会有封号风险？", "acceptedAnswer": {"@type": "Answer", "text": "不会因为中转或共享 IP 引入额外风险。官方 CLI 从头到尾都运行在你原本的电脑、出口 IP 和官方登录态里，Roamtty 只负责把终端和画面加密传回手机，不转发任何模型请求，也不读取本地登录凭据。"}}, {"@type": "Question", "name": "代码跑在没有桌面的 Linux 服务器上，手机也能控制 Codex 或 agy 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。SSH 加 tmux 对纯命令行 Linux 服务器完全适用，不需要装任何桌面环境；如果想在无头服务器上用实时语音，Roamtty 的语音桥接也是无头运行的，一样能直接对话。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "在手机上用 Claude Code、Codex 与 agy：三种常见方案对比", "item": "https://roamtty.com/zh/blog/claude-code-codex-on-phone/"}]}, {"@type": "BlogPosting", "headline": "在手机上用 Claude Code、Codex 与 agy：三种常见方案对比", "description": "外出不带电脑时，在手机上使用 Claude Code、Codex 与 Antigravity（agy）的三种常见做法：官方远程控制、云端沙箱与直连本机 SSH + tmux + mosh。", "url": "https://roamtty.com/zh/blog/claude-code-codex-on-phone/", "wordCount": 2049, "datePublished": "2026-12-04", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/claude-code-codex-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-claude-code-codex-on-phone.jpg?v=c848772702", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手机锁屏或切到别的 App 后，正在跑的 Claude Code / Codex 会停吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。只要命令行跑在主机的 tmux 或 psmux 里，而且电脑本身没有休眠，手机锁屏、切后台甚至直接划掉 App，远端任务都会照常往下跑。再打开连回去时，看到的就是最新进度。"}}, {"@type": "Question", "name": "用手机 SSH 连回自己电脑跑官方 CLI，会不会有封号风险？", "acceptedAnswer": {"@type": "Answer", "text": "不会因为中转或共享 IP 引入额外风险。官方 CLI 从头到尾都运行在你原本的电脑、出口 IP 和官方登录态里，Roamtty 只负责把终端和画面加密传回手机，不转发任何模型请求，也不读取本地登录凭据。"}}, {"@type": "Question", "name": "代码跑在没有桌面的 Linux 服务器上，手机也能控制 Codex 或 agy 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。SSH 加 tmux 对纯命令行 Linux 服务器完全适用，不需要装任何桌面环境；如果想在无头服务器上用实时语音，Roamtty 的语音桥接也是无头运行的，一样能直接对话。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="lang" href="/blog/claude-code-codex-on-phone/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/blog/claude-code-codex-on-phone/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
@@ -47,7 +47,7 @@
 <p>在手机上驱动 <strong>Claude Code、Codex 与 Antigravity（<code>agy</code>）</strong>有三种主流方案：厂商官方远程控制（适合轻量审批）、云端沙箱任务（适合主机关机时跑独立仓库），以及 <strong>SSH + <code>tmux</code> + <code>mosh</code> 直连自己的电脑</strong>（保留原机环境、原 IP 与多 Agent 并行，无第三方中转封号风险）。项目依赖本地数据库、Docker、GPU 或需要同时跑多个官方 CLI 时，直接连回本机最省心。</p>
 
 <h2 id="compare">三种方案的主要区别</h2>
-<p>如果先按日常使用最容易碰到的几个维度摊开来看，三条路线的取舍其实挺明显：</p>
+<p>三条路线的差别主要在代码跑在哪里、支持哪些主机系统，以及能不能在一个终端里切多个工具：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>维度</th><th>官方远程控制</th><th>云端沙箱任务</th><th>SSH + tmux + mosh</th></tr>
@@ -71,11 +71,11 @@
 <p>这类方案适合“电脑上已经开好任务，出门只偶尔看两眼、点个同意”。一旦你想同时盯两三个仓库、临时跑一下本机测试脚本、查下日志，或者切另一家模型做对照，只在单厂商的聊天页里操作很快就会显得施展不开。</p>
 
 <h2 id="cloud">方式二：厂商云端沙箱任务</h2>
-<p>如果你出门时电脑直接关机了，仓库又托管在 GitHub 上、依赖相对干净，厂商的云端沙箱就很方便——在手机上选好仓库、写清需求，让它在后台改完提个 PR 就行。</p>
+<p>如果你出门时电脑直接关机了，仓库又托管在 GitHub 上、依赖相对干净，厂商的云端沙箱很方便。在手机上选好仓库、写清需求，让它在后台改完提个 PR 就行。</p>
 <p>它的短板也很现实：云端容器摸不到你公司内网的数据库、本地起好的 Docker 依赖、私有包源或者机器上的 GPU。只要项目稍微重一点，或者需要对着本地真实环境边跑边调，云端沙箱往往跑不起来。</p>
 
 <h2 id="ssh">方式三：SSH + tmux + mosh 直连自己的主机</h2>
-<p>如果你本来就有一台常开的开发机——比如家里的 Mac mini、办公室的 Ubuntu 工作站或者一台 Linux 云主机——直接连回去操作其实最自由。模型和 CLI 还是跑在你熟悉的目录、出口 IP 和官方登录态下，不需要迁代码，也不用担心第三方中转引发账号异常。</p>
+<p>如果你本来就有常开的开发机（比如家里的 Mac mini、办公室 Ubuntu 工作站或 Linux 云主机），直接连回去最省事。模型和 CLI 还是跑在原目录、原出口 IP 和原官方登录态下，不用迁代码，也不经过第三方中转。</p>
 <p>这套做法里，<code>tmux</code> 和 <code>mosh</code> 各管一件事：<code>tmux</code> 让进程脱离终端连接继续在主机上跑，手机锁屏也不会把任务杀掉；<code>mosh</code> 则在底层改用加密 UDP，走路时 Wi-Fi 切 5G 不用重新握手。主机端配好只需要几条命令：</p>
 <pre><code># 1. 安装基础工具，并在本机登录一次你常用的官方 CLI
 sudo apt install openssh-server tmux mosh
@@ -88,22 +88,22 @@ claude --permission-mode plan   # Codex 可以用 codex --sandbox read-only</cod
 <p>如果主机躲在家里或公司路由器后面，装上 <a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 就能直接连私有内网地址，不必往公网开端口；国内蜂窝网络直连不稳的话，可以再补一个<a href="/zh/blog/self-hosted-derp/">自建 DERP 节点</a>。懒得手敲命令的话，也可以用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>按系统直接拼出来。</p>
 
 <h2 id="terminal">真正用手机敲 CLI 时会碰到的麻烦</h2>
-<p>按上面的步骤配完，连接本身已经很稳了。但真在手机上连用几天，你会发现普通 SSH 客户端还有几处明显不顺手的地方：</p>
+<p>按上面的步骤配完，连接本身已经稳了。但真在手机上连用几天，普通 SSH 客户端还有四处明显不顺手：</p>
 <ol>
-<li><strong>终端快捷键太难按</strong>：Claude Code 和 Codex 经常要按 <code>Esc</code> 打断、<code>Shift+Tab</code> 切模式、方向键翻历史或者 <code>Ctrl+C</code> 停任务，手机系统输入法里翻半天才找得到。</li>
-<li><strong>多个会话容易漏看状态</strong>：同时开着三四个项目时，每次都要自己输 <code>tmux ls</code> 挨个切进去看，哪个已经卡在权限确认上根本不知道。</li>
-<li><strong>在外面打长提示词很累</strong>：等车或者散步时，拿拇指在窄屏上把需求细节打完整既慢又容易错字，远不如直接开口说一遍来得自然。</li>
-<li><strong>遇到浏览器登录和 2FA 直接卡壳</strong>：让 Agent 跑端到端测试或网页操作时，只要弹出 OAuth 授权页、验证码或二次验证，纯文本终端就彻底动不了了。这方面的处理可以单独看《<a href="/zh/blog/mobile-computer-use-2fa-login/">AI 遇到登录和 2FA 怎么接管</a>》。</li>
+<li>Claude Code 和 Codex 经常要按 <code>Esc</code> 打断、<code>Shift+Tab</code> 切模式、方向键翻历史或 <code>Ctrl+C</code> 停任务，在手机系统输入法里翻半天才找得到。</li>
+<li>同时开着三四个项目时，每次都要自己敲 <code>tmux ls</code> 挨个切进去看，哪个 Agent 卡在权限确认上很容易漏掉。</li>
+<li>等车或散步时，拿拇指在窄屏上把需求细节敲完整又慢又容易错字，远不如直接开口说清楚。</li>
+<li>让 Agent 跑端到端测试或网页操作时，只要弹出 OAuth 授权页、验证码或 2FA，纯文本终端就会直接卡住（处理方式见《<a href="/zh/blog/mobile-computer-use-2fa-login/">AI 遇到登录和 2FA 怎么接管</a>》）。</li>
 </ol>
 
 <h2 id="roamtty">在 Roamtty 里是怎么把这条路补齐的</h2>
 <div class="pair">
 <div>
-<p>我们做 Roamtty 时，正是沿着上面这四个不顺手的地方逐一拆解的。底子依然是纯本地直连的 SSH、<code>tmux</code> / <code>psmux</code> 和 <code>mosh</code>，没有云端服务器也不碰账号 Token（底层细节可以见《<a href="/zh/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》），只是在手机交互层补了几件顺手的工具：</p>
+<p>Roamtty 保留纯本地直连的 SSH、<code>tmux</code> / <code>psmux</code> 和 <code>mosh</code>，没有云端服务器也不碰账号 Token（底层细节见《<a href="/zh/blog/roamtty-architecture/">Roamtty 架构与实现原理</a>》），只在手机交互层补了几件顺手的工具：</p>
 <ul>
-<li>首页把各台主机上的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 与 Pi 会话自动归成“待确认 / 运行中 / 已完成”卡片（运行中带跑马灯高亮），并把上下文占比与 5 小时 / 周额度挂在右上角。电脑上原本就跑在 <code>tmux</code> 里的任务，点 <strong>+ → 继续会话</strong>即可按窗口隔离无感续接，不抢电脑焦点（详见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">桌面 tmux 续接与 Wayland 更新</a>》）。</li>
+<li>首页把各台主机上的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 与 Pi 会话归成“待确认 / 运行中 / 已完成”卡片（运行中带跑马灯高亮），并把上下文占比与 5 小时 / 周额度挂在右上角。电脑上原本就跑在 <code>tmux</code> 里的任务，点 <strong>+ → 继续会话</strong>就能按窗口隔离直接续接，不抢电脑焦点（详见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">桌面 tmux 续接与 Wayland 更新</a>》）。</li>
 <li>终端右侧留了一个悬浮小幽灵，按住可以单手滑选 <code>Esc</code>、<code>Shift+Tab</code>、方向键和 <code>Ctrl+C</code>，轻点则展开 6 项竖排操作栏。</li>
-<li>跑 <code>agy</code> 或 Codex 时，点操作栏里的电话图标就能直接跟主机上的 CLI 全双工语音对话；遇到浏览器要登录或点弹窗，轻点显示器图标直入全屏虚拟主屏（或长按拉出无边框画中画），亲手输完密码即刻切回。</li>
+<li>跑 <code>agy</code> 或 Codex 时，点操作栏里的电话图标就能直接跟主机上的 CLI 全双工语音对话；遇到浏览器要登录或点弹窗，轻点显示器图标进入全屏虚拟主屏（或长按拉出无边框画中画），输完密码就能切回终端。</li>
 </ul>
 </div>
 <figure>
@@ -120,12 +120,12 @@ claude --permission-mode plan   # Codex 可以用 codex --sandbox read-only</cod
 <details><summary>代码跑在没有桌面的 Linux 服务器上，手机也能控制 Codex 或 agy 吗？</summary>
 <p>可以。SSH 加 <code>tmux</code> 对纯命令行 Linux 服务器完全适用，不需要装任何桌面环境；如果想在无头服务器上用实时语音，Roamtty 的语音桥接也是无头运行的，一样能直接对话。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_claude-code-codex-on-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/opencode-cli-on-phone/">手机用 OpenCode CLI：直连 SSH、tmux 与桌面会话续接</a></li><li><a href="/zh/blog/antigravity-cli-on-phone/">手机用 Antigravity CLI（agy）与实时语音实操指南</a></li><li><a href="/zh/blog/codex-cli-on-phone/">手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>

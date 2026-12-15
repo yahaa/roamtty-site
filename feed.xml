@@ -76,7 +76,7 @@
     <link href="https://roamtty.com/blog/build-mobile-apps-on-phone/"/>
     <id>https://roamtty.com/blog/build-mobile-apps-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Ship iOS and Android apps from your phone with Roamtty: send UI screenshots to remote AI CLIs, build on Mac, install via OTA, and inspect simulators in PiP.</summary>
   </entry>
   <entry>
@@ -92,7 +92,7 @@
     <link href="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"/>
     <id>https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Reach your home Mac, Linux workstation, or office server from iPhone or Android without exposing public ports—using Tailscale, SSH, tmux, and mosh.</summary>
   </entry>
   <entry>
@@ -100,7 +100,7 @@
     <link href="https://roamtty.com/blog/roamtty-architecture/"/>
     <id>https://roamtty.com/blog/roamtty-architecture/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Inside Roamtty’s zero-backend architecture: native Android/iOS cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port remote desktop PiP.</summary>
   </entry>
   <entry>
@@ -108,7 +108,7 @@
     <link href="https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/"/>
     <id>https://roamtty.com/blog/mosh-utf8-udp-troubleshooting/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>SSH connects on mobile, but mosh hangs or errors? Fix the 5 common causes: UTF-8 locales, UDP firewalls, macOS PATH, tmux scrollback, and idle hosts.</summary>
   </entry>
   <entry>
@@ -116,7 +116,7 @@
     <link href="https://roamtty.com/blog/voice-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/voice-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Tired of thumb-typing long prompts? Compare phone dictation, official mobile apps, and direct full-duplex voice for agy and Codex CLI, plus practical habits.</summary>
   </entry>
   <entry>
@@ -124,7 +124,7 @@
     <link href="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Need a desktop browser, OAuth popup, or simulator while coding on your phone? Compare VNC/RDP, RustDesk, Moonlight, and SSH-bootstrapped remote desktop.</summary>
   </entry>
   <entry>
@@ -132,7 +132,7 @@
     <link href="https://roamtty.com/blog/preview-remote-localhost-on-phone/"/>
     <id>https://roamtty.com/blog/preview-remote-localhost-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Inspect http://localhost:3000 on a remote host from your phone: compare 0.0.0.0 binding, SSH -L forwarding, Tailscale Serve, and one-tap Port Preview.</summary>
   </entry>
   <entry>
@@ -140,7 +140,7 @@
     <link href="https://roamtty.com/blog/mosh-tmux-phone/"/>
     <id>https://roamtty.com/blog/mosh-tmux-phone/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Stop losing mobile SSH sessions on lock screens and Wi-Fi switches: keep tasks alive with tmux, roam over encrypted UDP with mosh, and fix common errors.</summary>
   </entry>
   <entry>

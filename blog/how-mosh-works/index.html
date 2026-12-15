@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -28,13 +28,13 @@
 <meta name="twitter:title" content="Mosh Protocol Explained: UDP Roaming, SSP &amp; Local Echo">
 <meta name="twitter:description" content="How the mosh protocol works in 7 diagrams: SSH bootstrap, AES-128-OCB encrypted UDP datagrams (60000–61000), SSP screen-state diffs, and local echo prediction.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Mosh Works: Client, Server, and Protocols", "item": "https://roamtty.com/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "How Mosh Works: Client, Server, and Protocols", "description": "How the mosh protocol works in 7 diagrams: SSH bootstrap, AES-128-OCB encrypted UDP datagrams (60000–61000), SSP screen-state diffs, and local echo prediction.", "url": "https://roamtty.com/blog/how-mosh-works/", "wordCount": 2269, "datePublished": "2026-10-18", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does mosh survive Wi-Fi to 5G switches while SSH freezes?", "acceptedAnswer": {"@type": "Answer", "text": "SSH binds to a single TCP connection tied to your client IP, so a network change stalls the byte stream. Mosh runs over encrypted UDP using State Synchronization Protocol (SSP) and lets the server update its target client address whenever a valid authenticated datagram arrives from a new IP."}}, {"@type": "Question", "name": "Does mosh replace tmux on the server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mosh keeps the connection alive across drops, while tmux preserves long-running processes, multiple panes, and full scrollback history even if the client app closes or mosh-server times out. Pairing both gives the best mobile reliability."}}, {"@type": "Question", "name": "What ports does mosh need open?", "acceptedAnswer": {"@type": "Answer", "text": "Mosh bootstraps over your normal SSH port (TCP 22 by default) to start mosh-server and exchange a one-time AES-128-OCB key, then communicates over one UDP port in 60000–61000 (usually automatic over Tailscale)."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Mosh Works: Client, Server, and Protocols", "item": "https://roamtty.com/blog/how-mosh-works/"}]}, {"@type": "BlogPosting", "headline": "How Mosh Works: Client, Server, and Protocols", "description": "How the mosh protocol works in 7 diagrams: SSH bootstrap, AES-128-OCB encrypted UDP datagrams (60000–61000), SSP screen-state diffs, and local echo prediction.", "url": "https://roamtty.com/blog/how-mosh-works/", "wordCount": 2182, "datePublished": "2026-10-18", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/how-mosh-works/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does mosh survive Wi-Fi to 5G switches while SSH freezes?", "acceptedAnswer": {"@type": "Answer", "text": "SSH binds to a single TCP connection tied to your client IP, so a network change stalls the byte stream. Mosh runs over encrypted UDP using State Synchronization Protocol (SSP) and lets the server update its reply address whenever an authenticated datagram with a higher sequence number arrives from a new IP."}}, {"@type": "Question", "name": "Does mosh replace tmux on the server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mosh keeps the link alive across network drops, while tmux keeps running processes, panes, and scrollback history even if the client app closes or mosh-server times out."}}, {"@type": "Question", "name": "What ports does mosh need open?", "acceptedAnswer": {"@type": "Answer", "text": "Mosh bootstraps over your normal SSH port (TCP 22 by default) to start mosh-server and exchange a one-time AES-128-OCB key, then communicates over one UDP port in 60000–61000 (usually automatic over Tailscale)."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/how-mosh-works/" hreflang="zh" lang="zh-CN">中文</a></nav>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="nav-cta" href="#get-roamtty">Get App</a><a class="lang" href="/zh/blog/how-mosh-works/" hreflang="zh" lang="zh-CN">中文</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
@@ -44,7 +44,7 @@
 <h1>How Mosh Works: Client, Server, and Protocols</h1>
 <p class="meta"><time datetime="2026-10-18">October 18, 2026</time></p>
 <figure class="post-cover"><img src="/assets/og/blog-how-mosh-works.jpg?v=b37e3c5f43" width="1200" height="630" fetchpriority="high" alt="How Mosh Works: Client, Server, and Protocols"></figure>
-<p>The fundamental difference between SSH and mosh fits in a single sentence: <strong>SSH carries a byte stream; mosh synchronizes screen state</strong>. Plain SSH pushes every byte of output in order over TCP, so a dropped packet or changed IP stalls the whole session. Mosh instead maintains the real terminal screen on the server and keeps a replica on your phone or laptop in sync, allowing the session to survive network switches, sleep, and heavy packet loss.</p>
+<p>SSH carries an ordered byte stream over TCP, while mosh synchronizes terminal screen state over encrypted UDP. Plain SSH stalls whenever a packet drops or your IP changes; mosh runs the real screen on the server and sends screen diffs to your phone or laptop, so the session survives network switches, sleep, and heavy packet loss.</p>
 
 <h2 id="overview">The big picture: two programs, two channels</h2>
 <figure class="diagram">
@@ -118,11 +118,11 @@
 </svg>
 <figcaption>Figure 1: the two ends of mosh. SSH only opens the door; all terminal traffic after that is encrypted UDP.</figcaption>
 </figure>
-<p>Under the covers, two small programs divide the work. On the server, <strong><code>mosh-server</code></strong> runs your shell inside a pseudo-terminal (pty) and feeds all output into a built-in terminal emulator to maintain the authoritative screen. On your phone or laptop, <strong><code>mosh-client</code></strong> sends keystrokes up, applies incoming screen diffs to its local replica, and draws the result.</p>
-<p>When you run <code>mosh user@server</code>, a lightweight wrapper logs in once via SSH to spawn <code>mosh-server</code>, then replaces itself with <code>mosh-client</code>—no root privileges and no always-on server daemon required.</p>
+<p>Two small programs split the work. On the server, <code>mosh-server</code> runs your shell in a pseudo-terminal (pty) and feeds its output into a built-in terminal emulator to hold the real screen. On your phone or laptop, <code>mosh-client</code> sends keystrokes up, applies incoming screen diffs to its local copy, and draws the screen.</p>
+<p>When you run <code>mosh user@server</code>, a wrapper script logs in once over SSH to start <code>mosh-server</code>, then replaces itself with <code>mosh-client</code>. You do not need root access or an always-on server daemon.</p>
 
 <h2 id="bootstrap">Step one: log in over SSH, get a port and a key</h2>
-<p>A natural first question is how a UDP protocol handles login authentication without reinventing SSH. The answer is that it doesn’t—mosh borrows your existing SSH setup just long enough to get started:</p>
+<p>Mosh does not implement its own login authentication. It borrows your existing SSH setup long enough to launch the server and hand over a key:</p>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 400" role="img" aria-label="mosh startup sequence: the client logs in with SSH and runs mosh-server new, the server answers MOSH CONNECT with a port and key, SSH exits and traffic moves to UDP">
 <defs>
@@ -196,7 +196,7 @@
 # Server binds a free UDP port (60000–61000), creates a random AES-128 key and prints:
 # MOSH CONNECT 60001 4NeCCgvZFe2RnPgrcU1PQw
 MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
-<p>Authentication stays completely inside SSH. The fresh 128-bit session key rides back over that encrypted SSH channel, SSH closes immediately afterward, and <code>mosh-server</code> detaches into the background waiting for the first authenticated UDP datagram.</p>
+<p>SSH handles the entire login. The 128-bit session key comes back over that encrypted SSH channel, SSH exits right away, and <code>mosh-server</code> detaches into the background to wait for the first authenticated UDP packet.</p>
 
 <h2 id="layers">The protocol layers</h2>
 <p>Once SSH exits, everything runs over plain UDP. Without TCP underneath, mosh stacks four thin layers of its own: encrypted roaming datagrams at the bottom, compression and fragmentation above that, the State Synchronization Protocol (SSP) for reliability, and user input plus screen state at the top.</p>
@@ -253,8 +253,6 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>Figure 3: the mosh protocol stack. There is no TCP; SSP provides reliability itself.</figcaption>
 </figure>
-
-<p>Working up from the wire, the datagram layer is where encryption and IP roaming happen together.</p>
 
 <h2 id="datagram">The datagram layer: encryption, sequence numbers, RTT, and roaming</h2>
 <h3>What is inside one UDP packet</h3>
@@ -332,9 +330,9 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>Figure 4: the mosh datagram. Everything after the first 8 bytes is encrypted.</figcaption>
 </figure>
-<p>Every byte in that packet pulls double duty. The 8-byte <strong>nonce</strong> uses its top bit for direction (0 from client, 1 from server) and the remaining 63 bits as a strictly increasing sequence number, guaranteeing unique nonces while ordering packets. The pair of <strong>timestamp</strong> fields echo the peer’s millisecond clock plus local hold time so both ends continuously measure RTT and retransmission timeouts without extra probes. Finally, the 16-byte AES-128-OCB <strong>tag</strong> encrypts and authenticates in one pass; anything that fails verification is silently dropped.</p>
+<p>The 8-byte nonce uses its top bit for direction (0 from client, 1 from server) and the remaining 63 bits as a strictly increasing sequence number, so each nonce stays unique and packets can be ordered. Two timestamp fields echo the peer’s millisecond clock plus local hold time, so both ends track RTT and retransmission timeouts without extra probes. AES-128-OCB encrypts and authenticates the payload in one pass and appends a 16-byte tag; any packet that fails verification is dropped without a reply.</p>
 <h3>Roaming: the server trusts the newest valid packet</h3>
-<p>With monotonic sequence numbers and authenticated encryption in place, roaming across IP changes becomes remarkably simple:</p>
+<p>When your phone moves from Wi-Fi to cellular, the server adapts on the next valid packet:</p>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 270" role="img" aria-label="Roaming: the phone moves from Wi-Fi to cellular, a valid packet with a higher sequence number arrives from the new address, and the server starts replying there">
 <defs>
@@ -390,11 +388,11 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>Figure 5: roaming. The server keeps no connection, only the address of the latest valid new packet.</figcaption>
 </figure>
-<p>The server never binds the session to an IP address. Its rule is one line: <strong>whenever an authentic packet arrives with a higher sequence number than seen before, switch the reply destination to that new source address</strong>. Spoofed packets fail the tag check, and replayed older packets carry stale sequence numbers, so roaming needs no extra handshake.</p>
-<p>To keep router and carrier NAT tables open while you are idle, the client sends a heartbeat every <strong>3 seconds</strong>. If <strong>10 seconds</strong> pass with no reply, it binds a fresh local UDP port to route around a stale NAT mapping.</p>
+<p>The server never binds a session to one IP address. Whenever a packet passes the tag check with a higher sequence number than the server has seen, the server switches its reply address to that new source. Spoofed packets fail authentication and replayed packets have old sequence numbers, so no roaming handshake is needed.</p>
+<p>To keep router and carrier NAT mappings open while you are idle, the client sends a heartbeat every 3 seconds. If 10 seconds pass with no reply, it binds a new local UDP port to work around a stale NAT entry.</p>
 
 <h2 id="ssp">The State Synchronization Protocol: only chase the latest screen</h2>
-<p>Datagram roaming keeps the link alive when your IP changes, yet the real secret to mosh feeling responsive on a poor connection sits one layer up in the State Synchronization Protocol (SSP).</p>
+<p>Datagram roaming keeps the link alive across IP changes. Responsiveness on a slow or lossy link comes from the layer above it: the State Synchronization Protocol (SSP).</p>
 <h3>Why a TCP byte stream is the wrong fit</h3>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 330" role="img" aria-label="Comparison: in SSH's TCP byte stream output queues up and must all arrive in order; mosh updates the client's screen 1 straight to the latest screen 5 and skips the frames in between">
@@ -472,7 +470,7 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </svg>
 <figcaption>Figure 6: a byte stream must deliver everything in order; state sync only cares which version the peer has and which is newest.</figcaption>
 </figure>
-<p>Anyone who has accidentally run <code>cat</code> on a huge log file over slow SSH knows the pain: you hammer <code>Ctrl-C</code>, yet stale output keeps scrolling for thirty seconds because TCP must deliver every queued byte in order. SSP sidesteps that by numbering server screen states and sending only the diff from the version the client currently holds to the latest version. Intermediate frames are never transmitted, and a dropped packet simply gets superseded by the next diff.</p>
+<p>If you accidentally run <code>cat</code> on a huge log file over slow SSH, hammering <code>Ctrl-C</code> does not stop the scroll for thirty seconds because TCP still has to deliver every byte already queued in the buffer. SSP avoids that by numbering server screen states and sending only the diff from the state the client holds to the latest one. Intermediate frames are never sent, and a dropped packet is overwritten by the next diff.</p>
 <h3>Instruction fields</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -486,12 +484,12 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </tbody>
 </table></div>
 <h3>Pacing and asymmetry</h3>
-<p>SSP paces transmissions at half the measured RTT—clamped between <strong>20 ms and 250 ms</strong>—so it adapts cleanly from fast Wi-Fi to congested cellular without flooding the link, falling back to 3-second idle heartbeats.</p>
-<p>Notice that the two directions carry different kinds of state. From <strong>client to server</strong>, SSP syncs user keystrokes (<code>Keystroke</code>) and window resizes; every keystroke matters and cannot be skipped. From <strong>server to client</strong>, it sends minimal screen redraw escape sequences (<code>HostBytes</code>) along with <code>EchoAck</code>, freely skipping intermediate frames whenever newer output has already overwritten them.</p>
+<p>SSP sends updates at intervals of half the measured RTT, clamped between 20 ms and 250 ms. That keeps fast Wi-Fi snappy without flooding a congested cellular link. When nothing changes, it drops back to 3-second heartbeats.</p>
+<p>The two directions sync different kinds of state. From client to server, SSP sends keystrokes (<code>Keystroke</code>) and window resizes; none of those can be skipped. From server to client, it sends minimal screen redraw escape sequences (<code>HostBytes</code>) and <code>EchoAck</code>, and drops any intermediate frame that newer output has already replaced.</p>
 
 <h2 id="predict">Local echo prediction: responsive typing on slow links</h2>
-<p>Even with state diffs, physics still imposes round-trip latency. On a 250 ms link, waiting for the server to echo every letter makes typing feel syrupy. Mosh’s client masks that delay with <strong>local echo prediction</strong>: printable characters are drawn immediately on a temporary overlay (underlined on slow links to mark them as tentative), then checked against the server’s <code>EchoAck</code> about 50 ms after the keystrokes arrive.</p>
-<p>When the server’s screen matches the guess, the underline disappears and the prediction is promoted. When it doesn’t—such as at a password prompt where nothing echoes—the guess is withdrawn cleanly. Keys like Enter, <code>Esc</code>, or <code>Ctrl</code> start a fresh prediction epoch, and no matter what the client guesses, the server’s screen always wins.</p>
+<p>State diffs still cannot beat round-trip latency. On a 250 ms link, waiting for the server to echo every character makes typing feel sluggish. Mosh hides that lag with local echo prediction: the client draws printable characters right away on a temporary overlay (underlined on slow links so you know they are guesses), then checks them against the server’s <code>EchoAck</code> about 50 ms after the keystrokes arrive.</p>
+<p>If the server’s screen matches the guess, the underline disappears. If it does not (for example at a password prompt where nothing echoes), the client removes the guess. Keys like Enter, <code>Esc</code>, or <code>Ctrl</code> start a fresh prediction epoch, and the server’s screen always wins.</p>
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 720 222" role="img" aria-label="Three cases of echo prediction: a predicted character is shown underlined; once the server confirms, the underline goes; a wrong guess is withdrawn and the server's screen wins">
 <text class="bold" x="120" y="24" text-anchor="middle">① you type l, s</text>
@@ -542,7 +540,7 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </figure>
 
 <h2 id="tradeoffs">Trade-offs of this design</h2>
-<p>Once you see how the protocol works, mosh’s well-known limitations make complete sense—each is a direct consequence of trading a byte stream for synced screen state:</p>
+<p>Every well-known limitation of mosh comes from trading a byte stream for synced screen state:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>Limit</th><th>Why it happens &amp; workaround</th></tr>
@@ -557,13 +555,13 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 <p>For host setup and fixes when mosh refuses to connect, continue with our <a href="/blog/mosh-tmux-phone/">mosh and tmux guide</a> and <a href="/blog/mosh-utf8-udp-troubleshooting/">Mosh troubleshooting guide</a>.</p>
 
 <h2 id="roamtty">How Roamtty implements mosh</h2>
-<p>Roamtty implements mosh client v2 natively in Kotlin on Android and Swift on iOS, speaking directly to standard <code>mosh-server</code> with no custom daemon needed. Sessions wrap in <code>tmux</code> automatically for scrollback and fall back to plain SSH after 8 seconds if UDP is blocked (local echo prediction is omitted for now). Details are in <a href="/blog/mosh-tmux-phone/#roamtty">the setup guide</a>.</p>
+<p>Roamtty implements mosh client v2 natively in Kotlin on Android and Swift on iOS. It talks directly to the standard <code>mosh-server</code> with no custom server daemon, wraps sessions in <code>tmux</code> for scrollback, and falls back to plain SSH after 8 seconds if UDP is blocked (local echo prediction is not implemented yet). See <a href="/blog/mosh-tmux-phone/#roamtty">the setup guide</a> for the full defaults.</p>
 
 <h2 id="faq">FAQ</h2>
 <details><summary>Why does mosh survive Wi-Fi to 5G switches while SSH freezes?</summary>
-<p>SSH binds to a single TCP connection tied to your client IP, so a network change stalls the byte stream. Mosh runs over encrypted UDP using State Synchronization Protocol (SSP) and lets the server update its target client address whenever a valid authenticated datagram arrives from a new IP.</p></details>
+<p>SSH binds to a single TCP connection tied to your client IP, so a network change stalls the byte stream. Mosh runs over encrypted UDP using State Synchronization Protocol (SSP) and lets the server update its reply address whenever an authenticated datagram with a higher sequence number arrives from a new IP.</p></details>
 <details><summary>Does mosh replace tmux on the server?</summary>
-<p>No. Mosh keeps the connection alive across drops, while <code>tmux</code> preserves long-running processes, multiple panes, and full scrollback history even if the client app closes or mosh-server times out. Pairing both gives the best mobile reliability.</p></details>
+<p>No. Mosh keeps the link alive across network drops, while <code>tmux</code> keeps running processes, panes, and scrollback history even if the client app closes or <code>mosh-server</code> times out.</p></details>
 <details><summary>What ports does mosh need open?</summary>
 <p>Mosh bootstraps over your normal SSH port (TCP 22 by default) to start <code>mosh-server</code> and exchange a one-time AES-128-OCB key, then communicates over one UDP port in 60000–61000 (usually automatic over Tailscale).</p></details>
 
@@ -573,12 +571,12 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 <li><a href="https://mosh.org/">mosh.org</a> &amp; <a href="https://github.com/mobile-shell/mosh">source</a></li>
 </ul>
 
-<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$2.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP.</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_blog_how-mosh-works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>US$2.99 once in the US · No subscription · 100% local keys.</strong> Android 8.0+ &amp; iOS 16+.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
 <section class="related"><h2>Related reading</h2><ul><li><a href="/blog/mosh-tmux-phone/">Mobile SSH Without Disconnects: Mosh &amp; tmux Guide</a></li><li><a href="/blog/mosh-utf8-udp-troubleshooting/">Fix Mosh Errors: UTF-8, UDP Ports &amp; macOS PATH</a></li><li><a href="/blog/roamtty-architecture/">How Roamtty Works: Local-Only AI Terminal Architecture</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>

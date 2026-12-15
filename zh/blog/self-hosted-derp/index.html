@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -28,13 +28,13 @@
 <meta name="twitter:title" content="自建 Tailscale DERP 服务器：derper、Docker 与 Headscale">
 <meta name="twitter:description" content="在就近 VPS 上用 derper、systemd 或 Docker 自建 Tailscale / Headscale DERP 中继服务器，配置 -verify-clients 鉴权防蹭网，附国内高位端口与无域名纯 IP 方案。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "item": "https://roamtty.com/zh/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "description": "在就近 VPS 上用 derper、systemd 或 Docker 自建 Tailscale / Headscale DERP 中继服务器，配置 -verify-clients 鉴权防蹭网，附国内高位端口与无域名纯 IP 方案。", "url": "https://roamtty.com/zh/blog/self-hosted-derp/", "wordCount": 2545, "datePublished": "2026-10-16", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自建 DERP 服务器能看到我的 SSH 或终端明文吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。所有流量在离开你的手机和电脑前就已经经过 WireGuard 端到端加密，DERP 中继只负责转发密文数据包。"}}, {"@type": "Question", "name": "为什么 DERP 域名在 Cloudflare 必须关掉橙色云代理？", "acceptedAnswer": {"@type": "Answer", "text": "DERP 需要升级原生 HTTPS 连接并配合 3478 端口的 UDP STUN 探测，套用 CDN 或反向代理会直接导致握手失败，因此域名解析必须保持“仅 DNS（灰色云）”。"}}, {"@type": "Question", "name": "国内云服务器没有 80/443 端口也能自建 DERP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。把 derper 监听改到自定义高位端口（如 33445）并配置自定义证书（无域名时可用自签证书配合 InsecureForTests: true），同时放行对应的 STUN UDP 端口即可。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "item": "https://roamtty.com/zh/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "description": "在就近 VPS 上用 derper、systemd 或 Docker 自建 Tailscale / Headscale DERP 中继服务器，配置 -verify-clients 鉴权防蹭网，附国内高位端口与无域名纯 IP 方案。", "url": "https://roamtty.com/zh/blog/self-hosted-derp/", "wordCount": 2485, "datePublished": "2026-10-16", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自建 DERP 服务器能看到我的 SSH 或终端明文吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。所有流量在离开你的手机和电脑前就已经经过 WireGuard 端到端加密，DERP 中继只负责转发密文数据包。"}}, {"@type": "Question", "name": "为什么 DERP 域名在 Cloudflare 必须关掉橙色云代理？", "acceptedAnswer": {"@type": "Answer", "text": "DERP 需要升级原生 HTTPS 连接并配合 3478 端口的 UDP STUN 探测，套用 CDN 或反向代理会直接导致握手失败，因此域名解析必须保持“仅 DNS（灰色云）”。"}}, {"@type": "Question", "name": "国内云服务器没有 80/443 端口也能自建 DERP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。把 derper 监听改到自定义高位端口（如 33445）并配置自定义证书（无域名时可用自签证书配合 InsecureForTests: true），同时放行对应的 STUN UDP 端口即可。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
-<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="lang" href="/blog/self-hosted-derp/" hreflang="en" lang="en">English</a></nav>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/blog/self-hosted-derp/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 <main id="main">
 <article class="doc docs post"><div class="wrap docs-layout">
@@ -61,11 +61,9 @@
 </table></div>
 
 <h2 id="prepare">准备工作与两个最容易踩的坑</h2>
-<p>中继服务器配置要求很低，1 核 1G 内存、带公网 IP 的普通 VPS 就绰绰有余，关键是把网络入口清理干净：</p>
-<ul>
-<li><strong>不要套 CDN、反向代理或负载均衡</strong>：DERP 协议在 HTTPS 之上做了自定义协议升级，还会复用 STUN 探测。如果你用 Cloudflare 管理域名，对应的 DNS 记录务必点成<strong>仅 DNS（灰色云）</strong>，开了橙色云代理会直接连不上。</li>
-<li><strong>放行所需端口</strong>：标准部署需要入站放行 TCP 443（DERP）、TCP 80（自动签发证书与连通探测）、UDP 3478（STUN 打洞辅助）以及 ICMP。如果你用的是未备案的国内云主机，80 和 443 被拦截，直接跳过默认端口看文末的<a href="#china">国内高位端口方案</a>。</li>
-</ul>
+<p>中继服务器配置要求很低，1 核 1G 内存、带公网 IP 的普通 VPS 就够用，但有两条网络前提。</p>
+<p>前面不要套 CDN、反向代理或负载均衡。DERP 在 HTTPS 上做了自定义协议升级，同时配合 UDP STUN 探测；用 Cloudflare 管理域名时，记录必须设为仅 DNS（灰色云），开了橙色云代理会直接连不上。</p>
+<p>入站需要放行 TCP 443（DERP）、TCP 80（自动签发证书与探测）、UDP 3478（STUN 打洞辅助）以及 ICMP。未备案的国内云主机如果拦了 80 和 443，直接跳过默认端口看<a href="#china">国内高位端口方案</a>。</p>
 <pre><code>sudo ufw allow 80/tcp &amp;&amp; sudo ufw allow 443/tcp &amp;&amp; sudo ufw allow 3478/udp</code></pre>
 
 <h2 id="derper">部署独立 derper（Ubuntu / Debian）</h2>
@@ -142,7 +140,7 @@ docker run -d --name derper --restart unless-stopped \
     }
   }
 }</code></pre>
-<p>自建区域 ID 约定放在 900–999 之间；如果改用了非默认端口，在节点对象里补上 <code>"DERPPort"</code> 和 <code>"STUNPort"</code>。默认情况下官方节点会保留作后备——除非你有明确理由，否则不建议加 <code>"OmitDefaultRegions": true</code>，万一这台自建 VPS 抽风，留着官方节点兜底至少不会全网失联。</p>
+<p>自建区域 ID 约定放在 900–999 之间；改用了非默认端口的话，在节点对象里补上 <code>"DERPPort"</code> 和 <code>"STUNPort"</code>。默认情况下官方节点会保留作后备，除非有明确理由，不建议加 <code>"OmitDefaultRegions": true</code>，否则自建 VPS 一出问题就会全网失联。</p>
 
 <h2 id="headscale-embedded">Headscale 方案一：直接开启内置 DERP</h2>
 <p>如果你本来就自建了 Headscale，而且 Headscale 所在这台机器本身延迟就不错，完全没必要再单独编译 <code>derper</code>。直接复用 <code>server_url</code> 现有的域名和 HTTPS 证书，编辑 <code>/etc/headscale/config.yaml</code> 并放行 UDP 3478 即可：</p>
@@ -185,7 +183,7 @@ docker run -d --name derper --restart unless-stopped \
 <pre><code>tailscale netcheck            # 确认列表里出现了自建节点，而且延迟最低
 tailscale debug derp myderp   # 检查 TLS 证书和 STUN 是否都正常
 tailscale ping 100.64.0.2     # 观察先走 DERP 握手、随后切到直连的过程</code></pre>
-<p>确认正常后，Roamtty 这边不需要改任何设置，照常连接主机的 <code>100.x.y.z</code> 地址就会自动享受到更低延迟。</p>
+<p>确认正常后，Roamtty 这边不用改设置，照常连主机的 <code>100.x.y.z</code> 地址就会自动走更低延迟的中继。</p>
 
 <h2 id="china">国内服务器：高位端口与无域名 IP 方案</h2>
 <p>在国内云主机上部署时，未备案域名往往用不了 80 和 443 端口。避开这两个端口有两个常见做法。</p>
@@ -209,7 +207,7 @@ mkdir -p /etc/derper/certs
 sudo journalctl -u derper | grep CertName   # 把输出的 CertName 复制进节点配置</code></pre>
 
 <h2 id="faq">常见问题排查</h2>
-<p>如果 <code>netcheck</code> 结果不符合预期，可以对照下面这张表逐项排查：</p>
+<p><code>netcheck</code> 结果不对时，按现象逐项排查：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr><th>现象</th><th>排查方向</th></tr>
@@ -222,7 +220,7 @@ sudo journalctl -u derper | grep CertName   # 把输出的 CertName 复制进节
 <tr><td>Headscale 报加载 DERPMap 错误</td><td>VPS 访问不了 Tailscale 官方列表时，把 <code>config.yaml</code> 里的 <code>urls</code> 改为 <code>[]</code></td></tr>
 </tbody>
 </table></div>
-<p>如果你还没开始搭建基础内网连接，可以先看<a href="/zh/docs/#tailscale">使用文档：从外网连接</a>、《<a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh 指南</a>》或直接使用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 一键配置生成器</a>。</p>
+<p>如果你还没开始搭建基础内网连接，可以先看<a href="/zh/docs/#tailscale">使用文档：从外网连接</a>、《<a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh 指南</a>》或直接使用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>。</p>
 
 <h2 id="qa">常见问题</h2>
 <details><summary>自建 DERP 服务器能看到我的 SSH 或终端明文吗？</summary>
@@ -232,12 +230,12 @@ sudo journalctl -u derper | grep CertName   # 把输出的 CertName 复制进节
 <details><summary>国内云服务器没有 80/443 端口也能自建 DERP 吗？</summary>
 <p>可以。把 <code>derper</code> 监听改到自定义高位端口（如 33445）并配置自定义证书（无域名时可用自签证书配合 <code>InsecureForTests: true</code>），同时放行对应的 STUN UDP 端口即可。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_self-hosted-derp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li><li><a href="/zh/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li></ul></section></div>
 </div></article>
 </main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>

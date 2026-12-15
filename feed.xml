@@ -21,14 +21,14 @@
     <id>https://roamtty.com/blog/ipad-ssh-mosh-ai-coding/</id>
     <published>2026-12-15T00:00:00Z</published>
     <updated>2026-12-15T00:00:00Z</updated>
-    <summary>Turn your iPad into a remote coding terminal with SSH, native mosh &amp; tmux: compare Roamtty ($0.99 once) vs Blink Shell &amp; Prompt 3, plus 2-column grids &amp; PiP.</summary>
+    <summary>Turn your iPad into a remote coding terminal with SSH, native mosh &amp; tmux: compare Roamtty ($2.99 once) vs Blink Shell &amp; Prompt 3, plus 2-column grids &amp; PiP.</summary>
   </entry>
   <entry>
     <title>Roamtty 1.0.12 &amp; 0.1.14: Wayland, tmux Continuation &amp; 5G</title>
     <link href="https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12, Android 0.1.14 &amp; v0.9.32: desktop tmux multi-window continuation, GNOME/KDE Wayland, virtual primary display, 5G latency &amp; slim cards.</summary>
   </entry>
   <entry>
@@ -36,7 +36,7 @@
     <link href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.</summary>
   </entry>
   <entry>

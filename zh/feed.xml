@@ -21,14 +21,14 @@
     <id>https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/</id>
     <published>2026-12-15T00:00:00Z</published>
     <updated>2026-12-15T00:00:00Z</updated>
-    <summary>用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。</summary>
+    <summary>用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$2.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。</summary>
   </entry>
   <entry>
     <title>Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</title>
     <link href="https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口无感续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。</summary>
   </entry>
   <entry>
@@ -36,7 +36,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。</summary>
   </entry>
   <entry>

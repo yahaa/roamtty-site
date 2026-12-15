@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iPad SSH &amp; mosh 写代码：tmux 与虚拟屏 · Roamtty</title>
-<meta name="description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
+<meta name="description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$2.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/">
 <link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/">
@@ -19,16 +19,16 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="iPad SSH &amp; mosh 写代码：tmux 与虚拟屏 · Roamtty">
-<meta property="og:description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
+<meta property="og:description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$2.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
 <meta property="og:url" content="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/">
-<meta property="og:image" content="https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5ce2e58a0a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iPad SSH &amp; mosh 写代码：tmux 与虚拟屏 · Roamtty">
-<meta name="twitter:description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏", "item": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"}]}, {"@type": "BlogPosting", "headline": "iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏", "description": "用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。", "url": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/", "wordCount": 1676, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "在 App Store 买一次 Roamtty，iPhone 和 iPad 可以通用吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Roamtty 是通用 Apple 应用，在 App Store 一次买断（美区 US$0.99）即可同时在 iPhone 和 iPad 上使用，无任何订阅或内购；Android 版本在 Google Play 单独购买。"}}, {"@type": "Question", "name": "合上 iPad 保护盖或者切去别的 App 查资料，远端编译会断吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。远端任务运行在主机的 tmux 会话里不受客户端休眠影响，重新切回 Roamtty 时原生 mosh v2 会立刻同步最新屏幕状态，哪怕中途换了 Wi-Fi 或 5G 热点也无需重连。"}}, {"@type": "Question", "name": "没有妙控键盘，纯手拿 iPad 能顺畅用 Roamtty 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。外接键盘开箱即用；不带键盘时，右侧悬浮小幽灵的快捷指令环、6 项操作栏、agy / Codex 全双工语音以及触控虚拟主屏都专为无实体键盘场景打磨。"}}, {"@type": "Question", "name": "在 iPad 上 Roamtty 和 Blink Shell、Prompt 3 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "Blink Shell（年度订阅）与 Prompt 3（仅苹果生态买断）更偏传统键盘命令行场景；Roamtty 采用 US$0.99 一次买断且支持 Android，并额外提供 AI Agent 状态分组、桌面 tmux 续接、实时语音与零端口虚拟主屏远程桌面。完整对比见《2026 手机 SSH 客户端对比总表》。"}}]}]}</script>
+<meta name="twitter:description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$2.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5ce2e58a0a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏", "item": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"}]}, {"@type": "BlogPosting", "headline": "iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏", "description": "用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$2.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。", "url": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/", "wordCount": 1676, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5ce2e58a0a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "在 App Store 买一次 Roamtty，iPhone 和 iPad 可以通用吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Roamtty 是通用 Apple 应用，在 App Store 一次买断（美区 US$2.99）即可同时在 iPhone 和 iPad 上使用，无任何订阅或内购；Android 版本在 Google Play 单独购买。"}}, {"@type": "Question", "name": "合上 iPad 保护盖或者切去别的 App 查资料，远端编译会断吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。远端任务运行在主机的 tmux 会话里不受客户端休眠影响，重新切回 Roamtty 时原生 mosh v2 会立刻同步最新屏幕状态，哪怕中途换了 Wi-Fi 或 5G 热点也无需重连。"}}, {"@type": "Question", "name": "没有妙控键盘，纯手拿 iPad 能顺畅用 Roamtty 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。外接键盘开箱即用；不带键盘时，右侧悬浮小幽灵的快捷指令环、6 项操作栏、agy / Codex 全双工语音以及触控虚拟主屏都专为无实体键盘场景打磨。"}}, {"@type": "Question", "name": "在 iPad 上 Roamtty 和 Blink Shell、Prompt 3 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "Blink Shell（年度订阅）与 Prompt 3（仅苹果生态买断）更偏传统键盘命令行场景；Roamtty 采用 US$2.99 一次买断且支持 Android，并额外提供 AI Agent 状态分组、桌面 tmux 续接、实时语音与零端口虚拟主屏远程桌面。完整对比见《2026 手机 SSH 客户端对比总表》。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -43,8 +43,8 @@
 <p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
 <h1>iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏</h1>
 <p class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
-<figure class="post-cover"><img src="/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf" width="1200" height="630" fetchpriority="high" alt="iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏"></figure>
-<p>想把 <strong>iPad 变成一台靠谱的远程开发终端</strong>，核心组合是主机端 <code>tmux</code> 保活进程、传输层用原生 <code>mosh</code> 扛住 iPadOS 锁屏切后台与 Wi-Fi / 5G 切换，再选一款适配大屏的客户端。<strong>Roamtty</strong> 在 App Store 一次买断即可同时覆盖 iPad 与 iPhone（美区 US$0.99），提供 iPad 双列网格、桌面 <code>tmux</code> 无感续接、6 大官方 AI CLI 统一管理以及自适应 iPad 屏幕的虚拟主屏远程桌面。</p>
+<figure class="post-cover"><img src="/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5ce2e58a0a" width="1200" height="630" fetchpriority="high" alt="iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏"></figure>
+<p>想把 <strong>iPad 变成一台靠谱的远程开发终端</strong>，核心组合是主机端 <code>tmux</code> 保活进程、传输层用原生 <code>mosh</code> 扛住 iPadOS 锁屏切后台与 Wi-Fi / 5G 切换，再选一款适配大屏的客户端。<strong>Roamtty</strong> 在 App Store 一次买断即可同时覆盖 iPad 与 iPhone（美区 US$2.99），提供 iPad 双列网格、桌面 <code>tmux</code> 无感续接、6 大官方 AI CLI 统一管理以及自适应 iPad 屏幕的虚拟主屏远程桌面。</p>
 
 <h2 id="compare">2026 主流 iPad SSH / mosh 客户端对比</h2>
 <p>在 iPad 上做远程开发，大家通常在这四款原生应用里做选择，主要看你是否离得开外接键盘、能否接受订阅制，以及是否需要同时处理 AI Agent 与远程桌面：</p>
@@ -53,7 +53,7 @@
 <tr><th>客户端</th><th>收费模式</th><th>覆盖平台</th><th>原生 mosh</th><th>iPad 适配特点</th><th>AI CLI 与远程桌面</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Roamtty</strong></td><td><strong>美区 US$0.99 一次买断</strong>（无订阅）</td><td>iPad、iPhone 与 Android</td><td><strong>原生 mosh v2</strong>（8 秒回退 SSH）</td><td>会话/主机双列网格、触控操作栏 + 外接键盘</td><td>6 大官方 CLI、桌面 <code>tmux</code> 续接、实时语音、虚拟主屏与画中画</td></tr>
+<tr><td><strong>Roamtty</strong></td><td><strong>美区 US$2.99 一次买断</strong>（无订阅）</td><td>iPad、iPhone 与 Android</td><td><strong>原生 mosh v2</strong>（8 秒回退 SSH）</td><td>会话/主机双列网格、触控操作栏 + 外接键盘</td><td>6 大官方 CLI、桌面 <code>tmux</code> 续接、实时语音、虚拟主屏与画中画</td></tr>
 <tr><td>Blink Shell</td><td>年度订阅</td><td>仅 iPad / iPhone</td><td>原生 mosh</td><td>深度妙控键盘改键、本地 UNIX 工具、台前调度</td><td>仅通用终端</td></tr>
 <tr><td>Prompt 3</td><td>一次买断或年订</td><td>iPad、iPhone 与 Mac</td><td>mosh 与 Eternal Terminal</td><td>GPU 渲染原生界面、Panic Sync、硬件密钥</td><td>仅通用终端</td></tr>
 <tr><td>Termius</td><td>基础免费 + 订阅</td><td>全平台（含桌面）</td><td>支持</td><td>多标签运维面板、云保险库同步、SFTP</td><td>仅通用终端</td></tr>
@@ -102,15 +102,15 @@
 
 <h2 id="faq">常见问题</h2>
 <details><summary>在 App Store 买一次 Roamtty，iPhone 和 iPad 可以通用吗？</summary>
-<p>可以。Roamtty 是通用 Apple 应用，在 <a href="https://apps.apple.com/app/id6826986771">App Store</a> 一次买断（美区 US$0.99）即可同时在 iPhone 和 iPad 上使用，无任何订阅或内购；Android 版本在 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 单独购买。</p></details>
+<p>可以。Roamtty 是通用 Apple 应用，在 <a href="https://apps.apple.com/app/id6826986771">App Store</a> 一次买断（美区 US$2.99）即可同时在 iPhone 和 iPad 上使用，无任何订阅或内购；Android 版本在 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 单独购买。</p></details>
 <details><summary>合上 iPad 保护盖或者切去别的 App 查资料，远端编译会断吗？</summary>
 <p>不会。远端任务运行在主机的 <code>tmux</code> 会话里不受客户端休眠影响，重新切回 Roamtty 时原生 <code>mosh</code> v2 会立刻同步最新屏幕状态，哪怕中途换了 Wi-Fi 或 5G 热点也无需重连。</p></details>
 <details><summary>没有妙控键盘，纯手拿 iPad 能顺畅用 Roamtty 吗？</summary>
 <p>可以。外接键盘开箱即用；不带键盘时，右侧悬浮小幽灵的快捷指令环、6 项操作栏、<code>agy</code> / Codex 全双工语音以及触控虚拟主屏都专为无实体键盘场景打磨。</p></details>
 <details><summary>在 iPad 上 Roamtty 和 Blink Shell、Prompt 3 有什么区别？</summary>
-<p>Blink Shell（年度订阅）与 Prompt 3（仅苹果生态买断）更偏传统键盘命令行场景；Roamtty 采用 US$0.99 一次买断且支持 Android，并额外提供 AI Agent 状态分组、桌面 <code>tmux</code> 续接、实时语音与零端口虚拟主屏远程桌面。完整对比见《<a href="/zh/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比总表</a>》。</p></details>
+<p>Blink Shell（年度订阅）与 Prompt 3（仅苹果生态买断）更偏传统键盘命令行场景；Roamtty 采用 US$2.99 一次买断且支持 Android，并额外提供 AI Agent 状态分组、桌面 <code>tmux</code> 续接、实时语音与零端口虚拟主屏远程桌面。完整对比见《<a href="/zh/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比总表</a>》。</p></details>
 
-<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
 <section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</a></li><li><a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a></li><li><a href="/zh/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li></ul></section></div>
 </div></article>
 </main>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>自建 DERP 中继：Tailscale 与 Headscale · Roamtty</title>
-<meta name="description" content="在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。">
+<title>自建 Tailscale DERP 服务器：derper、Docker 与 Headscale</title>
+<meta name="description" content="在就近 VPS 上用 derper、systemd 或 Docker 自建 Tailscale / Headscale DERP 中继服务器，配置 -verify-clients 鉴权防蹭网，附国内高位端口与无域名纯 IP 方案。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/zh/blog/self-hosted-derp/">
 <link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/self-hosted-derp/">
@@ -18,17 +18,17 @@
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="自建 DERP 中继：Tailscale 与 Headscale · Roamtty">
-<meta property="og:description" content="在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。">
+<meta property="og:title" content="自建 Tailscale DERP 服务器：derper、Docker 与 Headscale">
+<meta property="og:description" content="在就近 VPS 上用 derper、systemd 或 Docker 自建 Tailscale / Headscale DERP 中继服务器，配置 -verify-clients 鉴权防蹭网，附国内高位端口与无域名纯 IP 方案。">
 <meta property="og:url" content="https://roamtty.com/zh/blog/self-hosted-derp/">
 <meta property="og:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="自建 DERP 中继：Tailscale 与 Headscale · Roamtty">
-<meta name="twitter:description" content="在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。">
+<meta name="twitter:title" content="自建 Tailscale DERP 服务器：derper、Docker 与 Headscale">
+<meta name="twitter:description" content="在就近 VPS 上用 derper、systemd 或 Docker 自建 Tailscale / Headscale DERP 中继服务器，配置 -verify-clients 鉴权防蹭网，附国内高位端口与无域名纯 IP 方案。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "item": "https://roamtty.com/zh/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "description": "在离自己近的 VPS 上部署自有 derper 或开启 Headscale 内置 DERP，限制仅自己的设备可用，并涵盖国内高位端口与无域名 IP 方案。", "url": "https://roamtty.com/zh/blog/self-hosted-derp/", "wordCount": 2347, "datePublished": "2026-10-16", "dateModified": "2026-12-07", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自建 DERP 服务器能看到我的 SSH 或终端明文吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。所有流量在离开你的手机和电脑前就已经经过 WireGuard 端到端加密，DERP 中继只负责转发密文数据包。"}}, {"@type": "Question", "name": "为什么 DERP 域名在 Cloudflare 必须关掉橙色云代理？", "acceptedAnswer": {"@type": "Answer", "text": "DERP 需要升级原生 HTTPS 连接并配合 3478 端口的 UDP STUN 探测，套用 CDN 或反向代理会直接导致握手失败，因此域名解析必须保持“仅 DNS（灰色云）”。"}}, {"@type": "Question", "name": "国内云服务器没有 80/443 端口也能自建 DERP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。把 derper 监听改到自定义高位端口（如 33445）并配置自定义证书（无域名时可用自签证书配合 InsecureForTests: true），同时放行对应的 STUN UDP 端口即可。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "item": "https://roamtty.com/zh/blog/self-hosted-derp/"}]}, {"@type": "BlogPosting", "headline": "自建 DERP 中继：Tailscale 与 Headscale 实操教程", "description": "在就近 VPS 上用 derper、systemd 或 Docker 自建 Tailscale / Headscale DERP 中继服务器，配置 -verify-clients 鉴权防蹭网，附国内高位端口与无域名纯 IP 方案。", "url": "https://roamtty.com/zh/blog/self-hosted-derp/", "wordCount": 2545, "datePublished": "2026-10-16", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/self-hosted-derp/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-self-hosted-derp.jpg?v=877471fa84", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自建 DERP 服务器能看到我的 SSH 或终端明文吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。所有流量在离开你的手机和电脑前就已经经过 WireGuard 端到端加密，DERP 中继只负责转发密文数据包。"}}, {"@type": "Question", "name": "为什么 DERP 域名在 Cloudflare 必须关掉橙色云代理？", "acceptedAnswer": {"@type": "Answer", "text": "DERP 需要升级原生 HTTPS 连接并配合 3478 端口的 UDP STUN 探测，套用 CDN 或反向代理会直接导致握手失败，因此域名解析必须保持“仅 DNS（灰色云）”。"}}, {"@type": "Question", "name": "国内云服务器没有 80/443 端口也能自建 DERP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。把 derper 监听改到自定义高位端口（如 33445）并配置自定义证书（无域名时可用自签证书配合 InsecureForTests: true），同时放行对应的 STUN UDP 端口即可。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -104,6 +104,24 @@ curl https://derp.example.com   # 返回内容里看到 "This is a Tailscale DER
 <li><strong>Headscale</strong>：直接指向控制面的校验接口，追加 <code>-verify-client-url=https://hs.example.com/verify -verify-client-url-fail-open=false</code>。</li>
 </ul>
 <pre><code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart derper</code></pre>
+
+<h3 id="docker">4. 可选：用 Docker 从官方源码构建并运行 <code>derper</code></h3>
+<p>Tailscale 官方没有发布预编译的独立 <code>derper</code> 容器镜像；如果你更习惯用容器管理服务，可以直接用精简多阶段 <code>Dockerfile</code> 从官方 <code>tailscale.com/cmd/derper</code> 源码构建，并挂载宿主机 <code>tailscaled.sock</code> 以保留 <code>-verify-clients</code> 鉴权：</p>
+<pre><code># Dockerfile — 直接从官方 tailscale.com/cmd/derper 编译
+FROM golang:alpine AS builder
+RUN go install tailscale.com/cmd/derper@latest
+
+FROM alpine:latest
+RUN apk add --no-cache ca-certificates
+COPY --from=builder /go/bin/derper /usr/local/bin/derper
+ENTRYPOINT ["/usr/local/bin/derper"]</code></pre>
+<pre><code>docker build -t local/derper .
+docker run -d --name derper --restart unless-stopped \
+  -p 443:443 -p 80:80 -p 3478:3478/udp \
+  -v /var/lib/derper/certs:/var/lib/derper/certs \
+  -v /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock \
+  local/derper -hostname derp.example.com -a :443 -http-port 80 -stun-port 3478 \
+  -certdir /var/lib/derper/certs -verify-clients</code></pre>
 
 <h2 id="tailscale">接入 Tailscale 官方服务</h2>
 <p><code>derper</code> 跑稳之后，打开 Tailscale 后台的 <strong>Access controls → JSON 编辑器</strong>，在最外层补上 <code>derpMap</code>，保存后几秒钟就会同步到所有设备：</p>

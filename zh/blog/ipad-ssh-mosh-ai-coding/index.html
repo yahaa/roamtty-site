@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPad SSH &amp; mosh 写代码：tmux 与虚拟屏 · Roamtty</title>
+<meta name="description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/ipad-ssh-mosh-ai-coding/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/ipad-ssh-mosh-ai-coding/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="iPad SSH &amp; mosh 写代码：tmux 与虚拟屏 · Roamtty">
+<meta property="og:description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
+<meta property="og:url" content="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iPad SSH &amp; mosh 写代码：tmux 与虚拟屏 · Roamtty">
+<meta name="twitter:description" content="用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏", "item": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"}]}, {"@type": "BlogPosting", "headline": "iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏", "description": "用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$0.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。", "url": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/", "wordCount": 1676, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "在 App Store 买一次 Roamtty，iPhone 和 iPad 可以通用吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Roamtty 是通用 Apple 应用，在 App Store 一次买断（美区 US$0.99）即可同时在 iPhone 和 iPad 上使用，无任何订阅或内购；Android 版本在 Google Play 单独购买。"}}, {"@type": "Question", "name": "合上 iPad 保护盖或者切去别的 App 查资料，远端编译会断吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。远端任务运行在主机的 tmux 会话里不受客户端休眠影响，重新切回 Roamtty 时原生 mosh v2 会立刻同步最新屏幕状态，哪怕中途换了 Wi-Fi 或 5G 热点也无需重连。"}}, {"@type": "Question", "name": "没有妙控键盘，纯手拿 iPad 能顺畅用 Roamtty 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。外接键盘开箱即用；不带键盘时，右侧悬浮小幽灵的快捷指令环、6 项操作栏、agy / Codex 全双工语音以及触控虚拟主屏都专为无实体键盘场景打磨。"}}, {"@type": "Question", "name": "在 iPad 上 Roamtty 和 Blink Shell、Prompt 3 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "Blink Shell（年度订阅）与 Prompt 3（仅苹果生态买断）更偏传统键盘命令行场景；Roamtty 采用 US$0.99 一次买断且支持 Android，并额外提供 AI Agent 状态分组、桌面 tmux 续接、实时语音与零端口虚拟主屏远程桌面。完整对比见《2026 手机 SSH 客户端对比总表》。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="lang" href="/blog/ipad-ssh-mosh-ai-coding/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">2026 主流 iPad SSH / mosh 客户端对比</a></li><li><a href="#ipad-layout">iPad 双列工作区与桌面 tmux 无感续接</a></li><li><a href="#ipad-desktop">iPad 上的虚拟主屏远程桌面与实时语音</a></li><li><a href="#setup">三步把 iPad 连上家里或办公室的主机</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
+<h1>iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏</h1>
+<p class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-ipad-ssh-mosh-ai-coding.jpg?v=5f8f92aeaf" width="1200" height="630" fetchpriority="high" alt="iPad SSH 与 mosh 远程写代码：tmux、AI Agent 与虚拟主屏"></figure>
+<p>想把 <strong>iPad 变成一台靠谱的远程开发终端</strong>，核心组合是主机端 <code>tmux</code> 保活进程、传输层用原生 <code>mosh</code> 扛住 iPadOS 锁屏切后台与 Wi-Fi / 5G 切换，再选一款适配大屏的客户端。<strong>Roamtty</strong> 在 App Store 一次买断即可同时覆盖 iPad 与 iPhone（美区 US$0.99），提供 iPad 双列网格、桌面 <code>tmux</code> 无感续接、6 大官方 AI CLI 统一管理以及自适应 iPad 屏幕的虚拟主屏远程桌面。</p>
+
+<h2 id="compare">2026 主流 iPad SSH / mosh 客户端对比</h2>
+<p>在 iPad 上做远程开发，大家通常在这四款原生应用里做选择，主要看你是否离得开外接键盘、能否接受订阅制，以及是否需要同时处理 AI Agent 与远程桌面：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>客户端</th><th>收费模式</th><th>覆盖平台</th><th>原生 mosh</th><th>iPad 适配特点</th><th>AI CLI 与远程桌面</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Roamtty</strong></td><td><strong>美区 US$0.99 一次买断</strong>（无订阅）</td><td>iPad、iPhone 与 Android</td><td><strong>原生 mosh v2</strong>（8 秒回退 SSH）</td><td>会话/主机双列网格、触控操作栏 + 外接键盘</td><td>6 大官方 CLI、桌面 <code>tmux</code> 续接、实时语音、虚拟主屏与画中画</td></tr>
+<tr><td>Blink Shell</td><td>年度订阅</td><td>仅 iPad / iPhone</td><td>原生 mosh</td><td>深度妙控键盘改键、本地 UNIX 工具、台前调度</td><td>仅通用终端</td></tr>
+<tr><td>Prompt 3</td><td>一次买断或年订</td><td>iPad、iPhone 与 Mac</td><td>mosh 与 Eternal Terminal</td><td>GPU 渲染原生界面、Panic Sync、硬件密钥</td><td>仅通用终端</td></tr>
+<tr><td>Termius</td><td>基础免费 + 订阅</td><td>全平台（含桌面）</td><td>支持</td><td>多标签运维面板、云保险库同步、SFTP</td><td>仅通用终端</td></tr>
+</tbody>
+</table></div>
+<p>如果你全天离不开妙控键盘写 Vim，且重度依赖本地 UNIX 命令或跳板机，<a href="/zh/alternatives/blink-shell/">Blink Shell</a> 与 Prompt 3 依然非常顺手（需要多端桌面云同步运维则看 <a href="/zh/alternatives/termius/">Termius 对比</a>）。如果你想用一次买断的价格，同时在带键盘和纯触屏状态下顺畅指挥电脑里的 AI 编程工具、必要时直接切入远程桌面，Roamtty 会更贴合日常节奏。</p>
+
+<h2 id="ipad-layout">iPad 双列工作区与桌面 tmux 无感续接</h2>
+<div class="pair">
+<div>
+<p>不少手机端 SSH 工具放到 11 寸或 13 寸 iPad 上只是把窄卡片硬拉宽。Roamtty 专门把 iPad 的<strong>会话列表</strong>和<strong>主机列表</strong>规范为对齐等高的<strong>双列网格</strong>，搭配纤薄操作系统主题主机卡与 14 天高频排序，打开就能一眼扫清所有在跑的仓库：</p>
+<ul>
+<li><strong>零侵入续接电脑 <code>tmux</code> 任务</strong>：在工位 Mac 或 Linux 上起好 Claude Code、Codex、Antigravity（<code>agy</code>）、OpenCode、Grok 或 Pi，拿着 iPad 去沙发或咖啡馆，点 <strong>+ → 继续会话</strong>即可按不可变窗口 ID（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）接入任意窗口，不改桌面配置也不抢电脑屏幕焦点。</li>
+<li><strong>带键盘顺手，纯触屏也顺手</strong>：接上妙控键盘正常敲命令；不带键盘外出时，按住悬浮小幽灵呼出快捷指令环（<code>Esc</code>、<code>Shift+Tab</code>、<code>Ctrl+C</code>、方向键与 Codex / <code>agy</code> 快捷确认），审 Diff、批权限单手就能完成。</li>
+<li><strong>统一 SFTP 与分屏 <code>localhost</code> 预览</strong>：在统一文件面板看代码或 Markdown 文档，或轻点终端里的 <code>localhost</code> 链接自动拉起 SSH 隧道，配合 iPadOS 分屏或台前调度在 Safari 里边看页面边改代码。</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/showcase/ipad-resume-zh.webp?v=c0fd255caa" width="2064" height="2752" loading="lazy" alt="Roamtty iPad 实机截图：双列会话网格与桌面 tmux 多窗口无感续接">
+<figcaption>iPad 实机界面：规整的双列布局，直观续接电脑上正在运行的 AI Agent 会话。</figcaption>
+</figure>
+</div>
+
+<h2 id="ipad-desktop">iPad 上的虚拟主屏远程桌面与实时语音</h2>
+<div class="pair">
+<div>
+<p>iPad 更大的屏幕让远程桌面真正派上了用场。相比把 4K 显示器硬塞进小窗里来回缩放，Roamtty 的 Rust 主机插件（<code>roamtty-desktop</code> v0.9.32）会直接经由当前 SSH 连接为你的 iPad 按比例创建一块<strong>虚拟主屏</strong>，全程不监听任何公网 TCP 端口：</p>
+<ul>
+<li><strong>跨平台原生桌面引擎</strong>：完整覆盖 macOS 13+、Windows 10/11、Linux X11、GNOME Mutter Wayland（1×/2× HiDPI）、KDE Plasma 6 Portal Wayland 与 wlroots 合成器，支持 Linux 中文/Unicode 输入与生物识别安全解锁锁屏。</li>
+<li><strong>轻点全屏、长按画中画</strong>：点一下终端操作栏里的显示器图标即可让虚拟主屏铺满整个 iPad（查看浏览器开发者工具、过 OAuth / 2FA 或看模拟器都很清晰）；长按则在终端上方拉出可二维自由调大小的无边框画中画。</li>
+<li><strong>戴耳机全双工实时语音</strong>：在 iPad 上连好 AirPods，在 <code>agy</code> 或 Codex 终端里点电话图标，边散步或窝在沙发里口述需求，边在大屏上实时看代码改动。</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/showcase/ipad-ghost-zh.webp?v=bf5687a14d" width="2064" height="2752" loading="lazy" alt="Roamtty iPad 实机截图：悬浮小幽灵快捷指令环与 6 项终端操作栏">
+<figcaption>iPad 实机界面：小幽灵快捷指令环与 6 项操作栏，一键切入虚拟主屏或全双工语音。</figcaption>
+</figure>
+</div>
+
+<h2 id="setup">三步把 iPad 连上家里或办公室的主机</h2>
+<ol class="steps">
+<li><strong>主机端准备好 Tailscale、<code>tmux</code> 与 <code>mosh</code></strong>：可直接用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>按 Ubuntu / macOS / Windows 一键复制命令，或在 Roamtty 添加主机时保持默认开启自动安装插件。</li>
+<li><strong>经 Tailscale 私有地址直连</strong>：在仅限本机的 iOS Keychain 中导入专用 Ed25519 私钥，无需公网 IP 或路由器端口映射即可从外网直连开发机（详见《<a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑指南</a>》）。</li>
+<li><strong>开启 <code>mosh</code> 扛住合盖与切网</strong>：合上 iPad 保护盖或切热点后再打开，画面自动无缝对齐不卡死（配置与新版特性见《<a href="/zh/blog/mosh-tmux-phone/">mosh 与 tmux 指南</a>》和《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">iOS 1.0.12 更新日志</a>》）。</li>
+</ol>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>在 App Store 买一次 Roamtty，iPhone 和 iPad 可以通用吗？</summary>
+<p>可以。Roamtty 是通用 Apple 应用，在 <a href="https://apps.apple.com/app/id6826986771">App Store</a> 一次买断（美区 US$0.99）即可同时在 iPhone 和 iPad 上使用，无任何订阅或内购；Android 版本在 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a> 单独购买。</p></details>
+<details><summary>合上 iPad 保护盖或者切去别的 App 查资料，远端编译会断吗？</summary>
+<p>不会。远端任务运行在主机的 <code>tmux</code> 会话里不受客户端休眠影响，重新切回 Roamtty 时原生 <code>mosh</code> v2 会立刻同步最新屏幕状态，哪怕中途换了 Wi-Fi 或 5G 热点也无需重连。</p></details>
+<details><summary>没有妙控键盘，纯手拿 iPad 能顺畅用 Roamtty 吗？</summary>
+<p>可以。外接键盘开箱即用；不带键盘时，右侧悬浮小幽灵的快捷指令环、6 项操作栏、<code>agy</code> / Codex 全双工语音以及触控虚拟主屏都专为无实体键盘场景打磨。</p></details>
+<details><summary>在 iPad 上 Roamtty 和 Blink Shell、Prompt 3 有什么区别？</summary>
+<p>Blink Shell（年度订阅）与 Prompt 3（仅苹果生态买断）更偏传统键盘命令行场景；Roamtty 采用 US$0.99 一次买断且支持 Android，并额外提供 AI Agent 状态分组、桌面 <code>tmux</code> 续接、实时语音与零端口虚拟主屏远程桌面。完整对比见《<a href="/zh/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比总表</a>》。</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/mobile-ssh-clients-compared/">2026 手机 SSH 客户端对比：Termius、Blink、Moshi、Prompt 3 与 Roamtty</a></li><li><a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a></li><li><a href="/zh/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

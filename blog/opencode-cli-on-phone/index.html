@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run OpenCode CLI on Your Phone: SSH, tmux &amp; Mosh · Roamtty</title>
+<meta name="description" content="Run OpenCode on your Mac, Linux server, or Windows PC from iPhone or Android via Tailscale + SSH + tmux + mosh—no exposed web ports, plus desktop continuation.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/blog/opencode-cli-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/opencode-cli-on-phone/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/opencode-cli-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/opencode-cli-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Run OpenCode CLI on Your Phone: SSH, tmux &amp; Mosh · Roamtty">
+<meta property="og:description" content="Run OpenCode on your Mac, Linux server, or Windows PC from iPhone or Android via Tailscale + SSH + tmux + mosh—no exposed web ports, plus desktop continuation.">
+<meta property="og:url" content="https://roamtty.com/blog/opencode-cli-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run OpenCode CLI on Your Phone: SSH, tmux &amp; Mosh · Roamtty">
+<meta name="twitter:description" content="Run OpenCode on your Mac, Linux server, or Windows PC from iPhone or Android via Tailscale + SSH + tmux + mosh—no exposed web ports, plus desktop continuation.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "OpenCode CLI on Your Phone: Direct SSH, tmux & Mosh", "item": "https://roamtty.com/blog/opencode-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "OpenCode CLI on Your Phone: Direct SSH, tmux & Mosh", "description": "Run OpenCode on your Mac, Linux server, or Windows PC from iPhone or Android via Tailscale + SSH + tmux + mosh—no exposed web ports, plus desktop continuation.", "url": "https://roamtty.com/blog/opencode-cli-on-phone/", "wordCount": 922, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/opencode-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to run opencode serve or expose a web port to use OpenCode from my phone?", "acceptedAnswer": {"@type": "Answer", "text": "No. Running standard opencode inside tmux over SSH and Tailscale keeps zero HTTP ports open while giving you full terminal fidelity, local MCP tools, and shell access alongside the agent."}}, {"@type": "Question", "name": "Will locking my phone or switching from Wi-Fi to 5G interrupt an OpenCode refactoring run?", "acceptedAnswer": {"@type": "Answer", "text": "No. tmux keeps the OpenCode process running on your host even if your phone disconnects completely, and native mosh v2 roams smoothly across Wi-Fi and 5G without re-authenticating."}}, {"@type": "Question", "name": "Does Roamtty read my OpenCode API keys or proxy model requests?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty is strictly local-only with zero backend servers. OpenCode runs natively on your host with your own provider keys and network; Roamtty only inspects session status read-only to display progress cards and completion alerts."}}, {"@type": "Question", "name": "Can I run OpenCode alongside Claude Code or Codex on the same host in Roamtty?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 6 official CLIs—Claude Code, Codex, Antigravity (agy), Grok, OpenCode, and Pi—appear together in one unified session list ranked by frecency. See Claude Code, Codex & agy on your phone for a broader workflow comparison."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="lang" href="/zh/blog/opencode-cli-on-phone/" hreflang="zh" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#compare">Three ways to use OpenCode from a phone</a></li><li><a href="#setup">Step 1: Prepare your host for OpenCode + tmux + mosh</a></li><li><a href="#roamtty-opencode">Step 2: First-class OpenCode v2 controls on iPhone &amp; Android</a></li><li><a href="#continue-desktop">Step 3: Continue a desktop OpenCode tmux session seamlessly</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>OpenCode CLI on Your Phone: Direct SSH, tmux &amp; Mosh</h1>
+<p class="meta"><time datetime="2026-12-15">December 15, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407" width="1200" height="630" fetchpriority="high" alt="OpenCode CLI on Your Phone: Direct SSH, tmux &amp; Mosh"></figure>
+<p>To run <strong>OpenCode CLI from your phone</strong> safely without exposing an HTTP server to the public internet, wrap <code>opencode</code> inside <code>tmux</code> (or <code>psmux</code> on Windows) on your Mac, Linux workstation, or VPS and connect straight over Tailscale + SSH + <code>mosh</code>. With Roamtty, you also get first-class OpenCode v2 status tracking, immutable multi-window desktop <code>tmux</code> continuation, completion alerts, and floating remote desktop PiP for OAuth or localhost checks.</p>
+
+<h2 id="compare">Three ways to use OpenCode from a phone</h2>
+<p>Developers generally pick one of three approaches to steer OpenCode away from a desk. The difference comes down to security surface, network resilience, and whether you keep full shell access:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Dimension</th><th><code>opencode serve</code> / Web wrappers</th><th>Plain mobile SSH client</th><th>Direct SSH + <code>tmux</code> + <code>mosh</code> in Roamtty</th></tr>
+</thead>
+<tbody>
+<tr><td>Network surface</td><td>Runs a web/API port (must stay behind Tailscale or reverse proxy)</td><td>SSH port only (or Tailscale private IP)</td><td><strong>SSH + ephemeral UDP only</strong>; zero listening web/desktop ports</td></tr>
+<tr><td>Wi-Fi ↔ 5G switches</td><td>WebSocket reconnects; state may refresh</td><td>TCP SSH freezes unless mosh is built in</td><td><strong>Native mosh v2</strong> UDP roaming (8 s SSH fallback)</td></tr>
+<tr><td>Desktop handoff</td><td>Requires launching server mode upfront</td><td>Manual <code>tmux attach</code> (shares active window with desktop)</td><td><strong>Read-only inspection + grouped window pinning</strong> (<code>session:@windowId</code>)</td></tr>
+<tr><td>Full shell &amp; other CLIs</td><td>Limited to OpenCode wrapper UI</td><td>Full shell, no agent status cards</td><td>Full shell + OpenCode, Claude Code, Codex, <code>agy</code>, Grok &amp; Pi side by side</td></tr>
+<tr><td>Browser / OAuth / 2FA</td><td>Cannot click host desktop browser</td><td>Blocked on pure text terminal</td><td><strong>Virtual Primary Display + borderless PiP</strong> &amp; <code>localhost</code> tunnel</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="setup">Step 1: Prepare your host for OpenCode + tmux + mosh</h2>
+<p>Keep OpenCode signed in and configured with your model providers right on your own machine—nothing changes in your repo, MCP servers, or <code>AGENTS.md</code>. Install <code>tmux</code> and <code>mosh</code> once (or copy tailored commands from the <a href="/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>):</p>
+<pre><code># Ubuntu / Debian
+sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
+
+# macOS (Homebrew)
+brew install tmux mosh
+
+# Verify OpenCode runs locally inside a persistent tmux session
+opencode --version
+tmux new -A -s opencode-work
+cd ~/my-repo
+opencode</code></pre>
+<p>If your computer sits behind home or office NAT, add <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> so your phone reaches its private <code>100.x.y.z</code> IP with zero public router ports exposed.</p>
+
+<h2 id="roamtty-opencode">Step 2: First-class OpenCode v2 controls on iPhone &amp; Android</h2>
+<div class="pair">
+<div>
+<p>While any terminal app can run the commands above, steering OpenCode’s TUI on a narrow screen quickly exposes rough edges—long tool chains, buried <code>Esc</code>/<code>Tab</code> keys, and missing completion alerts. Roamtty layers mobile ergonomics directly over standard SSH and <code>tmux</code> without requiring any cloud backend:</p>
+<ul>
+<li><strong>One-tap launch alongside your other CLIs</strong>: OpenCode sits right next to Claude Code, Codex, Antigravity (<code>agy</code>), Grok, and Pi in the New Session launcher (ranked automatically by 14-day frecency).</li>
+<li><strong>Accurate OpenCode v2 (<code>session_v2</code>) tracking</strong>: Roamtty reads OpenCode’s local SQLite state read-only to surface the current <code>❯</code> user prompt, working duration, reply preview, and context progress—even across long, 16+ step tool turns—and sends deduplicated notifications when a run finishes or pauses for approval.</li>
+<li><strong>Thumb-friendly TUI controls &amp; attachments</strong>: Hold the floating ghost for <code>Esc</code>, <code>Ctrl+C</code>, <code>Shift+Tab</code>, and arrow keys, or tap the attachment button on the 6-tool action bar to upload a UI screenshot or error log straight into your host workspace.</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/showcase/iphone-agents-en.webp?v=66019316ca" width="1206" height="2622" loading="lazy" alt="Roamtty New Session launcher on iPhone featuring Claude Code, Codex, OpenCode, Antigravity, Grok, and Pi">
+<figcaption>Real capture: launch OpenCode straight on your own host alongside Claude Code, Codex, and agy.</figcaption>
+</figure>
+</div>
+
+<h2 id="continue-desktop">Step 3: Continue a desktop OpenCode tmux session seamlessly</h2>
+<div class="pair">
+<div>
+<p>Started OpenCode at your desk inside a multi-window <code>tmux</code> session and now heading out? You do not need to restart the agent or alter your shell config:</p>
+<ol class="steps">
+<li>Open Roamtty on your phone and tap <strong>+ → Continue session</strong>. Roamtty inspects running unhooked desktop <code>tmux</code> panes read-only and lists each OpenCode window with its live status and latest prompt (without spamming unsolicited cards onto your phone).</li>
+<li>Tap the OpenCode window you want. Multi-window sessions pin to immutable <code>#{window_id}</code> targets (<code>&lt;session&gt;:@&lt;window_id&gt;</code>) via a temporary grouped view, so checking progress on your phone never switches the active window on your desktop monitor, and closing the phone view never kills the parent session (details in the <a href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/">1.0.12 desktop tmux continuation notes</a>).</li>
+<li>Need to inspect a dev server OpenCode just started? Tap any <code>localhost</code> link to open a quick SSH tunnel (<a href="/blog/preview-remote-localhost-on-phone/">localhost preview guide</a>), or open a floating remote desktop PiP if a browser test stops on OAuth or 2FA (<a href="/blog/mobile-computer-use-2fa-login/">2FA PiP guide</a>).</li>
+</ol>
+</div>
+<figure>
+<img src="/assets/screens/showcase/iphone-resume-en.webp?v=4ac4000e8a" width="1206" height="2622" loading="lazy" alt="Roamtty resuming a running desktop tmux coding session on iPhone with live status and context">
+<figcaption>Real capture: resume an existing desktop tmux agent window from your phone without stealing desktop focus.</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Do I need to run opencode serve or expose a web port to use OpenCode from my phone?</summary>
+<p>No. Running standard <code>opencode</code> inside <code>tmux</code> over SSH and Tailscale keeps zero HTTP ports open while giving you full terminal fidelity, local MCP tools, and shell access alongside the agent.</p></details>
+<details><summary>Will locking my phone or switching from Wi-Fi to 5G interrupt an OpenCode refactoring run?</summary>
+<p>No. <code>tmux</code> keeps the OpenCode process running on your host even if your phone disconnects completely, and native <code>mosh</code> v2 roams smoothly across Wi-Fi and 5G without re-authenticating.</p></details>
+<details><summary>Does Roamtty read my OpenCode API keys or proxy model requests?</summary>
+<p>No. Roamtty is strictly local-only with zero backend servers. OpenCode runs natively on your host with your own provider keys and network; Roamtty only inspects session status read-only to display progress cards and completion alerts.</p></details>
+<details><summary>Can I run OpenCode alongside Claude Code or Codex on the same host in Roamtty?</summary>
+<p>Yes. All 6 official CLIs—Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode, and Pi—appear together in one unified session list ranked by frecency. See <a href="/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on your phone</a> for a broader workflow comparison.</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP — US$0.99 one-time, zero subscriptions.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play Testing</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways</a></li><li><a href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 &amp; 0.1.14: Wayland, tmux Continuation &amp; 5G</a></li><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + Mosh on Your Phone</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

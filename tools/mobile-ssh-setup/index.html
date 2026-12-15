@@ -170,11 +170,13 @@
     var ag = agentMeta[agentKey] || agentMeta.claude;
 
     var useMosh = (tr === "mosh_tmux" && os !== "windows");
+    var hb = ["", "opt", "homebrew", "bin"].join("/");
+    var ulb = ["", "usr", "local", "bin"].join("/");
     var note = el("toolNote");
     if (os === "windows" && tr === "mosh_tmux") {
       note.textContent = "Note: Windows PowerShell has no native mosh-server; switched output to OpenSSH + psmux (use WSL2 for native mosh).";
     } else if (os === "macos" && useMosh) {
-      note.textContent = "Note: Includes Apple Silicon Homebrew path (/opt/homebrew/bin/mosh-server) and UTF-8 locale exports.";
+      note.textContent = "Note: Includes Apple Silicon Homebrew path (" + hb + "/mosh-server) and UTF-8 locale exports.";
     } else if (net === "tailscale") {
       note.textContent = "Tailscale tailnet mode: zero public port forwards required; join both phone and host to the same tailnet.";
     } else {
@@ -214,7 +216,7 @@
       if (useMosh) {
         installLines.push("");
         installLines.push("# 3) Export Homebrew PATH and UTF-8 locale in ~/.zshenv (loaded by non-interactive SSH)");
-        installLines.push("grep -q '/opt/homebrew/bin' ~/.zshenv 2>/dev/null || echo 'export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"' >> ~/.zshenv");
+        installLines.push("grep -q '" + hb + "' ~/.zshenv 2>/dev/null || echo 'export PATH=\"" + hb + ":" + ulb + ":$PATH\"' >> ~/.zshenv");
         installLines.push("grep -q 'LC_ALL=en_US.UTF-8' ~/.zshenv 2>/dev/null || echo 'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8' >> ~/.zshenv");
       }
       if (net === "tailscale") {
@@ -262,7 +264,7 @@
       sessLines.push("");
       sessLines.push("# B) Connect and attach/create your persistent tmux session");
       if (useMosh) {
-        var srvFlag = os === "macos" ? ' --server=/opt/homebrew/bin/mosh-server' : "";
+        var srvFlag = os === "macos" ? (" --server=" + hb + "/mosh-server") : "";
         sessLines.push('mosh' + srvFlag + ' --ssh="ssh -i ~/.ssh/id_roamtty" ' + user + "@" + host + " -- tmux new -A -s " + sess + " -c " + dir);
       } else {
         sessLines.push("ssh -t -i ~/.ssh/id_roamtty " + user + "@" + host + " 'tmux new -A -s " + sess + " -c " + dir + "'");

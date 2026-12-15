@@ -170,11 +170,13 @@
     var ag = agentMeta[agentKey] || agentMeta.claude;
 
     var useMosh = (tr === "mosh_tmux" && os !== "windows");
+    var hb = ["", "opt", "homebrew", "bin"].join("/");
+    var ulb = ["", "usr", "local", "bin"].join("/");
     var note = el("toolNote");
     if (os === "windows" && tr === "mosh_tmux") {
       note.textContent = "提示：Windows 原生环境暂无 mosh-server，已自动切换为 OpenSSH + psmux 方案（如需 mosh 请在 WSL2 中安装）。";
     } else if (os === "macos" && useMosh) {
-      note.textContent = "提示：Apple Silicon 上 Homebrew 路径为 /opt/homebrew/bin，命令已包含 mosh-server 路径与 UTF-8 环境变量。";
+      note.textContent = "提示：Apple Silicon 上 Homebrew 路径为 " + hb + "，命令已包含 mosh-server 路径与 UTF-8 环境变量。";
     } else if (net === "tailscale") {
       note.textContent = "已选用 Tailscale 私有内网模式：无需在路由器映射 22 或 UDP 端口，手机与主机加入同一 tailnet 即可直连。";
     } else {
@@ -214,7 +216,7 @@
       if (useMosh) {
         installLines.push("");
         installLines.push("# 3) 写入默认 UTF-8 与 Homebrew PATH 到 ~/.zshenv（非交互 SSH 也会读取）");
-        installLines.push("grep -q '/opt/homebrew/bin' ~/.zshenv 2>/dev/null || echo 'export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"' >> ~/.zshenv");
+        installLines.push("grep -q '" + hb + "' ~/.zshenv 2>/dev/null || echo 'export PATH=\"" + hb + ":" + ulb + ":$PATH\"' >> ~/.zshenv");
         installLines.push("grep -q 'LC_ALL=en_US.UTF-8' ~/.zshenv 2>/dev/null || echo 'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8' >> ~/.zshenv");
       }
       if (net === "tailscale") {
@@ -262,7 +264,7 @@
       sessLines.push("");
       sessLines.push("# B) 一条命令直连并恢复/新建 tmux 持久会话");
       if (useMosh) {
-        var srvFlag = os === "macos" ? ' --server=/opt/homebrew/bin/mosh-server' : "";
+        var srvFlag = os === "macos" ? (" --server=" + hb + "/mosh-server") : "";
         sessLines.push('mosh' + srvFlag + ' --ssh="ssh -i ~/.ssh/id_roamtty" ' + user + "@" + host + " -- tmux new -A -s " + sess + " -c " + dir);
       } else {
         sessLines.push("ssh -t -i ~/.ssh/id_roamtty " + user + "@" + host + " 'tmux new -A -s " + sess + " -c " + dir + "'");

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>手机用 OpenCode CLI：SSH + tmux + mosh · Roamtty</title>
+<meta name="description" content="不暴露公网端口、不走第三方中转，在 iPhone 或 Android 上用 SSH + tmux + mosh 直连电脑跑官方 OpenCode CLI，支持桌面多窗口无感续接、长工具链进度追踪与画中画。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/blog/opencode-cli-on-phone/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/opencode-cli-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/opencode-cli-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/opencode-cli-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=823889ec4f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="手机用 OpenCode CLI：SSH + tmux + mosh · Roamtty">
+<meta property="og:description" content="不暴露公网端口、不走第三方中转，在 iPhone 或 Android 上用 SSH + tmux + mosh 直连电脑跑官方 OpenCode CLI，支持桌面多窗口无感续接、长工具链进度追踪与画中画。">
+<meta property="og:url" content="https://roamtty.com/zh/blog/opencode-cli-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="手机用 OpenCode CLI：SSH + tmux + mosh · Roamtty">
+<meta name="twitter:description" content="不暴露公网端口、不走第三方中转，在 iPhone 或 Android 上用 SSH + tmux + mosh 直连电脑跑官方 OpenCode CLI，支持桌面多窗口无感续接、长工具链进度追踪与画中画。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机用 OpenCode CLI：直连 SSH、tmux 与桌面会话续接", "item": "https://roamtty.com/zh/blog/opencode-cli-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机用 OpenCode CLI：直连 SSH、tmux 与桌面会话续接", "description": "不暴露公网端口、不走第三方中转，在 iPhone 或 Android 上用 SSH + tmux + mosh 直连电脑跑官方 OpenCode CLI，支持桌面多窗口无感续接、长工具链进度追踪与画中画。", "url": "https://roamtty.com/zh/blog/opencode-cli-on-phone/", "wordCount": 1484, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/opencode-cli-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手机连 OpenCode 必须运行 opencode serve 或开放网页端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。把普通 opencode 放在 tmux 中，通过 Tailscale + SSH / mosh 直连即可，既不用暴露 HTTP 端口，又能同时保留完整本地 Shell、MCP 工具与所有开发依赖。"}}, {"@type": "Question", "name": "手机锁屏或者从 Wi-Fi 切到 5G 时，OpenCode 的重构任务会断吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。tmux 保证了 OpenCode 进程始终在主机后台持续运行，原生 mosh v2 会在切网时自动恢复终端画面，不需要重新握手登录。"}}, {"@type": "Question", "name": "Roamtty 会读取我的 OpenCode API Key 或中转模型请求吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。Roamtty 纯本地运行、没有任何云端后端，OpenCode 始终直接从你自己的电脑发请求；Roamtty 只做只读状态采集用于展示进度卡片与完成提醒。"}}, {"@type": "Question", "name": "可以在 Roamtty 里同时管理 OpenCode、Claude Code 和 Codex 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Claude Code、Codex、Antigravity（agy）、Grok、OpenCode 与 Pi 六款官方 CLI 统一汇总在同一个按高频排序的会话列表里，整体手机方案对比可参考《在手机上用 Claude Code、Codex 与 agy》。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="lang" href="/blog/opencode-cli-on-phone/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">手机远程用 OpenCode 的三种常见方式</a></li><li><a href="#setup">第一步：两分钟准备好主机端 OpenCode 环境</a></li><li><a href="#roamtty-opencode">第二步：在 iPhone / Android 上获得原生 OpenCode v2 体验</a></li><li><a href="#continue-desktop">第三步：把电脑上正在跑的 OpenCode 窗口无感接到手机</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
+<h1>手机用 OpenCode CLI：直连 SSH、tmux 与桌面会话续接</h1>
+<p class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-opencode-cli-on-phone.jpg?v=07b8119407" width="1200" height="630" fetchpriority="high" alt="手机用 OpenCode CLI：直连 SSH、tmux 与桌面会话续接"></figure>
+<p>想在手机上安全地驱动电脑里的 <strong>OpenCode CLI</strong>、又不想把 Web 服务端口暴露到公网，最稳妥的做法是把 <code>opencode</code> 放进主机的 <code>tmux</code>（Windows 用 <code>psmux</code>）会话，再经 Tailscale + SSH + <code>mosh</code> 直连原机。配合 Roamtty，还能直接获得 OpenCode v2 会话进度追踪、桌面多窗口无感续接、完成通知以及用于查看网页和登录授权的远程桌面画中画。</p>
+
+<h2 id="compare">手机远程用 OpenCode 的三种常见方式</h2>
+<p>离开电脑后控制 OpenCode，常见路线主要有三条，差别集中在端口暴露面、切网稳定性与是否保留完整 Shell 环境：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>对比维度</th><th><code>opencode serve</code> / Web 套壳客户端</th><th>普通手机 SSH 客户端</th><th>Roamtty（直连 SSH + <code>tmux</code> + <code>mosh</code>）</th></tr>
+</thead>
+<tbody>
+<tr><td>网络暴露面</td><td>需要常驻 Web/API 监听端口（需再套内网或反代）</td><td>仅 SSH 端口（或 Tailscale 内网 IP）</td><td><strong>仅 SSH 与按需加密 UDP</strong>，零常驻 Web/桌面监听端口</td></tr>
+<tr><td>Wi-Fi 切 5G</td><td>WebSocket 重连，页面状态易刷新</td><td>无 mosh 时 TCP 容易僵死</td><td><strong>原生 mosh v2</strong> 无感漫游（8 秒自动回退 SSH）</td></tr>
+<tr><td>桌面无缝续接</td><td>须提前以服务模式启动</td><td>手动 <code>tmux attach</code>，会与电脑互相抢窗口</td><td><strong>只读识别 + 不可变窗口 ID 隔离</strong>（<code>session:@windowId</code>）</td></tr>
+<tr><td>完整 Shell 与多工具</td><td>局限于套壳 UI</td><td>有完整 Shell，但缺少 Agent 状态卡片</td><td>完整 Shell + OpenCode / Claude / Codex / <code>agy</code> / Grok / Pi 统一管理</td></tr>
+<tr><td>浏览器与 2FA 接管</td><td>无法直接点电脑浏览器</td><td>纯文本终端无法操作图形界面</td><td><strong>虚拟主屏 + 无边框画中画</strong>与一键 <code>localhost</code> 预览</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="setup">第一步：两分钟准备好主机端 OpenCode 环境</h2>
+<p>不需要改动你现有的仓库配置、MCP 工具或 <code>AGENTS.md</code>，只要保证主机装好 <code>tmux</code> 和 <code>mosh</code>，并确认本机 <code>opencode</code> 能正常运行（也可以直接用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>按系统生成命令）：</p>
+<pre><code># Ubuntu / Debian
+sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh
+
+# macOS (Homebrew)
+brew install tmux mosh
+
+# 确认本机 OpenCode 正常并放入持久 tmux 会话
+opencode --version
+tmux new -A -s opencode-work
+cd ~/my-repo
+opencode</code></pre>
+<p>主机在家里或办公室路由器后面时，配好 <a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> 即可通过私有 <code>100.x.y.z</code> 地址直连，无需在公网开放任何端口。</p>
+
+<h2 id="roamtty-opencode">第二步：在 iPhone / Android 上获得原生 OpenCode v2 体验</h2>
+<div class="pair">
+<div>
+<p>普通 SSH 客户端虽然也能敲 <code>opencode</code>，但真正在小屏上盯重构任务时，频繁按 <code>Esc</code> / <code>Tab</code>、长工具调用看不到状态、跑完没提醒很快就会让人烦躁。Roamtty 在纯本地 SSH 与 <code>tmux</code> 之上补齐了面向 OpenCode 的移动端细节：</p>
+<ul>
+<li><strong>6 大官方 CLI 统一启动</strong>：在新建会话页里，OpenCode 与 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、Pi 并列展示，并按 14 天高频衰减自动把你最常用的工具排在前面。</li>
+<li><strong>深度适配 OpenCode v2（<code>session_v2</code>）</strong>：只读解析本地 SQLite 会话状态，即使单轮任务连续执行超过 16 步工具调用，依然准确显示你的 <code>❯</code> 提示词、运行耗时、回复摘要与上下文进度，并在任务完成或等待确认时推送去重通知。</li>
+<li><strong>单手快捷键与图片/文件直传</strong>：长按悬浮小幽灵单手滑选 <code>Esc</code>、<code>Ctrl+C</code>、<code>Shift+Tab</code> 与方向键；点 6 项操作栏的附件图标即可把界面截图或报错日志直接上传到主机并插进提示词。</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/showcase/iphone-agents-zh.webp?v=bc26a393b1" width="1206" height="2622" loading="lazy" alt="Roamtty iPhone 实机截图：新建会话面板一键启动 OpenCode、Claude Code、Codex 与 agy">
+<figcaption>实机界面：在新建会话页一键直连主机启动 OpenCode 与其他官方 AI CLI。</figcaption>
+</figure>
+</div>
+
+<h2 id="continue-desktop">第三步：把电脑上正在跑的 OpenCode 窗口无感接到手机</h2>
+<div class="pair">
+<div>
+<p>如果你已经在电脑终端的 <code>tmux</code> 里启动了 OpenCode，临时要离开工位，不用关掉重来，也不用改任何桌面 Shell 配置：</p>
+<ol class="steps">
+<li>打开手机上的 Roamtty，点 <strong>+ → 继续会话</strong>。客户端会只读扫描电脑里尚未挂钩的 <code>tmux</code> 窗格，把每个正在跑的 OpenCode 窗口连同实时状态与提示词列出来（电脑新开窗口绝不会自动往手机塞卡片）。</li>
+<li>点选对应的 OpenCode 窗口接入。多窗口 <code>tmux</code> 会自动按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图挂载，手机切窗口不会抢电脑屏幕焦点，关掉手机视图也不会杀掉桌面原会话（技术细节见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">1.0.12 桌面 tmux 续接更新</a>》）。</li>
+<li>如果 OpenCode 顺手起了本地前端服务，轻点终端里的 <code>localhost</code> 链接即可隧道预览（详见《<a href="/zh/blog/preview-remote-localhost-on-phone/">手机预览远程 localhost 网页</a>》）；遇到浏览器 OAuth 或 2FA 弹窗，随时唤出无边框远程桌面画中画亲自处理（详见《<a href="/zh/blog/mobile-computer-use-2fa-login/">AI 遇登录与 2FA 画中画接管</a>》）。</li>
+</ol>
+</div>
+<figure>
+<img src="/assets/screens/showcase/iphone-resume-zh.webp?v=5eeec05fda" width="1206" height="2622" loading="lazy" alt="Roamtty iPhone 实机截图：按窗口隔离无感续接电脑上运行中的 tmux 会话">
+<figcaption>实机界面：出门时直接续接电脑上的 tmux 会话，手机与桌面窗口互不干扰。</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>手机连 OpenCode 必须运行 opencode serve 或开放网页端口吗？</summary>
+<p>不需要。把普通 <code>opencode</code> 放在 <code>tmux</code> 中，通过 Tailscale + SSH / mosh 直连即可，既不用暴露 HTTP 端口，又能同时保留完整本地 Shell、MCP 工具与所有开发依赖。</p></details>
+<details><summary>手机锁屏或者从 Wi-Fi 切到 5G 时，OpenCode 的重构任务会断吗？</summary>
+<p>不会。<code>tmux</code> 保证了 OpenCode 进程始终在主机后台持续运行，原生 <code>mosh</code> v2 会在切网时自动恢复终端画面，不需要重新握手登录。</p></details>
+<details><summary>Roamtty 会读取我的 OpenCode API Key 或中转模型请求吗？</summary>
+<p>不会。Roamtty 纯本地运行、没有任何云端后端，OpenCode 始终直接从你自己的电脑发请求；Roamtty 只做只读状态采集用于展示进度卡片与完成提醒。</p></details>
+<details><summary>可以在 Roamtty 里同时管理 OpenCode、Claude Code 和 Codex 吗？</summary>
+<p>可以。Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 六款官方 CLI 统一汇总在同一个按高频排序的会话列表里，整体手机方案对比可参考《<a href="/zh/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy</a>》。</p></details>
+
+<aside class="post-cta"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画，无订阅一次买断。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="https://apps.apple.com/app/id6826986771">App Store</a><a href="https://play.google.com/store/apps/details?id=com.roamtty.app">Google Play</a><a href="https://testflight.apple.com/join/RcxqAPJq">iOS TestFlight 公测</a><a href="https://play.google.com/apps/testing/com.roamtty.app">Play 公开测试</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li><li><a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a></li><li><a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

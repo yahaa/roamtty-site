@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run Claude Code &amp; Codex on Windows via Phone SSH · Roamtty</title>
+<meta name="description" content="Connect your phone to Windows 10/11 via SSH &amp; Tailscale to run Claude Code, Codex &amp; agy: OpenSSH + psmux vs WSL2 mosh, admin key ACLs &amp; virtual display.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Run Claude Code &amp; Codex on Windows via Phone SSH · Roamtty">
+<meta property="og:description" content="Connect your phone to Windows 10/11 via SSH &amp; Tailscale to run Claude Code, Codex &amp; agy: OpenSSH + psmux vs WSL2 mosh, admin key ACLs &amp; virtual display.">
+<meta property="og:url" content="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run Claude Code &amp; Codex on Windows via Phone SSH · Roamtty">
+<meta name="twitter:description" content="Connect your phone to Windows 10/11 via SSH &amp; Tailscale to run Claude Code, Codex &amp; agy: OpenSSH + psmux vs WSL2 mosh, admin key ACLs &amp; virtual display.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Running Claude Code, Codex & agy on Windows 10/11 from Your Phone", "item": "https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Running Claude Code, Codex & agy on Windows 10/11 from Your Phone", "description": "Connect your phone to Windows 10/11 via SSH & Tailscale to run Claude Code, Codex & agy: OpenSSH + psmux vs WSL2 mosh, admin key ACLs & virtual display.", "url": "https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/", "wordCount": 1108, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Windows OpenSSH keep asking for my password after I added authorized_keys?", "acceptedAnswer": {"@type": "Answer", "text": "On Windows 10 and 11, any user in the Administrators group must place public keys in C:\\ProgramData\\ssh\\administrators_authorized_keys instead of %USERPROFILE%\\.ssh\\authorized_keys, and inherited permissions must be removed with icacls.exe so only SYSTEM and Administrators have access."}}, {"@type": "Question", "name": "Does mosh work natively on Windows PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no official native Win32 mosh-server for PowerShell. Use OpenSSH + psmux for native Windows sessions (Roamtty reconnects and reattaches automatically), or run sshd + tmux + mosh-server inside WSL2 Ubuntu for UDP roaming."}}, {"@type": "Question", "name": "How is psmux different from tmux on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "psmux is a Windows ConPTY terminal multiplexer with tmux-compatible session persistence so PowerShell and Win32 CLI processes stay alive across SSH disconnects. Roamtty detects Windows hosts automatically and uses psmux in place of tmux (and can install it via winget from the host menu)."}}, {"@type": "Question", "name": "Do I need Windows Pro or open RDP port 3389 for Roamtty’s Windows remote desktop?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty’s roamtty-desktop plugin bootstraps over your existing SSH connection with zero listening public TCP ports, works on both Windows Home and Windows Pro (Windows 10 1903+ and Windows 11), and uses a virtual display driver (IddCx / signed MttVDD) rather than RDP."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="nav-cta" href="#get-roamtty">Get App</a><a class="lang" href="/zh/blog/windows-ssh-psmux-ai-coding-on-phone/" hreflang="zh" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#compare">Native Windows OpenSSH + psmux vs WSL2 Ubuntu + mosh</a></li><li><a href="#native-windows">Path A: Native Windows 10/11 with OpenSSH Server and psmux</a></li><li><a href="#wsl2-mosh">Path B: WSL2 Ubuntu when you want native Mosh UDP roaming</a></li><li><a href="#sleep-and-desktop">Prevent idle sleep and handle Windows OAuth / 2FA without RDP</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>Running Claude Code, Codex &amp; agy on Windows 10/11 from Your Phone</h1>
+<p class="meta"><time datetime="2026-12-16">December 16, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc" width="1200" height="630" fetchpriority="high" alt="Running Claude Code, Codex &amp; agy on Windows 10/11 from Your Phone"></figure>
+<p>You can drive official Claude Code, Codex, Antigravity (<code>agy</code>), OpenCode, Grok, and Pi on a Windows 10 or 11 PC from your phone in two ways: run native <strong>Windows OpenSSH Server + <code>psmux</code></strong> when your repositories live in PowerShell or MSVC, or run <strong>WSL2 Ubuntu + <code>sshd</code> + <code>tmux</code> + <code>mosh-server</code></strong> when you want Linux tooling and UDP cellular roaming. Pair either setup with Tailscale so port 22 never touches the public internet.</p>
+
+<h2 id="compare">Native Windows OpenSSH + psmux vs WSL2 Ubuntu + mosh</h2>
+<p>Pick one path based on where your compilers and Git checkouts live:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Layer</th><th>Native Windows (<code>OpenSSH + psmux</code>)</th><th>WSL2 Ubuntu (<code>sshd + tmux + mosh</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td>Best for</td><td>Win32 / .NET / MSVC / Unity / PowerShell repos on <code>C:\</code> or <code>D:\</code></td><td>Node, Python, Rust, Go &amp; Docker repos inside the Linux ext4 filesystem</td></tr>
+<tr><td>Session persistence</td><td><strong><code>psmux</code></strong> (tmux-compatible multiplexer for Windows ConPTY)</td><td>Standard Linux <strong><code>tmux</code></strong> (supports multi-window desktop continuation)</td></tr>
+<tr><td>Cellular roaming</td><td>Encrypted TCP SSH over Tailscale (auto-reconnects into <code>psmux</code>)</td><td><strong>Native <code>mosh</code> UDP</strong> (60000–61000) + 8 s automatic SSH fallback</td></tr>
+<tr><td>Authorized keys path</td><td><code>C:\ProgramData\ssh\administrators_authorized_keys</code> for admin users</td><td>Standard <code>~/.ssh/authorized_keys</code> (<code>chmod 600</code>)</td></tr>
+<tr><td>Windows GUI &amp; OAuth</td><td>Direct via <code>roamtty-desktop</code> v0.9.35 Virtual Primary Display over SSH</td><td>Connect a second host card to native Windows SSH for full Windows GUI</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="native-windows">Path A: Native Windows 10/11 with OpenSSH Server and psmux</h2>
+<p>Windows 10 (1903+) and Windows 11 include Microsoft’s official OpenSSH Server. Run PowerShell as Administrator to enable <code>sshd</code>, switch the default SSH shell from legacy <code>cmd.exe</code> to PowerShell, and install <code>psmux</code> so closing your phone never kills a running AI agent:</p>
+<pre><code># 1. Enable and start Microsoft OpenSSH Server (Administrator PowerShell)
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
+
+# 2. Set PowerShell as the default SSH login shell
+New-ItemProperty -Path "HKLM:\SOFTWARE\OpenSSH" -Name DefaultShell `
+  -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
+  -PropertyType String -Force
+
+# 3. Install psmux (or let Roamtty's Add Host auto-installer run winget for you)
+winget install psmux</code></pre>
+
+<h3 id="admin-keys">Fix the Windows Administrator public-key trap</h3>
+<p>The most common Windows SSH failure happens right after pasting a public key into <code>C:\Users\&lt;you&gt;\.ssh\authorized_keys</code>. If your Windows user belongs to the local <strong>Administrators</strong> group, OpenSSH ignores your user folder by default and reads <code>C:\ProgramData\ssh\administrators_authorized_keys</code> instead, rejecting the file if any account other than <code>SYSTEM</code> and <code>Administrators</code> has read access:</p>
+<pre><code># Append your phone's dedicated Ed25519 public key for an Administrator account
+$KeyFile = "C:\ProgramData\ssh\administrators_authorized_keys"
+Add-Content -Path $KeyFile -Value "ssh-ed25519 AAAA... roamtty-phone" -Encoding UTF8
+
+# Strip inherited permissions and grant access strictly to SYSTEM and Administrators
+icacls.exe $KeyFile /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F"</code></pre>
+<p>Standard non-admin Windows accounts still use <code>$env:USERPROFILE\.ssh\authorized_keys</code>. Install <a href="https://tailscale.com/download">Tailscale for Windows</a>, run <code>tailscale ip -4</code> to get your PC’s private <code>100.x.y.z</code> address, and generate a phone-only Ed25519 key (or build the full script in our <a href="/tools/mobile-ssh-setup/">Mobile SSH Setup Generator</a>).</p>
+
+<h2 id="wsl2-mosh">Path B: WSL2 Ubuntu when you want native Mosh UDP roaming</h2>
+<div class="pair">
+<div>
+<p>Because <code>mosh-server</code> relies on POSIX pseudoterminals, there is no native Windows PowerShell <code>mosh-server</code> binary. If you code on trains or unstable 5G and want instant local echo plus UDP IP roaming, run your AI CLIs inside <strong>WSL2 Ubuntu</strong> on a separate SSH port such as <code>2222</code>:</p>
+<pre><code># Inside WSL2 Ubuntu
+sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh locales
+sudo locale-gen en_US.UTF-8
+sudo sed -i 's/^#\?Port .*/Port 2222/' /etc/ssh/sshd_config
+sudo service ssh restart</code></pre>
+<p>On Windows 11 22H2+, setting <code>networkingMode=mirrored</code> under <code>[wsl2]</code> in <code>%USERPROFILE%\.wslconfig</code> shares your Windows Tailscale interface directly with WSL2, or you can run Tailscale inside WSL2 itself. Keep your repos inside the Linux home directory (<code>~/projects</code>) rather than <code>/mnt/c/</code> so Git status and file watchers stay fast. See our <a href="/blog/mosh-utf8-udp-troubleshooting/">Mosh &amp; UDP troubleshooting guide</a> if UDP 60000–61000 is blocked.</p>
+</div>
+<figure>
+<img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Roamtty streaming a Windows 11 desktop in landscape mode over SSH Virtual Primary Display">
+<figcaption>Real capture: Windows 11 desktop streamed over SSH in landscape mode with zero open RDP or VNC ports.</figcaption>
+</figure>
+</div>
+
+<h2 id="sleep-and-desktop">Prevent idle sleep and handle Windows OAuth / 2FA without RDP</h2>
+<div class="pair">
+<div>
+<p>A desktop PC that suspends 15 minutes after you leave home drops Tailscale, OpenSSH, and every running CLI. Disable AC standby once in PowerShell before heading out:</p>
+<pre><code># Keep Windows awake while plugged into AC power (monitors still turn off)
+powercfg /change standby-timeout-ac 0
+powercfg /change monitor-timeout-ac 10</code></pre>
+<p>Once added in Roamtty, native Windows hosts report live CPU, memory, disk, GPU, and listening ports through PowerShell host metrics on both Android and iOS, and launching Claude Code, Codex, <code>agy</code>, Grok, OpenCode, or Pi wraps sessions in <code>psmux</code> automatically (<a href="/blog/claude-code-codex-on-phone/">multi-CLI comparison</a>).</p>
+<p>When a browser test, OAuth consent screen, or Windows firewall dialog pops up, you do not need Windows Pro or an exposed RDP port <code>3389</code>. Tapping the monitor icon in Roamtty’s 5-tool action bar auto-deploys <code>roamtty-desktop</code> <code>v0.9.35</code> over SSH and creates a phone-fitted <strong>Virtual Primary Display</strong> on Windows 10/11 (using <code>IddCx</code> with a bundled signed <code>MttVDD</code> fallback, HiDPI scaling, and fast portrait/landscape rotation) so your Windows taskbar fits your phone screen (<a href="/blog/remote-desktop-for-ai-coding-on-phone/">remote desktop protocol comparison</a>). Running <code>roamtty-desktop.exe install</code> once as Administrator registers the Windows service so you can also unlock a locked Winlogon screen using Face ID, Touch ID, or Android Biometrics strictly over SSH.</p>
+</div>
+<figure>
+<img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="Roamtty on mobile viewing open Windows desktop windows on a phone-fitted Virtual Primary Display">
+<figcaption>Real capture: phone-fitted Windows Virtual Primary Display and window picker for browser logins and GUI checks.</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Why does Windows OpenSSH keep asking for my password after I added authorized_keys?</summary>
+<p>On Windows 10 and 11, any user in the <code>Administrators</code> group must place public keys in <code>C:\ProgramData\ssh\administrators_authorized_keys</code> instead of <code>%USERPROFILE%\.ssh\authorized_keys</code>, and inherited permissions must be removed with <code>icacls.exe</code> so only <code>SYSTEM</code> and <code>Administrators</code> have access.</p></details>
+<details><summary>Does mosh work natively on Windows PowerShell?</summary>
+<p>No. There is no official native Win32 <code>mosh-server</code> for PowerShell. Use OpenSSH + <code>psmux</code> for native Windows sessions (Roamtty reconnects and reattaches automatically), or run <code>sshd</code> + <code>tmux</code> + <code>mosh-server</code> inside WSL2 Ubuntu for UDP roaming.</p></details>
+<details><summary>How is psmux different from tmux on Windows?</summary>
+<p><code>psmux</code> is a Windows ConPTY terminal multiplexer with <code>tmux</code>-compatible session persistence so PowerShell and Win32 CLI processes stay alive across SSH disconnects. Roamtty detects Windows hosts automatically and uses <code>psmux</code> in place of <code>tmux</code> (and can install it via <code>winget</code> from the host menu).</p></details>
+<details><summary>Do I need Windows Pro or open RDP port 3389 for Roamtty’s Windows remote desktop?</summary>
+<p>No. Roamtty’s <code>roamtty-desktop</code> plugin bootstraps over your existing SSH connection with zero listening public TCP ports, works on both Windows Home and Windows Pro (Windows 10 1903+ and Windows 11), and uses a virtual display driver (<code>IddCx</code> / signed <code>MttVDD</code>) rather than RDP.</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode and Pi CLIs with mosh/tmux, live voice and borderless floating desktop PiP.</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_blog_windows-ssh-psmux-ai-coding-on-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>US$2.99 once in the US · No subscription · 100% local keys.</strong> Android 8.0+ &amp; iOS 16+.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + Mosh on Your Phone</a></li><li><a href="/blog/remote-desktop-for-ai-coding-on-phone/">Remote Desktop for Mobile AI Coding: 4 Options</a></li><li><a href="/blog/claude-code-codex-on-phone/">Claude Code, Codex &amp; agy on Your Phone: 3 Ways</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

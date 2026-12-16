@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="Roamtty 纯本地架构：AI 终端、语音与桌面 · Roamtty">
 <meta name="twitter:description" content="拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "item": "https://roamtty.com/zh/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "description": "拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。", "url": "https://roamtty.com/zh/blog/roamtty-architecture/", "wordCount": 4428, "datePublished": "2026-12-03", "dateModified": "2026-12-15", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 有没有云端中继服务器，会不会上传我的 SSH 密钥？", "acceptedAnswer": {"@type": "Answer", "text": "没有。Roamtty 零后端、无账号体系，私钥与密码仅加密存在 Android Keystore（AES-256-GCM）或仅限本机的 iOS Keychain 中，终端、语音与远程桌面数据全部在手机和你的主机之间端到端直连。"}}, {"@type": "Question", "name": "开启远程桌面或实时语音会在主机上常驻监听端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。主机端单文件 Rust 插件 roamtty-desktop 经过 SHA-256 校验，仅在需要时经由已认证的 SSH 会话按需拉起并协商临时 AES-128-GCM 加密 UDP 端口，UDP 不通时 3 秒内自动回退 SSH，主机不暴露常驻监听 TCP 端口。"}}, {"@type": "Question", "name": "Roamtty 怎么统计 AI 状态和 5 小时/周额度，会碰我的 Token 吗？", "acceptedAnswer": {"@type": "Answer", "text": "状态卡片与配额面板仅通过 SSH 被动读取官方 CLI 本地日志与只读状态钩子，不发额外模型请求，也不读取或上传任何 OAuth Token 与 API Key。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "item": "https://roamtty.com/zh/blog/roamtty-architecture/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 架构与实现原理：纯本地如何驱动 AI Agent、实时语音与远程桌面", "description": "拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。", "url": "https://roamtty.com/zh/blog/roamtty-architecture/", "wordCount": 4424, "datePublished": "2026-12-03", "dateModified": "2026-12-16", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/roamtty-architecture/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-architecture.jpg?v=f21c538a86", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Roamtty 有没有云端中继服务器，会不会上传我的 SSH 密钥？", "acceptedAnswer": {"@type": "Answer", "text": "没有。Roamtty 零后端、无账号体系，私钥与密码仅加密存在 Android Keystore（AES-256-GCM）或仅限本机的 iOS Keychain 中，终端、语音与远程桌面数据全部在手机和你的主机之间端到端直连。"}}, {"@type": "Question", "name": "开启远程桌面或实时语音会在主机上常驻监听端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。主机端单文件 Rust 插件 roamtty-desktop 经过 SHA-256 校验，仅在需要时经由已认证的 SSH 会话按需拉起并协商临时 AES-128-GCM 加密 UDP 端口，UDP 不通时 3 秒内自动回退 SSH，主机不暴露常驻监听 TCP 端口。"}}, {"@type": "Question", "name": "Roamtty 怎么统计 AI 状态和 5 小时/周额度，会碰我的 Token 吗？", "acceptedAnswer": {"@type": "Answer", "text": "状态卡片与配额面板仅通过 SSH 被动读取官方 CLI 本地日志与只读状态钩子，不发额外模型请求，也不读取或上传任何 OAuth Token 与 API Key。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -185,7 +185,7 @@
 
 <h2 id="agent-hooks">AI Agent 状态解析与额度统计：只读、被动、不碰凭据</h2>
 
-<p>在手机上同时盯好几个 AI 任务时，怎么在不劫持 CLI、不代理模型请求、也不读认证文件的前提下，把各个会话自动分成“待确认 / 运行中 / 已完成”，还能在角落里看到上下文进度和 5 小时 / 周额度？</p>
+<p>在手机上同时盯好几个 AI 任务时，怎么在不劫持 CLI、不代理模型请求、也不读认证文件的前提下，在跨主机扁平会话列表里实时呈现运行状态、未读完成圆点、上下文进度和 5 小时 / 周额度？</p>
 
 <figure class="diagram">
 <svg class="wide" viewBox="0 0 760 248" role="img" aria-label="AI Agent 状态与配额数据流：官方 CLI 触发轻量 Hook 写入 tmux 选项与本地配额缓存，Roamtty 通过 SSH 只读轮询">
@@ -225,8 +225,8 @@
 <rect class="group" x="526" y="12" width="224" height="224" rx="14"/>
 <text class="bold" x="638" y="36" text-anchor="middle">Roamtty 客户端</text>
 <rect class="box" x="540" y="54" width="196" height="50" rx="10"/>
-<text class="bold" x="638" y="76" text-anchor="middle">会话分组卡片</text>
-<text class="muted" x="638" y="94" text-anchor="middle">待确认 / 运行中 / 已完成</text>
+<text class="bold" x="638" y="76" text-anchor="middle">扁平会话卡片</text>
+<text class="muted" x="638" y="94" text-anchor="middle">置顶 · 运行中 · 未读</text>
 <rect class="box" x="540" y="114" width="196" height="48" rx="10"/>
 <text class="bold" x="638" y="136" text-anchor="middle">任务提醒通知</text>
 <text class="muted" x="638" y="152" text-anchor="middle">点击直达对应会话</text>
@@ -260,8 +260,8 @@
 <rect class="group" x="10" y="298" width="340" height="132" rx="14"/>
 <text class="bold" x="180" y="322" text-anchor="middle">Roamtty 手机端</text>
 <rect class="box" x="24" y="336" width="150" height="78" rx="10"/>
-<text class="bold" x="99" y="364" text-anchor="middle">分组卡片与通知</text>
-<text class="muted" x="99" y="388" text-anchor="middle">待确认 · 允许 · 追问</text>
+<text class="bold" x="99" y="364" text-anchor="middle">会话卡片与通知</text>
+<text class="muted" x="99" y="388" text-anchor="middle">置顶 · 未读 · 直达</text>
 <rect class="hl" x="186" y="336" width="150" height="78" rx="10"/>
 <text class="bold" x="261" y="364" text-anchor="middle">上下文与配额</text>
 <text class="muted" x="261" y="388" text-anchor="middle">5h / 7d 实时进度</text>

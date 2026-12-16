@@ -83,7 +83,7 @@
 <p>按各自官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code>、<code>agy</code>、<code>opencode</code> 或 <code>pi</code>，并<strong>先在主机本地登录一次</strong>。Roamtty 不自带模型额度，也不经手账号或 API Key。</p>
 <p><code>tmux</code>（Windows 下为 <code>psmux</code>）与 <code>mosh</code> 可直接在主机卡片的 <strong>⋮ → 安装插件</strong> 里一键安装（Linux 自动调用包管理器，macOS 识别 Homebrew / MacPorts，Windows 通过 winget 安装 <code>psmux</code>）。</p>
 </div>
-<figure><img src="/assets/screens/hosts-zh.webp?v=15c3e6fdb8" width="900" height="2000" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
+<figure><img src="/assets/screens/hosts-zh.webp?v=15c3e6fdb8" width="900" height="1800" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
 </div>
 
 <h2 id="hosts">添加主机</h2>
@@ -110,7 +110,7 @@
 <li><strong>普通</strong>：改文件或执行命令前先询问确认。</li>
 <li><strong>YOLO</strong>：跳过所有确认提示，仅建议在可信环境或隔离分支使用。</li>
 </ul>
-<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用（覆盖 Claude Code、Codex、Antigravity、OpenCode 与 Pi）、本会话 Token 统计以及 5 小时 / 7 天剩余额度——完整识别 <code>CODEX_HOME</code> 并在查看时自动刷新 Codex 与 macOS SSH <code>agy</code> 实时配额——也可一键触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
+<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用（覆盖 Claude Code、Codex、Antigravity、OpenCode 与 Pi）、本会话 Token 统计以及 5 小时 / 7 天剩余额度（识别 <code>CODEX_HOME</code>，查看时自动刷新 Codex 与 macOS SSH <code>agy</code> 实时配额），也可一键触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
 <p><strong>终端实时语音（Antigravity &amp; Codex）</strong>：在 <code>agy</code> 或 Codex CLI 终端中，轻点右侧小幽灵展开操作栏，点<strong>电话图标</strong>即可开启全双工实时语音。音频以 20 ms Opus 帧加自适应 RED 冗余经加密 UDP 直连你的主机（UDP 被拦自动回退 SSH），不经中继、不存录音，支持随时插话打断、在短时 tmux 终端掉线重连期间保持通话，以及 300 秒内续连。</p>
 <p>通话中小幽灵旁会显示状态微胶囊（计时 / 聆听中 / AI 回复中 / 已静音 / 网络不稳定），点按展开通话浮窗可一键<strong>静音</strong>、切换<strong>扬声器 / 听筒 / 蓝牙</strong>音频路由、展开操作栏或挂断；纯命令行无头 Linux 服务器同样可用。详见《<a href="/zh/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>》。</p>
 </div>
@@ -118,21 +118,21 @@
 </div>
 <div class="figs">
 <figure><img src="/assets/screens/launch-zh.webp?v=33723154be" width="900" height="2000" loading="lazy" alt="新建会话顶部继续会话，选择 Claude、Codex、Grok、Antigravity、OpenCode 与 Pi 官方 CLI"><figcaption>新建会话 · 6 大官方 CLI</figcaption></figure>
-<figure><img src="/assets/screens/voice-zh.webp?v=2096c8fde6" width="900" height="2000" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
-<figure><img src="/assets/screens/usage-zh.webp?v=be7aa508ae" width="900" height="2000" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
+<figure><img src="/assets/screens/voice-zh.webp?v=2096c8fde6" width="900" height="1800" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
+<figure><img src="/assets/screens/usage-zh.webp?v=be7aa508ae" width="900" height="1800" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
 <div class="pair"><div>
-<p>首页会话页置顶高亮<strong>运行中</strong>任务（运行中 Agent 图标外环带陶土色彗星跑马灯），并与<strong>待确认</strong>、<strong>已完成</strong>分组，按 14 天半衰期高频算法将常用会话排前（iPad 端统一双列网格），每台主机最多维护 8 个持久化会话：</p>
+<p>首页采用统一的无分组扁平会话列表，配备顶部状态筛选胶囊（<strong>全部</strong>、<strong>运行中</strong>、<strong>已完成</strong>）、前置主机标签、会话置顶、未读完成圆点与运行中 Agent 图标外环的陶土色彗星跑马灯。常用会话按 14 天半衰期高频算法排前（iPad 端统一双列网格），每台主机最多维护 8 个持久化会话：</p>
 <ul>
-<li><strong>单行紧凑卡片与 <code>❯</code> 提示符</strong>：卡片采用极简等宽 <code>❯</code> 命令行前缀，底部将左侧状态与耗时、右侧纯文本上下文与累计 Token 用量收进同一横行，去掉 <code>mosh</code>/<code>tmux</code> 标签、底部进度条与行内按钮，单击卡片直接进入会话。</li>
-<li><strong>电脑桌面 <code>tmux</code> 无感续接与多窗口隔离</strong>：点 <strong>+ → 继续会话</strong>即可只读识别电脑上已运行的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 与 Pi 桌面会话，还原完整状态、上下文与 Token 用量，无需改电脑配置也不会自动乱建卡片。多窗口会话按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图独立接入，电脑和手机互不抢焦点；重启 Agent 自动续接原对话。</li>
-<li>长按卡片可<strong>重命名</strong>（留空恢复自动标题）、<strong>关闭</strong>（结束远端 tmux 会话；若为桌面多窗口独立视图则只安全退出视图不杀原会话）或在主机离线时强制移除卡片。</li>
-<li>装有 <code>mosh</code> 时终端默认走加密 UDP，支持单调状态同步、快速 RTO 重传、启动与重连自动同步终端尺寸，8 秒收不到回应平滑回退 SSH。</li>
+<li><strong>单行紧凑卡片与 <code>❯</code> 提示符</strong>：卡片带前置主机标签与等宽 <code>❯</code> 命令行前缀，底部将左侧状态与耗时、右侧纯文本上下文与累计 Token 用量收进同一横行，单击卡片直接进入会话并清除未读圆点。</li>
+<li><strong>电脑桌面 <code>tmux</code> 续接与多窗口隔离</strong>：点 <strong>+ → 继续会话</strong>即可只读识别电脑上已运行的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 与 Pi 桌面会话，还原完整状态、上下文与 Token 用量，无需改电脑配置也不会自动乱建卡片。多窗口会话按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图独立接入，电脑和手机互不抢焦点、多设备重连不互踢；重启 Agent 自动续接原对话。</li>
+<li>长按卡片可<strong>置顶 / 取消置顶</strong>、<strong>重命名</strong>（留空恢复自动标题）、<strong>关闭</strong>（结束远端 tmux 会话；若为桌面多窗口独立视图则只退出视图不杀原会话）或在主机离线时强制移除卡片。</li>
+<li>装有 <code>mosh</code> 时终端默认走加密 UDP，支持单调状态同步、快速 RTO 重传、启动与重连自动同步终端尺寸，8 秒收不到回应自动回退 SSH。</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-zh.webp?v=79c84320ec" width="900" height="2000" loading="lazy" alt="会话列表：单行紧凑卡片与运行中彗星跑马灯高亮"><figcaption>会话状态与单行紧凑卡片</figcaption></figure>
+<figure><img src="/assets/screens/sessions-zh.webp?v=79c84320ec" width="900" height="1800" loading="lazy" alt="会话列表：单行紧凑卡片与运行中彗星跑马灯高亮"><figcaption>会话状态与单行紧凑卡片</figcaption></figure>
 </div>
 
 <h2 id="terminal">终端手势与操作栏</h2>
@@ -152,7 +152,7 @@
 </tbody>
 </table></div>
 <p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>（在 Pi 等隐藏光标的 TUI 界面中同样稳定锚定不跳动）；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围也会自动出现 <code>↑</code> / <code>↓</code> / <code>←</code> 方便挑命令。横屏左侧提供一键隐藏键盘按钮。</p>
-<p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序切换的快捷指令——7 款 AI CLI（<strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Grok</strong>、<strong>Gemini CLI</strong>、<strong>Antigravity CLI</strong>、<strong>OpenCode</strong>、<strong>Pi</strong>）统一 7 项布局，中轴固定为 <code>⇧Tab</code> 与 <code>^C</code>，无 tmux <code>^B</code> 及 OSC 52 冲突，并为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code>）配备专用问题回答快捷键（普通 Shell 提供 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>），滑到目标项松手即发送；<strong>点按小幽灵</strong>展开竖排<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
+<p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序切换的快捷指令，7 款 AI CLI（<strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Grok</strong>、<strong>Gemini CLI</strong>、<strong>Antigravity CLI</strong>、<strong>OpenCode</strong>、<strong>Pi</strong>）统一 7 项布局，中轴固定为 <code>⇧Tab</code> 与 <code>^C</code>，无 tmux <code>^B</code> 及 OSC 52 冲突，并为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code>）配备专用问题回答快捷键（普通 Shell 提供 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>），滑到目标项松手即发送；切会话入口位于右上角上下文环下方，<strong>点按小幽灵</strong>展开 5 项<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
 <ul>
 <li><strong>右上角活动会话弹框</strong>：移至右上角上下文环下方，一键查看跨主机全部活动会话、快速切换会话、直达主机详情、重启或关闭当前连接。</li>
 <li><strong>远程桌面</strong> · 通过显示器图标在全屏桌面和终端小窗之间选择。<a href="#desktop">按版本查看手势</a></li>
@@ -173,7 +173,7 @@
 <ul>
 <li><strong>SFTP 文件浏览</strong>：支持代码语法高亮、Markdown 与图片预览（文本双击、图片单击切全屏）、文件内搜索、新建文件夹、重命名、删除、复制路径、单个与批量下载，以及在当前目录直接打开终端或启动 AI Agent。</li>
 <li><strong>系统分享上传</strong>：在相册或其他 App 里直接分享图片或文件给 Roamtty 即可传进目标会话。iPhone 分享扩展支持照片、文件与文本（单次最多 20 项、总计 64 MiB），下载的文件直接落在系统“文件”App 的“我的 iPhone › Roamtty”。</li>
-<li><strong>主机监控</strong>：点主机卡片底部信息条查看顶部的 AI 用量汇总，以及每 3 秒刷新的 CPU、内存、磁盘、网络、GPU、高占用进程与监听端口列表——全面覆盖 Linux、macOS 与 <strong>Windows 原生 PowerShell 指标采集</strong>。</li>
+<li><strong>主机监控</strong>：点主机卡片底部信息条查看顶部的 AI 用量汇总，以及每 3 秒刷新的 CPU、内存、磁盘、网络、GPU、高占用进程与监听端口列表，覆盖 Linux、macOS 与 <strong>Windows 原生 PowerShell 指标采集</strong>。</li>
 <li><strong>端口预览</strong>：点击终端里的 <code>localhost</code> 链接，或直接点主机监控里的监听端口，经按需 SSH 隧道在手机内预览远端本地 Web 服务（原理与对比见《<a href="/zh/blog/preview-remote-localhost-on-phone/">手机预览远程 localhost 网页</a>》）。</li>
 </ul>
 <div class="figs">
@@ -194,11 +194,11 @@
 </tbody>
 </table></div>
 <p>使用全屏虚拟屏时，桌面会适配手机比例。在触控模式下，保持原始缩放，单指上下滑动即可滚动页面。需要对照代码时，把桌面留在当前会话的小窗里。拖动边角可改变大小，轻点小窗即可操作，控件闲置时自动隐藏。</p>
-<p>首次使用自动经 SSH 安装并校验 SHA-256 的 Rust 插件 <code>roamtty-desktop</code>，不监听公网 TCP 端口；版本过旧时自动升级。退出画面后后台默认保活 10 分钟（可在设置调整），再次进入约 1 秒恢复。更多更新细节见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">iOS 1.0.12 / Android 0.1.14 与 v0.9.32 更新说明</a>》、《<a href="/zh/changelog/">完整更新日志</a>》与《<a href="/zh/blog/mobile-computer-use-2fa-login/">AI 遇到登录或 2FA 怎么接管</a>》。</p>
+<p>首次使用自动经 SSH 安装并校验 SHA-256 的 Rust 插件 <code>roamtty-desktop</code>，不监听公网 TCP 端口；版本过旧时自动升级。退出画面后后台默认保活 10 分钟（可在设置调整），再次进入约 1 秒恢复。更多更新细节见《<a href="/zh/changelog/">完整更新日志</a>》、《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Wayland 与 5G 更新说明</a>》与《<a href="/zh/blog/mobile-computer-use-2fa-login/">AI 遇到登录或 2FA 怎么接管</a>》。</p>
 <ul>
-<li><strong>虚拟主屏（<code>v0.9.32</code>）</strong>：在 <strong>macOS 13+</strong>、<strong>Linux（X11、GNOME Mutter Wayland 与 wlroots）</strong> 与 <strong>Windows 10/11</strong> 上创建匹配手机比例的独立<strong>虚拟屏</strong>，默认自动提升为系统主屏（macOS 程序坞、Windows 完整任务栏直接出现在手机上，可在显示浮窗按主机开关 <code>--no-virtual-primary</code>），支持 HiDPI 与 <code>大 / 标准 / 小</code> 三档缩放、虚拟屏 / 原主屏切换、多选移入主屏窗口，以及断开时 <code>REQ_CLOSE</code> 干净回收并恢复原布局。</li>
-<li><strong>右侧液态玻璃悬浮胶囊坞</strong>：全屏轻点右侧小幽灵展开 6 项液态玻璃控制坞——<strong>显示</strong>（虚拟屏 / 原主屏切换、主屏开关与缩放浮窗）、<strong>窗口</strong>（窗口总览、显示桌面与多选移入主屏窗口浮窗）、<strong>键盘</strong>（覆盖 macOS、Windows 与 Linux Wayland/X11 的完整中日韩文输入法、物理 HID 键与 iOS 外接键盘，键盘弹出时自动将当前输入框平移至键盘上方）、<strong>文件</strong>、一键<strong>锁屏</strong>，以及<strong>设置</strong>（屏幕触控 / 鼠标指针、<strong>4 档帧率</strong> <code>30 / 60 / 90 / 120</code>、自动/流畅/清晰/原画画质、系统声音、剪贴板同步、仅观看模式、悬浮虚拟鼠标、按需开启的可拖动实时网络浮窗与断开后锁屏）。</li>
-<li><strong>三层纯 SSH 系统解锁</strong>：远端 macOS、Linux 或 Windows 锁屏时（甚至在首帧视频画面到来前），即可通过纯 SSH 加密的 <code>UNLOCK</code> 通道从手机直接解锁：轻点底部<strong>清透液态玻璃生物识别球</strong>（Face ID / Touch ID / Android 生物识别，复用已保存 SSH 密码或每台主机独立的锁屏密码/PIN）、平滑变形为内联密码胶囊手动输入，或在设置中点击<strong>输入系统密码</strong>。</li>
+<li><strong>虚拟主屏（<code>v0.9.35</code>）</strong>：在 <strong>macOS 13+</strong>、<strong>Linux（X11、GNOME Mutter Wayland 与 wlroots）</strong> 与 <strong>Windows 10/11</strong> 上创建匹配手机比例的独立<strong>虚拟屏</strong>，默认自动提升为系统主屏（macOS 程序坞、Windows 完整任务栏直接出现在手机上，可在显示浮窗按主机开关 <code>--no-virtual-primary</code>），支持横竖屏原地快速旋转、HiDPI 与 <code>大 / 标准 / 小</code> 三档缩放、虚拟屏 / 原主屏切换、多选移入主屏窗口，以及断开时 <code>REQ_CLOSE</code> 回收并恢复原布局。</li>
+<li><strong>右侧液态玻璃悬浮胶囊坞</strong>：全屏轻点右侧小幽灵展开 6 项液态玻璃控制坞，包含<strong>显示</strong>（虚拟屏 / 原主屏切换、主屏开关与缩放浮窗）、<strong>窗口</strong>（窗口总览、显示桌面与多选移入主屏窗口浮窗）、<strong>键盘</strong>（覆盖 macOS、Windows 与 Linux Wayland/X11 的完整中日韩文输入法、物理 HID 键与 iOS 外接键盘，键盘弹出时自动将当前输入框平移至键盘上方）、<strong>文件</strong>、一键<strong>锁屏</strong>，以及<strong>设置</strong>（屏幕触控 / 鼠标指针、<strong>4 档帧率</strong> <code>30 / 60 / 90 / 120</code>、自动/流畅/清晰/原画画质、系统声音、剪贴板同步、仅观看模式、悬浮虚拟鼠标、按需开启的可拖动实时网络浮窗与断开后锁屏）。</li>
+<li><strong>三层纯 SSH 系统解锁</strong>：远端 macOS、Linux 或 Windows 锁屏时（甚至在首帧视频画面到来前），即可通过纯 SSH 加密的 <code>UNLOCK</code> 通道从手机直接解锁：轻点底部<strong>清透液态玻璃生物识别球</strong>（Face ID / Touch ID / Android 生物识别，复用已保存 SSH 密码或每台主机独立的锁屏密码/PIN）、变形为内联密码胶囊手动输入，或在设置中点击<strong>输入系统密码</strong>。</li>
 </ul>
 <div class="table-wrap"><table>
 <thead>
@@ -222,7 +222,7 @@
 </ul>
 <p>流媒体优先走加密 UDP（60000–61000）+ Cauchy Reed-Solomon 前向纠错（<code>min_parity = 2</code>）、5G 锯齿抖动 GCC、12 帧突发队列、多帧 RTT 自适应乱序缓冲、输入即刻唤醒抓帧与零重排 H.264 SPS VUI，被防火墙阻挡时 3 秒内自动切换三通道优先级 SSH 回退，且空闲态主机 CPU 零空转；同一台主机同时仅限一台手机控制。</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-zh.webp?v=715d882446" width="900" height="2000" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
+<figure><img src="/assets/screens/pip-zh.webp?v=715d882446" width="900" height="1800" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
 <figure><img src="/assets/screens/desktop-zh.webp?v=5a5f84823e" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
 </div>

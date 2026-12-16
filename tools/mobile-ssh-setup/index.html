@@ -21,14 +21,14 @@
 <meta property="og:title" content="Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty">
 <meta property="og:description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
 <meta property="og:url" content="https://roamtty.com/tools/mobile-ssh-setup/">
-<meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=5a3811b82e">
+<meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=b6011afb85">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mobile SSH, Mosh &amp; tmux Setup Generator · Roamtty">
 <meta name="twitter:description" content="Free local generator for Ubuntu, macOS &amp; Windows: get tailored SSH, mosh, tmux/psmux &amp; Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode &amp; Pi.">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=5a3811b82e">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Mobile SSH, Mosh & tmux Setup Generator", "item": "https://roamtty.com/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "Mobile SSH, Mosh & tmux Setup Generator", "description": "Free local generator for Ubuntu, macOS & Windows: get tailored SSH, mosh, tmux/psmux & Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode & Pi.", "url": "https://roamtty.com/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool send my IP address or username to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page is pure static HTML and local browser JavaScript. Nothing is transmitted, logged, or stored anywhere."}}, {"@type": "Question", "name": "Why use Tailscale instead of port-forwarding SSH port 22?", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic cleanly without router rules."}}, {"@type": "Question", "name": "Why does macOS say mosh-server: command not found?", "acceptedAnswer": {"@type": "Answer", "text": "On Apple Silicon Macs, Homebrew installs into /opt/homebrew/bin, which non-interactive SSH shells often omit from PATH. Passing --server=/opt/homebrew/bin/mosh-server (included above) or updating your PATH fixes it immediately."}}, {"@type": "Question", "name": "Does mosh run natively on Windows PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "There is no native Windows PowerShell mosh-server. Use OpenSSH + psmux for native Windows sessions, or run SSH + tmux + mosh inside WSL2."}}]}]}</script>
+<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-en.jpg?v=b6011afb85">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Mobile SSH, Mosh & tmux Setup Generator", "item": "https://roamtty.com/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "Mobile SSH, Mosh & tmux Setup Generator", "description": "Free local generator for Ubuntu, macOS & Windows: get tailored SSH, mosh, tmux/psmux & Tailscale commands for Claude Code, Codex, agy, Grok, OpenCode & Pi.", "url": "https://roamtty.com/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool send my IP address or username to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page is pure static HTML and local browser JavaScript. Nothing is transmitted, logged, or stored anywhere."}}, {"@type": "Question", "name": "Why use Tailscale instead of port-forwarding SSH port 22?", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic without router port-forwarding rules."}}, {"@type": "Question", "name": "Why does macOS say mosh-server: command not found?", "acceptedAnswer": {"@type": "Answer", "text": "On Apple Silicon Macs, Homebrew installs into /opt/homebrew/bin, which non-interactive SSH shells often omit from PATH. Passing --server=/opt/homebrew/bin/mosh-server (included above) or updating your PATH fixes it immediately."}}, {"@type": "Question", "name": "Does mosh run natively on Windows PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "There is no native Windows PowerShell mosh-server. Use OpenSSH + psmux for native Windows sessions, or run SSH + tmux + mosh inside WSL2."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
 <div class="docs-body">
 <p class="crumb"><a href="/">← Home</a></p>
 <h1>Mobile SSH, Mosh &amp; tmux Setup Generator</h1>
-<p>Choose your host OS, network setup, and primary AI coding CLI to generate copy-ready installation commands, persistent session launch commands, and a hardened <code>~/.ssh/config</code> snippet. Everything runs locally in your browser—nothing is uploaded.</p>
+<p>Choose your host OS, network setup, and primary AI coding CLI to generate copy-ready installation commands, persistent session launch commands, and a hardened <code>~/.ssh/config</code> snippet. Everything runs locally in your browser; nothing is uploaded.</p>
 
 <h2 id="generator">Configure &amp; Generate Commands</h2>
 <section class="tool-panel" aria-label="Mobile SSH and AI terminal setup generator">
@@ -125,21 +125,22 @@
 <ul>
   <li><strong>Host &amp; Key</strong>: Enter your <code>100.x.x.x</code> Tailscale IP (or LAN IP), port <code>22</code>, and import your dedicated phone Ed25519 key so it stays separate from your laptop key.</li>
   <li><strong>Automatic tmux &amp; mosh</strong>: Leave session mode on <code>tmux</code>. Once <code>mosh-server</code> is installed on the host (or installed via Host menu → Install plugins), Roamtty prefers encrypted UDP automatically and falls back to SSH after 8 seconds. Live agent status and context usage appear on home session cards and in the terminal’s top-right context ring.</li>
-  <li><strong>Windows hosts</strong>: Native Windows uses SSH + <code>psmux</code> automatically; point Roamtty at your WSL2 SSH instance if you want native mosh UDP roaming.</li>
+  <li><strong>Windows hosts</strong>: Native Windows uses SSH + <code>psmux</code> automatically; point Roamtty at your WSL2 SSH instance if you want native mosh UDP roaming (step-by-step in our <a href="/blog/windows-ssh-psmux-ai-coding-on-phone/">Windows OpenSSH + psmux vs WSL2 guide</a>).</li>
 </ul>
 
 <h2 id="guides">Related Guides</h2>
 <ul>
+  <li><a href="/blog/windows-ssh-psmux-ai-coding-on-phone/">Running Claude Code, Codex &amp; agy on Windows 10/11 from Your Phone (OpenSSH + psmux vs WSL2)</a></li>
   <li><a href="/blog/tailscale-ssh-tmux-phone-guide/">Turning Your Computer Into a Pocket Dev Machine: Tailscale + SSH + tmux + Mosh</a></li>
   <li><a href="/blog/mosh-utf8-udp-troubleshooting/">Troubleshooting Mosh: UTF-8 Locales, UDP 60000–61000, and macOS PATH</a></li>
   <li><a href="/tools/mosh-troubleshooter/">Free Tool: Mosh, UDP &amp; tmux Connection Troubleshooter</a></li>
   <li><a href="/blog/claude-code-codex-on-phone/">Using Claude Code, Codex, and agy on Your Phone: 3 Approaches Compared</a></li>
-  <li><a href="/alternatives/">Compare Roamtty vs Termius, Blink Shell, Prompt 3, Moshi &amp; JuiceSSH</a></li>
+  <li><a href="/alternatives/">Compare Roamtty vs Termius, Blink Shell, Prompt 3, Termux, Moshi &amp; JuiceSSH</a></li>
 </ul>
 
 <h2 id="faq">Frequently Asked Questions</h2>
 <details><summary>Does this tool send my IP address or username to any server?</summary><p>No. This page is pure static HTML and local browser JavaScript. Nothing is transmitted, logged, or stored anywhere.</p></details>
-<details><summary>Why use Tailscale instead of port-forwarding SSH port 22?</summary><p>Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic cleanly without router rules.</p></details>
+<details><summary>Why use Tailscale instead of port-forwarding SSH port 22?</summary><p>Tailscale creates an end-to-end encrypted WireGuard mesh between your phone and computer without exposing SSH to internet-wide brute-force scans, and it carries mosh UDP traffic without router port-forwarding rules.</p></details>
 <details><summary>Why does macOS say mosh-server: command not found?</summary><p>On Apple Silicon Macs, Homebrew installs into <code>/opt/homebrew/bin</code>, which non-interactive SSH shells often omit from <code>PATH</code>. Passing <code>--server=/opt/homebrew/bin/mosh-server</code> (included above) or updating your PATH fixes it immediately.</p></details>
 <details><summary>Does mosh run natively on Windows PowerShell?</summary><p>There is no native Windows PowerShell <code>mosh-server</code>. Use OpenSSH + <code>psmux</code> for native Windows sessions, or run SSH + tmux + mosh inside WSL2.</p></details>
 

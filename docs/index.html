@@ -62,7 +62,7 @@
 <h1>Documentation</h1>
 <p class="meta">For Android 8.0+ and iOS 16+. See recent changes in the <a href="/changelog/">changelog</a>, answers on the <a href="/support/">support page</a>, or email <a href="mailto:support@roamtty.com">support@roamtty.com</a>.</p>
 
-<p>Roamtty is a local-only SSH and remote desktop client with no backend server and no user accounts. Official Claude Code, Codex, Grok, Antigravity (<code>agy</code>), OpenCode, and Pi CLIs stay on your own computer, IP address, and official login session—with no relay server and no access to your credentials.</p>
+<p>Roamtty is a local-only SSH and remote desktop client with no backend server and no user accounts. Official Claude Code, Codex, Grok, Antigravity (<code>agy</code>), OpenCode, and Pi CLIs stay on your own computer, IP address, and official login session, with no relay server and no access to your credentials.</p>
 
 <h2 id="quickstart">Quick start</h2>
 <ol class="steps">
@@ -83,7 +83,7 @@
 <p>Install <code>claude</code>, <code>codex</code>, <code>grok</code>, <code>agy</code>, <code>opencode</code>, or <code>pi</code> from their official docs and <strong>sign in once on the host</strong>. Roamtty does not include model quotas and never touches your accounts or API keys.</p>
 <p>Install <code>tmux</code> (<code>psmux</code> on Windows) and <code>mosh</code> directly from the host card’s <strong>⋮ → Install plugins</strong> sheet (uses the system package manager on Linux, Homebrew/MacPorts on macOS, and winget for <code>psmux</code> on Windows).</p>
 </div>
-<figure><img src="/assets/screens/hosts-en.webp?v=ab0d2efc11" width="900" height="2000" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
+<figure><img src="/assets/screens/hosts-en.webp?v=ab0d2efc11" width="900" height="1800" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
 </div>
 
 <h2 id="hosts">Add a host</h2>
@@ -93,7 +93,7 @@
 <li><strong>Auth</strong>: password (encrypted locally only when checked), private key (Ed25519 or RSA in OpenSSH/PEM format; encrypted keys work and passphrases are never saved), or keyboard-interactive login.</li>
 <li><strong>Session mode &amp; auto-install</strong>: leave on <strong>tmux</strong> (automatically uses <code>psmux</code> on native Windows hosts). Add Host enables default-on idempotent auto-installation of missing <code>tmux</code>/<code>psmux</code> and <code>mosh</code> binaries without touching existing installations.</li>
 <li><strong>Host fingerprint</strong>: verify the SHA-256 fingerprint on first connect. Later changes block login until you confirm via <strong>Verify again…</strong> in the host menu. On iPhone, allow iOS Local Network permission when prompted for LAN hosts.</li>
-<li><strong>Slim <code>16:7.2</code> OS host cards &amp; frecency order</strong>: host cards use a calm fixed ethereal OS backdrop, a crisp <code>40dp</code>/<code>40pt</code> bottom OS badge, a compact desktop entry hint scrim, reachability, and DNS + TCP latency—keeping offline hosts in full color (marked strictly by the offline pill) and ranking your most frequently used hosts first. On iPad, the Hosts grid caps cleanly at 2 columns. Tap the cover to open Remote Desktop, tap the bottom strip for live host details, or tap <strong>⋮</strong> to open a shell, browse files, launch an agent, install plugins, edit, or delete.</li>
+<li><strong>Slim <code>16:7.2</code> OS host cards &amp; frecency order</strong>: host cards use a fixed OS backdrop, a <code>40dp</code>/<code>40pt</code> bottom OS badge, a compact desktop entry hint scrim, reachability, and DNS + TCP latency. Offline hosts stay in full color (marked by an offline pill), and frequently used hosts rank first. On iPad, the Hosts grid caps at 2 columns. Tap the cover to open Remote Desktop, tap the bottom strip for live host details, or tap <strong>⋮</strong> to open a shell, browse files, launch an agent, install plugins, edit, or delete.</li>
 </ul>
 <details><summary>Optional: print SHA-256 fingerprints on your host</summary>
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
@@ -110,29 +110,29 @@
 <li><strong>Standard</strong>: asks before modifying files or running commands.</li>
 <li><strong>YOLO</strong>: skips confirmations; use only in trusted environments or isolated branches.</li>
 </ul>
-<p><strong>Context ring, compact &amp; quotas</strong>: a circular context indicator sits in the top-right corner of agent terminals (neutral gray below 75%, amber at 75–89%, coral-red at 90%+). Tap it to inspect the active model and reasoning effort, context window usage (Claude Code, Codex, Antigravity, OpenCode, and Pi), session token totals, and 5-hour / 7-day remaining quotas—honoring <code>CODEX_HOME</code> and refreshing live Codex and macOS SSH <code>agy</code> quotas automatically on view—or trigger <code>/compact</code> in one tap. Host details also display a 7-day / 30-day AI usage summary at the top.</p>
-<p><strong>Live voice (Antigravity &amp; Codex)</strong>: inside an <code>agy</code> or Codex CLI terminal, tap the ghost on the right edge and hit the <strong>phone icon</strong> for full-duplex live voice. Audio streams as 20 ms Opus frames with adaptive RED over encrypted UDP directly to your host (falling back to SSH if UDP is blocked)—no relay, no recordings saved, instant barge-in interruption, survival across transient tmux terminal drops, and 300-second reconnects across brief drops.</p>
+<p><strong>Context ring, compact &amp; quotas</strong>: a circular context indicator sits in the top-right corner of agent terminals (neutral gray below 75%, amber at 75–89%, coral-red at 90%+). Tap it to inspect the active model and reasoning effort, context window usage (Claude Code, Codex, Antigravity, OpenCode, and Pi), session token totals, and 5-hour / 7-day remaining quotas. The sheet honors <code>CODEX_HOME</code>, refreshes live Codex and macOS SSH <code>agy</code> quotas automatically on view, and lets you trigger <code>/compact</code> in one tap. Host details also display a 7-day / 30-day AI usage summary at the top.</p>
+<p><strong>Live voice (Antigravity &amp; Codex)</strong>: inside an <code>agy</code> or Codex CLI terminal, tap the ghost on the right edge and hit the <strong>phone icon</strong> for full-duplex live voice. Audio streams as 20 ms Opus frames with adaptive RED over encrypted UDP directly to your host (falling back to SSH if UDP is blocked), with no relay, no recordings saved, barge-in interruption, survival across transient tmux terminal drops, and 300-second reconnects across brief drops.</p>
 <p>During a call, a micro-pill below the ghost shows live call status and timer (listening, AI speaking, muted, or unstable link). Tap it to open the call popover for <strong>Mute</strong>, <strong>Speaker / Earpiece / Bluetooth</strong> route switching, opening the dock, or hanging up. Works on headless Linux servers with no GUI. See <a href="/blog/voice-ai-coding-on-phone/">Voice coding on your phone</a>.</p>
 </div>
 <figure><img src="/assets/screens/agent-en.webp?v=d0b894b1c3" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
 </div>
 <div class="figs">
 <figure><img src="/assets/screens/launch-en.webp?v=4f04dc06c3" width="900" height="2000" loading="lazy" alt="New session picker with Continue Session at top and Claude, Codex, Grok, Antigravity, OpenCode and Pi CLIs"><figcaption>New session · 6 official CLIs</figcaption></figure>
-<figure><img src="/assets/screens/voice-en.webp?v=5ee7de12b9" width="900" height="2000" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
-<figure><img src="/assets/screens/usage-en.webp?v=8d90f24f4a" width="900" height="2000" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
+<figure><img src="/assets/screens/voice-en.webp?v=5ee7de12b9" width="900" height="1800" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
+<figure><img src="/assets/screens/usage-en.webp?v=8d90f24f4a" width="900" height="1800" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
 </div>
 
 <h2 id="sessions">Sessions</h2>
 <div class="pair"><div>
-<p>The home screen spotlights <strong>Running</strong> sessions (with animated terracotta comet marquee rings around active agent logos) alongside <strong>Needs you</strong> and <strong>Done</strong> groups, ranking frequently used sessions first (14-day half-life frecency) and capping iPad grids at 2 columns, with up to 8 persistent sessions per host:</p>
+<p>The home screen uses a unified flat session list with top filter pills (<strong>All</strong>, <strong>Running</strong>, <strong>Done</strong>), leading host chips, session pins, unread completion dots, and animated terracotta comet marquee rings around active agent logos. Frequently used sessions rank first (14-day half-life frecency), iPad grids cap at 2 columns, and each host holds up to 8 persistent sessions:</p>
 <ul>
-<li><strong>Single-row compact cards &amp; <code>❯</code> prompt</strong>: each card displays your prompt with a crisp monospace <code>❯</code> chevron and pairs status + elapsed time on the left with pure-text context usage + cumulative tokens on the right in one clean row—free of <code>mosh</code>/<code>tmux</code> tags, bottom progress rails, or inline action buttons—so tapping anywhere opens the session directly.</li>
-<li><strong>Zero-intrusion desktop <code>tmux</code> continuation</strong>: tap <strong>+ → Continue session</strong> to resume existing desktop <code>tmux</code> sessions running Claude Code, Codex, <code>agy</code>, Grok, OpenCode, or Pi with full mobile status, context, and token parity—without modifying desktop configs or auto-spawning unwanted cards. Multi-window desktop sessions pin each window independently by immutable <code>#{window_id}</code> (<code>&lt;session&gt;:@&lt;window_id&gt;</code>) through temporary grouped views so phone and computer never yank each other’s active window, and restarting an agent automatically resumes the active conversation.</li>
-<li>Long-press a card to <strong>Rename</strong> (leave empty to restore the automatic title), <strong>Close</strong> (ends the remote tmux session, or only detaches the grouped mobile view for pinned desktop windows), or force-remove offline cards.</li>
+<li><strong>Single-row compact cards &amp; <code>❯</code> prompt</strong>: each card shows a leading host chip and your prompt with a monospace <code>❯</code> chevron, pairing status and elapsed time on the left with pure-text context usage and cumulative tokens on the right in one row. Tapping anywhere opens the session directly and clears its unread dot.</li>
+<li><strong>Desktop <code>tmux</code> continuation</strong>: tap <strong>+ → Continue session</strong> to resume existing desktop <code>tmux</code> sessions running Claude Code, Codex, <code>agy</code>, Grok, OpenCode, or Pi with full mobile status, context, and token parity, without modifying desktop configs or auto-spawning unwanted cards. Multi-window desktop sessions pin each window independently by immutable <code>#{window_id}</code> (<code>&lt;session&gt;:@&lt;window_id&gt;</code>) through temporary grouped views so phone and computer never yank each other’s active window or kick another connected device, and restarting an agent automatically resumes the active conversation.</li>
+<li>Long-press a card to <strong>Pin / Unpin</strong>, <strong>Rename</strong> (leave empty to restore the automatic title), <strong>Close</strong> (ends the remote tmux session, or only detaches the grouped mobile view for pinned desktop windows), or force-remove offline cards.</li>
 <li>When <code>mosh</code> is installed on the host, terminals prefer encrypted UDP with monotonic state tracking, fast RTO retries, automatic terminal-size sync on startup/reconnect, and 8-second SSH fallback if blocked.</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-en.webp?v=ed2a8c25e0" width="900" height="2000" loading="lazy" alt="Session list with single-row compact cards and running marquee spotlight"><figcaption>Session states &amp; compact cards</figcaption></figure>
+<figure><img src="/assets/screens/sessions-en.webp?v=ed2a8c25e0" width="900" height="1800" loading="lazy" alt="Session list with single-row compact cards and running marquee spotlight"><figcaption>Session states &amp; compact cards</figcaption></figure>
 </div>
 
 <h2 id="terminal">Terminal gestures &amp; action bar</h2>
@@ -152,13 +152,13 @@
 </tbody>
 </table></div>
 <p>An <strong>Esc</strong> key sits at the end of the cursor row and turns into <strong>Enter</strong> when you pause typing (staying anchored smoothly even in hidden-cursor TUIs like Pi). Typing a <code>/</code> slash command also surfaces <code>↑</code> / <code>↓</code> / <code>←</code> keys around the ghost. Landscape mode adds a dedicated hide-keyboard button on the left.</p>
-<p>The floating <strong>ghost</strong> on the right edge fades out smoothly when idle and returns on touch. <strong>Hold the ghost</strong> for context-aware quick commands tailored to the foreground program: unified 7-item command sets across all 7 coding CLIs (<strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Grok</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity CLI</strong>, <strong>OpenCode</strong>, and <strong>Pi</strong>) centered on <code>⇧Tab</code> and <code>^C</code> without tmux <code>^B</code> or OSC 52 conflicts—including dedicated question-answering shortcuts for Codex (<code>⇧←</code> / <code>⇧→</code>) and Antigravity (<code>^K</code>)—or <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code> in a plain shell. <strong>Tap the ghost</strong> to expand the vertical <strong>Terminal Action Bar</strong> (automatically arranges into a two-column pill in landscape when space permits):</p>
+<p>The floating <strong>ghost</strong> on the right edge fades out when idle and returns on touch. <strong>Hold the ghost</strong> for context-aware quick commands tailored to the foreground program: unified 7-item command sets across all 7 coding CLIs (<strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Grok</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity CLI</strong>, <strong>OpenCode</strong>, and <strong>Pi</strong>) centered on <code>⇧Tab</code> and <code>^C</code> without tmux <code>^B</code> or OSC 52 conflicts, including dedicated question-answering shortcuts for Codex (<code>⇧←</code> / <code>⇧→</code>) and Antigravity (<code>^K</code>), or <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code> in a plain shell. The session switcher sits in the top-right stack below the context ring, and <strong>tapping the ghost</strong> expands the 5-tool <strong>Terminal Action Bar</strong> (arranged into a two-column pill in landscape when space permits):</p>
 <ul>
 <li><strong>Top-right session switcher popover</strong>: sits right below the context ring to list active sessions across hosts, jump between sessions, open host details, restart, or close.</li>
-<li><strong>Remote desktop</strong> · Use the monitor icon to open a full-screen desktop or a floating window. <a href="#desktop">Check gestures for your version</a>.</li>
+<li><strong>Remote desktop</strong>: use the monitor icon to open a full-screen desktop or a floating window. <a href="#desktop">Check gestures for your version</a>.</li>
 <li><strong>Live voice</strong>: start or control full-duplex voice calls inside <code>agy</code> and Codex terminals.</li>
 <li><strong>Unified files</strong>: tap to browse, upload, and batch download in one sheet; long-press to quick-upload directly. Active transfer progress appears in a unified top capsule.</li>
-<li><strong>Photo &amp; any-file attachment</strong>: tap to pick photos, or long-press to pick any local file—uploaded to <code>/tmp</code> with its remote path pasted straight into the prompt.</li>
+<li><strong>Photo &amp; any-file attachment</strong>: tap to pick photos, or long-press to pick any local file, which uploads to <code>/tmp</code> and pastes its remote path into the prompt.</li>
 <li><strong>Common commands &amp; left Terminal Settings popover</strong>: plain shell sessions include a remote shell-history commands button (kept hidden on agent sessions). The left-anchored Terminal Settings popover provides <strong>Edit text</strong> (draft editor with separate Send and Enter actions), Paste, an inline font-size stepper, Pin / Unpin dock, and Hide dock.</li>
 </ul>
 <div class="figs">
@@ -173,7 +173,7 @@
 <ul>
 <li><strong>SFTP file browser</strong>: syntax-highlighted code, Markdown and image previews (double-tap text or tap images for full screen), in-file search, new folder, rename, delete, copy path, single and batch downloads, plus launching a terminal or AI agent in the current folder.</li>
 <li><strong>System share upload</strong>: share photos or files from other apps straight into a Roamtty session. On iPhone, the Share Extension supports photos, files, and text (up to 20 items / 64 MiB per batch), and downloads land in the Files app under <em>On My iPhone › Roamtty</em>.</li>
-<li><strong>Host monitor</strong>: tap any host card’s bottom strip for its top AI usage summary plus live CPU, memory, disk, network, GPU, top processes, and listening ports refreshed every 3 seconds—with native Windows PowerShell host metrics alongside Linux and macOS.</li>
+<li><strong>Host monitor</strong>: tap any host card’s bottom strip for its top AI usage summary plus live CPU, memory, disk, network, GPU, top processes, and listening ports refreshed every 3 seconds, with native Windows PowerShell host metrics alongside Linux and macOS.</li>
 <li><strong>Port preview</strong>: tap any <code>localhost</code> link in terminal output or a listening port in Host details to preview local web servers over an on-demand SSH tunnel (<a href="/blog/preview-remote-localhost-on-phone/">four approaches compared</a>).</li>
 </ul>
 <div class="figs">
@@ -194,11 +194,11 @@
 </tbody>
 </table></div>
 <p>The virtual display fits your phone in full screen. In touch mode at the original zoom level, swipe vertically with one finger to scroll. Keep the desktop in a floating window to see the code alongside it. Drag a corner to resize, then tap inside to interact. The controls hide automatically.</p>
-<p>First use auto-installs the SHA-256-verified Rust plugin <code>roamtty-desktop</code> over SSH with zero listening TCP ports, and automatically updates outdated versions. Connections stay warm in the background (10-minute default, configurable in Settings) and resume in roughly 1 second. See also <a href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/">iOS 1.0.12 / Android 0.1.14 &amp; v0.9.32 release notes</a>, the <a href="/changelog/">full Changelog</a>, and <a href="/blog/mobile-computer-use-2fa-login/">Handling OAuth and 2FA logins</a>.</p>
+<p>First use auto-installs the SHA-256-verified Rust plugin <code>roamtty-desktop</code> over SSH with zero listening TCP ports, and automatically updates outdated versions. Connections stay warm in the background (10-minute default, configurable in Settings) and resume in roughly 1 second. See the <a href="/changelog/">full Changelog</a>, <a href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Wayland &amp; 5G notes</a>, and <a href="/blog/mobile-computer-use-2fa-login/">Handling OAuth and 2FA logins</a>.</p>
 <ul>
-<li><strong>Virtual Primary Display (<code>v0.9.32</code>)</strong>: creates a phone-fitted Virtual Display on <strong>macOS 13+</strong>, <strong>Linux (X11, GNOME Mutter Wayland &amp; wlroots)</strong>, and <strong>Windows 10/11</strong>—promoted to the OS primary display by default so your Dock or taskbar appears straight on your phone (with a per-host toggle in Display passing <code>--no-virtual-primary</code>), HiDPI scaling, <code>Large / Std / Small</code> presets, physical/virtual switching, multi-window pull from your physical monitor, and clean <code>REQ_CLOSE</code> teardown.</li>
-<li><strong>Right-Edge Liquid Glass Floating Dock</strong>: tap the fullscreen Ghost to open the liquid glass capsule dock with 6 controls—<strong>Display</strong> (Virtual Display / physical monitor switch, primary toggle &amp; scale popover), <strong>Windows</strong> (All Windows, Show Desktop, and multi-select main-display window pull popover), <strong>Keyboard</strong> (full CJK/Unicode IME across macOS, Windows, Linux Wayland &amp; X11 + physical HID keys + iOS hardware keyboard, with auto-pan keeping active inputs above the keyboard), <strong>Files</strong>, one-tap <strong>Lock Screen</strong>, and <strong>Settings</strong> (Touch vs Trackpad mode, <strong>4-tier FPS</strong> <code>30 / 60 / 90 / 120</code>, Auto/Smooth/Clear/Original quality, system audio, clipboard sync, View-only mode, floating virtual mouse, opt-in draggable live network stats, and lock on disconnect).</li>
-<li><strong>3-Tier SSH-Only OS Unlock</strong>: unlock a locked macOS, Linux, or Windows screen straight from your phone—even before a video frame arrives—over strictly SSH-only <code>UNLOCK</code>: tap the bottom <strong>Clear Liquid Glass biometric orb</strong> (Face ID / Touch ID / Android Biometrics using your saved SSH password or an optional per-host lock-screen password/PIN), morph into the inline password pill for manual input, or send your password manually from Settings.</li>
+<li><strong>Virtual Primary Display (<code>v0.9.35</code>)</strong>: creates a phone-fitted Virtual Display on <strong>macOS 13+</strong>, <strong>Linux (X11, GNOME Mutter Wayland &amp; wlroots)</strong>, and <strong>Windows 10/11</strong>, promoted to the OS primary display by default so your Dock or taskbar appears straight on your phone (with a per-host toggle in Display passing <code>--no-virtual-primary</code>), fast in-place portrait/landscape rotation, HiDPI scaling, <code>Large / Std / Small</code> presets, physical/virtual switching, multi-window pull from your physical monitor, and <code>REQ_CLOSE</code> teardown on disconnect.</li>
+<li><strong>Right-Edge Liquid Glass Floating Dock</strong>: tap the fullscreen Ghost to open the liquid glass capsule dock with 6 controls: <strong>Display</strong> (Virtual Display / physical monitor switch, primary toggle &amp; scale popover), <strong>Windows</strong> (All Windows, Show Desktop, and multi-select main-display window pull popover), <strong>Keyboard</strong> (full CJK/Unicode IME across macOS, Windows, Linux Wayland &amp; X11 + physical HID keys + iOS hardware keyboard, with auto-pan keeping active inputs above the keyboard), <strong>Files</strong>, one-tap <strong>Lock Screen</strong>, and <strong>Settings</strong> (Touch vs Trackpad mode, <strong>4-tier FPS</strong> <code>30 / 60 / 90 / 120</code>, Auto/Smooth/Clear/Original quality, system audio, clipboard sync, View-only mode, floating virtual mouse, opt-in draggable live network stats, and lock on disconnect).</li>
+<li><strong>3-Tier SSH-Only OS Unlock</strong>: unlock a locked macOS, Linux, or Windows screen straight from your phone, even before a video frame arrives, over SSH-only <code>UNLOCK</code>: tap the bottom <strong>Clear Liquid Glass biometric orb</strong> (Face ID / Touch ID / Android Biometrics using your saved SSH password or an optional per-host lock-screen password/PIN), morph into the inline password pill for manual input, or send your password manually from Settings.</li>
 </ul>
 <div class="table-wrap"><table>
 <thead>
@@ -211,7 +211,7 @@
 <tr><td>1-finger / 2-finger hold &amp; drag</td><td>Left drag / right drag</td></tr>
 <tr><td>1-finger / 2-finger slide</td><td>In Touch mode: 1-finger scrolls (or pans when zoomed); 2-finger always scrolls the remote window</td></tr>
 <tr><td>Pinch / 2-finger double tap</td><td>Local zoom up to 5× / toggle 2.5× zoom</td></tr>
-<tr><td>Inward swipe from picture edge</td><td>Push cursor to host Dock / hot corner (swiping from black letterbox bars—or left edge in iOS virtual fullscreen—triggers Back)</td></tr>
+<tr><td>Inward swipe from picture edge</td><td>Push cursor to host Dock / hot corner (swiping from black letterbox bars, or left edge in iOS virtual fullscreen, triggers Back)</td></tr>
 <tr><td>3-finger up / down / left-right</td><td>All windows / Show desktop / Switch desktop spaces</td></tr>
 </tbody>
 </table></div>
@@ -220,9 +220,9 @@
 <li><strong>macOS 13+</strong>: grant <em>Roamtty Desktop</em> Screen &amp; System Audio Recording and Accessibility in System Settings → Privacy &amp; Security on first launch. Supports virtual primary display, multi-window pull, one-tap lock screen, and cold lock-screen unlock.</li>
 <li><strong>Windows 10 1903+ / 11</strong>: requires a signed-in desktop session (supports IddCx / bundled signed MttVDD virtual primary display with HiDPI scaling); running <code>roamtty-desktop.exe install</code> as Administrator installs a system service (preserving ACLs) for lock-screen and Winlogon unlock access.</li>
 </ul>
-<p>Streaming prefers encrypted UDP (60000–61000) with Cauchy Reed-Solomon FEC (<code>min_parity = 2</code>), 5G sawtooth-jitter GCC, 12-frame burst queues, multi-frame RTT-adaptive reorder hold, input-triggered capture wakeup, zero-reorder H.264 SPS VUI, and a 3-lane priority SSH fallback within 3 seconds—while keeping idle host CPU near zero. One phone controls a host at a time.</p>
+<p>Streaming prefers encrypted UDP (60000–61000) with Cauchy Reed-Solomon FEC (<code>min_parity = 2</code>), 5G sawtooth-jitter GCC, 12-frame burst queues, multi-frame RTT-adaptive reorder hold, input-triggered capture wakeup, zero-reorder H.264 SPS VUI, and a 3-lane priority SSH fallback within 3 seconds, while keeping idle host CPU near zero. One phone controls a host at a time.</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-en.webp?v=17ac6fb311" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
+<figure><img src="/assets/screens/pip-en.webp?v=17ac6fb311" width="900" height="1800" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
 <figure><img src="/assets/screens/desktop-en.webp?v=5a5f84823e" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
 </div>
@@ -239,7 +239,7 @@
 <li><strong>Terminal fonts</strong>: bundled JetBrains Mono (default), Fira Code, Source Code Pro, IBM Plex Mono, Cascadia Mono, and narrow Iosevka Fixed, plus custom <code>.ttf</code> / <code>.otf</code> import with Nerd Font icon fallback.</li>
 <li><strong>Files, notifications &amp; desktop</strong>: download folder, agent and ongoing-connection notification preferences, background keep-alive guidance, and remote desktop keep-alive duration.</li>
 </ul>
-<p><strong>Help / About</strong> in the same menu holds the built-in gesture reference, app version, Privacy Policy, and Third-Party Licenses (on iPhone, you can also inspect and manually share local diagnostic logs—nothing is ever uploaded automatically).</p>
+<p><strong>Help / About</strong> in the same menu holds the built-in gesture reference, app version, Privacy Policy, and Third-Party Licenses (on iPhone, you can also inspect and manually share local diagnostic logs; nothing is uploaded automatically).</p>
 </div>
 <figure><img src="/assets/screens/settings-en.webp?v=3939f56d37" width="900" height="1800" loading="lazy" alt="Settings"><figcaption>Settings</figcaption></figure>
 </div>
@@ -250,7 +250,7 @@
 <li><strong>iPhone</strong>: iOS suspends app networking ~30 seconds after backgrounding; remote work stays alive inside <code>tmux</code> / <code>psmux</code> and Roamtty reattaches automatically when you return.</li>
 </ul>
 <div class="figs"><figure><img src="/assets/screens/notification-en.webp?v=a7357dd850" width="720" height="1600" loading="lazy" alt="Notifications"><figcaption>Task notifications</figcaption></figure></div>
-<p class="note">tmux / psmux on your host keeps long tasks alive—not your phone staying awake.</p>
+<p class="note">tmux / psmux on your host keeps long tasks alive, so your phone does not need to stay awake.</p>
 
 <h2 id="tailscale">Connecting from anywhere: Tailscale</h2>
 <p><a href="https://tailscale.com/">Tailscale</a> connects your phone and computers over an encrypted private mesh with no public IP or router port forwarding (full walkthrough in <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + Mosh</a>):</p>

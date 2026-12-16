@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>手机 SSH 连 Windows 跑 Claude Code · Roamtty</title>
+<meta name="description" content="用手机经 Tailscale 与 SSH 直连 Windows 10/11 运行 Claude Code、Codex 与 agy：对比原生 OpenSSH + psmux 与 WSL2 mosh、修复管理员公钥 icacls 权限并开启虚拟主屏。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="手机 SSH 连 Windows 跑 Claude Code · Roamtty">
+<meta property="og:description" content="用手机经 Tailscale 与 SSH 直连 Windows 10/11 运行 Claude Code、Codex 与 agy：对比原生 OpenSSH + psmux 与 WSL2 mosh、修复管理员公钥 icacls 权限并开启虚拟主屏。">
+<meta property="og:url" content="https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="手机 SSH 连 Windows 跑 Claude Code · Roamtty">
+<meta name="twitter:description" content="用手机经 Tailscale 与 SSH 直连 Windows 10/11 运行 Claude Code、Codex 与 agy：对比原生 OpenSSH + psmux 与 WSL2 mosh、修复管理员公钥 icacls 权限并开启虚拟主屏。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "手机 SSH 连 Windows 10/11 跑 Claude Code 与 Codex：OpenSSH + psmux 与 WSL2 实战", "item": "https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/"}]}, {"@type": "BlogPosting", "headline": "手机 SSH 连 Windows 10/11 跑 Claude Code 与 Codex：OpenSSH + psmux 与 WSL2 实战", "description": "用手机经 Tailscale 与 SSH 直连 Windows 10/11 运行 Claude Code、Codex 与 agy：对比原生 OpenSSH + psmux 与 WSL2 mosh、修复管理员公钥 icacls 权限并开启虚拟主屏。", "url": "https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/", "wordCount": 1752, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "把公钥放进了 .ssh/authorized_keys，为什么连 Windows SSH 还是提示输密码？", "acceptedAnswer": {"@type": "Answer", "text": "在 Windows 10 和 11 上，只要登录用户属于 Administrators 管理员组，OpenSSH 就只读取 C:\\ProgramData\\ssh\\administrators_authorized_keys，并且要求用 icacls.exe 移除继承权限，仅允许 SYSTEM 和 Administrators 访问，否则公钥会被静默跳过。"}}, {"@type": "Question", "name": "Windows 原生 PowerShell 能直接用 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。mosh-server 没有 Windows 原生 Win32/ConPTY 官方版本。原生 Windows 推荐用 OpenSSH + psmux（断网后重连自动回到原会话），如果刚需 UDP 弱网漫游，在同机 WSL2 Ubuntu 里跑 sshd + tmux + mosh-server 即可。"}}, {"@type": "Question", "name": "Windows 上的 psmux 和 Linux 的 tmux 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "psmux 是面向 Windows ConPTY 终端实现的多路复用器，保留了 tmux 风格的后台会话分离与重附着，让 PowerShell 里的 AI CLI 在 SSH 断开后继续运行。Roamtty 识别到原生 Windows 主机后会自动用 psmux 代替 tmux，并支持在主机菜单里经 winget 一键安装。"}}, {"@type": "Question", "name": "用 Roamtty 看 Windows 远程桌面需要 Windows 专业版或开放 RDP 3389 端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "都不需要。roamtty-desktop 直接走现有的 SSH 通道启动，不监听任何公网 TCP 端口，Windows 家庭版与专业版（Windows 10 1903+ 与 Windows 11）都能用，并自带 IddCx / 签名 MttVDD 虚拟主屏驱动，不依赖系统 RDP。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/blog/windows-ssh-psmux-ai-coding-on-phone/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#compare">原生 Windows（OpenSSH + psmux）与 WSL2（tmux + mosh）怎么选</a></li><li><a href="#native-windows">路线 A：原生 Windows 10/11 开启 OpenSSH Server 与 psmux</a></li><li><a href="#wsl2-mosh">路线 B：需要 Mosh UDP 弱网漫游时连 WSL2 Ubuntu</a></li><li><a href="#sleep-and-desktop">关闭接电自动休眠，不设 RDP 3389 端口接管 Windows 图形界面</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
+<h1>手机 SSH 连 Windows 10/11 跑 Claude Code 与 Codex：OpenSSH + psmux 与 WSL2 实战</h1>
+<p class="meta"><time datetime="2026-12-16">2026 年 12 月 16 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-windows-ssh-psmux-ai-coding-on-phone.jpg?v=6ae805b4dc" width="1200" height="630" fetchpriority="high" alt="手机 SSH 连 Windows 10/11 跑 Claude Code 与 Codex：OpenSSH + psmux 与 WSL2 实战"></figure>
+<p>在手机上连回 Windows 10 或 11 主力机跑官方 Claude Code、Codex、Antigravity（<code>agy</code>）、OpenCode、Grok 与 Pi，有两条成熟路线：项目跑在 PowerShell、MSVC 或 .NET 环境时用<strong>原生 Windows OpenSSH Server + <code>psmux</code></strong>；看重 Linux 工具链和地铁 5G 下的 UDP 漫游时用 <strong>WSL2 Ubuntu + <code>sshd</code> + <code>tmux</code> + <code>mosh-server</code></strong>。两条路线都建议套在 Tailscale 私有内网里，不往公网开 22 端口。</p>
+
+<h2 id="compare">原生 Windows（OpenSSH + psmux）与 WSL2（tmux + mosh）怎么选</h2>
+<p>先看你的代码仓库和编译工具装在哪一层：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>对比项</th><th>原生 Windows（<code>OpenSSH + psmux</code>）</th><th>WSL2 Ubuntu（<code>sshd + tmux + mosh</code>）</th></tr>
+</thead>
+<tbody>
+<tr><td>适合场景</td><td>放在 <code>C:\</code> / <code>D:\</code> 的 Win32、.NET、MSVC、Unity 或 PowerShell 项目</td><td>放在 Linux ext4 文件系统里的 Node、Python、Rust、Go 与 Docker 项目</td></tr>
+<tr><td>后台会话保活</td><td><strong><code>psmux</code></strong>（基于 Windows ConPTY、兼容 tmux 用法的复用器）</td><td>标准 Linux <strong><code>tmux</code></strong>（支持电脑桌面多窗口按窗口 ID 续接）</td></tr>
+<tr><td>移动网络漫游</td><td>走 Tailscale 内的加密 TCP SSH（断网重连后自动回到 <code>psmux</code>）</td><td><strong>原生 <code>mosh</code> UDP</strong>（60000–61000）+ 8 秒自动回退 SSH</td></tr>
+<tr><td>公钥存放位置</td><td>管理员账号必须写进 <code>C:\ProgramData\ssh\administrators_authorized_keys</code></td><td>标准 <code>~/.ssh/authorized_keys</code>（权限 <code>600</code>）</td></tr>
+<tr><td>Windows 桌面与登录</td><td>同连接经 SSH 直接拉起 <code>roamtty-desktop</code> v0.9.35 虚拟主屏</td><td>终端连 WSL2；需要看 Windows 桌面时再加一张原生 Windows 主机卡片</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="native-windows">路线 A：原生 Windows 10/11 开启 OpenSSH Server 与 psmux</h2>
+<p>Windows 10（1903+）与 Windows 11 自带微软官方 OpenSSH Server。以<strong>管理员身份</strong>打开 PowerShell，启用 <code>sshd</code>、把默认登录 Shell 从老旧的 <code>cmd.exe</code> 改成 PowerShell，并装上 <code>psmux</code> 保住后台 AI 任务：</p>
+<pre><code># 1. 安装并设置 OpenSSH Server 开机自启（管理员 PowerShell）
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
+
+# 2. 将 SSH 默认登录终端设为 PowerShell
+New-ItemProperty -Path "HKLM:\SOFTWARE\OpenSSH" -Name DefaultShell `
+  -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
+  -PropertyType String -Force
+
+# 3. 安装 psmux（也可在 Roamtty 添加主机时自动调用 winget 安装）
+winget install psmux</code></pre>
+
+<h3 id="admin-keys">避开 Windows 管理员账号公钥失效的常见坑</h3>
+<p>很多人把公钥放进 <code>C:\Users\&lt;用户名&gt;\.ssh\authorized_keys</code> 后发现连接时依然反复索要密码。原因是：只要你的 Windows 账号属于本地 <strong>Administrators</strong> 管理员组，微软 OpenSSH 默认会忽略用户目录下的公钥文件，转而读取 <code>C:\ProgramData\ssh\administrators_authorized_keys</code>；而且只要该文件保留了其他用户的继承读取权限，<code>sshd</code> 就会直接拒绝公钥登录：</p>
+<pre><code># 将手机专用 Ed25519 公钥写入管理员公钥文件
+$KeyFile = "C:\ProgramData\ssh\administrators_authorized_keys"
+Add-Content -Path $KeyFile -Value "ssh-ed25519 AAAA... roamtty-phone" -Encoding UTF8
+
+# 清除继承权限，仅保留 SYSTEM 与 Administrators 完全控制权
+icacls.exe $KeyFile /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F"</code></pre>
+<p>普通非管理员账号则仍使用 <code>$env:USERPROFILE\.ssh\authorized_keys</code>。接着装上 <a href="https://tailscale.com/download">Windows 版 Tailscale</a>，执行 <code>tailscale ip -4</code> 记下 <code>100.x.y.z</code> 私有地址即可（也可以在<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>里选 Windows 直接拼好整套命令）。</p>
+
+<h2 id="wsl2-mosh">路线 B：需要 Mosh UDP 弱网漫游时连 WSL2 Ubuntu</h2>
+<div class="pair">
+<div>
+<p><code>mosh-server</code> 依赖类 UNIX 伪终端，Windows 原生 PowerShell 下没有官方 <code>mosh-server</code>。如果你经常在地铁、高铁或跨运营商 5G 下打字，想要本地即时回显与换 IP 不断连，可以把代码和官方 AI CLI 放在 <strong>WSL2 Ubuntu</strong> 里，把 WSL2 的 <code>sshd</code> 改到独立端口（例如 <code>2222</code>），与原生 Windows 的 <code>22</code> 端口并存：</p>
+<pre><code># 在 WSL2 Ubuntu 内执行
+sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh locales
+sudo locale-gen en_US.UTF-8
+sudo sed -i 's/^#\?Port .*/Port 2222/' /etc/ssh/sshd_config
+sudo service ssh restart</code></pre>
+<p>Windows 11 22H2 及以上版本可以在 <code>%USERPROFILE%\.wslconfig</code> 的 <code>[wsl2]</code> 下写入 <code>networkingMode=mirrored</code>，让 WSL2 直接共享宿主机 Windows 的 Tailscale 网卡；旧版本也可以直接在 WSL2 内部跑一个 Tailscale。记得把项目放在 Linux 主目录（如 <code>~/projects</code>）而不要放在 <code>/mnt/c/</code> 跨盘挂载，否则大仓库做 Git 扫描会慢很多。遇到 UDP 端口或编码报错可查《<a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>》。</p>
+</div>
+<figure>
+<img src="/assets/screens/windows-landscape-zh.webp?v=a039ade2d2" width="1600" height="720" loading="lazy" alt="Roamtty 实机截图：横屏经 SSH 虚拟主屏直连操控 Windows 11 桌面">
+<figcaption>实机界面：不开放任何 RDP 或 VNC 端口，经 SSH 横屏直连 Windows 11 桌面。</figcaption>
+</figure>
+</div>
+
+<h2 id="sleep-and-desktop">关闭接电自动休眠，不设 RDP 3389 端口接管 Windows 图形界面</h2>
+<div class="pair">
+<div>
+<p>台式机或笔记本一旦进入系统睡眠，网卡、Tailscale 和后台 CLI 都会一起挂起。出门前在管理员 PowerShell 里关掉接通电源时的自动睡眠（只关显示器即可）：</p>
+<pre><code># 接通电源时不进入睡眠，10 分钟后仅关闭物理显示器
+powercfg /change standby-timeout-ac 0
+powercfg /change monitor-timeout-ac 10</code></pre>
+<p>在 Roamtty 中添加 Windows 主机后，Android 与 iOS 双端都能通过原生 PowerShell 采集查看 CPU、内存、磁盘、显卡与监听端口，启动 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 或 Pi 时也会自动套进 <code>psmux</code> 会话（多工具差异见《<a href="/zh/blog/claude-code-codex-on-phone/">Claude Code、Codex 与 agy 手机方案对比</a>》）。</p>
+<p>当 Agent 跑测试弹出浏览器 OAuth 登录、验证码或 Windows 权限框时，不需要升级 Windows 专业版，也不用暴露容易被扫的 RDP <code>3389</code> 端口。轻点 Roamtty 5 项终端操作栏里的显示器图标，会经现有 SSH 自动部署 <code>roamtty-desktop</code> <code>v0.9.35</code>，通过 <code>IddCx</code>（附带微软签名的 <code>MttVDD</code> 兜底驱动、HiDPI 缩放与横竖屏原地快切）在 Windows 10/11 上建一块适配手机比例的<strong>虚拟主屏</strong>，把完整 Windows 任务栏搬到手机屏幕上（协议对比见《<a href="/zh/blog/remote-desktop-for-ai-coding-on-phone/">手机远程桌面方案对比</a>》）。在主机上以管理员执行一次 <code>roamtty-desktop.exe install</code> 注册系统服务后，遇到 Windows 锁屏还能直接用手机 Face ID、Touch ID 或指纹走纯 SSH 通道完成 Winlogon 解锁。</p>
+</div>
+<figure>
+<img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="Roamtty 实机截图：手机竖屏虚拟主屏下查看与切换 Windows 桌面窗口">
+<figcaption>实机界面：适配手机比例的 Windows 虚拟主屏与窗口总览，随时点完浏览器授权再切回终端。</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>把公钥放进了 .ssh/authorized_keys，为什么连 Windows SSH 还是提示输密码？</summary>
+<p>在 Windows 10 和 11 上，只要登录用户属于 <code>Administrators</code> 管理员组，OpenSSH 就只读取 <code>C:\ProgramData\ssh\administrators_authorized_keys</code>，并且要求用 <code>icacls.exe</code> 移除继承权限，仅允许 <code>SYSTEM</code> 和 <code>Administrators</code> 访问，否则公钥会被静默跳过。</p></details>
+<details><summary>Windows 原生 PowerShell 能直接用 mosh 吗？</summary>
+<p>不能。<code>mosh-server</code> 没有 Windows 原生 Win32/ConPTY 官方版本。原生 Windows 推荐用 OpenSSH + <code>psmux</code>（断网后重连自动回到原会话），如果刚需 UDP 弱网漫游，在同机 WSL2 Ubuntu 里跑 <code>sshd</code> + <code>tmux</code> + <code>mosh-server</code> 即可。</p></details>
+<details><summary>Windows 上的 psmux 和 Linux 的 tmux 有什么区别？</summary>
+<p><code>psmux</code> 是面向 Windows ConPTY 终端实现的多路复用器，保留了 <code>tmux</code> 风格的后台会话分离与重附着，让 PowerShell 里的 AI CLI 在 SSH 断开后继续运行。Roamtty 识别到原生 Windows 主机后会自动用 <code>psmux</code> 代替 <code>tmux</code>，并支持在主机菜单里经 <code>winget</code> 一键安装。</p></details>
+<details><summary>用 Roamtty 看 Windows 远程桌面需要 Windows 专业版或开放 RDP 3389 端口吗？</summary>
+<p>都不需要。<code>roamtty-desktop</code> 直接走现有的 SSH 通道启动，不监听任何公网 TCP 端口，Windows 家庭版与专业版（Windows 10 1903+ 与 Windows 11）都能用，并自带 <code>IddCx</code> / 签名 <code>MttVDD</code> 虚拟主屏驱动，不依赖系统 RDP。</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_windows-ssh-psmux-ai-coding-on-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><a class="store" href="https://apps.apple.com/app/id6826986771"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li><li><a href="/zh/blog/remote-desktop-for-ai-coding-on-phone/">手机远程开发为什么还需要远程桌面：几种图形方案对比</a></li><li><a href="/zh/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

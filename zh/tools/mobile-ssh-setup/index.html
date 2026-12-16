@@ -21,13 +21,13 @@
 <meta property="og:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
 <meta property="og:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
 <meta property="og:url" content="https://roamtty.com/zh/tools/mobile-ssh-setup/">
-<meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
+<meta property="og:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=62d2395081">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="手机 SSH / mosh / tmux 一键配置生成器 · Roamtty">
 <meta name="twitter:description" content="免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。">
-<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=fc736eca5a">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/tool-mobile-ssh-setup-zh.jpg?v=62d2395081">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "手机 SSH / mosh / tmux 一键配置生成器", "item": "https://roamtty.com/zh/tools/mobile-ssh-setup/"}]}, {"@type": "WebApplication", "name": "手机 SSH / mosh / tmux 一键配置生成器", "description": "免费纯本地工具：按 Ubuntu、macOS 或 Windows 与 Claude / Codex / agy / Grok / OpenCode / Pi，一键生成 SSH、mosh、tmux 与 Tailscale 命令。", "url": "https://roamtty.com/zh/tools/mobile-ssh-setup/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-CN", "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个配置生成器会把我的 IP 或用户名发送到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。整个页面是纯静态 HTML + 浏览器本地 JavaScript，不发起任何网络请求，不存储、不上传任何配置内容。"}}, {"@type": "Question", "name": "为什么优先推荐 Tailscale 而不是把 SSH 22 端口暴露到公网？", "acceptedAnswer": {"@type": "Answer", "text": "Tailscale 通过 WireGuard 在手机和主机之间建立端到端加密内网，无需映射公网端口即可避开全网暴力破解扫描，同时天然放行 mosh 所需的 UDP 端口。"}}, {"@type": "Question", "name": "macOS 上开启 mosh 后提示找不到 mosh-server 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "Apple Silicon 上 Homebrew 默认把二进制装在 /opt/homebrew/bin，非交互 SSH 默认 PATH 可能不含该目录。按上方生成的 mosh --server=/opt/homebrew/bin/mosh-server 或在 Roamtty / shell 环境补充 PATH 即可解决。"}}, {"@type": "Question", "name": "Windows 原生能直接跑 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "Windows 原生 PowerShell 环境没有官方原生 mosh-server。原生 Windows 推荐使用 OpenSSH + psmux 保持会话，若强需求 mosh 弱网漫游，可在 WSL2 的 Ubuntu 中运行 SSH + mosh + tmux。"}}]}]}</script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 <div class="docs-body">
 <p class="crumb"><a href="/zh/">← 返回首页</a></p>
 <h1>手机 SSH / mosh / tmux 一键配置生成器</h1>
-<p>选择你的主机系统、网络方式和常用 AI 编程 CLI，纯浏览器本地实时生成安装命令、持久化会话启动脚本与 <code>~/.ssh/config</code> 保活片段——不会上传任何信息，直接复制执行即可。</p>
+<p>选择你的主机系统、网络方式和常用 AI 编程 CLI，纯浏览器本地实时生成安装命令、持久化会话启动脚本与 <code>~/.ssh/config</code> 保活片段，不会上传任何信息，直接复制执行即可。</p>
 
 <h2 id="generator">参数配置与实时命令</h2>
 <section class="tool-panel" aria-label="手机 SSH 与 AI 终端配置生成器">
@@ -125,16 +125,17 @@
 <ul>
   <li><strong>主机与认证</strong>：主机填上方 <code>100.x.x.x</code>（或局域网 IP），端口默认 <code>22</code>，优先导入手机专用的 Ed25519 私钥，避免复用主力电脑的通用密钥。</li>
   <li><strong>tmux 与 mosh 自动启用</strong>：会话模式保持默认 <code>tmux</code>；主机装好 <code>mosh-server</code> 后（也可在主机菜单直接点“安装插件”一键安装）会自动优先走加密 UDP，8 秒无回应自动回退 SSH。运行中的 AI 会话状态和上下文进度会自动显示在首页卡片与终端右上角进度环。</li>
-  <li><strong>Windows 主机</strong>：原生 Windows 自动走 SSH + <code>psmux</code>；如果需要 mosh 弱网漫游，可连接本机 WSL2 中的 SSH + tmux + mosh。</li>
+  <li><strong>Windows 主机</strong>：原生 Windows 自动走 SSH + <code>psmux</code>；如果需要 mosh 弱网漫游，可连接本机 WSL2 中的 SSH + tmux + mosh（详见《<a href="/zh/blog/windows-ssh-psmux-ai-coding-on-phone/">手机 SSH 连 Windows 跑 AI 编程指南</a>》）。</li>
 </ul>
 
 <h2 id="guides">延伸实操指南</h2>
 <ul>
+  <li><a href="/zh/blog/windows-ssh-psmux-ai-coding-on-phone/">手机 SSH 连 Windows 10/11 跑 Claude Code 与 Codex：OpenSSH + psmux 与 WSL2 实战</a></li>
   <li><a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li>
   <li><a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南：UTF-8 编码、UDP 端口与防火墙修复</a></li>
   <li><a href="/zh/tools/mosh-troubleshooter/">免费工具：Mosh 断连、UDP 与 UTF-8 报错排查工具</a></li>
   <li><a href="/zh/blog/claude-code-codex-on-phone/">在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</a></li>
-  <li><a href="/zh/alternatives/">手机 SSH 客户端对比（Termius / Blink / Prompt 3 / Moshi / JuiceSSH）</a></li>
+  <li><a href="/zh/alternatives/">手机 SSH 客户端对比（Termius / Blink / Prompt 3 / Termux / Moshi / JuiceSSH）</a></li>
 </ul>
 
 <h2 id="faq">常见问题</h2>

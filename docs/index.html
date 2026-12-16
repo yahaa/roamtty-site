@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="Roamtty Documentation: SSH, Mosh, tmux, Live Voice &amp; Desktop">
 <meta name="twitter:description" content="Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=f659f0c8e6">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "item": "https://roamtty.com/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "description": "Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.", "url": "https://roamtty.com/docs/", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=f659f0c8e6", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Optional: print SHA-256 fingerprints on your host", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "Self-hosted Headscale (no Tailscale account)", "acceptedAnswer": {"@type": "Answer", "text": "Requires a VPS with a public IP, domain (hs.example.com), and TCP 80 / 443 open: wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb Edit /etc/headscale/config.yaml: server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # must differ from server_url Proxy HTTPS with Caddy (/etc/caddy/Caddyfile): hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h Host: sudo tailscale up --login-server https://hs.example.com --authkey <key> Phone: set custom server https://hs.example.com in Tailscale and complete registration."}}, {"@type": "Question", "name": "Self-hosted DERP relay (lower latency)", "acceptedAnswer": {"@type": "Answer", "text": "With Headscale, enable its embedded DERP directly in config.yaml and allow UDP 3478: derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] For Tailscale hosted accounts or standalone relays (including high-port and IP-only setups), see Self-hosting a DERP relay."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "item": "https://roamtty.com/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty Documentation: SSH, Mosh, tmux, Live Voice & Desktop", "description": "Complete Roamtty user guide: SSH setup, AI agents with quotas and live voice, tmux sessions, gestures, SFTP files, port preview, and Virtual Display desktop.", "url": "https://roamtty.com/docs/", "dateModified": "2026-12-16", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=f659f0c8e6", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Optional: print SHA-256 fingerprints on your host", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "Self-hosted Headscale (no Tailscale account)", "acceptedAnswer": {"@type": "Answer", "text": "Requires a VPS with a public IP, domain (hs.example.com), and TCP 80 / 443 open: wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb Edit /etc/headscale/config.yaml: server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # must differ from server_url Proxy HTTPS with Caddy (/etc/caddy/Caddyfile): hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h Host: sudo tailscale up --login-server https://hs.example.com --authkey <key> Phone: set custom server https://hs.example.com in Tailscale and complete registration."}}, {"@type": "Question", "name": "Self-hosted DERP relay (lower latency)", "acceptedAnswer": {"@type": "Answer", "text": "With Headscale, enable its embedded DERP directly in config.yaml and allow UDP 3478: derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] For Tailscale hosted accounts or standalone relays (including high-port and IP-only setups), see Self-hosting a DERP relay."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -83,7 +83,7 @@
 <p>Install <code>claude</code>, <code>codex</code>, <code>grok</code>, <code>agy</code>, <code>opencode</code>, or <code>pi</code> from their official docs and <strong>sign in once on the host</strong>. Roamtty does not include model quotas and never touches your accounts or API keys.</p>
 <p>Install <code>tmux</code> (<code>psmux</code> on Windows) and <code>mosh</code> directly from the host card’s <strong>⋮ → Install plugins</strong> sheet (uses the system package manager on Linux, Homebrew/MacPorts on macOS, and winget for <code>psmux</code> on Windows).</p>
 </div>
-<figure><img src="/assets/screens/hosts-en.webp?v=4e75f4e71e" width="900" height="2000" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
+<figure><img src="/assets/screens/hosts-en.webp?v=ab0d2efc11" width="900" height="2000" loading="lazy" alt="Host list"><figcaption>Host list</figcaption></figure>
 </div>
 
 <h2 id="hosts">Add a host</h2>
@@ -118,8 +118,8 @@
 </div>
 <div class="figs">
 <figure><img src="/assets/screens/launch-en.webp?v=4f04dc06c3" width="900" height="2000" loading="lazy" alt="New session picker with Continue Session at top and Claude, Codex, Grok, Antigravity, OpenCode and Pi CLIs"><figcaption>New session · 6 official CLIs</figcaption></figure>
-<figure><img src="/assets/screens/voice-en.webp?v=145c0167aa" width="900" height="2000" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
-<figure><img src="/assets/screens/usage-en.webp?v=50cd93cd5e" width="900" height="2000" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
+<figure><img src="/assets/screens/voice-en.webp?v=5ee7de12b9" width="900" height="2000" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
+<figure><img src="/assets/screens/usage-en.webp?v=8d90f24f4a" width="900" height="2000" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
 </div>
 
 <h2 id="sessions">Sessions</h2>
@@ -132,7 +132,7 @@
 <li>When <code>mosh</code> is installed on the host, terminals prefer encrypted UDP with monotonic state tracking, fast RTO retries, automatic terminal-size sync on startup/reconnect, and 8-second SSH fallback if blocked.</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-en.webp?v=1dba5faa80" width="900" height="2000" loading="lazy" alt="Session list with single-row compact cards and running marquee spotlight"><figcaption>Session states &amp; compact cards</figcaption></figure>
+<figure><img src="/assets/screens/sessions-en.webp?v=ed2a8c25e0" width="900" height="2000" loading="lazy" alt="Session list with single-row compact cards and running marquee spotlight"><figcaption>Session states &amp; compact cards</figcaption></figure>
 </div>
 
 <h2 id="terminal">Terminal gestures &amp; action bar</h2>
@@ -154,7 +154,7 @@
 <p>An <strong>Esc</strong> key sits at the end of the cursor row and turns into <strong>Enter</strong> when you pause typing (staying anchored smoothly even in hidden-cursor TUIs like Pi). Typing a <code>/</code> slash command also surfaces <code>↑</code> / <code>↓</code> / <code>←</code> keys around the ghost. Landscape mode adds a dedicated hide-keyboard button on the left.</p>
 <p>The floating <strong>ghost</strong> on the right edge fades out smoothly when idle and returns on touch. <strong>Hold the ghost</strong> for context-aware quick commands tailored to the foreground program: unified 7-item command sets across all 7 coding CLIs (<strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Grok</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity CLI</strong>, <strong>OpenCode</strong>, and <strong>Pi</strong>) centered on <code>⇧Tab</code> and <code>^C</code> without tmux <code>^B</code> or OSC 52 conflicts—including dedicated question-answering shortcuts for Codex (<code>⇧←</code> / <code>⇧→</code>) and Antigravity (<code>^K</code>)—or <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code> in a plain shell. <strong>Tap the ghost</strong> to expand the vertical <strong>Terminal Action Bar</strong> (automatically arranges into a two-column pill in landscape when space permits):</p>
 <ul>
-<li><strong>Session switcher popover</strong>: see all active sessions across hosts, jump between sessions, open host details, restart, or close.</li>
+<li><strong>Top-right session switcher popover</strong>: sits right below the context ring to list active sessions across hosts, jump between sessions, open host details, restart, or close.</li>
 <li><strong>Remote desktop</strong> · Use the monitor icon to open a full-screen desktop or a floating window. <a href="#desktop">Check gestures for your version</a>.</li>
 <li><strong>Live voice</strong>: start or control full-duplex voice calls inside <code>agy</code> and Codex terminals.</li>
 <li><strong>Unified files</strong>: tap to browse, upload, and batch download in one sheet; long-press to quick-upload directly. Active transfer progress appears in a unified top capsule.</li>
@@ -162,9 +162,10 @@
 <li><strong>Common commands &amp; left Terminal Settings popover</strong>: plain shell sessions include a remote shell-history commands button (kept hidden on agent sessions). The left-anchored Terminal Settings popover provides <strong>Edit text</strong> (draft editor with separate Send and Enter actions), Paste, an inline font-size stepper, Pin / Unpin dock, and Hide dock.</li>
 </ul>
 <div class="figs">
-<figure><img src="/assets/screens/terminal-en.webp?v=235b287c6e" width="900" height="2000" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
+<figure><img src="/assets/screens/terminal-en.webp?v=994bed5f56" width="900" height="1800" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
+<figure><img src="/assets/screens/switcher-en.webp?v=050fc296a5" width="900" height="1800" loading="lazy" alt="Top-right session switcher popover"><figcaption>Session switcher popover</figcaption></figure>
 <figure><img src="/assets/screens/ring-en.webp?v=24b20978f4" width="900" height="2000" loading="lazy" alt="Quick commands"><figcaption>Hold ghost: quick commands</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-en.webp?v=8f1a8babc6" width="900" height="2000" loading="lazy" alt="Terminal Action Bar"><figcaption>Tap ghost: action bar</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-en.webp?v=e7c5ba9611" width="900" height="1800" loading="lazy" alt="Terminal Action Bar"><figcaption>Tap ghost: action bar</figcaption></figure>
 <figure><img src="/assets/screens/commands-en.webp?v=e364ca1525" width="720" height="1600" loading="lazy" alt="Common commands"><figcaption>Common commands (shell)</figcaption></figure>
 </div>
 
@@ -221,7 +222,7 @@
 </ul>
 <p>Streaming prefers encrypted UDP (60000–61000) with Cauchy Reed-Solomon FEC (<code>min_parity = 2</code>), 5G sawtooth-jitter GCC, 12-frame burst queues, multi-frame RTT-adaptive reorder hold, input-triggered capture wakeup, zero-reorder H.264 SPS VUI, and a 3-lane priority SSH fallback within 3 seconds—while keeping idle host CPU near zero. One phone controls a host at a time.</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-en.webp?v=87621f2146" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
+<figure><img src="/assets/screens/pip-en.webp?v=17ac6fb311" width="900" height="2000" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
 <figure><img src="/assets/screens/desktop-en.webp?v=5a5f84823e" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
 </div>
@@ -234,13 +235,13 @@
 <div class="pair"><div>
 <p>Open the top-left drawer menu and tap <strong>Settings</strong> to configure:</p>
 <ul>
-<li><strong>Appearance &amp; language</strong>: system / dark / light theme (with overhauled light-theme legibility and contrast), and English / Simplified Chinese / Traditional Chinese / Japanese / Korean UI.</li>
+<li><strong>Appearance &amp; language</strong>: system / dark / light theme (with overhauled light-theme legibility and contrast), and 15 interface languages (English, Simplified/Traditional Chinese, Japanese, Korean, German, Spanish, French, Portuguese, Italian, Indonesian, Hindi, Vietnamese, Turkish, and Thai).</li>
 <li><strong>Terminal fonts</strong>: bundled JetBrains Mono (default), Fira Code, Source Code Pro, IBM Plex Mono, Cascadia Mono, and narrow Iosevka Fixed, plus custom <code>.ttf</code> / <code>.otf</code> import with Nerd Font icon fallback.</li>
 <li><strong>Files, notifications &amp; desktop</strong>: download folder, agent and ongoing-connection notification preferences, background keep-alive guidance, and remote desktop keep-alive duration.</li>
 </ul>
 <p><strong>Help / About</strong> in the same menu holds the built-in gesture reference, app version, Privacy Policy, and Third-Party Licenses (on iPhone, you can also inspect and manually share local diagnostic logs—nothing is ever uploaded automatically).</p>
 </div>
-<figure><img src="/assets/screens/settings-en.webp?v=458cf9196f" width="720" height="1600" loading="lazy" alt="Settings"><figcaption>Settings</figcaption></figure>
+<figure><img src="/assets/screens/settings-en.webp?v=3939f56d37" width="900" height="1800" loading="lazy" alt="Settings"><figcaption>Settings</figcaption></figure>
 </div>
 
 <h2 id="background">Background &amp; lock screen</h2>

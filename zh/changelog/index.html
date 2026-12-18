@@ -11,9 +11,10 @@
 <link rel="alternate" hreflang="en" href="https://roamtty.com/changelog/">
 <link rel="alternate" hreflang="x-default" href="https://roamtty.com/changelog/">
 <link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=7c42fbd380">
+<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -82,7 +83,7 @@
 </ul>
 
 <h2 id="v2026-12-13">iOS 1.0.12 · Android 0.1.14 · <code>roamtty-desktop</code> v0.9.32（2026-12-13）</h2>
-<p>本版本汇总自 <code>iOS 1.0.11</code> / <code>Android 0.1.13</code> 以来两端合入的 12 项迭代，以及主机插件从 <code>v0.9.23</code> 到 <code>v0.9.32</code> 的 10 次升级。客户端已在 <a href="https://apps.apple.com/app/id6826986771">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 推送更新，<code>roamtty-desktop</code> <code>v0.9.32</code> 二进制已发布并支持应用内 SSH 自动升级。</p>
+<p>本版本汇总自 <code>iOS 1.0.11</code> / <code>Android 0.1.13</code> 以来两端合入的 12 项迭代，以及主机插件从 <code>v0.9.23</code> 到 <code>v0.9.32</code> 的 10 次升级。客户端已在 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 推送更新，<code>roamtty-desktop</code> <code>v0.9.32</code> 二进制已发布并支持应用内 SSH 自动升级。</p>
 
 <h3>桌面 <code>tmux</code> Agent 续接与多窗口隔离</h3>
 <ul>
@@ -134,7 +135,7 @@
 <details><summary>主机端如何自动升级到 roamtty-desktop v0.9.35？</summary>
 <p>无需手动执行命令。手机升级到 iOS 1.0.16 或 Android 0.1.19 后，打开远程桌面或实时语音会自动检测旧插件，经 SSH 下载并核验 SHA-256 的 <code>v0.9.35</code> 二进制文件原子替换（主机无外网时由手机代下经 SFTP 传上去）。</p></details>
 <details><summary>如何获取 Roamtty iOS 与 Android 的最新版本？</summary>
-<p>新版本会在 <a href="https://apps.apple.com/app/id6826986771">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 审核通过后直接推送，主机端 <code>roamtty-desktop</code> 插件会在连接时自动同步升级。</p></details>
+<p>新版本会在 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 审核通过后直接推送，主机端 <code>roamtty-desktop</code> 插件会在连接时自动同步升级。</p></details>
 <details><summary>升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？</summary>
 <p>不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 <code>tmux</code> / <code>psmux</code> 任务也不会中断。</p></details>
 </div>

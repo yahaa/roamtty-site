@@ -100,12 +100,12 @@
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
 </details>
 </div>
-<figure><img src="/assets/screens/add-host-zh.webp?v=63eb7a9de6" width="720" height="1600" loading="lazy" alt="添加主机"><figcaption>添加主机</figcaption></figure>
+<figure><img src="/assets/screens/add-host-zh.webp?v=56b248f434" width="720" height="1564" loading="lazy" alt="添加主机"><figcaption>添加主机</figcaption></figure>
 </div>
 
 <h2 id="agent">AI Agent、配额与实时语音</h2>
 <div class="pair"><div>
-<p>点<strong>“+”</strong>打开新建会话面板：顶部可直接点<strong>“继续会话”</strong>回到主机上仍在运行的 tmux 会话，或依次选择 Agent（Claude Code、Codex、Grok、Antigravity CLI、OpenCode、Pi）、主机、起始目录与权限模式（会自动记住上次选择）：</p>
+<p>点<strong>“+”</strong>打开新建会话面板，依次选择 Agent（Claude Code、Codex、Grok、Antigravity CLI、OpenCode、Pi）或纯终端、目标主机（含内置 Tailscale 发现的在线电脑）、起始目录与权限模式（会自动记住上次选择）；电脑上已在运行的 tmux 会话则会自动同步到首页会话列表，无需手动查找：</p>
 <ul>
 <li><strong>计划 / 只读</strong>：Claude Code、Antigravity 与 OpenCode 先输出计划、确认后再改文件；Codex、Grok 与 Pi 以只读模式运行。</li>
 <li><strong>普通</strong>：改文件或执行命令前先询问确认。</li>
@@ -118,17 +118,17 @@
 <figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-zh.webp?v=33723154be" width="900" height="2000" loading="lazy" alt="新建会话顶部继续会话，选择 Claude、Codex、Grok、Antigravity、OpenCode 与 Pi 官方 CLI"><figcaption>新建会话 · 6 大官方 CLI</figcaption></figure>
+<figure><img src="/assets/screens/launch-zh.webp?v=f9b70560c2" width="900" height="1800" loading="lazy" alt="新建会话面板，选择 Claude Code、Codex、Grok、Antigravity、OpenCode 与 Pi 官方 CLI"><figcaption>新建会话 · 6 大官方 CLI</figcaption></figure>
 <figure><img src="/assets/screens/voice-zh.webp?v=7a77220ae8" width="900" height="1800" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
 <figure><img src="/assets/screens/usage-zh.webp?v=53ff11ae9a" width="900" height="1800" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
 <div class="pair"><div>
-<p>首页采用统一的无分组扁平会话列表，配备顶部状态筛选胶囊（<strong>全部</strong>、<strong>运行中</strong>、<strong>已完成</strong>）、前置主机标签、会话置顶、未读完成圆点与运行中 Agent 图标外环的陶土色彗星跑马灯。常用会话按 14 天半衰期高频算法排前（iPad 端统一双列网格），每台主机最多维护 8 个持久化会话：</p>
+<p>首页会话页通过每台主机单 SSH 连接在启动时自动同步远端 <code>tmux</code> 会话，支持点击左上角<strong>会话 · N ▾</strong>自由切换<strong>紧凑卡片</strong>（按置顶与主机分组）和<strong>标准卡片</strong>两种视图，配备顶部状态筛选胶囊（<strong>全部</strong>、<strong>未读</strong>、<strong>运行中</strong>、<strong>已完成</strong>）、未读完成圆点与运行中 Agent 图标外环的陶土色彗星跑马灯（iPad 与横屏自动采用双列网格）：</p>
 <ul>
-<li><strong>单行紧凑卡片与 <code>❯</code> 提示符</strong>：卡片带前置主机标签与等宽 <code>❯</code> 命令行前缀，底部将左侧状态与耗时、右侧纯文本上下文与累计 Token 用量收进同一横行，单击卡片直接进入会话并清除未读圆点。</li>
-<li><strong>电脑桌面 <code>tmux</code> 续接与多窗口隔离</strong>：点 <strong>+ → 继续会话</strong>即可只读识别电脑上已运行的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 与 Pi 桌面会话，还原完整状态、上下文与 Token 用量，无需改电脑配置也不会自动乱建卡片。多窗口会话按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图独立接入，电脑和手机互不抢焦点、多设备重连不互踢；重启 Agent 自动续接原对话。</li>
+<li><strong>紧凑卡片与 <code>❯</code> 提示符</strong>：紧凑视图按主机分组收纳单行任务，标准视图展示前置主机标签、<code>❯</code> 提示符与同一横行的状态/上下文/累计 Token 用量，单击卡片直接进入会话并清除未读圆点。</li>
+<li><strong>电脑桌面 <code>tmux</code> 自动同步与多窗口隔离</strong>：打开应用即只读同步电脑上已运行的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 与 Pi 桌面会话，还原原生对话标题、运行状态、上下文与 Token 用量，无需改电脑配置。多窗口会话按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图独立接入，电脑和手机互不抢焦点、多设备重连不互踢；重启 Agent 自动续接原对话。</li>
 <li>长按卡片可<strong>置顶 / 取消置顶</strong>、<strong>重命名</strong>（留空恢复自动标题）、<strong>关闭</strong>（结束远端 tmux 会话；若为桌面多窗口独立视图则只退出视图不杀原会话）或在主机离线时强制移除卡片。</li>
 <li>装有 <code>mosh</code> 时终端默认走加密 UDP，支持单调状态同步、快速 RTO 重传、启动与重连自动同步终端尺寸，8 秒收不到回应自动回退 SSH。</li>
 </ul>
@@ -165,7 +165,7 @@
 <div class="figs">
 <figure><img src="/assets/screens/terminal-zh.webp?v=ddefd32c82" width="900" height="1800" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
 <figure><img src="/assets/screens/switcher-zh.webp?v=df7bde061a" width="900" height="1800" loading="lazy" alt="右上角切会话弹框"><figcaption>右上角切会话弹框</figcaption></figure>
-<figure><img src="/assets/screens/ring-zh.webp?v=5f2e48eb96" width="900" height="2000" loading="lazy" alt="快捷指令"><figcaption>按住小幽灵：快捷指令</figcaption></figure>
+<figure><img src="/assets/screens/ring-zh.webp?v=bcca96bae6" width="900" height="1800" loading="lazy" alt="快捷指令"><figcaption>按住小幽灵：快捷指令</figcaption></figure>
 <figure><img src="/assets/screens/toolbar-zh.webp?v=b07afa6a92" width="900" height="1800" loading="lazy" alt="终端操作栏"><figcaption>点按小幽灵：终端操作栏</figcaption></figure>
 <figure><img src="/assets/screens/commands-zh.webp?v=ab9b3c194e" width="720" height="1600" loading="lazy" alt="常用命令"><figcaption>常用命令（Shell 会话）</figcaption></figure>
 </div>
@@ -224,11 +224,11 @@
 <p>流媒体优先走加密 UDP（60000–61000）+ Cauchy Reed-Solomon 前向纠错（<code>min_parity = 2</code>）、5G 锯齿抖动 GCC、12 帧突发队列、多帧 RTT 自适应乱序缓冲、输入即刻唤醒抓帧与零重排 H.264 SPS VUI，被防火墙阻挡时 3 秒内自动切换三通道优先级 SSH 回退，且空闲态主机 CPU 零空转；同一台主机同时仅限一台手机控制。</p>
 <div class="figs">
 <figure><img src="/assets/screens/pip-zh.webp?v=1d773f522d" width="900" height="1800" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
-<figure><img src="/assets/screens/desktop-zh.webp?v=5a5f84823e" width="720" height="1600" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
+<figure><img src="/assets/screens/desktop-zh.webp?v=af0095cdb7" width="720" height="1564" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
 </div>
 <div class="figs wide">
-<figure><img src="/assets/screens/desktop-landscape-zh.webp?v=ffeca625c2" width="1600" height="720" loading="lazy" alt="横屏 Ubuntu 桌面"><figcaption>横屏桌面</figcaption></figure>
+<figure><img src="/assets/screens/desktop-landscape-zh.webp?v=47147d8e67" width="1600" height="736" loading="lazy" alt="横屏 macOS 虚拟主屏远程桌面与单列 7 键控制坞"><figcaption>横屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/windows-landscape-zh.webp?v=a039ade2d2" width="1600" height="720" loading="lazy" alt="横屏 Windows 桌面"><figcaption>Windows 桌面</figcaption></figure>
 </div>
 

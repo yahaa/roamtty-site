@@ -100,12 +100,12 @@
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
 </details>
 </div>
-<figure><img src="/assets/screens/add-host-en.webp?v=aa5b0c873b" width="720" height="1600" loading="lazy" alt="Add host"><figcaption>Add host</figcaption></figure>
+<figure><img src="/assets/screens/add-host-en.webp?v=083d3079eb" width="720" height="1564" loading="lazy" alt="Add host"><figcaption>Add host</figcaption></figure>
 </div>
 
 <h2 id="agent">AI agents, quotas &amp; live voice</h2>
 <div class="pair"><div>
-<p>Tap <strong>+</strong> to open New Session: <strong>Continue session</strong> sits at the top to jump straight back into running remote tmux sessions, or pick an agent (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi), host, working directory, and permission mode (your last selection is remembered):</p>
+<p>Tap <strong>+</strong> to open New Session and pick an agent (Claude Code, Codex, Grok, Antigravity CLI, OpenCode, Pi) or plain terminal, host (including peers discovered via built-in Tailscale), working directory, and permission mode (your last selection is remembered). Running desktop tmux sessions auto-sync straight into the Home Sessions list:</p>
 <ul>
 <li><strong>Plan / Read-only</strong>: Claude Code, Antigravity, and OpenCode outline a plan before editing; Codex, Grok, and Pi start in read-only mode.</li>
 <li><strong>Standard</strong>: asks before modifying files or running commands.</li>
@@ -118,17 +118,17 @@
 <figure><img src="/assets/screens/agent-en.webp?v=d0b894b1c3" width="720" height="1600" loading="lazy" alt="Start an AI agent"><figcaption>Folder &amp; permission mode</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-en.webp?v=4f04dc06c3" width="900" height="2000" loading="lazy" alt="New session picker with Continue Session at top and Claude, Codex, Grok, Antigravity, OpenCode and Pi CLIs"><figcaption>New session · 6 official CLIs</figcaption></figure>
+<figure><img src="/assets/screens/launch-en.webp?v=2cc18f2ebc" width="900" height="1800" loading="lazy" alt="New session picker with Claude Code, Codex, Grok, Antigravity, OpenCode and Pi CLIs"><figcaption>New session · 6 official CLIs</figcaption></figure>
 <figure><img src="/assets/screens/voice-en.webp?v=4e9ba7762d" width="900" height="1800" loading="lazy" alt="Live real-time voice dialogue inside terminal"><figcaption>In-terminal live voice</figcaption></figure>
 <figure><img src="/assets/screens/usage-en.webp?v=262d0be129" width="900" height="1800" loading="lazy" alt="Top-right context usage progress with 5-hour and weekly quotas"><figcaption>Context &amp; 5h / weekly quotas</figcaption></figure>
 </div>
 
 <h2 id="sessions">Sessions</h2>
 <div class="pair"><div>
-<p>The home screen uses a unified flat session list with top filter pills (<strong>All</strong>, <strong>Running</strong>, <strong>Done</strong>), leading host chips, session pins, unread completion dots, and animated terracotta comet marquee rings around active agent logos. Frequently used sessions rank first (14-day half-life frecency), iPad grids cap at 2 columns, and each host holds up to 8 persistent sessions:</p>
+<p>The Home Sessions tab automatically syncs active remote <code>tmux</code> sessions over one shared SSH connection per host on launch. Tap <strong>Sessions · N ▾</strong> to switch between <strong>Compact</strong> (pinned + host-grouped cards) and <strong>Standard</strong> card layouts, with top filter pills (<strong>All</strong>, <strong>Unread</strong>, <strong>Running</strong>, <strong>Done</strong>), unread dots, and terracotta comet marquee rings around active agent logos (iPad and landscape use 2-column grids):</p>
 <ul>
-<li><strong>Single-row compact cards &amp; <code>❯</code> prompt</strong>: each card shows a leading host chip and your prompt with a monospace <code>❯</code> chevron, pairing status and elapsed time on the left with pure-text context usage and cumulative tokens on the right in one row. Tapping anywhere opens the session directly and clears its unread dot.</li>
-<li><strong>Desktop <code>tmux</code> continuation</strong>: tap <strong>+ → Continue session</strong> to resume existing desktop <code>tmux</code> sessions running Claude Code, Codex, <code>agy</code>, Grok, OpenCode, or Pi with full mobile status, context, and token parity, without modifying desktop configs or auto-spawning unwanted cards. Multi-window desktop sessions pin each window independently by immutable <code>#{window_id}</code> (<code>&lt;session&gt;:@&lt;window_id&gt;</code>) through temporary grouped views so phone and computer never yank each other’s active window or kick another connected device, and restarting an agent automatically resumes the active conversation.</li>
+<li><strong>Compact &amp; standard cards</strong>: Compact groups single-line tasks by host; Standard shows leading host chips, monospace <code>❯</code> prompts, and status + context + cumulative tokens on a single bottom row. Tap any card to enter and clear its unread dot.</li>
+<li><strong>Automatic desktop <code>tmux</code> sync &amp; multi-window isolation</strong>: Active desktop <code>tmux</code> sessions running Claude Code, Codex, <code>agy</code>, Grok, OpenCode, or Pi sync automatically with native conversation titles, status, context, and token parity—without modifying desktop configs. Multi-window desktop sessions pin each window independently by immutable <code>#{window_id}</code> (<code>&lt;session&gt;:@&lt;window_id&gt;</code>) through temporary grouped views so phone and computer never yank each other’s active window or kick another connected device, and restarting an agent automatically resumes the active conversation.</li>
 <li>Long-press a card to <strong>Pin / Unpin</strong>, <strong>Rename</strong> (leave empty to restore the automatic title), <strong>Close</strong> (ends the remote tmux session, or only detaches the grouped mobile view for pinned desktop windows), or force-remove offline cards.</li>
 <li>When <code>mosh</code> is installed on the host, terminals prefer encrypted UDP with monotonic state tracking, fast RTO retries, automatic terminal-size sync on startup/reconnect, and 8-second SSH fallback if blocked.</li>
 </ul>
@@ -165,7 +165,7 @@
 <div class="figs">
 <figure><img src="/assets/screens/terminal-en.webp?v=25709ce0a4" width="900" height="1800" loading="lazy" alt="Agent terminal"><figcaption>Agent terminal</figcaption></figure>
 <figure><img src="/assets/screens/switcher-en.webp?v=54ef08e6d3" width="900" height="1800" loading="lazy" alt="Top-right session switcher popover"><figcaption>Session switcher popover</figcaption></figure>
-<figure><img src="/assets/screens/ring-en.webp?v=24b20978f4" width="900" height="2000" loading="lazy" alt="Quick commands"><figcaption>Hold ghost: quick commands</figcaption></figure>
+<figure><img src="/assets/screens/ring-en.webp?v=2f00f0c40e" width="900" height="1800" loading="lazy" alt="Quick commands"><figcaption>Hold ghost: quick commands</figcaption></figure>
 <figure><img src="/assets/screens/toolbar-en.webp?v=bde733cd3e" width="900" height="1800" loading="lazy" alt="Terminal Action Bar"><figcaption>Tap ghost: action bar</figcaption></figure>
 <figure><img src="/assets/screens/commands-en.webp?v=e364ca1525" width="720" height="1600" loading="lazy" alt="Common commands"><figcaption>Common commands (shell)</figcaption></figure>
 </div>
@@ -224,11 +224,11 @@
 <p>Streaming prefers encrypted UDP (60000–61000) with Cauchy Reed-Solomon FEC (<code>min_parity = 2</code>), 5G sawtooth-jitter GCC, 12-frame burst queues, multi-frame RTT-adaptive reorder hold, input-triggered capture wakeup, zero-reorder H.264 SPS VUI, and a 3-lane priority SSH fallback within 3 seconds, while keeping idle host CPU near zero. One phone controls a host at a time.</p>
 <div class="figs">
 <figure><img src="/assets/screens/pip-en.webp?v=8d889d7f3f" width="900" height="1800" loading="lazy" alt="Floating PiP over terminal"><figcaption>Terminal PiP</figcaption></figure>
-<figure><img src="/assets/screens/desktop-en.webp?v=5a5f84823e" width="720" height="1600" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
+<figure><img src="/assets/screens/desktop-en.webp?v=4154c8a6ad" width="720" height="1564" loading="lazy" alt="Portrait desktop"><figcaption>Portrait desktop</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-en.webp?v=62d46f01f7" width="720" height="1600" loading="lazy" alt="All windows"><figcaption>All windows</figcaption></figure>
 </div>
 <div class="figs wide">
-<figure><img src="/assets/screens/desktop-landscape-en.webp?v=ffeca625c2" width="1600" height="720" loading="lazy" alt="Landscape desktop"><figcaption>Landscape desktop</figcaption></figure>
+<figure><img src="/assets/screens/desktop-landscape-en.webp?v=6fc946d7fb" width="1600" height="736" loading="lazy" alt="Landscape macOS virtual display with single-column 7-button dock"><figcaption>Landscape desktop</figcaption></figure>
 <figure><img src="/assets/screens/windows-landscape-en.webp?v=1b2287820f" width="1600" height="720" loading="lazy" alt="Windows desktop"><figcaption>Windows desktop</figcaption></figure>
 </div>
 

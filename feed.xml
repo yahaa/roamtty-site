@@ -5,7 +5,7 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
   <entry>
     <title>Running Claude Code, Codex &amp; agy on Windows 10/11 from Your Phone</title>
@@ -44,7 +44,7 @@
     <link href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-19T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.</summary>
   </entry>
   <entry>
@@ -52,7 +52,7 @@
     <link href="https://roamtty.com/blog/mobile-ssh-clients-compared/"/>
     <id>https://roamtty.com/blog/mobile-ssh-clients-compared/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-19T00:00:00Z</updated>
     <summary>Compare Termius, Blink Shell, Moshi, TermRover, Prompt 3, ConnectBot, Termux, and Roamtty on pricing, mosh roaming, AI CLI workflows, and remote desktop.</summary>
   </entry>
   <entry>
@@ -132,7 +132,7 @@
     <link href="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-15T00:00:00Z</updated>
+    <updated>2026-12-19T00:00:00Z</updated>
     <summary>Need a desktop browser, OAuth popup, or simulator while coding on your phone? Compare VNC/RDP, RustDesk, Moonlight, and SSH-bootstrapped remote desktop.</summary>
   </entry>
   <entry>

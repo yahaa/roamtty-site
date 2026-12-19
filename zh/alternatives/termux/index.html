@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -47,19 +47,19 @@
 <p><strong>Termux</strong> 和 <strong>ConnectBot</strong> 都是 Android 上经典的免费开源工具：想在手机本地跑 Linux 包管理器和编译器选 Termux，偶尔连一次纯文本 SSH 选轻量的 ConnectBot。如果手机主要用来连远程开发机跑 AI 编程，<strong>Roamtty</strong>（Google Play 美区 US$2.99 一次买断，无订阅）把 Kotlin 原生 <code>mosh</code> v2、Android Keystore 硬件密钥、跨主机 AI 会话卡片、实时语音、SFTP 和零端口远程桌面收进了一个原生客户端。</p>
 
 <h2 id="compare">Android 端对比：Roamtty vs Termux vs ConnectBot</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="4">
 <thead>
 <tr><th>对比维度</th><th>Roamtty</th><th>Termux</th><th>ConnectBot</th></tr>
 </thead>
 <tbody>
-<tr><td>核心定位</td><td><strong>远程 SSH、mosh、AI CLI 与桌面客户端</strong></td><td>手机本地 Linux 环境 + 命令行 SSH/mosh</td><td>极简纯 SSH 客户端</td></tr>
-<tr><td>平台支持</td><td><strong>Android 8.0–16 与 iOS 16+</strong>（15 种界面语言）</td><td>仅 Android</td><td>仅 Android</td></tr>
-<tr><td>价格与开源</td><td><strong>美区 US$2.99 一次买断</strong>，闭源，无内购</td><td>免费开源（F-Droid / GitHub）</td><td>免费开源（Play 商店 / GitHub）</td></tr>
-<tr><td>mosh 弱网漫游</td><td><strong>Kotlin 原生 mosh v2</strong>（8 秒回退 SSH）+ 主机自动安装</td><td>本地敲 <code>pkg install mosh</code> 手动连接</td><td>不支持（仅 TCP SSH）</td></tr>
-<tr><td>SSH 密钥存储</td><td><strong>Android Keystore 硬件加密</strong>（AES-256-GCM）+ SHA-256 指纹锁定</td><td>应用目录明文/口令文件（<code>~/.ssh/</code>）</td><td>应用本地库 / 支持硬件密钥</td></tr>
-<tr><td>单手触控体验</td><td>悬浮小幽灵快捷指令环、5 项操作栏与右上角切会话</td><td>需手动配置双排 <code>extra-keys</code> 按键条</td><td>基础顶部扩展键条</td></tr>
-<tr><td>AI 编程协同</td><td>6 大官方 CLI、扁平会话列表、桌面 <code>tmux</code> 续接、额度与实时语音</td><td>纯命令行手动操作</td><td>纯命令行手动操作</td></tr>
-<tr><td>文件、网页与桌面</td><td>统一 SFTP 面板、<code>localhost</code> 预览与虚拟主屏画中画</td><td>命令行 <code>scp</code> / <code>sftp</code> / <code>ssh -L</code></td><td>端口转发列表（无 SFTP 与桌面）</td></tr>
+<tr><td data-label="对比维度">核心定位</td><td data-label="Roamtty"><strong>远程 SSH、mosh、AI CLI 与桌面客户端</strong></td><td data-label="Termux">手机本地 Linux 环境 + 命令行 SSH/mosh</td><td data-label="ConnectBot">极简纯 SSH 客户端</td></tr>
+<tr><td data-label="对比维度">平台支持</td><td data-label="Roamtty"><strong>Android 8.0–16 与 iOS 16+</strong>（15 种界面语言）</td><td data-label="Termux">仅 Android</td><td data-label="ConnectBot">仅 Android</td></tr>
+<tr><td data-label="对比维度">价格与开源</td><td data-label="Roamtty"><strong>美区 US$2.99 一次买断</strong>，闭源，无内购</td><td data-label="Termux">免费开源（F-Droid / GitHub）</td><td data-label="ConnectBot">免费开源（Play 商店 / GitHub）</td></tr>
+<tr><td data-label="对比维度">mosh 弱网漫游</td><td data-label="Roamtty"><strong>Kotlin 原生 mosh v2</strong>（8 秒回退 SSH）+ 主机自动安装</td><td data-label="Termux">本地敲 <code>pkg install mosh</code> 手动连接</td><td data-label="ConnectBot">不支持（仅 TCP SSH）</td></tr>
+<tr><td data-label="对比维度">SSH 密钥存储</td><td data-label="Roamtty"><strong>Android Keystore 硬件加密</strong>（AES-256-GCM）+ SHA-256 指纹锁定</td><td data-label="Termux">应用目录明文/口令文件（<code>~/.ssh/</code>）</td><td data-label="ConnectBot">应用本地库 / 支持硬件密钥</td></tr>
+<tr><td data-label="对比维度">单手触控体验</td><td data-label="Roamtty">悬浮小幽灵快捷指令环、5 项操作栏与右上角切会话</td><td data-label="Termux">需手动配置双排 <code>extra-keys</code> 按键条</td><td data-label="ConnectBot">基础顶部扩展键条</td></tr>
+<tr><td data-label="对比维度">AI 编程协同</td><td data-label="Roamtty">6 大官方 CLI、扁平会话列表、桌面 <code>tmux</code> 续接、额度与实时语音</td><td data-label="Termux">纯命令行手动操作</td><td data-label="ConnectBot">纯命令行手动操作</td></tr>
+<tr><td data-label="对比维度">文件、网页与桌面</td><td data-label="Roamtty">统一 SFTP 面板、<code>localhost</code> 预览与虚拟主屏画中画</td><td data-label="Termux">命令行 <code>scp</code> / <code>sftp</code> / <code>ssh -L</code></td><td data-label="ConnectBot">端口转发列表（无 SFTP 与桌面）</td></tr>
 </tbody>
 </table></div>
 
@@ -112,6 +112,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

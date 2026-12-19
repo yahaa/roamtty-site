@@ -23,7 +23,7 @@ a, button, summary, select, input { touch-action: manipulation; }
 a { color: var(--accent); text-underline-offset: 2px; }
 a:hover { color: var(--accent-strong); }
 img { max-width: 100%; height: auto; }
-code { font-family: var(--mono); background: var(--code); padding: 1px 5px; border-radius: 5px; font-size: 0.88em; overflow-wrap: anywhere; }
+code { font-family: var(--mono); background: var(--code); padding: 1px 5px; border-radius: 5px; font-size: 0.88em; overflow-wrap: break-word; word-break: normal; }
 .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 .narrow { max-width: 780px; }
 .skip { position: absolute; left: -999px; }
@@ -249,17 +249,7 @@ section.block.alt { background: var(--surface-2); }
   .store-item { background: none; min-width: 0; }
   .store-item .store { min-width: 190px; padding: 10px 18px; border-radius: 12px; background: var(--fg); }
 }
-@media (max-width: 640px) {
-  .scroll-hint { display: block; }
-  .compare-wrap { margin-top: 0; }
-  .compare-table { font-size: 13.5px; min-width: 510px; }
-  .compare-table th, .compare-table td { padding: 10px 12px; }
-  .compare-table th:first-child, .compare-table td:first-child { position: sticky; left: 0; z-index: 1; min-width: 112px; max-width: 128px;
-    box-shadow: 6px 0 12px -8px rgba(0, 0, 0, 0.22); }
-  .compare-table th:first-child { background: var(--surface-2); }
-  .compare-table td:first-child { background: var(--surface); }
-  .compare-table tr.is-roamtty td:first-child { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
-}
+
 @media (max-width: 600px) {
   .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
   .shots { grid-auto-columns: 64%; -webkit-overflow-scrolling: touch; scroll-padding-inline: 16px; }
@@ -371,7 +361,7 @@ details p, details ul { margin: 6px 0; }
 .pair figure, .figs figure { margin: 0; }
 .pair figure img, .figs img { display: block; width: 100%; height: auto; border-radius: 18px;
   border: 5px solid #111214; background: var(--term-bg); box-shadow: 0 14px 28px -18px rgba(20, 16, 30, 0.5); }
-.figs.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.figs.wide { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
 .figs.wide img { aspect-ratio: 20 / 9; }
 .pair figcaption, .figs figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--muted); text-align: center; }
 @media (max-width: 900px) {
@@ -388,19 +378,63 @@ details p, details ul { margin: 6px 0; }
   .docs-toc a:active { background: var(--surface-2); }
 }
 @media (max-width: 640px) {
-  .doc { padding: 24px 0 48px; }
-  .doc h1 { font-size: clamp(25px, 7vw, 32px); }
-  .doc h2 { font-size: 19.5px; margin: 28px 0 10px; }
-  .table-wrap table { font-size: 13.5px; }
-  .table-wrap th, .table-wrap td { padding: 8px 10px; }
-  .table-wrap.is-scrollable th:first-child, .table-wrap.is-scrollable td:first-child { max-width: 124px; }
-  .doc th { white-space: nowrap; }
+  .doc { padding: 24px 0 48px; font-size: 15.5px; line-height: 1.72; }
+  .doc h1 { font-size: clamp(24px, 6.8vw, 30px); line-height: 1.28; }
+  .doc h2 { font-size: 19px; line-height: 1.35; margin: 26px 0 10px; }
+  .doc h3 { font-size: 16.5px; margin: 20px 0 6px; }
+  .doc ul, .doc ol { padding-left: 20px; }
+  .doc .toc, .doc .posts, .doc .guides, .doc .checks, .docs-toc ol { padding-left: 0; }
+  .doc blockquote, .note { padding: 10px 12px; font-size: 14.5px; }
+  details { padding: 0 14px; }
+  details summary { font-size: 15px; line-height: 1.4; }
   .doc pre { font-size: 13px; padding: 12px; }
   .pre-wrap pre { padding-top: 46px; padding-right: 12px; }
   .pre-copy { min-height: 34px; padding: 6px 12px; }
   .pair { grid-template-columns: 1fr; gap: 16px; }
   .pair figure { width: min(240px, 74%); margin: 0 auto; }
   .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+/* Responsive stacked-card layout for all tables on small screens (<=680px): zero horizontal scroll or squished columns. */
+@media (max-width: 680px) {
+  .scroll-hint, .table-hint { display: none !important; }
+  .compare-wrap, .table-wrap { margin: 16px 0; overflow: visible; border: 0; border-radius: 0; background: transparent; }
+  .compare-table, .table-wrap table, .doc .table-wrap table, .doc table:not(.compare-table) {
+    display: block; width: 100%; min-width: 0; font-size: 14.5px;
+  }
+  .compare-table thead, .table-wrap thead, .doc table thead {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .compare-table tbody, .table-wrap tbody, .doc table tbody { display: block; width: 100%; }
+  .compare-table tbody tr, .table-wrap tbody tr, .doc table tbody tr {
+    display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 12px 14px; margin: 0 0 12px;
+  }
+  .compare-table tbody tr:last-child, .table-wrap tbody tr:last-child, .doc table tbody tr:last-child { margin-bottom: 0; }
+  .compare-table tbody tr.is-roamtty {
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 52%, var(--rule));
+  }
+  .compare-table tbody td, .table-wrap tbody td, .doc .table-wrap tbody td, .doc table tbody td,
+  .table-wrap.is-scrollable tbody td:first-child {
+    display: block; width: 100%; min-width: 0; max-width: none; position: static; box-shadow: none;
+    background: transparent; border: 0; padding: 7px 0; line-height: 1.6; overflow-wrap: break-word;
+  }
+  .compare-table tbody td:first-child, .table-wrap tbody td:first-child, .doc .table-wrap tbody td:first-child, .doc table tbody td:first-child {
+    padding: 0 0 9px; margin-bottom: 3px; border-bottom: 1px solid var(--rule);
+    font-size: 15.5px; font-weight: 700; color: var(--fg); line-height: 1.4;
+  }
+  .compare-table tbody tr.is-roamtty td:first-child { color: var(--accent); background: transparent; }
+  .compare-table tbody td:nth-child(n+3), .table-wrap tbody td:nth-child(n+3), .doc .table-wrap tbody td:nth-child(n+3), .doc table tbody td:nth-child(n+3) {
+    border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+  }
+  .compare-table tbody td:last-child, .table-wrap tbody td:last-child, .doc .table-wrap tbody td:last-child, .doc table tbody td:last-child {
+    padding-bottom: 0;
+  }
+  .compare-table tbody td:not(:first-child)::before, .table-wrap tbody td:not(:first-child)::before, .doc table tbody td:not(:first-child)::before {
+    content: attr(data-label); display: block; font-size: 12px; font-weight: 600;
+    color: var(--muted); line-height: 1.35; margin-bottom: 2px;
+  }
 }
 
 /* Footer */

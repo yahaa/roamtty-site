@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -196,14 +196,14 @@
 </div>
 <p class="scroll-hint" aria-hidden="true">← Swipe table to compare →</p>
 <div class="compare-wrap">
-<table class="compare-table">
+<table data-cols="4" class="compare-table">
 <thead>
 <tr><th>Mobile approach</th><th>Where CLIs &amp; traffic run</th><th>Account ban risk</th><th>Workflow coverage</th></tr>
 </thead>
 <tbody>
-<tr><td>Cloud wrappers / API relays</td><td>Shared cloud servers or proxy IPs</td><td><span class="warn">High: shared IPs &amp; token forwarding flags</span></td><td>Limited; disconnected from your local workspace</td></tr>
-<tr><td>Single-vendor mobile app</td><td>Vendor cloud sandbox</td><td>Low (single vendor only)</td><td>One model only; no local terminal, multi-agent or host GUI</td></tr>
-<tr class="is-roamtty"><td>Roamtty (local-only direct)</td><td>Your own computer · original IP &amp; login</td><td><span class="ok">Native official setup: no relay, no proxy, zero token access</span></td><td>Claude / Codex / agy / Grok / OpenCode / Pi + live voice + desktop PiP logins + SFTP / localhost</td></tr>
+<tr><td data-label="Mobile approach">Cloud wrappers / API relays</td><td data-label="Where CLIs &amp; traffic run">Shared cloud servers or proxy IPs</td><td data-label="Account ban risk"><span class="warn">High: shared IPs &amp; token forwarding flags</span></td><td data-label="Workflow coverage">Limited; disconnected from your local workspace</td></tr>
+<tr><td data-label="Mobile approach">Single-vendor mobile app</td><td data-label="Where CLIs &amp; traffic run">Vendor cloud sandbox</td><td data-label="Account ban risk">Low (single vendor only)</td><td data-label="Workflow coverage">One model only; no local terminal, multi-agent or host GUI</td></tr>
+<tr class="is-roamtty"><td data-label="Mobile approach">Roamtty (local-only direct)</td><td data-label="Where CLIs &amp; traffic run">Your own computer · original IP &amp; login</td><td data-label="Account ban risk"><span class="ok">Native official setup: no relay, no proxy, zero token access</span></td><td data-label="Workflow coverage">Claude / Codex / agy / Grok / OpenCode / Pi + live voice + desktop PiP logins + SFTP / localhost</td></tr>
 </tbody>
 </table>
 </div>

@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -48,15 +48,15 @@
 <p>在手机浏览器打开远程服务器上只监听 <code>127.0.0.1:3000</code> 或 <code>localhost:5173</code> 的开发页面，主要有四种做法：<strong>改监听 <code>0.0.0.0</code> 配合 Tailscale</strong>、<strong>SSH <code>-L</code> 端口转发</strong>、<strong><code>tailscale serve</code> 私有 HTTPS</strong>，以及在 <strong>Roamtty 终端直接点击 <code>localhost</code> 链接一键隧道预览</strong>。需要受信任 HTTPS 测 PWA 或麦克风选 Tailscale Serve；不想改启动参数随手看一眼，直接用 Roamtty 端口预览。</p>
 
 <h2 id="compare">四种做法放在一起看</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="4">
 <thead>
 <tr><th>做法</th><th>要不要改启动命令</th><th>要不要手动配转发</th><th>在手机上的体验</th></tr>
 </thead>
 <tbody>
-<tr><td>监听 <code>0.0.0.0</code> + Tailscale IP</td><td>要</td><td>不用（但需防火墙放行端口）</td><td>浏览器直接打开 <code>http://100.x.y.z:5173</code></td></tr>
-<tr><td>SSH 本地端口转发（<code>-L</code>）</td><td>不用</td><td>要</td><td>电脑上顺手，手机上配置和断线重连都偏繁琐</td></tr>
-<tr><td>Tailscale Serve</td><td>不用</td><td>不用（终端敲命令启停）</td><td>自带受信任 HTTPS，适合长期固定的开发端口</td></tr>
-<tr><td>Roamtty 端口预览</td><td>不用</td><td>不用</td><td>直接点终端里打印的 <code>localhost</code> 链接就能打开</td></tr>
+<tr><td data-label="做法">监听 <code>0.0.0.0</code> + Tailscale IP</td><td data-label="要不要改启动命令">要</td><td data-label="要不要手动配转发">不用（但需防火墙放行端口）</td><td data-label="在手机上的体验">浏览器直接打开 <code>http://100.x.y.z:5173</code></td></tr>
+<tr><td data-label="做法">SSH 本地端口转发（<code>-L</code>）</td><td data-label="要不要改启动命令">不用</td><td data-label="要不要手动配转发">要</td><td data-label="在手机上的体验">电脑上顺手，手机上配置和断线重连都偏繁琐</td></tr>
+<tr><td data-label="做法">Tailscale Serve</td><td data-label="要不要改启动命令">不用</td><td data-label="要不要手动配转发">不用（终端敲命令启停）</td><td data-label="在手机上的体验">自带受信任 HTTPS，适合长期固定的开发端口</td></tr>
+<tr><td data-label="做法">Roamtty 端口预览</td><td data-label="要不要改启动命令">不用</td><td data-label="要不要手动配转发">不用</td><td data-label="在手机上的体验">直接点终端里打印的 <code>localhost</code> 链接就能打开</td></tr>
 </tbody>
 </table></div>
 
@@ -107,6 +107,6 @@ tailscale serve --bg 5173 off   # 用完关掉</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

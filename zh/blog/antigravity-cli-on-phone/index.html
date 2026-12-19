@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -49,16 +49,16 @@
 
 <h2 id="two-ways">两种常见做法：官方 Remote Control 和 SSH 直连</h2>
 <p><code>agy --remote-control</code> 省掉了 SSH 配置，SSH 直连加语音桥则保留了完整终端和跨工具切换：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="3">
 <thead>
 <tr><th>维度</th><th><code>agy --remote-control</code></th><th>SSH + tmux + mosh（配合 Roamtty）</th></tr>
 </thead>
 <tbody>
-<tr><td>上手成本</td><td>不用配 SSH 或内网，扫码或网页接入</td><td>主机开 SSH（外网配 Tailscale），手机直连</td></tr>
-<tr><td>终端与多工具</td><td>偏重单个会话的审批和查看</td><td>完整交互终端，可同时切 Claude Code、Codex、Grok 与任意 Shell 命令</td></tr>
-<tr><td>实时语音</td><td>依赖对应官方端能力</td><td>在终端里点一下电话图标，直接把手机麦和扬声器桥接到主机的 <code>agy /voice</code></td></tr>
-<tr><td>图形界面与 2FA</td><td>无远程桌面</td><td>终端上方可随时拉出远程桌面画中画，亲自处理登录与验证码</td></tr>
-<tr><td>切网表现</td><td>依赖长连接重连</td><td>mosh 走加密 UDP 漫游，Wi-Fi 切 5G 不用重新登录</td></tr>
+<tr><td data-label="维度">上手成本</td><td data-label="agy --remote-control">不用配 SSH 或内网，扫码或网页接入</td><td data-label="SSH + tmux + mosh（配合 Roamtty）">主机开 SSH（外网配 Tailscale），手机直连</td></tr>
+<tr><td data-label="维度">终端与多工具</td><td data-label="agy --remote-control">偏重单个会话的审批和查看</td><td data-label="SSH + tmux + mosh（配合 Roamtty）">完整交互终端，可同时切 Claude Code、Codex、Grok 与任意 Shell 命令</td></tr>
+<tr><td data-label="维度">实时语音</td><td data-label="agy --remote-control">依赖对应官方端能力</td><td data-label="SSH + tmux + mosh（配合 Roamtty）">在终端里点一下电话图标，直接把手机麦和扬声器桥接到主机的 <code>agy /voice</code></td></tr>
+<tr><td data-label="维度">图形界面与 2FA</td><td data-label="agy --remote-control">无远程桌面</td><td data-label="SSH + tmux + mosh（配合 Roamtty）">终端上方可随时拉出远程桌面画中画，亲自处理登录与验证码</td></tr>
+<tr><td data-label="维度">切网表现</td><td data-label="agy --remote-control">依赖长连接重连</td><td data-label="SSH + tmux + mosh（配合 Roamtty）">mosh 走加密 UDP 漫游，Wi-Fi 切 5G 不用重新登录</td></tr>
 </tbody>
 </table></div>
 <p>如果你只是偶尔在手机上点个批准，官方 Remote Control 足够直接。但要是你习惯边走边用 <code>/voice</code> 讨论方案，或者改完还要顺手跑命令、切别的仓库看日志，直接走 SSH 加语音桥会顺手很多。</p>
@@ -118,6 +118,6 @@ agy --version</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

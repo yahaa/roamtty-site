@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -96,18 +96,18 @@
 <figcaption>7 款官方 AI CLI 统一 7 项快捷指令，中轴固定 Shift+Tab 与 Ctrl+C，无 tmux 冲突。</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="3">
 <thead>
 <tr><th>前台 AI CLI</th><th>7 项快捷指令（自上而下）</th><th>面向 SSH / tmux 的关键调整</th></tr>
 </thead>
 <tbody>
-<tr><td>Claude Code</td><td><code>^T</code> · <code>^O</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^R</code> · <code>⌥P</code></td><td>移除与 tmux 冲突的 <code>^B</code>，替换为历史提示词搜索 <code>^R</code></td></tr>
-<tr><td>Codex CLI</td><td><code>^T</code> · <code>^R</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>⌥.</code> · <code>⌥,</code></td><td>移除无效的 OSC 52 复制 <code>^O</code>，新增推理强度调节 <code>⌥.</code> / <code>⌥,</code></td></tr>
-<tr><td>Grok CLI</td><td><code>^T</code> · <code>^P</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^R</code> · <code>^L</code></td><td>补齐 <code>Esc²</code> 回退、会话切换 <code>^R</code> 与清屏/引用 <code>^L</code></td></tr>
-<tr><td>Gemini CLI</td><td><code>^T</code> · <code>^O</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^Y</code> · <code>^R</code></td><td>对齐 <code>⇧Tab</code> / <code>^C</code> 中轴并加入历史提示词搜索 <code>^R</code></td></tr>
-<tr><td>Antigravity CLI（<code>agy</code>）</td><td><code>^O</code> · <code>^R</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>⌥M</code> · <code>⌥J</code></td><td>新增排队/立即发送切换 <code>⌥M</code> 与待批准子代理跳转 <code>⌥J</code></td></tr>
-<tr><td>OpenCode</td><td><code>^P</code> · <code>^T</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>F2</code> · <code>^O</code></td><td>Build/Plan 切换 <code>⇧Tab</code>、最近模型 <code>F2</code>、会话切换 <code>^O</code></td></tr>
-<tr><td>Pi</td><td><code>^L</code> · <code>^P</code> · <code>^O</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^T</code> · <code>⌥↵</code></td><td>模型选择 <code>^L</code>、思考强度 <code>⇧Tab</code>、运行中排队追问 <code>⌥↵</code></td></tr>
+<tr><td data-label="前台 AI CLI">Claude Code</td><td data-label="7 项快捷指令（自上而下）"><code>^T</code> · <code>^O</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^R</code> · <code>⌥P</code></td><td data-label="面向 SSH / tmux 的关键调整">移除与 tmux 冲突的 <code>^B</code>，替换为历史提示词搜索 <code>^R</code></td></tr>
+<tr><td data-label="前台 AI CLI">Codex CLI</td><td data-label="7 项快捷指令（自上而下）"><code>^T</code> · <code>^R</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>⌥.</code> · <code>⌥,</code></td><td data-label="面向 SSH / tmux 的关键调整">移除无效的 OSC 52 复制 <code>^O</code>，新增推理强度调节 <code>⌥.</code> / <code>⌥,</code></td></tr>
+<tr><td data-label="前台 AI CLI">Grok CLI</td><td data-label="7 项快捷指令（自上而下）"><code>^T</code> · <code>^P</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^R</code> · <code>^L</code></td><td data-label="面向 SSH / tmux 的关键调整">补齐 <code>Esc²</code> 回退、会话切换 <code>^R</code> 与清屏/引用 <code>^L</code></td></tr>
+<tr><td data-label="前台 AI CLI">Gemini CLI</td><td data-label="7 项快捷指令（自上而下）"><code>^T</code> · <code>^O</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^Y</code> · <code>^R</code></td><td data-label="面向 SSH / tmux 的关键调整">对齐 <code>⇧Tab</code> / <code>^C</code> 中轴并加入历史提示词搜索 <code>^R</code></td></tr>
+<tr><td data-label="前台 AI CLI">Antigravity CLI（<code>agy</code>）</td><td data-label="7 项快捷指令（自上而下）"><code>^O</code> · <code>^R</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>⌥M</code> · <code>⌥J</code></td><td data-label="面向 SSH / tmux 的关键调整">新增排队/立即发送切换 <code>⌥M</code> 与待批准子代理跳转 <code>⌥J</code></td></tr>
+<tr><td data-label="前台 AI CLI">OpenCode</td><td data-label="7 项快捷指令（自上而下）"><code>^P</code> · <code>^T</code> · <code>Esc²</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>F2</code> · <code>^O</code></td><td data-label="面向 SSH / tmux 的关键调整">Build/Plan 切换 <code>⇧Tab</code>、最近模型 <code>F2</code>、会话切换 <code>^O</code></td></tr>
+<tr><td data-label="前台 AI CLI">Pi</td><td data-label="7 项快捷指令（自上而下）"><code>^L</code> · <code>^P</code> · <code>^O</code> · <strong><code>⇧Tab</code></strong> · <strong><code>^C</code></strong> · <code>^T</code> · <code>⌥↵</code></td><td data-label="面向 SSH / tmux 的关键调整">模型选择 <code>^L</code>、思考强度 <code>⇧Tab</code>、运行中排队追问 <code>⌥↵</code></td></tr>
 </tbody>
 </table></div>
 
@@ -120,14 +120,14 @@
 </ul>
 
 <h2 id="versions">版本汇总与完整基线</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="3">
 <thead>
 <tr><th>组件</th><th>版本号</th><th>核心更新</th></tr>
 </thead>
 <tbody>
-<tr><td>Roamtty iOS</td><td><code>1.0.11</code></td><td>手机虚拟屏、自由 2D 画中画、液态玻璃坞与系统解锁、S3 单行卡片、固定顺序主机卡片、Windows PowerShell 监控、7-Agent 快捷指令、mosh/语音/配额修复</td></tr>
-<tr><td>Roamtty Android</td><td><code>0.1.13</code></td><td>手机虚拟屏、自由 2D 画中画、液态玻璃坞与系统解锁、S3 单行卡片、固定顺序主机卡片、7-Agent 快捷指令、mosh/语音/配额修复</td></tr>
-<tr><td><code>roamtty-desktop</code> 插件</td><td><code>v0.9.22</code></td><td>macOS / Linux X11 / Windows 手机虚拟屏、Windows HiDPI 与 MttVDD 兜底、多窗口移入、原生一键锁屏、纯 SSH 解锁、<code>REQ_CLOSE</code> 自动回收</td></tr>
+<tr><td data-label="组件">Roamtty iOS</td><td data-label="版本号"><code>1.0.11</code></td><td data-label="核心更新">手机虚拟屏、自由 2D 画中画、液态玻璃坞与系统解锁、S3 单行卡片、固定顺序主机卡片、Windows PowerShell 监控、7-Agent 快捷指令、mosh/语音/配额修复</td></tr>
+<tr><td data-label="组件">Roamtty Android</td><td data-label="版本号"><code>0.1.13</code></td><td data-label="核心更新">手机虚拟屏、自由 2D 画中画、液态玻璃坞与系统解锁、S3 单行卡片、固定顺序主机卡片、7-Agent 快捷指令、mosh/语音/配额修复</td></tr>
+<tr><td data-label="组件"><code>roamtty-desktop</code> 插件</td><td data-label="版本号"><code>v0.9.22</code></td><td data-label="核心更新">macOS / Linux X11 / Windows 手机虚拟屏、Windows HiDPI 与 MttVDD 兜底、多窗口移入、原生一键锁屏、纯 SSH 解锁、<code>REQ_CLOSE</code> 自动回收</td></tr>
 </tbody>
 </table></div>
 <p>以上更新都跑在 Roamtty 原有的纯本地架构上：支持一键启动 <strong>6 款官方 AI CLI</strong>（Claude Code、Codex、Grok、Antigravity <code>agy</code>、OpenCode、Pi）并置顶<strong>继续会话</strong>，为 <code>agy</code> 与 Codex 提供 20 ms Opus + RED 全双工实时语音，内置 5 种界面语言。Google Play 与 App Store 均为<strong>美区 US$2.99 一次买断</strong>，没有订阅、内购、账号或云端中转。配置新主机可以用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH / mosh / tmux 配置生成器</a>，详情见<a href="/zh/docs/">完整使用文档</a>与<a href="/zh/support/">支持与常见问题</a>。</p>
@@ -149,6 +149,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

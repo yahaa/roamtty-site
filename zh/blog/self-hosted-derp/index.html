@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -50,14 +50,14 @@
 
 <h2 id="choose">先按现有架构选对路子</h2>
 <p>自建 DERP 有三种常见搭法，取决于你用的是 Tailscale 官方控制面还是自建 Headscale：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>当前架构</th><th>对应步骤</th></tr>
 </thead>
 <tbody>
-<tr><td>Tailscale 官方服务</td><td><a href="#derper">部署独立 derper</a> → <a href="#tailscale">在策略文件里添加 derpMap</a></td></tr>
-<tr><td>Headscale（和控制面跑在同一台 VPS）</td><td>直接<a href="#headscale-embedded">开启 Headscale 内置 DERP</a>，最省事</td></tr>
-<tr><td>Headscale（单独另买一台近岸中继）</td><td><a href="#derper">部署独立 derper</a> → <a href="#headscale-derper">写入 derp.yaml 接入</a></td></tr>
+<tr><td data-label="当前架构">Tailscale 官方服务</td><td data-label="对应步骤"><a href="#derper">部署独立 derper</a> → <a href="#tailscale">在策略文件里添加 derpMap</a></td></tr>
+<tr><td data-label="当前架构">Headscale（和控制面跑在同一台 VPS）</td><td data-label="对应步骤">直接<a href="#headscale-embedded">开启 Headscale 内置 DERP</a>，最省事</td></tr>
+<tr><td data-label="当前架构">Headscale（单独另买一台近岸中继）</td><td data-label="对应步骤"><a href="#derper">部署独立 derper</a> → <a href="#headscale-derper">写入 derp.yaml 接入</a></td></tr>
 </tbody>
 </table></div>
 
@@ -209,16 +209,16 @@ sudo journalctl -u derper | grep CertName   # 把输出的 CertName 复制进节
 
 <h2 id="faq">常见问题排查</h2>
 <p><code>netcheck</code> 结果不对时，按现象逐项排查：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>现象</th><th>排查方向</th></tr>
 </thead>
 <tbody>
-<tr><td><code>netcheck</code> 里根本看不到自建节点</td><td>确认策略文件已保存或 Headscale 已重启；用 <code>tailscale debug derp-map</code> 核对下发内容，Headscale 留意 <code>derp.yaml</code> 键名须全小写</td></tr>
-<tr><td>看到了节点，但延迟为空</td><td>检查防火墙、云安全组端口或证书是否有效：<code>curl -v https://derp.example.com:33445</code></td></tr>
-<tr><td>Let's Encrypt 自动签证书失败</td><td>检查域名解析、80/443 连通性，并确认 Cloudflare 没有打开橙色云代理</td></tr>
-<tr><td>加上 <code>-verify-clients</code> 后所有设备都连不上</td><td>登录中继机执行 <code>tailscale status</code>，确认它在线、密钥未过期，且和你的手机在同一个 tailnet</td></tr>
-<tr><td>Headscale 报加载 DERPMap 错误</td><td>VPS 访问不了 Tailscale 官方列表时，把 <code>config.yaml</code> 里的 <code>urls</code> 改为 <code>[]</code></td></tr>
+<tr><td data-label="现象"><code>netcheck</code> 里根本看不到自建节点</td><td data-label="排查方向">确认策略文件已保存或 Headscale 已重启；用 <code>tailscale debug derp-map</code> 核对下发内容，Headscale 留意 <code>derp.yaml</code> 键名须全小写</td></tr>
+<tr><td data-label="现象">看到了节点，但延迟为空</td><td data-label="排查方向">检查防火墙、云安全组端口或证书是否有效：<code>curl -v https://derp.example.com:33445</code></td></tr>
+<tr><td data-label="现象">Let's Encrypt 自动签证书失败</td><td data-label="排查方向">检查域名解析、80/443 连通性，并确认 Cloudflare 没有打开橙色云代理</td></tr>
+<tr><td data-label="现象">加上 <code>-verify-clients</code> 后所有设备都连不上</td><td data-label="排查方向">登录中继机执行 <code>tailscale status</code>，确认它在线、密钥未过期，且和你的手机在同一个 tailnet</td></tr>
+<tr><td data-label="现象">Headscale 报加载 DERPMap 错误</td><td data-label="排查方向">VPS 访问不了 Tailscale 官方列表时，把 <code>config.yaml</code> 里的 <code>urls</code> 改为 <code>[]</code></td></tr>
 </tbody>
 </table></div>
 <p>如果你还没开始搭建基础内网连接，可以先看<a href="/zh/docs/#tailscale">使用文档：从外网连接</a>、《<a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh 指南</a>》或直接使用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>。</p>
@@ -240,6 +240,6 @@ sudo journalctl -u derper | grep CertName   # 把输出的 CertName 复制进节
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

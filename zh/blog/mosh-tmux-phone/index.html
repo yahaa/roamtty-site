@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -78,30 +78,30 @@ mosh user@server -- tmux new -A -s main</code></pre>
 
 <h2 id="errors">最常遇到的几个报错</h2>
 <p>第一次配 mosh 时，下面五种情况几乎包揽了绝大部分报错（完整排查步骤也可以看《<a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>》）：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>报错或现象</th><th>常见处理办法</th></tr>
 </thead>
 <tbody>
-<tr><td><code>needs a UTF-8 native locale</code></td><td>运行 <code>sudo locale-gen en_US.UTF-8</code>，或在连接时传入 <code>LANG=C.UTF-8</code></td></tr>
-<tr><td><code>UDP port 60001 is not firewalled</code></td><td>检查 ufw、云厂商安全组、路由器，以及手机代理软件是否拦截了 UDP</td></tr>
-<tr><td><code>mosh-server: command not found</code></td><td>macOS 很常见，补全路径或加参数 <code>--server=/opt/homebrew/bin/mosh-server</code></td></tr>
-<tr><td>不能上滑看历史输出</td><td>确认 tmux 里已启用 <code>set -g mouse on</code>，或按 <code>Ctrl+B [</code> 进翻页模式</td></tr>
-<tr><td>端口转发或 ssh-agent 不生效</td><td>mosh 协议本身只传终端画面，遇到这类需求另开普通 SSH 即可</td></tr>
+<tr><td data-label="报错或现象"><code>needs a UTF-8 native locale</code></td><td data-label="常见处理办法">运行 <code>sudo locale-gen en_US.UTF-8</code>，或在连接时传入 <code>LANG=C.UTF-8</code></td></tr>
+<tr><td data-label="报错或现象"><code>UDP port 60001 is not firewalled</code></td><td data-label="常见处理办法">检查 ufw、云厂商安全组、路由器，以及手机代理软件是否拦截了 UDP</td></tr>
+<tr><td data-label="报错或现象"><code>mosh-server: command not found</code></td><td data-label="常见处理办法">macOS 很常见，补全路径或加参数 <code>--server=/opt/homebrew/bin/mosh-server</code></td></tr>
+<tr><td data-label="报错或现象">不能上滑看历史输出</td><td data-label="常见处理办法">确认 tmux 里已启用 <code>set -g mouse on</code>，或按 <code>Ctrl+B [</code> 进翻页模式</td></tr>
+<tr><td data-label="报错或现象">端口转发或 ssh-agent 不生效</td><td data-label="常见处理办法">mosh 协议本身只传终端画面，遇到这类需求另开普通 SSH 即可</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="clients">支持 mosh 的手机客户端</h2>
 <p>服务端配好后，手机端还需要一个支持 mosh 的客户端：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="3">
 <thead>
 <tr><th>客户端</th><th>平台</th><th>特点</th></tr>
 </thead>
 <tbody>
-<tr><td>Blink Shell</td><td>iOS / iPadOS</td><td>老牌极客终端，mosh 体验扎实，适合配外接键盘</td></tr>
-<tr><td>Termius</td><td>Android / iOS / 桌面</td><td>全平台覆盖，免费版就支持 mosh，多端同步需订阅</td></tr>
-<tr><td>Termux</td><td>Android</td><td>完整的本地 Linux 环境，<code>pkg install mosh</code> 直接用</td></tr>
-<tr><td>Roamtty</td><td>Android / iPhone</td><td>默认把 tmux 和 mosh 配在一起</td></tr>
+<tr><td data-label="客户端">Blink Shell</td><td data-label="平台">iOS / iPadOS</td><td data-label="特点">老牌极客终端，mosh 体验扎实，适合配外接键盘</td></tr>
+<tr><td data-label="客户端">Termius</td><td data-label="平台">Android / iOS / 桌面</td><td data-label="特点">全平台覆盖，免费版就支持 mosh，多端同步需订阅</td></tr>
+<tr><td data-label="客户端">Termux</td><td data-label="平台">Android</td><td data-label="特点">完整的本地 Linux 环境，<code>pkg install mosh</code> 直接用</td></tr>
+<tr><td data-label="客户端">Roamtty</td><td data-label="平台">Android / iPhone</td><td data-label="特点">默认把 tmux 和 mosh 配在一起</td></tr>
 </tbody>
 </table></div>
 
@@ -129,6 +129,6 @@ mosh user@server -- tmux new -A -s main</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

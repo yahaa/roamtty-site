@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -50,17 +50,17 @@
 
 <h2 id="delta">相对 iOS 1.0.11 / Android 0.1.13 的主要变化</h2>
 <p>如果你看过《<a href="/zh/blog/roamtty-virtual-display-update-2026-12/">12 月 10 日虚拟屏更新说明</a>》，下面对照本次双端新版和主机插件从 <code>v0.9.23</code> 到 <code>v0.9.32</code> 的变化，更早的版本记录见《<a href="/zh/changelog/">Roamtty 更新日志</a>》。</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="3">
 <thead>
 <tr><th>模块</th><th>上一版（<code>1.0.11</code> / <code>0.1.13</code> / <code>v0.9.22</code>）</th><th>最新版（<code>1.0.12</code> / <code>0.1.14</code> / <code>v0.9.32</code>）</th></tr>
 </thead>
 <tbody>
-<tr><td>桌面 <code>tmux</code> 会话</td><td>按会话名附着；电脑原生开的 Agent 仅显示普通终端状态</td><td>只读识别电脑未挂载 Hook 的 Agent + 不可变 <code>session:@windowId</code> 多窗口独立视图 + 重启续接原对话</td></tr>
-<tr><td>Linux 远程桌面</td><td>X11 虚拟屏 + wlroots 物理屏；暂不支持 GNOME / KDE Wayland</td><td>原生 GNOME Mutter（1×/2× HiDPI 虚拟主屏 + PAM 解锁）与 KDE Portal Wayland + Wayland/X11 中日韩文输入</td></tr>
-<tr><td>虚拟屏主副屏</td><td>默认作为副屏显示</td><td>默认提升为系统主屏（Dock / 任务栏直出手机），支持按主机开关</td></tr>
-<tr><td>5G 弱网与主机占用</td><td>4 帧队列、单帧 35 ms 乱序等待、基础 UDP/SSH 节奏</td><td>12 帧突发队列、多帧 <code>45–160 ms</code> RTT 乱序缓冲、5G 锯齿抖动 GCC、零重排 SPS VUI、<code>min_parity = 2</code>、零 500 Hz 空转</td></tr>
-<tr><td>首页卡片与排序</td><td>主机固定保存顺序、<code>16:9.6</code> 实时缩略图与无头波浪纹</td><td>14 天半衰期高频优先排序、<code>16:7.2</code> 柔和 OS 静态封面 + <code>40dp</code>/<code>40pt</code> 底栏徽标、iPad 双列网格、<code>❯</code> 提示符</td></tr>
-<tr><td>桌面手势与建主机</td><td>轻点小窗 / 长按全屏；手动点菜单装插件</td><td>轻点全屏 / 长按小窗；添加主机默认幂等自动安装 <code>tmux</code>/<code>psmux</code> 与 <code>mosh</code></td></tr>
+<tr><td data-label="模块">桌面 <code>tmux</code> 会话</td><td data-label="上一版（1.0.11 / 0.1.13 / v0.9.22）">按会话名附着；电脑原生开的 Agent 仅显示普通终端状态</td><td data-label="最新版（1.0.12 / 0.1.14 / v0.9.32）">只读识别电脑未挂载 Hook 的 Agent + 不可变 <code>session:@windowId</code> 多窗口独立视图 + 重启续接原对话</td></tr>
+<tr><td data-label="模块">Linux 远程桌面</td><td data-label="上一版（1.0.11 / 0.1.13 / v0.9.22）">X11 虚拟屏 + wlroots 物理屏；暂不支持 GNOME / KDE Wayland</td><td data-label="最新版（1.0.12 / 0.1.14 / v0.9.32）">原生 GNOME Mutter（1×/2× HiDPI 虚拟主屏 + PAM 解锁）与 KDE Portal Wayland + Wayland/X11 中日韩文输入</td></tr>
+<tr><td data-label="模块">虚拟屏主副屏</td><td data-label="上一版（1.0.11 / 0.1.13 / v0.9.22）">默认作为副屏显示</td><td data-label="最新版（1.0.12 / 0.1.14 / v0.9.32）">默认提升为系统主屏（Dock / 任务栏直出手机），支持按主机开关</td></tr>
+<tr><td data-label="模块">5G 弱网与主机占用</td><td data-label="上一版（1.0.11 / 0.1.13 / v0.9.22）">4 帧队列、单帧 35 ms 乱序等待、基础 UDP/SSH 节奏</td><td data-label="最新版（1.0.12 / 0.1.14 / v0.9.32）">12 帧突发队列、多帧 <code>45–160 ms</code> RTT 乱序缓冲、5G 锯齿抖动 GCC、零重排 SPS VUI、<code>min_parity = 2</code>、零 500 Hz 空转</td></tr>
+<tr><td data-label="模块">首页卡片与排序</td><td data-label="上一版（1.0.11 / 0.1.13 / v0.9.22）">主机固定保存顺序、<code>16:9.6</code> 实时缩略图与无头波浪纹</td><td data-label="最新版（1.0.12 / 0.1.14 / v0.9.32）">14 天半衰期高频优先排序、<code>16:7.2</code> 柔和 OS 静态封面 + <code>40dp</code>/<code>40pt</code> 底栏徽标、iPad 双列网格、<code>❯</code> 提示符</td></tr>
+<tr><td data-label="模块">桌面手势与建主机</td><td data-label="上一版（1.0.11 / 0.1.13 / v0.9.22）">轻点小窗 / 长按全屏；手动点菜单装插件</td><td data-label="最新版（1.0.12 / 0.1.14 / v0.9.32）">轻点全屏 / 长按小窗；添加主机默认幂等自动安装 <code>tmux</code>/<code>psmux</code> 与 <code>mosh</code></td></tr>
 </tbody>
 </table></div>
 
@@ -90,15 +90,15 @@
 <figcaption>虚拟屏默认成为系统主屏，单指滚动操作，系统程序坞、任务栏与新窗口直出手机。</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="4">
 <thead>
 <tr><th>Linux 桌面后端</th><th>采集与输入接口</th><th>虚拟主屏</th><th>中日韩文输入与解锁</th></tr>
 </thead>
 <tbody>
-<tr><td>GNOME Wayland（Mutter）</td><td><code>org.gnome.Mutter</code> RemoteDesktop + ScreenCast + PipeWire（免弹窗）</td><td>支持（<code>RecordVirtual</code> 1×/2× HiDPI + 窗口桥接）</td><td><code>roamtty-bridge</code> <code>CommitText</code> + 智能粘贴；PAM SSH 解锁</td></tr>
-<tr><td>KDE Plasma 6 / Portal Wayland</td><td><code>xdg-desktop-portal</code> + PipeWire（持久化 <code>restore_token</code>）</td><td>物理屏采集</td><td>保留剪贴板智能粘贴；<code>LockedStandby</code> PAM 解锁</td></tr>
-<tr><td>wlroots Wayland（<code>sway</code> / <code>Hyprland</code> / <code>labwc</code> / <code>river</code>）</td><td><code>wlr-screencopy</code> + 虚拟键鼠</td><td>支持（<code>wl_sway</code> / <code>wl_hypr</code> / <code>wlr-output-management</code>）</td><td><code>wlr-data-control</code> 剪贴板同步</td></tr>
-<tr><td>Linux X11（GNOME / XFCE / i3）</td><td>MIT-SHM / DAMAGE / XFIXES / XTEST</td><td>支持（原子 RandR 置 <code>(0, 0)</code> + 激活窗口跟随）</td><td><code>UTF8_STRING</code> 同步智能粘贴；纯 SSH 解锁</td></tr>
+<tr><td data-label="Linux 桌面后端">GNOME Wayland（Mutter）</td><td data-label="采集与输入接口"><code>org.gnome.Mutter</code> RemoteDesktop + ScreenCast + PipeWire（免弹窗）</td><td data-label="虚拟主屏">支持（<code>RecordVirtual</code> 1×/2× HiDPI + 窗口桥接）</td><td data-label="中日韩文输入与解锁"><code>roamtty-bridge</code> <code>CommitText</code> + 智能粘贴；PAM SSH 解锁</td></tr>
+<tr><td data-label="Linux 桌面后端">KDE Plasma 6 / Portal Wayland</td><td data-label="采集与输入接口"><code>xdg-desktop-portal</code> + PipeWire（持久化 <code>restore_token</code>）</td><td data-label="虚拟主屏">物理屏采集</td><td data-label="中日韩文输入与解锁">保留剪贴板智能粘贴；<code>LockedStandby</code> PAM 解锁</td></tr>
+<tr><td data-label="Linux 桌面后端">wlroots Wayland（<code>sway</code> / <code>Hyprland</code> / <code>labwc</code> / <code>river</code>）</td><td data-label="采集与输入接口"><code>wlr-screencopy</code> + 虚拟键鼠</td><td data-label="虚拟主屏">支持（<code>wl_sway</code> / <code>wl_hypr</code> / <code>wlr-output-management</code>）</td><td data-label="中日韩文输入与解锁"><code>wlr-data-control</code> 剪贴板同步</td></tr>
+<tr><td data-label="Linux 桌面后端">Linux X11（GNOME / XFCE / i3）</td><td data-label="采集与输入接口">MIT-SHM / DAMAGE / XFIXES / XTEST</td><td data-label="虚拟主屏">支持（原子 RandR 置 <code>(0, 0)</code> + 激活窗口跟随）</td><td data-label="中日韩文输入与解锁"><code>UTF8_STRING</code> 同步智能粘贴；纯 SSH 解锁</td></tr>
 </tbody>
 </table></div>
 
@@ -156,6 +156,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

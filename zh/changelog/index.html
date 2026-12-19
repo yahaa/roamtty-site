@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -61,16 +61,16 @@
 <p>这里记录 <strong>Roamtty iOS</strong>、<strong>Roamtty Android</strong> 和主机端插件 <strong><code>roamtty-desktop</code></strong> 的历次版本更新。最新版本（<strong>iOS 1.0.17</strong>、<strong>Android 0.1.20</strong>、<strong><code>roamtty-desktop</code> v0.9.43</strong>）内置 Tailscale / Headscale 组网直连，新增远程桌面语音通话麦克风与最高 120fps 自适应高刷，推出单 SSH 跨主机自动同步、紧凑/标准会话列表与彩色图标终端切会话浮层，并优化继续会话智能排序、预览双击全屏与三平台音频稳定性。</p>
 
 <h2 id="summary">版本总览</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="5">
 <thead>
 <tr><th>发布日期</th><th>iOS</th><th>Android</th><th><code>roamtty-desktop</code></th><th>核心变更</th></tr>
 </thead>
 <tbody>
-<tr><td>2026-12-19</td><td><code>1.0.17</code></td><td><code>0.1.20</code></td><td><code>v0.9.43</code></td><td>内置 Tailscale / Headscale 组网直连、远程桌面语音通话麦克风与 120fps 自适应高刷、单 SSH 跨主机同步与紧凑/标准会话列表、彩色图标终端切会话、继续会话智能排序</td></tr>
-<tr><td>2026-12-16</td><td><code>1.0.16</code></td><td><code>0.1.19</code></td><td><code>v0.9.35</code></td><td>会话列表无分组改版与置顶/未读提示、终端右上角切会话弹框与 5 项幽灵工具栏、虚拟屏横竖屏原地快切、共 15 种界面语言、修复断连卡片丢失与多设备重连互踢</td></tr>
-<tr><td>2026-12-13</td><td><code>1.0.12</code></td><td><code>0.1.14</code></td><td><code>v0.9.32</code></td><td>桌面 <code>tmux</code> 多窗口续接、GNOME/KDE Wayland 与 Linux 中文输入、虚拟屏默认主屏、5G 抗抖动低延迟、主机 CPU/内存限流、<code>16:7.2</code> 精简主机卡片、高频排序与 iPad 双列网格</td></tr>
-<tr><td>2026-12-10</td><td><code>1.0.11</code></td><td><code>0.1.13</code></td><td><code>v0.9.22</code></td><td>独立虚拟屏（macOS/Linux X11/Windows）、自由 2D 画中画、液态玻璃悬浮坞、三层纯 SSH 生物识别解锁、S3 单行会话卡片与 7-Agent 快捷指令</td></tr>
-<tr><td>2026-11–12</td><td><code>1.0.x</code></td><td><code>0.1.x</code></td><td><code>v0.9.x</code></td><td>6 大官方 AI CLI（Claude Code、Codex、Grok、Antigravity <code>agy</code>、OpenCode、Pi）、<code>agy</code> 与 Codex 全双工实时语音、原生 mosh v2、SFTP 与 <code>localhost</code> 预览、5 种界面语言</td></tr>
+<tr><td data-label="发布日期">2026-12-19</td><td data-label="iOS"><code>1.0.17</code></td><td data-label="Android"><code>0.1.20</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="核心变更">内置 Tailscale / Headscale 组网直连、远程桌面语音通话麦克风与 120fps 自适应高刷、单 SSH 跨主机同步与紧凑/标准会话列表、彩色图标终端切会话、继续会话智能排序</td></tr>
+<tr><td data-label="发布日期">2026-12-16</td><td data-label="iOS"><code>1.0.16</code></td><td data-label="Android"><code>0.1.19</code></td><td data-label="roamtty-desktop"><code>v0.9.35</code></td><td data-label="核心变更">会话列表无分组改版与置顶/未读提示、终端右上角切会话弹框与 5 项幽灵工具栏、虚拟屏横竖屏原地快切、共 15 种界面语言、修复断连卡片丢失与多设备重连互踢</td></tr>
+<tr><td data-label="发布日期">2026-12-13</td><td data-label="iOS"><code>1.0.12</code></td><td data-label="Android"><code>0.1.14</code></td><td data-label="roamtty-desktop"><code>v0.9.32</code></td><td data-label="核心变更">桌面 <code>tmux</code> 多窗口续接、GNOME/KDE Wayland 与 Linux 中文输入、虚拟屏默认主屏、5G 抗抖动低延迟、主机 CPU/内存限流、<code>16:7.2</code> 精简主机卡片、高频排序与 iPad 双列网格</td></tr>
+<tr><td data-label="发布日期">2026-12-10</td><td data-label="iOS"><code>1.0.11</code></td><td data-label="Android"><code>0.1.13</code></td><td data-label="roamtty-desktop"><code>v0.9.22</code></td><td data-label="核心变更">独立虚拟屏（macOS/Linux X11/Windows）、自由 2D 画中画、液态玻璃悬浮坞、三层纯 SSH 生物识别解锁、S3 单行会话卡片与 7-Agent 快捷指令</td></tr>
+<tr><td data-label="发布日期">2026-11–12</td><td data-label="iOS"><code>1.0.x</code></td><td data-label="Android"><code>0.1.x</code></td><td data-label="roamtty-desktop"><code>v0.9.x</code></td><td data-label="核心变更">6 大官方 AI CLI（Claude Code、Codex、Grok、Antigravity <code>agy</code>、OpenCode、Pi）、<code>agy</code> 与 Codex 全双工实时语音、原生 mosh v2、SFTP 与 <code>localhost</code> 预览、5 种界面语言</td></tr>
 </tbody>
 </table></div>
 <p>上一版 <code>1.0.12</code> / <code>0.1.14</code> 的架构改动与实机截图见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a>》，也可以直接查看<a href="/zh/docs/">完整使用文档</a>和<a href="/zh/support/">支持与常见问题</a>。</p>
@@ -157,6 +157,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

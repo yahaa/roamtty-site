@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -137,19 +137,19 @@
 </div>
 
 <h2 id="terminal">终端手势与操作栏</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>手势 / 操作</th><th>效果</th></tr>
 </thead>
 <tbody>
-<tr><td>点击光标行（上下 2 行内）</td><td>弹出或收起键盘（点击屏幕其他区域不会误弹）；按回车后 15 秒无输入自动收起</td></tr>
-<tr><td>双击 / 三击</td><td>发送 <code>Tab</code> 补全（小幽灵旁浮出 <code>↑</code> / <code>↓</code> / <code>←</code> 选候选项）/ 粘贴剪贴板</td></tr>
-<tr><td>左右滑动</td><td>发送 <code>←</code> / <code>→</code>（先点亮 <code>Shift</code> 再左滑发送 <code>Shift+←</code>）；滑动后按住不放跳到行首 / 行尾</td></tr>
-<tr><td>上下滑动</td><td>浏览输出历史（tmux 会话滚动远端历史，滑回底部继续跟随）</td></tr>
-<tr><td>双指捏合</td><td>缩放终端字号</td></tr>
-<tr><td>长按命令行 / 输出区</td><td>命令行上唤出放大镜精确拖光标（支持跨行）；输出区框选复制</td></tr>
-<tr><td>按住退格键约 1 秒</td><td>清空当前输入行（需远端支持 <code>Ctrl+U</code> / <code>Ctrl+K</code>）；短按逐字删除</td></tr>
-<tr><td>点击链接</td><td>浏览器打开；<code>localhost</code> 地址直接进入端口预览</td></tr>
+<tr><td data-label="手势 / 操作">点击光标行（上下 2 行内）</td><td data-label="效果">弹出或收起键盘（点击屏幕其他区域不会误弹）；按回车后 15 秒无输入自动收起</td></tr>
+<tr><td data-label="手势 / 操作">双击 / 三击</td><td data-label="效果">发送 <code>Tab</code> 补全（小幽灵旁浮出 <code>↑</code> / <code>↓</code> / <code>←</code> 选候选项）/ 粘贴剪贴板</td></tr>
+<tr><td data-label="手势 / 操作">左右滑动</td><td data-label="效果">发送 <code>←</code> / <code>→</code>（先点亮 <code>Shift</code> 再左滑发送 <code>Shift+←</code>）；滑动后按住不放跳到行首 / 行尾</td></tr>
+<tr><td data-label="手势 / 操作">上下滑动</td><td data-label="效果">浏览输出历史（tmux 会话滚动远端历史，滑回底部继续跟随）</td></tr>
+<tr><td data-label="手势 / 操作">双指捏合</td><td data-label="效果">缩放终端字号</td></tr>
+<tr><td data-label="手势 / 操作">长按命令行 / 输出区</td><td data-label="效果">命令行上唤出放大镜精确拖光标（支持跨行）；输出区框选复制</td></tr>
+<tr><td data-label="手势 / 操作">按住退格键约 1 秒</td><td data-label="效果">清空当前输入行（需远端支持 <code>Ctrl+U</code> / <code>Ctrl+K</code>）；短按逐字删除</td></tr>
+<tr><td data-label="手势 / 操作">点击链接</td><td data-label="效果">浏览器打开；<code>localhost</code> 地址直接进入端口预览</td></tr>
 </tbody>
 </table></div>
 <p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>（在 Pi 等隐藏光标的 TUI 界面中同样稳定锚定不跳动）；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围也会自动出现 <code>↑</code> / <code>↓</code> / <code>←</code> 方便挑命令。横屏左侧提供一键隐藏键盘按钮。</p>
@@ -187,11 +187,11 @@
 
 <h2 id="desktop">虚拟屏与远程桌面</h2>
 <p>AI 助手遇到登录、OAuth 授权或二次验证时，轻点终端右侧的小精灵，找到显示器图标。自己核对应用和访问范围，再决定是否授权。</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="3">
 <thead><tr><th>应用版本</th><th>轻点显示器</th><th>长按显示器</th></tr></thead>
 <tbody>
-<tr><td>iOS 1.0.12+ / Android 0.1.14+（<a href="/zh/#demo">实机演示</a>）</td><td>打开全屏桌面</td><td>显示或收起桌面小窗</td></tr>
-<tr><td>iOS 1.0.11 / Android 0.1.13</td><td>打开桌面小窗</td><td>打开全屏桌面</td></tr>
+<tr><td data-label="应用版本">iOS 1.0.12+ / Android 0.1.14+（<a href="/zh/#demo">实机演示</a>）</td><td data-label="轻点显示器">打开全屏桌面</td><td data-label="长按显示器">显示或收起桌面小窗</td></tr>
+<tr><td data-label="应用版本">iOS 1.0.11 / Android 0.1.13</td><td data-label="轻点显示器">打开桌面小窗</td><td data-label="长按显示器">打开全屏桌面</td></tr>
 </tbody>
 </table></div>
 <p>使用全屏虚拟屏时，桌面会适配手机比例。在触控模式下，保持原始缩放，单指上下滑动即可滚动页面。需要对照代码时，把桌面留在当前会话的小窗里。拖动边角可改变大小，轻点小窗即可操作，控件闲置时自动隐藏。</p>
@@ -201,19 +201,19 @@
 <li><strong>右侧液态玻璃悬浮胶囊坞</strong>：全屏轻点右侧小幽灵展开 6 项液态玻璃控制坞，包含<strong>显示</strong>（虚拟屏 / 原主屏切换、主屏开关与缩放浮窗）、<strong>窗口</strong>（窗口总览、显示桌面与多选移入主屏窗口浮窗）、<strong>键盘</strong>（覆盖 macOS、Windows 与 Linux Wayland/X11 的完整中日韩文输入法、物理 HID 键与 iOS 外接键盘，键盘弹出时自动将当前输入框平移至键盘上方）、<strong>文件</strong>、一键<strong>锁屏</strong>，以及<strong>设置</strong>（屏幕触控 / 鼠标指针、<strong>4 档帧率</strong> <code>30 / 60 / 90 / 120</code>、自动/流畅/清晰/原画画质、系统声音、剪贴板同步、仅观看模式、悬浮虚拟鼠标、按需开启的可拖动实时网络浮窗与断开后锁屏）。</li>
 <li><strong>三层纯 SSH 系统解锁</strong>：远端 macOS、Linux 或 Windows 锁屏时（甚至在首帧视频画面到来前），即可通过纯 SSH 加密的 <code>UNLOCK</code> 通道从手机直接解锁：轻点底部<strong>清透液态玻璃生物识别球</strong>（Face ID / Touch ID / Android 生物识别，复用已保存 SSH 密码或每台主机独立的锁屏密码/PIN）、变形为内联密码胶囊手动输入，或在设置中点击<strong>输入系统密码</strong>。</li>
 </ul>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>手势</th><th>效果（屏幕触控 / 鼠标指针）</th></tr>
 </thead>
 <tbody>
-<tr><td>单指轻点 / 双击</td><td>左键单击 / 双击</td></tr>
-<tr><td>双指轻点，或单指长按松手</td><td>右键</td></tr>
-<tr><td>三指轻点</td><td>中键</td></tr>
-<tr><td>单指长按移动 / 双指长按移动</td><td>左键拖拽 / 右键拖拽</td></tr>
-<tr><td>单指滑动 / 双指滑动</td><td>触控模式下单指惯性滚动（缩放后平移画面）；双指始终滚动远端窗口</td></tr>
-<tr><td>双指捏合 / 双指双击</td><td>本地缩放画面（最高 5×）/ 切换 2.5× 缩放</td></tr>
-<tr><td>从画面边缘向内滑</td><td>把光标推到主机边缘或触发角（从黑边向内滑，或 iOS 全屏虚拟屏左边缘右滑，触发系统返回）</td></tr>
-<tr><td>三指上滑 / 下滑 / 左右滑</td><td>所有窗口 / 显示桌面 / 切换桌面空间</td></tr>
+<tr><td data-label="手势">单指轻点 / 双击</td><td data-label="效果（屏幕触控 / 鼠标指针）">左键单击 / 双击</td></tr>
+<tr><td data-label="手势">双指轻点，或单指长按松手</td><td data-label="效果（屏幕触控 / 鼠标指针）">右键</td></tr>
+<tr><td data-label="手势">三指轻点</td><td data-label="效果（屏幕触控 / 鼠标指针）">中键</td></tr>
+<tr><td data-label="手势">单指长按移动 / 双指长按移动</td><td data-label="效果（屏幕触控 / 鼠标指针）">左键拖拽 / 右键拖拽</td></tr>
+<tr><td data-label="手势">单指滑动 / 双指滑动</td><td data-label="效果（屏幕触控 / 鼠标指针）">触控模式下单指惯性滚动（缩放后平移画面）；双指始终滚动远端窗口</td></tr>
+<tr><td data-label="手势">双指捏合 / 双指双击</td><td data-label="效果（屏幕触控 / 鼠标指针）">本地缩放画面（最高 5×）/ 切换 2.5× 缩放</td></tr>
+<tr><td data-label="手势">从画面边缘向内滑</td><td data-label="效果（屏幕触控 / 鼠标指针）">把光标推到主机边缘或触发角（从黑边向内滑，或 iOS 全屏虚拟屏左边缘右滑，触发系统返回）</td></tr>
+<tr><td data-label="手势">三指上滑 / 下滑 / 左右滑</td><td data-label="效果（屏幕触控 / 鼠标指针）">所有窗口 / 显示桌面 / 切换桌面空间</td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -310,19 +310,19 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 </details>
 
 <h2 id="troubleshooting">常见错误</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>提示或现象</th><th>排查与处理</th></tr>
 </thead>
 <tbody>
-<tr><td>连接超时</td><td>检查主机地址、端口、<code>sshd</code> 状态以及 Tailscale 是否在线</td></tr>
-<tr><td>认证失败</td><td>核对用户名、密码或私钥（对应公钥须已写入 <code>~/.ssh/authorized_keys</code>）</td></tr>
-<tr><td>主机指纹发生变化</td><td>先在主机核实是否重装、换密钥或开启了 Tailscale SSH，确认无误后再在主机菜单选“重新核验…”</td></tr>
-<tr><td>未找到 tmux / psmux</td><td>在主机菜单点“安装插件”一键安装</td></tr>
-<tr><td>mosh 连不上或报 UTF-8 / PATH 错误</td><td>检查防火墙 UDP 60000–61000、UTF-8 locale 或 macOS <code>~/.zshenv</code> 路径（详查《<a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 排查指南</a>》）</td></tr>
-<tr><td>实时语音无法接通</td><td>确认当前会话运行着 <code>agy</code> 或 Codex CLI；UDP 被网络拦截时会自动回退 SSH，若提示插件版本过旧按提示更新即可</td></tr>
-<tr><td>每台主机最多 8 个会话</td><td>长按关闭该主机不再需要的会话卡片</td></tr>
-<tr><td>Agent 未登录或找不到</td><td>用同一用户在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> 可正常启动且已登录</td></tr>
+<tr><td data-label="提示或现象">连接超时</td><td data-label="排查与处理">检查主机地址、端口、<code>sshd</code> 状态以及 Tailscale 是否在线</td></tr>
+<tr><td data-label="提示或现象">认证失败</td><td data-label="排查与处理">核对用户名、密码或私钥（对应公钥须已写入 <code>~/.ssh/authorized_keys</code>）</td></tr>
+<tr><td data-label="提示或现象">主机指纹发生变化</td><td data-label="排查与处理">先在主机核实是否重装、换密钥或开启了 Tailscale SSH，确认无误后再在主机菜单选“重新核验…”</td></tr>
+<tr><td data-label="提示或现象">未找到 tmux / psmux</td><td data-label="排查与处理">在主机菜单点“安装插件”一键安装</td></tr>
+<tr><td data-label="提示或现象">mosh 连不上或报 UTF-8 / PATH 错误</td><td data-label="排查与处理">检查防火墙 UDP 60000–61000、UTF-8 locale 或 macOS <code>~/.zshenv</code> 路径（详查《<a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 排查指南</a>》）</td></tr>
+<tr><td data-label="提示或现象">实时语音无法接通</td><td data-label="排查与处理">确认当前会话运行着 <code>agy</code> 或 Codex CLI；UDP 被网络拦截时会自动回退 SSH，若提示插件版本过旧按提示更新即可</td></tr>
+<tr><td data-label="提示或现象">每台主机最多 8 个会话</td><td data-label="排查与处理">长按关闭该主机不再需要的会话卡片</td></tr>
+<tr><td data-label="提示或现象">Agent 未登录或找不到</td><td data-label="排查与处理">用同一用户在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> 可正常启动且已登录</td></tr>
 </tbody>
 </table></div>
 <p>仍未解决？请发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>（切勿附上密码、私钥或真实服务器地址）。</p>
@@ -335,6 +335,6 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

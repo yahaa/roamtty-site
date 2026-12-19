@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -49,15 +49,15 @@
 
 <h2 id="compare">常见手机远程桌面方案对比</h2>
 <p>市面上手机连电脑桌面的工具不少，不过它们原本大多是为运维、远程协助或游戏串流设计的，和开发者的 SSH 工作流放一起看，差别很明显：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="5">
 <thead>
 <tr><th>方案</th><th>主机端准备</th><th>端口与中继</th><th>认证方式</th><th>主要适用场景</th></tr>
 </thead>
 <tbody>
-<tr><td>VNC / RDP</td><td>手动安装和配置桌面服务</td><td>常驻监听 5900 / 3389</td><td>独立桌面密码</td><td>局域网传统运维</td></tr>
-<tr><td>RustDesk / AnyDesk</td><td>手动安装桌面端软件</td><td>默认走第三方中继（或自建）</td><td>设备 ID + 密码</td><td>远程协助与日常办公</td></tr>
-<tr><td>Sunshine + Moonlight</td><td>手动配置串流服务端</td><td>需要开放多组 UDP / TCP 端口</td><td>配对 PIN 码</td><td>高帧率桌面串流或游戏</td></tr>
-<tr><td>Roamtty 远程桌面</td><td>首次使用时经 SSH 自动安装</td><td>无常驻公网 TCP 端口，无中继</td><td>直接复用现有 SSH</td><td>配合 SSH 与 AI 终端临时操作桌面</td></tr>
+<tr><td data-label="方案">VNC / RDP</td><td data-label="主机端准备">手动安装和配置桌面服务</td><td data-label="端口与中继">常驻监听 5900 / 3389</td><td data-label="认证方式">独立桌面密码</td><td data-label="主要适用场景">局域网传统运维</td></tr>
+<tr><td data-label="方案">RustDesk / AnyDesk</td><td data-label="主机端准备">手动安装桌面端软件</td><td data-label="端口与中继">默认走第三方中继（或自建）</td><td data-label="认证方式">设备 ID + 密码</td><td data-label="主要适用场景">远程协助与日常办公</td></tr>
+<tr><td data-label="方案">Sunshine + Moonlight</td><td data-label="主机端准备">手动配置串流服务端</td><td data-label="端口与中继">需要开放多组 UDP / TCP 端口</td><td data-label="认证方式">配对 PIN 码</td><td data-label="主要适用场景">高帧率桌面串流或游戏</td></tr>
+<tr><td data-label="方案">Roamtty 远程桌面</td><td data-label="主机端准备">首次使用时经 SSH 自动安装</td><td data-label="端口与中继">无常驻公网 TCP 端口，无中继</td><td data-label="认证方式">直接复用现有 SSH</td><td data-label="主要适用场景">配合 SSH 与 AI 终端临时操作桌面</td></tr>
 </tbody>
 </table></div>
 
@@ -67,14 +67,14 @@
 
 <h2 id="platforms">各桌面系统的支持边界</h2>
 <p>不同操作系统的抓屏和输入注入接口差别很大，提前了解清楚各自的前提条件能省去不少排查时间：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>主机系统</th><th>桌面支持与前置条件</th></tr>
 </thead>
 <tbody>
-<tr><td>Linux</td><td>支持 X11、GNOME Wayland（Mutter 1×/2× HiDPI 虚拟主屏 + PAM 解锁）、KDE Plasma 6 / Portal Wayland（持久化 <code>restore_token</code>）与 wlroots 合成器（sway、Hyprland、labwc、river），完整支持中日韩文输入</td></tr>
-<tr><td>macOS 13+</td><td>基于 ScreenCaptureKit、VideoToolbox 硬件编码与虚拟主屏，首次需在系统设置里授予“屏幕与系统音频录制”和“辅助功能”权限</td></tr>
-<tr><td>Windows 10 / 11</td><td>基于 DXGI、IddCx / 内置签名 MttVDD 虚拟主屏与硬件 / 软件 H.264；管理员运行 <code>roamtty-desktop.exe install</code> 注册系统服务后可解锁锁屏与 Winlogon</td></tr>
+<tr><td data-label="主机系统">Linux</td><td data-label="桌面支持与前置条件">支持 X11、GNOME Wayland（Mutter 1×/2× HiDPI 虚拟主屏 + PAM 解锁）、KDE Plasma 6 / Portal Wayland（持久化 <code>restore_token</code>）与 wlroots 合成器（sway、Hyprland、labwc、river），完整支持中日韩文输入</td></tr>
+<tr><td data-label="主机系统">macOS 13+</td><td data-label="桌面支持与前置条件">基于 ScreenCaptureKit、VideoToolbox 硬件编码与虚拟主屏，首次需在系统设置里授予“屏幕与系统音频录制”和“辅助功能”权限</td></tr>
+<tr><td data-label="主机系统">Windows 10 / 11</td><td data-label="桌面支持与前置条件">基于 DXGI、IddCx / 内置签名 MttVDD 虚拟主屏与硬件 / 软件 H.264；管理员运行 <code>roamtty-desktop.exe install</code> 注册系统服务后可解锁锁屏与 Winlogon</td></tr>
 </tbody>
 </table></div>
 
@@ -106,6 +106,6 @@
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

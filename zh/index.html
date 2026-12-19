@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -196,14 +196,14 @@
 </div>
 <p class="scroll-hint" aria-hidden="true">← 左右滑动查看完整对比 →</p>
 <div class="compare-wrap">
-<table class="compare-table">
+<table data-cols="4" class="compare-table">
 <thead>
 <tr><th>外出使用方式</th><th>CLI 运行环境与 IP</th><th>账号风控 / 封号风险</th><th>能力完整度</th></tr>
 </thead>
 <tbody>
-<tr><td>云端套壳 / 第三方中转 App</td><td>云端共享服务器或代理 IP</td><td><span class="warn">高：易触发共享 IP / Token 转发风控</span></td><td>受限，无法访问本机项目与本地工具</td></tr>
-<tr><td>单一厂商官方手机 App</td><td>厂商云端沙箱</td><td>低（仅限该厂商）</td><td>仅支持单一模型，缺终端、多 Agent 与主机桌面</td></tr>
-<tr class="is-roamtty"><td>Roamtty（纯本地直连）</td><td>你自己的电脑 · 原机原 IP 原登录态</td><td><span class="ok">纯官方原环境：无中转、无代理、不碰 Token</span></td><td>Claude / Codex / agy / Grok / OpenCode / Pi + 实时语音 + 远程桌面登录 + SFTP / 端口预览</td></tr>
+<tr><td data-label="外出使用方式">云端套壳 / 第三方中转 App</td><td data-label="CLI 运行环境与 IP">云端共享服务器或代理 IP</td><td data-label="账号风控 / 封号风险"><span class="warn">高：易触发共享 IP / Token 转发风控</span></td><td data-label="能力完整度">受限，无法访问本机项目与本地工具</td></tr>
+<tr><td data-label="外出使用方式">单一厂商官方手机 App</td><td data-label="CLI 运行环境与 IP">厂商云端沙箱</td><td data-label="账号风控 / 封号风险">低（仅限该厂商）</td><td data-label="能力完整度">仅支持单一模型，缺终端、多 Agent 与主机桌面</td></tr>
+<tr class="is-roamtty"><td data-label="外出使用方式">Roamtty（纯本地直连）</td><td data-label="CLI 运行环境与 IP">你自己的电脑 · 原机原 IP 原登录态</td><td data-label="账号风控 / 封号风险"><span class="ok">纯官方原环境：无中转、无代理、不碰 Token</span></td><td data-label="能力完整度">Claude / Codex / agy / Grok / OpenCode / Pi + 实时语音 + 远程桌面登录 + SFTP / 端口预览</td></tr>
 </tbody>
 </table>
 </div>

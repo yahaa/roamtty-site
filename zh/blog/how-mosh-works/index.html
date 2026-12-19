@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="zh_CN">
@@ -473,15 +473,15 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 </figure>
 <p>弱网下用 SSH 时，如果不小心 <code>cat</code> 了一个几十兆的日志，哪怕立刻狂按 <code>Ctrl-C</code>，终端还是得刷上半分钟才停。因为 TCP 必须把缓冲区里的旧字节按顺序全部送达，后面的中断输出全被堵在队列尾部。SSP 给服务器的每次屏幕状态编上版本号，只计算从客户端当前版本到服务器最新版本的最小差分，中间画面直接跳过；路上丢掉的旧包也不用死磕重传，下一次差分会直接覆盖。</p>
 <h3>一条 Instruction 里带了哪些字段</h3>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>字段</th><th>作用</th></tr>
 </thead>
 <tbody>
-<tr><td><code>old_num</code> / <code>new_num</code></td><td>这次差分的基准版本和目标版本</td></tr>
-<tr><td><code>diff</code></td><td>具体的状态差分内容（为空时顺便充当心跳或确认包）</td></tr>
-<tr><td><code>ack_num</code> / <code>throwaway_num</code></td><td>捎带确认自己已经收到哪一版，并通知对方可以丢掉更早的旧基准</td></tr>
-<tr><td><code>protocol_version</code> / <code>chaff</code></td><td>协议版本（2），以及防止按包长推测按键的随机填充</td></tr>
+<tr><td data-label="字段"><code>old_num</code> / <code>new_num</code></td><td data-label="作用">这次差分的基准版本和目标版本</td></tr>
+<tr><td data-label="字段"><code>diff</code></td><td data-label="作用">具体的状态差分内容（为空时顺便充当心跳或确认包）</td></tr>
+<tr><td data-label="字段"><code>ack_num</code> / <code>throwaway_num</code></td><td data-label="作用">捎带确认自己已经收到哪一版，并通知对方可以丢掉更早的旧基准</td></tr>
+<tr><td data-label="字段"><code>protocol_version</code> / <code>chaff</code></td><td data-label="作用">协议版本（2），以及防止按包长推测按键的随机填充</td></tr>
 </tbody>
 </table></div>
 <h3>发送节奏与两个方向的差异</h3>
@@ -542,15 +542,15 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 
 <h2 id="tradeoffs">这套设计带来的取舍</h2>
 <p>用 mosh 时常见的几条限制，都是用状态同步替代字节流带来的取舍：</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>限制</th><th>背后原因与常见对策</th></tr>
 </thead>
 <tbody>
-<tr><td>没有本地滚动历史</td><td>SSP 只同步当前这一屏，不传滚出屏幕的历史输出；搭配 <code>tmux</code> 即可补齐</td></tr>
-<tr><td>不支持端口、X11 或 agent 转发</td><td>SSH 引导完就退出了，后面的 UDP 协议只传终端状态；需要转发时另开普通 SSH</td></tr>
-<tr><td>需要放行 UDP 60000–61000</td><td>每个会话占一个 UDP 端口；如果两端走了 Tailscale 隧道可以免配公网防火墙</td></tr>
-<tr><td>残留进程与 UTF-8 要求</td><td>配好 <code>MOSH_SERVER_NETWORK_TMOUT</code> 和 UTF-8 locale 即可避免</td></tr>
+<tr><td data-label="限制">没有本地滚动历史</td><td data-label="背后原因与常见对策">SSP 只同步当前这一屏，不传滚出屏幕的历史输出；搭配 <code>tmux</code> 即可补齐</td></tr>
+<tr><td data-label="限制">不支持端口、X11 或 agent 转发</td><td data-label="背后原因与常见对策">SSH 引导完就退出了，后面的 UDP 协议只传终端状态；需要转发时另开普通 SSH</td></tr>
+<tr><td data-label="限制">需要放行 UDP 60000–61000</td><td data-label="背后原因与常见对策">每个会话占一个 UDP 端口；如果两端走了 Tailscale 隧道可以免配公网防火墙</td></tr>
+<tr><td data-label="限制">残留进程与 UTF-8 要求</td><td data-label="背后原因与常见对策">配好 <code>MOSH_SERVER_NETWORK_TMOUT</code> 和 UTF-8 locale 即可避免</td></tr>
 </tbody>
 </table></div>
 <p>如果你想一步步配好服务器、或者正在排查连不上的报错，可以接着看《<a href="/zh/blog/mosh-tmux-phone/">mosh 与 tmux 配置指南</a>》和《<a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 连不上排查指南</a>》。</p>
@@ -581,6 +581,6 @@ MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client 203.0.113.5 60001</code></pre>
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

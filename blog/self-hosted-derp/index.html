@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -50,14 +50,14 @@
 
 <h2 id="choose">Pick the setup that matches your network</h2>
 <p>There are three common ways to wire in a self-hosted relay depending on whether you use Tailscale’s hosted control plane or Headscale:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>Your setup</th><th>Path to follow</th></tr>
 </thead>
 <tbody>
-<tr><td>Tailscale hosted control plane</td><td><a href="#derper">Deploy standalone derper</a> → <a href="#tailscale">add derpMap to your policy</a></td></tr>
-<tr><td>Headscale (same VPS)</td><td><a href="#headscale-embedded">Enable Headscale’s embedded DERP</a> directly</td></tr>
-<tr><td>Headscale (separate relay server)</td><td><a href="#derper">Deploy standalone derper</a> → <a href="#headscale-derper">reference it in derp.yaml</a></td></tr>
+<tr><td data-label="Your setup">Tailscale hosted control plane</td><td data-label="Path to follow"><a href="#derper">Deploy standalone derper</a> → <a href="#tailscale">add derpMap to your policy</a></td></tr>
+<tr><td data-label="Your setup">Headscale (same VPS)</td><td data-label="Path to follow"><a href="#headscale-embedded">Enable Headscale’s embedded DERP</a> directly</td></tr>
+<tr><td data-label="Your setup">Headscale (separate relay server)</td><td data-label="Path to follow"><a href="#derper">Deploy standalone derper</a> → <a href="#headscale-derper">reference it in derp.yaml</a></td></tr>
 </tbody>
 </table></div>
 
@@ -209,16 +209,16 @@ sudo journalctl -u derper | grep CertName   # copy CertName into your node entry
 
 <h2 id="faq">Troubleshooting</h2>
 <p>When <code>tailscale netcheck</code> looks wrong, match the symptom:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>Symptom</th><th>Where to look</th></tr>
 </thead>
 <tbody>
-<tr><td>Custom relay missing from <code>netcheck</code></td><td>Verify the policy saved or Headscale restarted; inspect <code>tailscale debug derp-map</code> and confirm lowercase keys in <code>derp.yaml</code></td></tr>
-<tr><td>Relay listed without latency</td><td>Check firewall/security group rules and TLS cert with <code>curl -v https://derp.example.com:33445</code></td></tr>
-<tr><td>Let’s Encrypt fails</td><td>Confirm DNS points to the VPS, ports 80/443 are reachable, and Cloudflare is set to grey cloud (DNS only)</td></tr>
-<tr><td><code>-verify-clients</code> blocks every device</td><td>Run <code>tailscale status</code> on the relay VPS to verify it is online, unexpired, and on the same tailnet</td></tr>
-<tr><td>Headscale DERPMap error</td><td>Set <code>urls: []</code> in <code>config.yaml</code> if the server cannot reach Tailscale’s default DERP map</td></tr>
+<tr><td data-label="Symptom">Custom relay missing from <code>netcheck</code></td><td data-label="Where to look">Verify the policy saved or Headscale restarted; inspect <code>tailscale debug derp-map</code> and confirm lowercase keys in <code>derp.yaml</code></td></tr>
+<tr><td data-label="Symptom">Relay listed without latency</td><td data-label="Where to look">Check firewall/security group rules and TLS cert with <code>curl -v https://derp.example.com:33445</code></td></tr>
+<tr><td data-label="Symptom">Let’s Encrypt fails</td><td data-label="Where to look">Confirm DNS points to the VPS, ports 80/443 are reachable, and Cloudflare is set to grey cloud (DNS only)</td></tr>
+<tr><td data-label="Symptom"><code>-verify-clients</code> blocks every device</td><td data-label="Where to look">Run <code>tailscale status</code> on the relay VPS to verify it is online, unexpired, and on the same tailnet</td></tr>
+<tr><td data-label="Symptom">Headscale DERPMap error</td><td data-label="Where to look">Set <code>urls: []</code> in <code>config.yaml</code> if the server cannot reach Tailscale’s default DERP map</td></tr>
 </tbody>
 </table></div>
 <p>If you have not set up basic private networking yet, start with <a href="/docs/#tailscale">Connecting from anywhere</a>, our <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh guide</a>, or the <a href="/tools/mobile-ssh-setup/">Mobile SSH Setup Tool</a>.</p>
@@ -240,6 +240,6 @@ sudo journalctl -u derper | grep CertName   # copy CertName into your node entry
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
-<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

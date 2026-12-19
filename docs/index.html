@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=a1c5ad2c92">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roamtty">
 <meta property="og:locale" content="en_US">
@@ -137,19 +137,19 @@
 </div>
 
 <h2 id="terminal">Terminal gestures &amp; action bar</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>Gesture / action</th><th>Effect</th></tr>
 </thead>
 <tbody>
-<tr><td>Tap cursor line (±2 lines)</td><td>Toggle keyboard (taps elsewhere don’t); auto-hides 15 s after Enter if idle</td></tr>
-<tr><td>Double / triple tap</td><td>Send <code>Tab</code> completion (pops <code>↑</code> / <code>↓</code> / <code>←</code> around the ghost) / paste clipboard</td></tr>
-<tr><td>Swipe left or right</td><td>Send <code>←</code> / <code>→</code> (arm <code>Shift</code> first for <code>Shift+←</code>); hold after swipe to jump to line start / end</td></tr>
-<tr><td>Swipe up or down</td><td>Scroll output history (remote tmux scrollback in tmux mode; return to bottom to resume following)</td></tr>
-<tr><td>Pinch</td><td>Zoom font size</td></tr>
-<tr><td>Long-press input / output</td><td>Cursor magnifier on the command line (works across wrapped lines); select &amp; copy on output</td></tr>
-<tr><td>Hold backspace (~1 s)</td><td>Clear current line (requires remote <code>Ctrl+U</code> / <code>Ctrl+K</code>); quick taps delete one character</td></tr>
-<tr><td>Tap link</td><td>Open in browser; <code>localhost</code> links launch Port Preview</td></tr>
+<tr><td data-label="Gesture / action">Tap cursor line (±2 lines)</td><td data-label="Effect">Toggle keyboard (taps elsewhere don’t); auto-hides 15 s after Enter if idle</td></tr>
+<tr><td data-label="Gesture / action">Double / triple tap</td><td data-label="Effect">Send <code>Tab</code> completion (pops <code>↑</code> / <code>↓</code> / <code>←</code> around the ghost) / paste clipboard</td></tr>
+<tr><td data-label="Gesture / action">Swipe left or right</td><td data-label="Effect">Send <code>←</code> / <code>→</code> (arm <code>Shift</code> first for <code>Shift+←</code>); hold after swipe to jump to line start / end</td></tr>
+<tr><td data-label="Gesture / action">Swipe up or down</td><td data-label="Effect">Scroll output history (remote tmux scrollback in tmux mode; return to bottom to resume following)</td></tr>
+<tr><td data-label="Gesture / action">Pinch</td><td data-label="Effect">Zoom font size</td></tr>
+<tr><td data-label="Gesture / action">Long-press input / output</td><td data-label="Effect">Cursor magnifier on the command line (works across wrapped lines); select &amp; copy on output</td></tr>
+<tr><td data-label="Gesture / action">Hold backspace (~1 s)</td><td data-label="Effect">Clear current line (requires remote <code>Ctrl+U</code> / <code>Ctrl+K</code>); quick taps delete one character</td></tr>
+<tr><td data-label="Gesture / action">Tap link</td><td data-label="Effect">Open in browser; <code>localhost</code> links launch Port Preview</td></tr>
 </tbody>
 </table></div>
 <p>An <strong>Esc</strong> key sits at the end of the cursor row and turns into <strong>Enter</strong> when you pause typing (staying anchored smoothly even in hidden-cursor TUIs like Pi). Typing a <code>/</code> slash command also surfaces <code>↑</code> / <code>↓</code> / <code>←</code> keys around the ghost. Landscape mode adds a dedicated hide-keyboard button on the left.</p>
@@ -187,11 +187,11 @@
 
 <h2 id="desktop">Virtual Display &amp; remote desktop</h2>
 <p>When an agent needs a sign-in, OAuth approval or a second factor, tap the ghost in your terminal and find the monitor icon. Check the app and requested permissions before deciding whether to grant access.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="3">
 <thead><tr><th>App version</th><th>Tap the monitor</th><th>Hold the monitor</th></tr></thead>
 <tbody>
-<tr><td>iOS 1.0.12+ / Android 0.1.14+ (<a href="/#demo">demo</a>)</td><td>Open full screen</td><td>Show or hide the floating window</td></tr>
-<tr><td>iOS 1.0.11 / Android 0.1.13</td><td>Open the floating window</td><td>Open full screen</td></tr>
+<tr><td data-label="App version">iOS 1.0.12+ / Android 0.1.14+ (<a href="/#demo">demo</a>)</td><td data-label="Tap the monitor">Open full screen</td><td data-label="Hold the monitor">Show or hide the floating window</td></tr>
+<tr><td data-label="App version">iOS 1.0.11 / Android 0.1.13</td><td data-label="Tap the monitor">Open the floating window</td><td data-label="Hold the monitor">Open full screen</td></tr>
 </tbody>
 </table></div>
 <p>The virtual display fits your phone in full screen. In touch mode at the original zoom level, swipe vertically with one finger to scroll. Keep the desktop in a floating window to see the code alongside it. Drag a corner to resize, then tap inside to interact. The controls hide automatically.</p>
@@ -201,19 +201,19 @@
 <li><strong>Right-Edge Liquid Glass Floating Dock</strong>: tap the fullscreen Ghost to open the liquid glass capsule dock with 6 controls: <strong>Display</strong> (Virtual Display / physical monitor switch, primary toggle &amp; scale popover), <strong>Windows</strong> (All Windows, Show Desktop, and multi-select main-display window pull popover), <strong>Keyboard</strong> (full CJK/Unicode IME across macOS, Windows, Linux Wayland &amp; X11 + physical HID keys + iOS hardware keyboard, with auto-pan keeping active inputs above the keyboard), <strong>Files</strong>, one-tap <strong>Lock Screen</strong>, and <strong>Settings</strong> (Touch vs Trackpad mode, <strong>4-tier FPS</strong> <code>30 / 60 / 90 / 120</code>, Auto/Smooth/Clear/Original quality, system audio, clipboard sync, View-only mode, floating virtual mouse, opt-in draggable live network stats, and lock on disconnect).</li>
 <li><strong>3-Tier SSH-Only OS Unlock</strong>: unlock a locked macOS, Linux, or Windows screen straight from your phone, even before a video frame arrives, over SSH-only <code>UNLOCK</code>: tap the bottom <strong>Clear Liquid Glass biometric orb</strong> (Face ID / Touch ID / Android Biometrics using your saved SSH password or an optional per-host lock-screen password/PIN), morph into the inline password pill for manual input, or send your password manually from Settings.</li>
 </ul>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>Gesture</th><th>Result (Touch / Trackpad mode)</th></tr>
 </thead>
 <tbody>
-<tr><td>1-finger tap / double tap</td><td>Left click / double click</td></tr>
-<tr><td>2-finger tap, or 1-finger hold &amp; lift</td><td>Right click</td></tr>
-<tr><td>3-finger tap</td><td>Middle click</td></tr>
-<tr><td>1-finger / 2-finger hold &amp; drag</td><td>Left drag / right drag</td></tr>
-<tr><td>1-finger / 2-finger slide</td><td>In Touch mode: 1-finger scrolls (or pans when zoomed); 2-finger always scrolls the remote window</td></tr>
-<tr><td>Pinch / 2-finger double tap</td><td>Local zoom up to 5× / toggle 2.5× zoom</td></tr>
-<tr><td>Inward swipe from picture edge</td><td>Push cursor to host Dock / hot corner (swiping from black letterbox bars, or left edge in iOS virtual fullscreen, triggers Back)</td></tr>
-<tr><td>3-finger up / down / left-right</td><td>All windows / Show desktop / Switch desktop spaces</td></tr>
+<tr><td data-label="Gesture">1-finger tap / double tap</td><td data-label="Result (Touch / Trackpad mode)">Left click / double click</td></tr>
+<tr><td data-label="Gesture">2-finger tap, or 1-finger hold &amp; lift</td><td data-label="Result (Touch / Trackpad mode)">Right click</td></tr>
+<tr><td data-label="Gesture">3-finger tap</td><td data-label="Result (Touch / Trackpad mode)">Middle click</td></tr>
+<tr><td data-label="Gesture">1-finger / 2-finger hold &amp; drag</td><td data-label="Result (Touch / Trackpad mode)">Left drag / right drag</td></tr>
+<tr><td data-label="Gesture">1-finger / 2-finger slide</td><td data-label="Result (Touch / Trackpad mode)">In Touch mode: 1-finger scrolls (or pans when zoomed); 2-finger always scrolls the remote window</td></tr>
+<tr><td data-label="Gesture">Pinch / 2-finger double tap</td><td data-label="Result (Touch / Trackpad mode)">Local zoom up to 5× / toggle 2.5× zoom</td></tr>
+<tr><td data-label="Gesture">Inward swipe from picture edge</td><td data-label="Result (Touch / Trackpad mode)">Push cursor to host Dock / hot corner (swiping from black letterbox bars, or left edge in iOS virtual fullscreen, triggers Back)</td></tr>
+<tr><td data-label="Gesture">3-finger up / down / left-right</td><td data-label="Result (Touch / Trackpad mode)">All windows / Show desktop / Switch desktop spaces</td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -310,19 +310,19 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 </details>
 
 <h2 id="troubleshooting">Common errors</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table data-cols="2">
 <thead>
 <tr><th>Message or symptom</th><th>How to fix</th></tr>
 </thead>
 <tbody>
-<tr><td>Connection timed out</td><td>Check host address, port, <code>sshd</code> status, and whether Tailscale is connected</td></tr>
-<tr><td>Authentication failed</td><td>Check username, password, or private key (public key must be in <code>~/.ssh/authorized_keys</code>)</td></tr>
-<tr><td>Host fingerprint changed</td><td>Confirm on the host whether it was reinstalled, rekeyed, or switched to Tailscale SSH, then use “Verify again…”</td></tr>
-<tr><td>Neither tmux nor psmux found</td><td>Run Install plugins from the host menu</td></tr>
-<tr><td>Mosh fails or reports UTF-8 / PATH errors</td><td>Check UDP 60000–61000 firewall rules, UTF-8 locale, or macOS <code>~/.zshenv</code> PATH (see <a href="/blog/mosh-utf8-udp-troubleshooting/">Mosh troubleshooting</a>)</td></tr>
-<tr><td>Live voice won’t start</td><td>Verify the session is running <code>agy</code> or Codex CLI; UDP blocks automatically fall back to SSH, and outdated host plugins prompt to upgrade</td></tr>
-<tr><td>Up to 8 sessions per host</td><td>Long-press and close unused sessions on that host</td></tr>
-<tr><td>Agent not signed in / not found</td><td>Confirm <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> runs and is signed in under the same user in a plain shell</td></tr>
+<tr><td data-label="Message or symptom">Connection timed out</td><td data-label="How to fix">Check host address, port, <code>sshd</code> status, and whether Tailscale is connected</td></tr>
+<tr><td data-label="Message or symptom">Authentication failed</td><td data-label="How to fix">Check username, password, or private key (public key must be in <code>~/.ssh/authorized_keys</code>)</td></tr>
+<tr><td data-label="Message or symptom">Host fingerprint changed</td><td data-label="How to fix">Confirm on the host whether it was reinstalled, rekeyed, or switched to Tailscale SSH, then use “Verify again…”</td></tr>
+<tr><td data-label="Message or symptom">Neither tmux nor psmux found</td><td data-label="How to fix">Run Install plugins from the host menu</td></tr>
+<tr><td data-label="Message or symptom">Mosh fails or reports UTF-8 / PATH errors</td><td data-label="How to fix">Check UDP 60000–61000 firewall rules, UTF-8 locale, or macOS <code>~/.zshenv</code> PATH (see <a href="/blog/mosh-utf8-udp-troubleshooting/">Mosh troubleshooting</a>)</td></tr>
+<tr><td data-label="Message or symptom">Live voice won’t start</td><td data-label="How to fix">Verify the session is running <code>agy</code> or Codex CLI; UDP blocks automatically fall back to SSH, and outdated host plugins prompt to upgrade</td></tr>
+<tr><td data-label="Message or symptom">Up to 8 sessions per host</td><td data-label="How to fix">Long-press and close unused sessions on that host</td></tr>
+<tr><td data-label="Message or symptom">Agent not signed in / not found</td><td data-label="How to fix">Confirm <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> runs and is signed in under the same user in a plain shell</td></tr>
 </tbody>
 </table></div>
 <p>Still stuck? Email <a href="mailto:support@roamtty.com">support@roamtty.com</a> (never include passwords, private keys, or real server addresses).</p>
@@ -335,6 +335,6 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <span>© 2026 Roamtty</span>
 <p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
-<script>(function(){function markTables(){document.querySelectorAll(".table-wrap").forEach(function(w){var over=w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+<script>(function(){function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>
 </html>

@@ -5,8 +5,32 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Running Pi Coding Agent on Your Phone Over SSH, tmux &amp; Mosh</title>
+    <link href="https://roamtty.com/blog/pi-coding-agent-on-phone/"/>
+    <id>https://roamtty.com/blog/pi-coding-agent-on-phone/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Run the minimal Pi coding agent (pi-coding-agent) from iPhone or Android via SSH, tmux &amp; mosh with native tool-state hooks, /tree shortcuts &amp; zero relays.</summary>
+  </entry>
+  <entry>
+    <title>Turn a Mac mini into a 24/7 AI Agent Server Over Tailscale</title>
+    <link href="https://roamtty.com/blog/mac-mini-ai-agent-server-tailscale/"/>
+    <id>https://roamtty.com/blog/mac-mini-ai-agent-server-tailscale/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Set up an always-on headless Apple Silicon Mac mini for Claude Code, Codex &amp; OpenCode over Tailscale, SSH, tmux &amp; mosh, with 120fps virtual display &amp; no ports.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code Remote Control Limits: API Keys, Bedrock &amp; SSH</title>
+    <link href="https://roamtty.com/blog/claude-remote-control-api-key-bedrock-ssh/"/>
+    <id>https://roamtty.com/blog/claude-remote-control-api-key-bedrock-ssh/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>claude remote-control rejects ANTHROPIC_API_KEY, Bedrock, and Vertex AI. Run API-key or enterprise Claude Code from your phone over direct SSH, tmux, and mosh.</summary>
+  </entry>
   <entry>
     <title>Running Claude Code, Codex &amp; agy on Windows 10/11 from Your Phone</title>
     <link href="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/"/>
@@ -20,7 +44,7 @@
     <link href="https://roamtty.com/blog/opencode-cli-on-phone/"/>
     <id>https://roamtty.com/blog/opencode-cli-on-phone/</id>
     <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>Run OpenCode on your Mac, Linux server, or Windows PC from iPhone or Android via Tailscale + SSH + tmux + mosh—no exposed web ports, plus desktop continuation.</summary>
   </entry>
   <entry>
@@ -64,19 +88,19 @@
     <summary>Stuck on an OAuth consent screen, CAPTCHA, or 2FA prompt while driving a mobile AI agent? Float a zero-port SSH desktop PiP window to sign in safely yourself.</summary>
   </entry>
   <entry>
-    <title>OpenAI Codex CLI on Your Phone: SSH &amp; Live Voice</title>
+    <title>OpenAI Codex CLI Remote Control From Your Phone: SSH &amp; Voice</title>
     <link href="https://roamtty.com/blog/codex-cli-on-phone/"/>
     <id>https://roamtty.com/blog/codex-cli-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <summary>Connect official OpenAI Codex CLI on Linux, Mac, or Windows to iPhone or Android via SSH, tmux &amp; mosh—with phone microphone full-duplex voice &amp; live quotas.</summary>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Does OpenAI Codex CLI have remote control? Run and control Codex CLI from iPhone or Android via SSH, tmux &amp; mosh with full-duplex phone mic voice &amp; quotas.</summary>
   </entry>
   <entry>
     <title>Claude Code, Codex &amp; agy on Your Phone: 3 Ways</title>
     <link href="https://roamtty.com/blog/claude-code-codex-on-phone/"/>
     <id>https://roamtty.com/blog/claude-code-codex-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>Compare official remote control, vendor cloud sandboxes, and direct SSH + tmux + mosh for driving Claude Code, Codex, and Antigravity (agy) from your phone.</summary>
   </entry>
   <entry>
@@ -100,7 +124,7 @@
     <link href="https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/"/>
     <id>https://roamtty.com/blog/tailscale-ssh-tmux-phone-guide/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>Reach your home Mac, Linux workstation, or office server from iPhone or Android without exposing public ports—using Tailscale, SSH, tmux, and mosh.</summary>
   </entry>
   <entry>

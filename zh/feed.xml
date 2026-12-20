@@ -5,8 +5,32 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>在手机上用 Pi Coding Agent：SSH、tmux 与零中转远程实战</title>
+    <link href="https://roamtty.com/zh/blog/pi-coding-agent-on-phone/"/>
+    <id>https://roamtty.com/zh/blog/pi-coding-agent-on-phone/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>通过 Tailscale + SSH + tmux + mosh 在 iPhone 与 Android 上远程运行极简终端编程助手 Pi（pi-coding-agent），支持原生扩展状态同步、/tree 分支会话与桌面续接。</summary>
+  </entry>
+  <entry>
+    <title>用 Mac mini 搭 24 小时 AI 编程服务器：防休眠、Tailscale 与手机直连</title>
+    <link href="https://roamtty.com/zh/blog/mac-mini-ai-agent-server-tailscale/"/>
+    <id>https://roamtty.com/zh/blog/mac-mini-ai-agent-server-tailscale/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>把 Apple Silicon Mac mini 配置成 24 小时无头 AI 编程母舰：pmset 防休眠、内置 Tailscale 直连、tmux/mosh 保活跑 Claude Code 与 Codex，免显卡欺骗器解锁虚拟主屏。</summary>
+  </entry>
+  <entry>
+    <title>Claude Code Remote Control 限制解析：API Key、Bedrock 与手机 SSH 方案</title>
+    <link href="https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/"/>
+    <id>https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>官方 claude remote-control 不支持 ANTHROPIC_API_KEY、Amazon Bedrock 与 Vertex AI。通过 Tailscale + SSH + tmux + mosh 在手机直连原机跑任意认证模式的 Claude Code。</summary>
+  </entry>
   <entry>
     <title>手机 SSH 连 Windows 10/11 跑 Claude Code 与 Codex：OpenSSH + psmux 与 WSL2 实战</title>
     <link href="https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/"/>
@@ -20,7 +44,7 @@
     <link href="https://roamtty.com/zh/blog/opencode-cli-on-phone/"/>
     <id>https://roamtty.com/zh/blog/opencode-cli-on-phone/</id>
     <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>不暴露公网端口、不走第三方中转，在 iPhone 或 Android 上用 SSH + tmux + mosh 直连电脑跑官方 OpenCode CLI，支持桌面多窗口无感续接、长工具链进度追踪与画中画。</summary>
   </entry>
   <entry>
@@ -64,19 +88,19 @@
     <summary>外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。</summary>
   </entry>
   <entry>
-    <title>手机用 OpenAI Codex CLI：Linux 服务器与实时语音指南</title>
+    <title>手机远程控制 OpenAI Codex CLI：SSH、tmux 与实时语音</title>
     <link href="https://roamtty.com/zh/blog/codex-cli-on-phone/"/>
     <id>https://roamtty.com/zh/blog/codex-cli-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <summary>把电脑或 Linux 服务器上的官方 OpenAI Codex CLI 连到手机：SSH + tmux + mosh 不断线配置、手机麦克风全双工实时语音、5 小时/周配额与桌面会话续接。</summary>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Codex CLI 有手机远程控制吗？通过 Tailscale + SSH + tmux + mosh 在 iPhone 或 Android 直连电脑或无头 Linux 跑 Codex，支持全双工语音、额度监控与桌面续接。</summary>
   </entry>
   <entry>
     <title>在手机上用 Claude Code、Codex 与 agy：三种常见方案对比</title>
     <link href="https://roamtty.com/zh/blog/claude-code-codex-on-phone/"/>
     <id>https://roamtty.com/zh/blog/claude-code-codex-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>外出不带电脑时，在手机上使用 Claude Code、Codex 与 Antigravity（agy）的三种常见做法：官方远程控制、云端沙箱与直连本机 SSH + tmux + mosh。</summary>
   </entry>
   <entry>
@@ -100,7 +124,7 @@
     <link href="https://roamtty.com/zh/blog/tailscale-ssh-tmux-phone-guide/"/>
     <id>https://roamtty.com/zh/blog/tailscale-ssh-tmux-phone-guide/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>不暴露公网端口、不走第三方中转，用 Tailscale、SSH、tmux 和 mosh 把家里或公司的电脑接进手机，随时继续跑 Claude Code、Codex 与 agy。</summary>
   </entry>
   <entry>

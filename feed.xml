@@ -40,6 +40,14 @@
     <summary>Set up an always-on headless Apple Silicon Mac mini for Claude Code, Codex &amp; OpenCode over Tailscale, SSH, tmux &amp; mosh, with 120fps virtual display &amp; no ports.</summary>
   </entry>
   <entry>
+    <title>How to Use tmux in iTerm2 on Mac: A Practical Guide</title>
+    <link href="https://roamtty.com/blog/iterm2-tmux-guide/"/>
+    <id>https://roamtty.com/blog/iterm2-tmux-guide/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Learn how to use tmux in iTerm2 on macOS: Homebrew setup, plain shortcuts vs native -CC tabs, trackpad scroll and clipboard fixes, and phone handoff.</summary>
+  </entry>
+  <entry>
     <title>Claude Code Remote Control Limits: API Keys, Bedrock &amp; SSH</title>
     <link href="https://roamtty.com/blog/claude-remote-control-api-key-bedrock-ssh/"/>
     <id>https://roamtty.com/blog/claude-remote-control-api-key-bedrock-ssh/</id>
@@ -188,7 +196,7 @@
     <link href="https://roamtty.com/blog/mosh-tmux-phone/"/>
     <id>https://roamtty.com/blog/mosh-tmux-phone/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-15T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>Stop losing mobile SSH sessions on lock screens and Wi-Fi switches: keep tasks alive with tmux, roam over encrypted UDP with mosh, and fix common errors.</summary>
   </entry>
   <entry>

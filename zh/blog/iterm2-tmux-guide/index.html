@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iTerm2 怎么用 tmux：新手入门、-CC 标签集成与手机续接</title>
+<meta name="description" content="不会在电脑上用 tmux？这篇讲清 Mac 上 iTerm2 用 tmux 的两种方式（普通快捷键与 -CC 原生标签）、鼠标滚轮与剪贴板配置、常用命令，以及离开电脑后从手机续接会话。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/blog/iterm2-tmux-guide/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/iterm2-tmux-guide/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/iterm2-tmux-guide/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/iterm2-tmux-guide/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="iTerm2 怎么用 tmux：新手入门、-CC 标签集成与手机续接">
+<meta property="og:description" content="不会在电脑上用 tmux？这篇讲清 Mac 上 iTerm2 用 tmux 的两种方式（普通快捷键与 -CC 原生标签）、鼠标滚轮与剪贴板配置、常用命令，以及离开电脑后从手机续接会话。">
+<meta property="og:url" content="https://roamtty.com/zh/blog/iterm2-tmux-guide/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-iterm2-tmux-guide.jpg?v=3c18b5295a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iTerm2 怎么用 tmux：新手入门、-CC 标签集成与手机续接">
+<meta name="twitter:description" content="不会在电脑上用 tmux？这篇讲清 Mac 上 iTerm2 用 tmux 的两种方式（普通快捷键与 -CC 原生标签）、鼠标滚轮与剪贴板配置、常用命令，以及离开电脑后从手机续接会话。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-iterm2-tmux-guide.jpg?v=3c18b5295a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "iTerm2 怎么用 tmux：新手照抄就能上手的 Mac 指南", "item": "https://roamtty.com/zh/blog/iterm2-tmux-guide/"}]}, {"@type": "BlogPosting", "headline": "iTerm2 怎么用 tmux：新手照抄就能上手的 Mac 指南", "description": "不会在电脑上用 tmux？这篇讲清 Mac 上 iTerm2 用 tmux 的两种方式（普通快捷键与 -CC 原生标签）、鼠标滚轮与剪贴板配置、常用命令，以及离开电脑后从手机续接会话。", "url": "https://roamtty.com/zh/blog/iterm2-tmux-guide/", "wordCount": 3356, "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/iterm2-tmux-guide/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-iterm2-tmux-guide.jpg?v=3c18b5295a", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "关掉 iTerm2 或者合上 MacBook 盖子，tmux 里的程序会停吗？", "acceptedAnswer": {"@type": "Answer", "text": "关掉 iTerm2 窗口甚至按 Cmd+Q 彻底退出 iTerm2，tmux 里的程序都会继续在后台跑。但合上笔记本盖子让 macOS 进入休眠时，系统会暂停所有进程直到唤醒；如果需要合盖或离席时持续运行，先在终端跑 caffeinate -ims，或按《Mac mini 防休眠配置》调好 pmset。重启或关机则会清空内存里的所有 tmux 会话。"}}, {"@type": "Question", "name": "为什么我按了 Ctrl+b 再按 d 没反应？", "acceptedAnswer": {"@type": "Answer", "text": "九成是两个原因：一是三个键同时按住了，正确手势是按完 Ctrl+b 先彻底松手，再单独按 d；二是当前处于中文输入法全角状态，或者你正跑在 tmux -CC 控制模式下（-CC 里直接用顶部菜单 Shell → tmux → Detach 脱离，不走 Ctrl+b）。"}}, {"@type": "Question", "name": "开了 set -g mouse on 之后，为什么选中文字复制不到 Mac 剪贴板？", "acceptedAnswer": {"@type": "Answer", "text": "最快的临时办法是按住 Option 键再拖选，直接走 iTerm2 原生复制。想彻底省事，确认 ~/.tmux.conf 里有 set -g set-clipboard on，同时在 iTerm2 的 Settings → General → Selection 勾选 Applications in terminal may access clipboard。"}}, {"@type": "Question", "name": "iTerm2 的 tmux -CC 和普通 tmux 能混用吗？能走 mosh 吗？", "acceptedAnswer": {"@type": "Answer", "text": "底层都是同一个 tmux 服务，完全可以混用：白天在 Mac 上用 tmux -CC 看原生标签，离开前 Detach，出门后在手机或别的终端里用普通 tmux attach 接同一个会话。但 tmux -CC 不能跑在 mosh 里，走 mosh 连远端服务器请直接用普通 tmux（见《mosh 与 tmux 配置指南》）。"}}, {"@type": "Question", "name": "怎么彻底关掉一个不用的 tmux 会话，免得后台越攒越多？", "acceptedAnswer": {"@type": "Answer", "text": "在会话最后一个窗格里输入 exit 或按 Ctrl+d，该会话会自动销毁。在 tmux 外面可以先跑 tmux ls 看名字，再用 tmux kill-session -t 会话名 精准删掉，想全部清空则跑 tmux kill-server。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/blog/iterm2-tmux-guide/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why">iTerm2 自己就能开标签和分屏，为什么还要套一层 tmux</a></li><li><a href="#install">第一步：两分钟装好 tmux，避开 Apple Silicon 的 PATH 坑</a></li><li><a href="#choose">第二步：先选一种顺手的用法（普通模式 vs iTerm2 专属 -CC）</a></li><li><a href="#cc-mode">用法一：懒得背快捷键，直接用 tmux -CC</a></li><li><a href="#plain-mode">用法二：普通 tmux，只记 3 条命令和 7 个快捷键</a></li><li><a href="#config">第三步：用 8 行配置修好鼠标滚轮和剪贴板</a></li><li><a href="#phone">离开电脑后：用手机直接接管 iTerm2 里的 tmux 会话</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
+<h1>iTerm2 怎么用 tmux：新手照抄就能上手的 Mac 指南</h1>
+<p class="meta"><time datetime="2026-12-20">2026 年 12 月 20 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-iterm2-tmux-guide.jpg?v=3c18b5295a" width="1200" height="630" fetchpriority="high" alt="iTerm2 怎么用 tmux：新手照抄就能上手的 Mac 指南"></figure>
+<p>在 Mac 的 iTerm2 里用 <code>tmux</code> 有两种顺手的办法：一是常规用法，装好后执行 <code>tmux new -A -s work</code>，离开时按 <code>Ctrl+b</code> 松手再按 <code>d</code>；二是 iTerm2 专属的控制模式 <code>tmux -CC new -A -s work</code>，直接把每个 tmux 窗口映射成原生标签页，平时怎么按 <code>Cmd+T</code>、<code>Cmd+D</code> 和 <code>Cmd+C</code>，进 tmux 后照样怎么按。不管选哪一种，关掉 iTerm2 或 SSH 断线都不会打断正在跑的编译、服务和 AI 编程工具，随时能原样接回来。</p>
+
+<h2 id="why">iTerm2 自己就能开标签和分屏，为什么还要套一层 tmux</h2>
+<p>很多人在 Mac 上装完 <code>tmux</code> 试了五分钟就卸了，觉得多此一举：iTerm2 按 <code>Cmd+T</code> 就能开新标签，按 <code>Cmd+D</code> 就能分屏，干嘛还要学一套 <code>Ctrl+b</code>？</p>
+<p>差别在窗口关掉或断网那一刻才看出来。打个比方，iTerm2 就像显示器，<code>tmux</code> 才是显示器后面一直在转的机箱。</p>
+<p>平时直接开 iTerm2 标签跑 <code>npm run dev</code>、数据库迁移或者 Claude Code，手滑按到 <code>Cmd+Q</code>、iTerm2 崩溃、连远程服务器的 Wi-Fi 抖一下，前台进程立刻收到 <code>SIGHUP</code> 信号退出，日志和上下文全没了。套一层 <code>tmux</code> 之后，真正干活的 Shell 挂在后台的 tmux 服务里，iTerm2 只是连上去看画面的窗口。你随时能关掉 iTerm2，过半小时重开，或者换到手机上连进来，画面还停在刚才那一行。</p>
+<p>开始之前，只需要记住三个词，对应我们平时用浏览器的习惯就行：</p>
+<ol class="steps">
+<li><code>Session</code>（会话）：一整套独立工作区，通常按项目起名，比如 <code>api</code>、<code>web</code> 或 <code>work</code>。</li>
+<li><code>Window</code>（窗口）：一个会话里的不同标签页，就像浏览器里的 Tab。</li>
+<li><code>Pane</code>（窗格）：单个标签页里切出来的左右或上下分屏，比如左边跑 AI 助手、右边看日志。</li>
+</ol>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 250" role="img" aria-label="普通 iTerm2 终端与 tmux 持久会话结构对比：直接开标签在关闭或断网后会中断进程，tmux 服务在后台保留会话、窗口与窗格，可供 iTerm2 与手机随时重新附着">
+<defs>
+<marker id="it-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="it-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="10" y="14" width="214" height="222" rx="14"/>
+<text class="bold" x="117" y="40" text-anchor="middle">前台视图（可随时关闭）</text>
+<rect class="box" x="24" y="58" width="186" height="68" rx="10"/>
+<text class="bold" x="117" y="84" text-anchor="middle">Mac 上的 iTerm2</text>
+<text class="muted" x="117" y="106" text-anchor="middle">普通模式 或 -CC 原生标签</text>
+<rect class="box" x="24" y="146" width="186" height="72" rx="10"/>
+<text class="bold" x="117" y="174" text-anchor="middle">手机端（Roamtty）</text>
+<text class="muted" x="117" y="196" text-anchor="middle">SSH / mosh 随时接管</text>
+
+<line class="line-acc" x1="214" y1="92" x2="294" y2="112" marker-start="url(#it-a)" marker-end="url(#it-a)"/>
+<line class="line" x1="214" y1="182" x2="294" y2="152" stroke-dasharray="5 4" marker-start="url(#it-h)" marker-end="url(#it-h)"/>
+<text class="muted" x="254" y="82" text-anchor="middle">附着 / 脱离</text>
+<text class="muted" x="254" y="192" text-anchor="middle">只读同步</text>
+
+<rect class="hl" x="300" y="14" width="450" height="222" rx="14"/>
+<text class="bold" x="525" y="40" text-anchor="middle">后台 tmux 服务（关窗口 / 断网不退出）</text>
+<rect class="box" x="320" y="56" width="410" height="162" rx="10"/>
+<text class="mono" x="338" y="80">Session: work</text>
+<rect class="group" x="338" y="94" width="176" height="108" rx="8"/>
+<text class="bold" x="426" y="116" text-anchor="middle">Window 1: code</text>
+<rect class="box" x="348" y="128" width="74" height="62" rx="6"/>
+<text class="muted" x="385" y="156" text-anchor="middle">Pane 1</text>
+<text class="mono" x="385" y="176" text-anchor="middle">claude</text>
+<rect class="box" x="430" y="128" width="74" height="62" rx="6"/>
+<text class="muted" x="467" y="156" text-anchor="middle">Pane 2</text>
+<text class="mono" x="467" y="176" text-anchor="middle">pytest</text>
+
+<rect class="group" x="530" y="94" width="182" height="108" rx="8"/>
+<text class="bold" x="621" y="116" text-anchor="middle">Window 2: server</text>
+<rect class="box" x="542" y="128" width="158" height="62" rx="6"/>
+<text class="muted" x="621" y="156" text-anchor="middle">Pane 1</text>
+<text class="mono" x="621" y="176" text-anchor="middle">npm run dev</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 390" role="img" aria-label="iTerm2、手机端与后台 tmux 会话连接示意图">
+<defs>
+<marker id="it-tm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="12" y="10" width="336" height="104" rx="12"/>
+<text class="bold" x="180" y="34" text-anchor="middle">前台视图（可随时关闭或切网）</text>
+<rect class="box" x="24" y="48" width="148" height="54" rx="8"/>
+<text class="bold" x="98" y="72" text-anchor="middle">Mac · iTerm2</text>
+<text class="muted" x="98" y="90" text-anchor="middle">普通 / -CC 模式</text>
+<rect class="box" x="188" y="48" width="148" height="54" rx="8"/>
+<text class="bold" x="262" y="72" text-anchor="middle">手机 · Roamtty</text>
+<text class="muted" x="262" y="90" text-anchor="middle">SSH / mosh 续接</text>
+
+<line class="line-acc" x1="180" y1="118" x2="180" y2="152" marker-start="url(#it-tm)" marker-end="url(#it-tm)"/>
+<text class="muted" x="246" y="140" text-anchor="middle">附着 / 脱离</text>
+
+<rect class="hl" x="12" y="158" width="336" height="220" rx="12"/>
+<text class="bold" x="180" y="184" text-anchor="middle">后台 tmux 服务（进程持续存活）</text>
+<rect class="box" x="26" y="198" width="308" height="166" rx="10"/>
+<text class="mono" x="42" y="220">Session: work</text>
+<rect class="group" x="42" y="232" width="276" height="62" rx="8"/>
+<text class="bold" x="56" y="254">Window 1: code</text>
+<text class="mono" x="56" y="278">Pane 1: claude  |  Pane 2: pytest</text>
+<rect class="group" x="42" y="302" width="276" height="50" rx="8"/>
+<text class="bold" x="56" y="324">Window 2: server</text>
+<text class="mono" x="56" y="344">Pane 1: npm run dev</text>
+</svg>
+<figcaption>iTerm2 和手机都只是看画面的入口，真正跑着程序的是后台的 tmux 服务。</figcaption>
+</figure>
+
+<h2 id="install">第一步：两分钟装好 tmux，避开 Apple Silicon 的 PATH 坑</h2>
+<p>Mac 上直接用 Homebrew 安装最快。打开 iTerm2 跑这两行，看到版本号就装好了：</p>
+<pre><code>brew install tmux
+tmux -V</code></pre>
+<p>如果你用的是 M1 / M2 / M3 / M4 芯片的 Mac，且以后打算从别的电脑或手机 SSH 连回这台 Mac，顺手把 Homebrew 路径写进 <code>~/.zshenv</code>。很多新手卡在「本机能跑 <code>tmux</code>，远程一连就报 <code>tmux: command not found</code>」，就是因为非交互式 SSH 不会加载 <code>~/.zshrc</code>：</p>
+<pre><code>echo 'export PATH="/opt/homebrew/bin:$PATH"' &gt;&gt; ~/.zshenv</code></pre>
+
+<h2 id="choose">第二步：先选一种顺手的用法（普通模式 vs iTerm2 专属 <code>-CC</code>）</h2>
+<p>在 iTerm2 里用 <code>tmux</code> 有两条路。先看下表，选一条最贴合你习惯的就行，后面随时可以换着来：</p>
+<div class="table-wrap"><table data-cols="3">
+<thead>
+<tr><th>对比项</th><th>iTerm2 控制模式（<code>tmux -CC</code>）</th><th>普通 <code>tmux</code>（所有终端通用）</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="对比项">新建标签与分屏</td><td data-label="iTerm2 控制模式（tmux -CC）">直接用 iTerm2 原生的 <code>Cmd+T</code>、<code>Cmd+D</code></td><td data-label="普通 tmux（所有终端通用）">按前缀键 <code>Ctrl+b</code> 再按 <code>c</code>、<code>%</code>、<code>"</code></td></tr>
+<tr><td data-label="对比项">鼠标滚轮与复制</td><td data-label="iTerm2 控制模式（tmux -CC）">跟平时用 iTerm2 一模一样，直接滑、直接 <code>Cmd+C</code></td><td data-label="普通 tmux（所有终端通用）">建议配 <code>set -g mouse on</code> + OSC 52，或按住 <code>Option</code> 拖选</td></tr>
+<tr><td data-label="对比项">学习成本</td><td data-label="iTerm2 控制模式（tmux -CC）">几乎为零，不用背快捷键</td><td data-label="普通 tmux（所有终端通用）">花 5 分钟记住 7 个高频组合键</td></tr>
+<tr><td data-label="对比项">配合 <code>mosh</code> 弱网漫游</td><td data-label="iTerm2 控制模式（tmux -CC）">不支持（mosh 会破坏 <code>-CC</code> 控制流）</td><td data-label="普通 tmux（所有终端通用）">完全支持（<code>mosh host -- tmux new -A -s work</code>）</td></tr>
+<tr><td data-label="对比项">电脑和手机同时连同一会话</td><td data-label="iTerm2 控制模式（tmux -CC）"><code>-CC</code> 会锁住窗口尺寸，离开前最好先 Detach</td><td data-label="普通 tmux（所有终端通用）">天然适配不同屏幕，适合电脑手机来回切</td></tr>
+</tbody>
+</table></div>
+<p>如果你平时只守着一台 Mac 用 iTerm2，或者走稳定 SSH 连公司测试机，又实在不想背 <code>Ctrl+b</code>，直接看下面的用法一。如果你会换着用 Terminal.app、Ghostty、VS Code 内置终端，或者经常走 <code>mosh</code> 和手机两头看输出，直接看用法二更省心。</p>
+
+<h2 id="cc-mode">用法一：懒得背快捷键，直接用 <code>tmux -CC</code></h2>
+<p>在 iTerm2 里多加一个 <code>-CC</code> 参数，它就会接管 tmux 的窗口管理，把每个 tmux 窗口变成你熟悉的 macOS 标签页：</p>
+<pre><code># 本地 Mac 启动或恢复名为 work 的会话
+tmux -CC new -A -s work
+
+# 连到远程 Linux 服务器时（注意加上 -t 分配伪终端）
+ssh -t user@your-server 'tmux -CC new -A -s work'</code></pre>
+<p>回车之后，iTerm2 会先留一个「控制通道」标签页，然后自动弹出真正的终端标签页。接下来就像平时用 iTerm2 一样：<code>Cmd+T</code> 开新窗口、<code>Cmd+D</code> 左右分屏、<code>Cmd+Shift+D</code> 上下分屏、双指上滑看历史、划选按 <code>Cmd+C</code> 复制。区别在于，里面跑的一切都在 tmux 里受保护。</p>
+<p>第一次用 <code>-CC</code> 之前，建议按 <code>Cmd+,</code> 打开 iTerm2 设置，点 <code>General</code> → <code>tmux</code>，调好这两项体验会舒服很多：</p>
+<ol class="steps">
+<li>把 <code>When attaching, restore windows as</code> 改成 <code>Tabs in the attaching window</code>，这样恢复会话时多个窗口会整齐排成一排标签页，不会一下子在桌面炸出五六个独立窗口。</li>
+<li>勾选 <code>Automatically bury the tmux client session after connecting</code>，把那个空白的控制通道标签页自动藏起来（以后想找回来，在顶部菜单 <code>Session</code> → <code>Buried Sessions</code> 里能看到）。</li>
+<li>会话开多了记不清有哪些窗口时，点顶部菜单 <code>Shell</code> → <code>tmux</code> → <code>Dashboard</code>，能在一个面板里统一勾选显示、重命名或切换。</li>
+</ol>
+<p><strong>离开时千万别敲 <code>exit</code></strong>，<code>exit</code> 会把里面的 Shell 关掉。正确做法是点顶部菜单 <code>Shell</code> → <code>tmux</code> → <code>Detach</code>（或在控制通道标签页里按一下 <code>Esc</code>）。所有标签页会立刻收起，程序留在后台继续跑，下次再敲一遍 <code>tmux -CC new -A -s work</code> 就全回来了。</p>
+<p class="note">两个边界提前记一下：第一，不要在 <code>mosh</code> 里跑 <code>tmux -CC</code>，mosh 的终端渲染层会打断 iTerm2 的控制协议；第二，不要在一个 <code>tmux</code> 里面再套 <code>tmux -CC</code>。</p>
+
+<h2 id="plain-mode">用法二：普通 <code>tmux</code>，只记 3 条命令和 7 个快捷键</h2>
+<p>网上动辄贴几十个 tmux 快捷键，其实日常开发用到最多的就下面这几个。先记住进出会话的三条命令：</p>
+<pre><code>tmux new -A -s work       # 最常用：有叫 work 的会话就接回去，没有就新建
+tmux ls                   # 看看后台现在有哪些会话在跑
+tmux kill-session -t work # 彻底删掉不再需要的会话</code></pre>
+<p>进了普通 <code>tmux</code> 之后，所有快捷键都先按一次前缀键 <code>Ctrl+b</code>。新手最容易按错的地方在这里：<strong>先同时按下 <code>Ctrl</code> 和 <code>b</code>，两根手指都松开，然后再按下一个字母</strong>，不要三个键一起死按。</p>
+<div class="table-wrap"><table data-cols="3">
+<thead>
+<tr><th>按键顺序（先按 <code>Ctrl+b</code> 再松手）</th><th>作用</th><th>什么时候用</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="按键顺序（先按 Ctrl+b 再松手）"><code>Ctrl+b</code> 然后 <code>d</code></td><td data-label="作用">脱离会话（Detach）</td><td data-label="什么时候用">要下班、关 iTerm2 或换手机看时，程序留在后台继续跑</td></tr>
+<tr><td data-label="按键顺序（先按 Ctrl+b 再松手）"><code>Ctrl+b</code> 然后 <code>c</code></td><td data-label="作用">新建窗口（标签页）</td><td data-label="什么时候用">类似 <code>Cmd+T</code>，单独开一页跑测试或服务</td></tr>
+<tr><td data-label="按键顺序（先按 Ctrl+b 再松手）"><code>Ctrl+b</code> 然后 <code>n</code> / <code>p</code> / 数字键</td><td data-label="作用">切换窗口</td><td data-label="什么时候用"><code>n</code> 下一个，<code>p</code> 上一个，按 <code>1</code>、<code>2</code> 直接跳过去</td></tr>
+<tr><td data-label="按键顺序（先按 Ctrl+b 再松手）"><code>Ctrl+b</code> 然后 <code>,</code></td><td data-label="作用">给当前窗口改名</td><td data-label="什么时候用">把默认的 <code>zsh</code> 改成 <code>api</code> 或 <code>claude</code>，一眼认出来</td></tr>
+<tr><td data-label="按键顺序（先按 Ctrl+b 再松手）"><code>Ctrl+b</code> 然后 <code>%</code> 或 <code>"</code></td><td data-label="作用">左右 / 上下分屏</td><td data-label="什么时候用">一个窗格跑开发服务，旁边窗格敲命令</td></tr>
+<tr><td data-label="按键顺序（先按 Ctrl+b 再松手）"><code>Ctrl+b</code> 然后 <code>z</code></td><td data-label="作用">放大 / 还原当前窗格</td><td data-label="什么时候用">报错日志太挤时临时全屏看，再按一次缩回分屏</td></tr>
+<tr><td data-label="按键顺序（先按 Ctrl+b 再松手）"><code>Ctrl+b</code> 然后 <code>[</code></td><td data-label="作用">进入翻页与搜索模式</td><td data-label="什么时候用">方向键或 <code>PgUp</code> 翻历史，按 <code>/</code> 搜关键词，按 <code>q</code> 退出</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="config">第三步：用 8 行配置修好鼠标滚轮和剪贴板</h2>
+<p>普通 <code>tmux</code> 最劝退新手的两件事：一是触控板一滑，滚的不是 tmux 里的日志而是 iTerm2 外面的历史；二是拖选文字后按 <code>Cmd+C</code>，粘贴出来还是上一次的内容。</p>
+<p>把下面这 8 行写进 <code>~/.tmux.conf</code>（本地 Mac 和远程 Linux 都能用）：</p>
+<pre><code>cat &lt;&lt;'EOF' &gt;&gt; ~/.tmux.conf
+# 允许触控板滚轮翻历史、点击切换窗格、拖动分割线调宽度
+set -g mouse on
+# 把历史缓冲从默认 2000 行拉到 50000 行，长日志和 AI 输出不截断
+set -g history-limit 50000
+# 窗口和窗格从 1 开始编号，比 0 顺手
+set -g base-index 1
+setw -g pane-base-index 1
+set -g renumber-windows on
+# 缩短 Esc 键延迟，在 vim 和 Claude Code / Codex 里不卡顿
+set -s escape-time 10
+# 启用 OSC 52，让本机和远程 SSH 里的 tmux 都能直接写进 Mac 剪贴板
+set -g set-clipboard on
+EOF
+tmux source-file ~/.tmux.conf</code></pre>
+<p>写完配置后，去 iTerm2 里勾一个开关，远程剪贴板才会真正生效：按 <code>Cmd+,</code> → <code>General</code> → <code>Selection</code> → 勾选 <strong><code>Applications in terminal may access clipboard</code></strong>。</p>
+<p>另外记一个 Mac 专属救命技巧：开启 <code>set -g mouse on</code> 之后，<strong>按住 <code>Option</code> 键再用鼠标拖选文字</strong>，可以临时绕过 tmux，直接用 iTerm2 原生框选并按 <code>Cmd+C</code> 复制。碰到宽表格或分屏里只想复制其中一小块时，这一招最好用。</p>
+<p>如果你只在本机 Mac 上用，希望松开鼠标左键就自动进系统剪贴板，还可以补两行 <code>pbcopy</code> 绑定：</p>
+<pre><code>setw -g mode-keys vi
+bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "pbcopy"</code></pre>
+<p class="note">不要把 <code>tmux</code> 直接写进 <code>~/.zshrc</code> 让每次开 Shell 自动启动，那样会把 <code>scp</code>、<code>rsync</code> 和 SFTP 文件传输搞坏。想省事，在 <code>~/.zshrc</code> 里加一条短别名 <code>alias t='tmux new -A -s main'</code>，或者在 iTerm2 的 Profile Command 里单独配启动命令就行。</p>
+
+<h2 id="phone">离开电脑后：用手机直接接管 iTerm2 里的 tmux 会话</h2>
+<div class="pair">
+<div>
+<p>习惯在 iTerm2 里随手起 <code>tmux</code> 之后，去吃饭或坐地铁时，跑在 Mac 或 Linux 上的编译、测试和 AI 编程 CLI（Claude Code、Codex、OpenCode、Antigravity、Pi）都不用停。</p>
+<p>如果平时需要从手机继续盯进度，用 <a href="/zh/">Roamtty</a> 通过 SSH 或 <code>mosh</code> 连回同一台主机就行，电脑上的 iTerm2 和 <code>~/.tmux.conf</code> 什么都不用改：</p>
+<ol class="steps">
+<li>Roamtty 通过单条共享 SSH 自动读取主机上跑着的 <code>tmux</code> 会话，不会在手机上胡乱生成一堆你不想要的卡片。</li>
+<li>在手机端点「<code>+</code> → 继续会话」选中你要盯的那一页。哪怕你在 iTerm2 里把一个会话开成了好几个窗口，Roamtty 也会按不可变的 <code>#{window_id}</code> 拆成独立选项，并通过临时分组视图（<code>destroy-unattached on</code>）附着。</li>
+<li>手机上切窗口不会把你电脑 iTerm2 里正在看的标签抢走，看完关掉手机视图也不会杀掉电脑上的会话。</li>
+</ol>
+<p>如果你之前在 iTerm2 里用的是 <code>tmux -CC</code>，离开电脑前先点一次 <code>Shell</code> → <code>tmux</code> → <code>Detach</code>，手机接过去时屏幕宽度会自动适配手机竖屏，不会留出大片灰边。家里电脑没有公网 IP 或合盖防休眠的配置，可以接着看《<a href="/zh/blog/mac-mini-ai-agent-server-tailscale/">Mac mini 无头服务器与 Tailscale 指南</a>》和《<a href="/zh/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置</a>》，也可以直接用<a href="/zh/tools/mobile-ssh-setup/">手机 SSH 配置生成器</a>一键生成命令。</p>
+</div>
+<figure>
+<img src="/assets/screens/showcase/iphone-resume-zh.webp?v=339044e463" width="1206" height="2622" loading="lazy" alt="Roamtty iPhone 实机界面：在手机上直接继续电脑 iTerm2 里正在运行的 tmux 会话，电脑与手机互不抢焦点">
+<figcaption>实机界面：离开 Mac 后，在手机上按窗口挑选并续接刚才的桌面 tmux 会话。</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>关掉 iTerm2 或者合上 MacBook 盖子，tmux 里的程序会停吗？</summary>
+<p>关掉 iTerm2 窗口甚至按 <code>Cmd+Q</code> 彻底退出 iTerm2，<code>tmux</code> 里的程序都会继续在后台跑。但合上笔记本盖子让 macOS 进入休眠时，系统会暂停所有进程直到唤醒；如果需要合盖或离席时持续运行，先在终端跑 <code>caffeinate -ims</code>，或按《<a href="/zh/blog/mac-mini-ai-agent-server-tailscale/">Mac mini 防休眠配置</a>》调好 <code>pmset</code>。重启或关机则会清空内存里的所有 tmux 会话。</p></details>
+<details><summary>为什么我按了 Ctrl+b 再按 d 没反应？</summary>
+<p>九成是两个原因：一是三个键同时按住了，正确手势是按完 <code>Ctrl+b</code> 先彻底松手，再单独按 <code>d</code>；二是当前处于中文输入法全角状态，或者你正跑在 <code>tmux -CC</code> 控制模式下（<code>-CC</code> 里直接用顶部菜单 <code>Shell</code> → <code>tmux</code> → <code>Detach</code> 脱离，不走 <code>Ctrl+b</code>）。</p></details>
+<details><summary>开了 set -g mouse on 之后，为什么选中文字复制不到 Mac 剪贴板？</summary>
+<p>最快的临时办法是按住 <code>Option</code> 键再拖选，直接走 iTerm2 原生复制。想彻底省事，确认 <code>~/.tmux.conf</code> 里有 <code>set -g set-clipboard on</code>，同时在 iTerm2 的 <code>Settings</code> → <code>General</code> → <code>Selection</code> 勾选 <code>Applications in terminal may access clipboard</code>。</p></details>
+<details><summary>iTerm2 的 tmux -CC 和普通 tmux 能混用吗？能走 mosh 吗？</summary>
+<p>底层都是同一个 <code>tmux</code> 服务，完全可以混用：白天在 Mac 上用 <code>tmux -CC</code> 看原生标签，离开前 Detach，出门后在手机或别的终端里用普通 <code>tmux attach</code> 接同一个会话。但 <code>tmux -CC</code> 不能跑在 <code>mosh</code> 里，走 mosh 连远端服务器请直接用普通 <code>tmux</code>（见《<a href="/zh/blog/mosh-tmux-phone/">mosh 与 tmux 配置指南</a>》）。</p></details>
+<details><summary>怎么彻底关掉一个不用的 tmux 会话，免得后台越攒越多？</summary>
+<p>在会话最后一个窗格里输入 <code>exit</code> 或按 <code>Ctrl+d</code>，该会话会自动销毁。在 tmux 外面可以先跑 <code>tmux ls</code> 看名字，再用 <code>tmux kill-session -t 会话名</code> 精准删掉，想全部清空则跑 <code>tmux kill-server</code>。</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><div class="store-item"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_iterm2-tmux-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="Google Play · 手机扫码下载" title="手机扫码下载"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 53 53" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="53" height="53" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M12 2.5h1M18 2.5h2M22 2.5h1M24 2.5h2M28 2.5h1M30 2.5h1M32 2.5h1M36 2.5h1M42 2.5h1M44 2.5h7M2 3.5h1M8 3.5h1M11 3.5h4M17 3.5h1M20 3.5h3M24 3.5h3M28 3.5h3M33 3.5h2M36 3.5h7M44 3.5h1M50 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M11 4.5h2M15 4.5h1M18 4.5h3M24 4.5h1M26 4.5h1M28 4.5h1M30 4.5h3M34 4.5h2M37 4.5h1M41 4.5h2M44 4.5h1M46 4.5h3M50 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h1M13 5.5h2M16 5.5h1M18 5.5h1M20 5.5h1M22 5.5h1M26 5.5h5M32 5.5h3M36 5.5h4M41 5.5h1M44 5.5h1M46 5.5h3M50 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M10 6.5h1M13 6.5h3M18 6.5h5M24 6.5h6M32 6.5h2M38 6.5h2M44 6.5h1M46 6.5h3M50 6.5h1M2 7.5h1M8 7.5h1M11 7.5h1M13 7.5h3M18 7.5h2M22 7.5h3M28 7.5h2M31 7.5h1M34 7.5h3M38 7.5h1M40 7.5h1M44 7.5h1M50 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h1M38 8.5h1M40 8.5h1M42 8.5h1M44 8.5h7M12 9.5h1M17 9.5h3M21 9.5h2M24 9.5h1M28 9.5h1M30 9.5h1M33 9.5h1M35 9.5h2M39 9.5h1M2 10.5h2M7 10.5h3M12 10.5h2M15 10.5h1M17 10.5h13M31 10.5h3M35 10.5h4M40 10.5h1M42 10.5h1M46 10.5h2M6 11.5h2M9 11.5h1M13 11.5h1M15 11.5h1M17 11.5h3M21 11.5h4M28 11.5h1M30 11.5h4M36 11.5h5M42 11.5h1M44 11.5h3M48 11.5h1M2 12.5h2M5 12.5h4M10 12.5h1M12 12.5h5M19 12.5h1M21 12.5h2M26 12.5h1M28 12.5h4M33 12.5h1M35 12.5h2M39 12.5h5M45 12.5h1M47 12.5h1M49 12.5h2M4 13.5h1M6 13.5h1M16 13.5h1M21 13.5h3M27 13.5h1M29 13.5h3M34 13.5h1M37 13.5h1M39 13.5h2M43 13.5h1M46 13.5h2M50 13.5h1M2 14.5h1M4 14.5h3M8 14.5h6M18 14.5h1M22 14.5h1M26 14.5h1M30 14.5h1M32 14.5h1M34 14.5h1M38 14.5h1M41 14.5h1M43 14.5h1M45 14.5h2M50 14.5h1M2 15.5h3M6 15.5h2M11 15.5h1M13 15.5h1M20 15.5h1M25 15.5h3M31 15.5h4M37 15.5h3M41 15.5h1M43 15.5h3M47 15.5h3M4 16.5h2M7 16.5h2M10 16.5h2M13 16.5h3M19 16.5h3M25 16.5h4M33 16.5h4M38 16.5h1M40 16.5h3M46 16.5h1M49 16.5h2M3 17.5h2M6 17.5h2M10 17.5h1M13 17.5h2M16 17.5h1M18 17.5h3M22 17.5h1M24 17.5h2M27 17.5h1M29 17.5h1M31 17.5h2M35 17.5h2M39 17.5h3M44 17.5h1M47 17.5h2M50 17.5h1M2 18.5h1M7 18.5h2M10 18.5h1M12 18.5h1M14 18.5h2M17 18.5h5M25 18.5h2M28 18.5h1M32 18.5h2M37 18.5h3M42 18.5h2M49 18.5h2M4 19.5h2M7 19.5h1M9 19.5h2M13 19.5h1M15 19.5h3M19 19.5h1M21 19.5h1M25 19.5h3M29 19.5h1M31 19.5h4M37 19.5h3M43 19.5h3M49 19.5h1M2 20.5h1M5 20.5h4M13 20.5h4M19 20.5h2M22 20.5h2M25 20.5h3M30 20.5h2M37 20.5h2M42 20.5h3M50 20.5h1M3 21.5h2M6 21.5h1M9 21.5h1M11 21.5h5M17 21.5h7M27 21.5h1M29 21.5h2M32 21.5h5M39 21.5h3M43 21.5h4M49 21.5h2M4 22.5h3M8 22.5h2M11 22.5h4M17 22.5h1M20 22.5h1M24 22.5h4M31 22.5h1M36 22.5h4M41 22.5h3M45 22.5h1M48 22.5h3M4 23.5h3M11 23.5h3M15 23.5h3M19 23.5h3M23 23.5h1M27 23.5h7M35 23.5h3M40 23.5h1M42 23.5h6M49 23.5h1M4 24.5h1M6 24.5h5M13 24.5h2M16 24.5h3M20 24.5h1M22 24.5h1M24 24.5h5M30 24.5h1M35 24.5h3M40 24.5h1M42 24.5h5M48 24.5h3M6 25.5h1M10 25.5h6M17 25.5h2M21 25.5h2M24 25.5h1M28 25.5h5M34 25.5h1M39 25.5h1M42 25.5h1M46 25.5h2M50 25.5h1M2 26.5h1M4 26.5h1M6 26.5h1M8 26.5h1M10 26.5h2M13 26.5h1M16 26.5h2M20 26.5h2M24 26.5h1M26 26.5h1M28 26.5h1M30 26.5h1M32 26.5h1M34 26.5h1M38 26.5h3M42 26.5h1M44 26.5h1M46 26.5h2M50 26.5h1M2 27.5h1M4 27.5h1M6 27.5h1M10 27.5h1M12 27.5h1M15 27.5h1M17 27.5h1M21 27.5h1M23 27.5h2M28 27.5h2M31 27.5h2M35 27.5h1M38 27.5h2M42 27.5h1M46 27.5h1M48 27.5h2M2 28.5h2M5 28.5h9M15 28.5h5M23 28.5h6M30 28.5h2M33 28.5h3M38 28.5h1M40 28.5h11M2 29.5h1M5 29.5h2M9 29.5h2M12 29.5h1M18 29.5h1M21 29.5h2M24 29.5h1M26 29.5h1M31 29.5h1M33 29.5h1M35 29.5h2M39 29.5h1M41 29.5h2M46 29.5h1M48 29.5h1M2 30.5h1M4 30.5h1M6 30.5h3M15 30.5h2M19 30.5h1M21 30.5h1M25 30.5h1M31 30.5h1M33 30.5h1M35 30.5h1M38 30.5h7M46 30.5h5M4 31.5h1M6 31.5h2M9 31.5h1M11 31.5h4M20 31.5h1M25 31.5h3M29 31.5h1M31 31.5h2M35 31.5h1M37 31.5h3M42 31.5h1M44 31.5h2M47 31.5h3M5 32.5h1M8 32.5h5M18 32.5h3M22 32.5h1M28 32.5h4M35 32.5h1M38 32.5h1M41 32.5h2M44 32.5h1M46 32.5h1M48 32.5h1M50 32.5h1M2 33.5h1M4 33.5h1M7 33.5h1M9 33.5h2M14 33.5h3M19 33.5h1M25 33.5h1M27 33.5h2M30 33.5h1M32 33.5h1M34 33.5h2M37 33.5h1M39 33.5h5M45 33.5h1M47 33.5h1M50 33.5h1M2 34.5h1M4 34.5h5M12 34.5h4M18 34.5h6M25 34.5h1M28 34.5h1M33 34.5h1M35 34.5h1M37 34.5h3M41 34.5h1M43 34.5h1M46 34.5h3M3 35.5h3M9 35.5h2M12 35.5h1M14 35.5h2M17 35.5h2M21 35.5h2M25 35.5h4M30 35.5h3M35 35.5h6M43 35.5h1M45 35.5h3M49 35.5h1M3 36.5h1M5 36.5h2M8 36.5h1M10 36.5h2M13 36.5h2M17 36.5h1M20 36.5h2M23 36.5h1M27 36.5h1M36 36.5h2M39 36.5h1M43 36.5h2M48 36.5h1M50 36.5h1M2 37.5h1M4 37.5h1M9 37.5h1M12 37.5h1M14 37.5h2M17 37.5h1M19 37.5h3M24 37.5h3M28 37.5h1M30 37.5h2M34 37.5h2M41 37.5h2M45 37.5h2M2 38.5h4M8 38.5h1M11 38.5h13M26 38.5h3M30 38.5h1M32 38.5h1M34 38.5h1M36 38.5h1M38 38.5h1M41 38.5h4M47 38.5h1M49 38.5h2M3 39.5h1M9 39.5h2M13 39.5h1M15 39.5h1M17 39.5h6M24 39.5h3M29 39.5h2M32 39.5h2M35 39.5h1M39 39.5h1M42 39.5h2M45 39.5h1M47 39.5h1M3 40.5h1M7 40.5h2M10 40.5h2M15 40.5h1M17 40.5h4M22 40.5h1M24 40.5h4M30 40.5h1M34 40.5h1M36 40.5h1M38 40.5h4M43 40.5h3M49 40.5h2M3 41.5h3M9 41.5h2M13 41.5h1M15 41.5h1M17 41.5h1M19 41.5h3M23 41.5h1M25 41.5h3M29 41.5h1M31 41.5h1M39 41.5h1M41 41.5h1M47 41.5h4M2 42.5h3M8 42.5h5M15 42.5h1M17 42.5h1M20 42.5h3M24 42.5h5M31 42.5h3M35 42.5h14M50 42.5h1M10 43.5h1M12 43.5h1M14 43.5h1M16 43.5h2M21 43.5h1M23 43.5h2M28 43.5h2M32 43.5h4M37 43.5h3M41 43.5h2M46 43.5h4M2 44.5h7M10 44.5h4M22 44.5h3M26 44.5h1M28 44.5h1M35 44.5h1M37 44.5h3M42 44.5h1M44 44.5h1M46 44.5h1M49 44.5h2M2 45.5h1M8 45.5h1M10 45.5h2M14 45.5h1M16 45.5h1M21 45.5h4M28 45.5h1M30 45.5h2M34 45.5h2M37 45.5h1M39 45.5h1M41 45.5h2M46 45.5h2M49 45.5h2M2 46.5h1M4 46.5h3M8 46.5h1M11 46.5h6M19 46.5h1M21 46.5h1M24 46.5h5M33 46.5h1M35 46.5h1M37 46.5h2M41 46.5h6M48 46.5h3M2 47.5h1M4 47.5h3M8 47.5h1M11 47.5h1M14 47.5h1M16 47.5h1M18 47.5h1M20 47.5h1M22 47.5h1M24 47.5h1M27 47.5h2M31 47.5h7M39 47.5h3M43 47.5h1M47 47.5h2M2 48.5h1M4 48.5h3M8 48.5h1M11 48.5h1M13 48.5h3M19 48.5h3M23 48.5h1M26 48.5h1M29 48.5h1M31 48.5h1M35 48.5h3M40 48.5h1M43 48.5h1M45 48.5h1M47 48.5h1M2 49.5h1M8 49.5h1M10 49.5h1M12 49.5h1M14 49.5h2M19 49.5h2M24 49.5h1M26 49.5h2M30 49.5h1M32 49.5h2M36 49.5h1M41 49.5h1M43 49.5h2M47 49.5h1M50 49.5h1M2 50.5h7M10 50.5h4M16 50.5h1M19 50.5h2M23 50.5h5M29 50.5h3M34 50.5h3M38 50.5h1M41 50.5h1M43 50.5h1M45 50.5h3M50 50.5h1"/></svg></div><strong class="qr-title">Android 扫码直达</strong><small class="qr-sub">美区 US$2.99 买断 · 无订阅</small></div></div><div class="store-item"><a class="store" href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_blog_iterm2-tmux-guide&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="App Store · 手机扫码下载" title="手机扫码下载"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 41 41" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="41" height="41" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M11 2.5h1M15 2.5h2M18 2.5h2M21 2.5h7M32 2.5h7M2 3.5h1M8 3.5h1M10 3.5h2M13 3.5h2M17 3.5h4M22 3.5h2M28 3.5h3M32 3.5h1M38 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M11 4.5h3M17 4.5h2M20 4.5h1M22 4.5h4M28 4.5h3M32 4.5h1M34 4.5h3M38 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h2M13 5.5h1M15 5.5h1M17 5.5h3M21 5.5h2M27 5.5h3M32 5.5h1M34 5.5h3M38 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M12 6.5h1M14 6.5h2M18 6.5h4M24 6.5h3M28 6.5h1M30 6.5h1M32 6.5h1M34 6.5h3M38 6.5h1M2 7.5h1M8 7.5h1M10 7.5h1M12 7.5h1M16 7.5h3M20 7.5h1M24 7.5h1M27 7.5h1M29 7.5h1M32 7.5h1M38 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h7M14 9.5h1M16 9.5h3M20 9.5h1M22 9.5h4M28 9.5h3M2 10.5h5M8 10.5h5M14 10.5h3M22 10.5h1M24 10.5h1M27 10.5h2M31 10.5h1M33 10.5h1M35 10.5h1M37 10.5h1M2 11.5h2M5 11.5h2M9 11.5h2M18 11.5h2M21 11.5h6M28 11.5h1M30 11.5h1M35 11.5h3M2 12.5h1M5 12.5h2M8 12.5h3M12 12.5h6M19 12.5h1M22 12.5h2M26 12.5h1M28 12.5h2M31 12.5h1M33 12.5h1M35 12.5h2M38 12.5h1M3 13.5h1M6 13.5h2M10 13.5h4M16 13.5h3M21 13.5h1M23 13.5h1M25 13.5h1M29 13.5h1M33 13.5h1M35 13.5h1M37 13.5h1M4 14.5h1M8 14.5h1M10 14.5h2M13 14.5h7M24 14.5h1M27 14.5h6M34 14.5h3M38 14.5h1M3 15.5h2M7 15.5h1M9 15.5h1M12 15.5h1M14 15.5h1M16 15.5h1M18 15.5h1M20 15.5h8M30 15.5h1M33 15.5h1M36 15.5h2M3 16.5h3M7 16.5h4M14 16.5h1M16 16.5h5M23 16.5h2M26 16.5h4M32 16.5h1M36 16.5h3M2 17.5h3M6 17.5h2M14 17.5h1M16 17.5h3M20 17.5h4M26 17.5h1M28 17.5h2M31 17.5h1M33 17.5h3M38 17.5h1M5 18.5h1M7 18.5h3M13 18.5h1M15 18.5h2M19 18.5h1M25 18.5h1M27 18.5h6M34 18.5h3M38 18.5h1M2 19.5h2M10 19.5h2M13 19.5h3M19 19.5h3M24 19.5h3M28 19.5h1M30 19.5h1M33 19.5h1M36 19.5h2M3 20.5h7M11 20.5h1M17 20.5h1M23 20.5h2M27 20.5h1M29 20.5h3M36 20.5h3M4 21.5h1M6 21.5h2M10 21.5h2M16 21.5h1M20 21.5h1M23 21.5h2M26 21.5h1M29 21.5h1M31 21.5h1M38 21.5h1M4 22.5h2M7 22.5h7M15 22.5h5M21 22.5h2M25 22.5h1M27 22.5h3M31 22.5h8M2 23.5h1M4 23.5h1M6 23.5h1M11 23.5h1M13 23.5h2M19 23.5h3M23 23.5h4M30 23.5h1M33 23.5h1M35 23.5h1M37 23.5h1M4 24.5h1M6 24.5h3M12 24.5h1M14 24.5h1M16 24.5h4M22 24.5h2M26 24.5h1M28 24.5h4M37 24.5h2M2 25.5h3M6 25.5h1M9 25.5h1M11 25.5h2M17 25.5h2M23 25.5h3M28 25.5h1M30 25.5h3M38 25.5h1M2 26.5h1M6 26.5h3M10 26.5h3M15 26.5h2M19 26.5h1M22 26.5h1M27 26.5h1M32 26.5h3M36 26.5h3M2 27.5h2M5 27.5h3M9 27.5h1M12 27.5h2M18 27.5h1M20 27.5h2M23 27.5h5M33 27.5h1M35 27.5h1M37 27.5h1M2 28.5h1M6 28.5h3M16 28.5h2M19 28.5h1M26 28.5h4M31 28.5h1M33 28.5h1M35 28.5h1M37 28.5h2M2 29.5h1M4 29.5h1M7 29.5h1M9 29.5h1M11 29.5h1M16 29.5h1M22 29.5h2M25 29.5h2M28 29.5h2M31 29.5h1M38 29.5h1M2 30.5h1M4 30.5h1M6 30.5h1M8 30.5h1M12 30.5h3M16 30.5h3M22 30.5h1M27 30.5h8M36 30.5h1M10 31.5h4M15 31.5h2M18 31.5h2M21 31.5h1M24 31.5h4M30 31.5h1M34 31.5h2M2 32.5h7M10 32.5h3M14 32.5h6M23 32.5h1M26 32.5h1M30 32.5h1M32 32.5h1M34 32.5h2M37 32.5h2M2 33.5h1M8 33.5h1M13 33.5h1M16 33.5h3M21 33.5h1M23 33.5h1M26 33.5h1M28 33.5h1M30 33.5h1M34 33.5h1M37 33.5h2M2 34.5h1M4 34.5h3M8 34.5h1M10 34.5h3M14 34.5h4M19 34.5h1M22 34.5h1M25 34.5h1M27 34.5h8M36 34.5h3M2 35.5h1M4 35.5h3M8 35.5h1M10 35.5h1M12 35.5h3M16 35.5h1M18 35.5h4M24 35.5h3M29 35.5h1M31 35.5h2M34 35.5h2M2 36.5h1M4 36.5h3M8 36.5h1M10 36.5h1M12 36.5h1M14 36.5h1M17 36.5h1M20 36.5h1M22 36.5h2M26 36.5h1M28 36.5h2M33 36.5h1M36 36.5h3M2 37.5h1M8 37.5h1M10 37.5h1M12 37.5h3M16 37.5h3M21 37.5h1M23 37.5h1M25 37.5h1M30 37.5h1M32 37.5h1M34 37.5h2M38 37.5h1M2 38.5h7M10 38.5h1M12 38.5h1M15 38.5h5M22 38.5h1M27 38.5h1M31 38.5h8"/></svg></div><strong class="qr-title">iPhone / iPad 扫码直达</strong><small class="qr-sub">美区 US$2.99 买断 · 无订阅</small></div></div></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/mosh-tmux-phone/">手机 SSH 不断线：mosh 与 tmux 配置指南</a></li><li><a href="/zh/blog/mac-mini-ai-agent-server-tailscale/">用 Mac mini 搭 24 小时 AI 编程服务器：防休眠、Tailscale 与手机直连</a></li><li><a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">手机连家里电脑跑 AI 编程：Tailscale + SSH + tmux + mosh 指南</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

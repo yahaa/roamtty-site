@@ -40,6 +40,14 @@
     <summary>把 Apple Silicon Mac mini 配置成 24 小时无头 AI 编程母舰：pmset 防休眠、内置 Tailscale 直连、tmux/mosh 保活跑 Claude Code 与 Codex，免显卡欺骗器解锁虚拟主屏。</summary>
   </entry>
   <entry>
+    <title>iTerm2 怎么用 tmux：新手照抄就能上手的 Mac 指南</title>
+    <link href="https://roamtty.com/zh/blog/iterm2-tmux-guide/"/>
+    <id>https://roamtty.com/zh/blog/iterm2-tmux-guide/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>不会在电脑上用 tmux？这篇讲清 Mac 上 iTerm2 用 tmux 的两种方式（普通快捷键与 -CC 原生标签）、鼠标滚轮与剪贴板配置、常用命令，以及离开电脑后从手机续接会话。</summary>
+  </entry>
+  <entry>
     <title>Claude Code Remote Control 限制解析：API Key、Bedrock 与手机 SSH 方案</title>
     <link href="https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/"/>
     <id>https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/</id>
@@ -188,7 +196,7 @@
     <link href="https://roamtty.com/zh/blog/mosh-tmux-phone/"/>
     <id>https://roamtty.com/zh/blog/mosh-tmux-phone/</id>
     <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-12-15T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>解决手机 SSH 锁屏断线、切网重连和后台任务中断的实操指南：用 tmux 保住远端进程，用 mosh 实现加密 UDP 漫游，附配置与常见报错。</summary>
   </entry>
   <entry>

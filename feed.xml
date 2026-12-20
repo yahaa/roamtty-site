@@ -8,6 +8,22 @@
   <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
   <entry>
+    <title>Avoid AI CLI Lock-In: Switch Claude, Codex, OpenCode &amp; Pi</title>
+    <link href="https://roamtty.com/blog/switch-ai-coding-clis-without-vendor-lock-in/"/>
+    <id>https://roamtty.com/blog/switch-ai-coding-clis-without-vendor-lock-in/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Hit a rate limit, outage, or refusal in one coding CLI? Keep Claude Code, Codex, agy, OpenCode, and Pi on the same host and switch mid-task from your phone.</summary>
+  </entry>
+  <entry>
+    <title>Isolate AI Coding Agents in a Linux VM or VPS Over SSH</title>
+    <link href="https://roamtty.com/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/"/>
+    <id>https://roamtty.com/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Keep autonomous Claude Code, Codex, and OpenCode sessions off your main laptop using a Hetzner VPS or Linux VM behind Tailscale, tmux, and mosh from a phone.</summary>
+  </entry>
+  <entry>
     <title>Running Pi Coding Agent on Your Phone Over SSH, tmux &amp; Mosh</title>
     <link href="https://roamtty.com/blog/pi-coding-agent-on-phone/"/>
     <id>https://roamtty.com/blog/pi-coding-agent-on-phone/</id>

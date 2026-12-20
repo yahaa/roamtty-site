@@ -8,6 +8,22 @@
   <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
   <entry>
+    <title>别把工作流锁死在单一厂商：在手机上随时切换 Claude、Codex、OpenCode 与 Pi</title>
+    <link href="https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/"/>
+    <id>https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>遇到限额、拒答或模型波动时不用中断开发：在同一台主机上并行保留 Claude Code、Codex、agy、OpenCode 与 Pi，共享仓库上下文并在手机端一键切换会话。</summary>
+  </entry>
+  <entry>
+    <title>把 AI 编程 Agent 隔离进 Linux 虚拟机或 VPS：Tailscale 与手机 SSH 实战</title>
+    <link href="https://roamtty.com/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/"/>
+    <id>https://roamtty.com/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>不让自动执行的 Claude Code、Codex 或 OpenCode 碰主力电脑的密钥和文件：用廉价 Linux VPS 或本地虚拟机做沙箱，配合 Tailscale、tmux 和 mosh 从手机直连管理。</summary>
+  </entry>
+  <entry>
     <title>在手机上用 Pi Coding Agent：SSH、tmux 与零中转远程实战</title>
     <link href="https://roamtty.com/zh/blog/pi-coding-agent-on-phone/"/>
     <id>https://roamtty.com/zh/blog/pi-coding-agent-on-phone/</id>

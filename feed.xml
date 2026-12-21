@@ -5,8 +5,32 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Run Parallel AI Coding Agents with git worktree and tmux</title>
+    <link href="https://roamtty.com/blog/parallel-ai-coding-agents-git-worktree-tmux/"/>
+    <id>https://roamtty.com/blog/parallel-ai-coding-agents-git-worktree-tmux/</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Run Claude Code, Codex, and OpenCode in parallel with git worktree and tmux windows, copy .env cleanly, and supervise every agent from your phone.</summary>
+  </entry>
+  <entry>
+    <title>Ghostty + tmux Over SSH for AI Coding: Setup &amp; Phone Handoff</title>
+    <link href="https://roamtty.com/blog/ghostty-tmux-ssh-ai-coding/"/>
+    <id>https://roamtty.com/blog/ghostty-tmux-ssh-ai-coding/</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Fix xterm-ghostty unknown terminal errors over SSH, keep 24-bit Truecolor inside tmux for Claude Code and OpenCode, and resume sessions on your phone.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Alerts, Context Limits &amp; Quotas on Your Phone</title>
+    <link href="https://roamtty.com/blog/claude-code-codex-alerts-context-usage-on-phone/"/>
+    <id>https://roamtty.com/blog/claude-code-codex-alerts-context-usage-on-phone/</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Track Claude Code and Codex permission pauses, /compact timing, and 5-hour or weekly quotas from your phone without brittle webhook relays.</summary>
+  </entry>
   <entry>
     <title>Avoid AI CLI Lock-In: Switch Claude, Codex, OpenCode &amp; Pi</title>
     <link href="https://roamtty.com/blog/switch-ai-coding-clis-without-vendor-lock-in/"/>

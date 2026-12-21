@@ -24,6 +24,9 @@
 - [Roamtty Changelog: iOS, Android & Desktop Plugin Releases](https://roamtty.com/changelog/): Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.
 - [Roamtty Support & FAQ: Direct CLI, Pricing & Setup](https://roamtty.com/support/): Roamtty help center: local-only CLI safety, iOS and Android download links, pricing FAQ, mosh/tmux troubleshooting, and contact details.
 - [Terms of Use · Roamtty](https://roamtty.com/terms/): Roamtty terms of use.
+- [Run Parallel AI Coding Agents with git worktree and tmux](https://roamtty.com/blog/parallel-ai-coding-agents-git-worktree-tmux/): Run Claude Code, Codex, and OpenCode in parallel with git worktree and tmux windows, copy .env cleanly, and supervise every agent from your phone.
+- [Ghostty + tmux Over SSH for AI Coding: Setup & Phone Handoff](https://roamtty.com/blog/ghostty-tmux-ssh-ai-coding/): Fix xterm-ghostty unknown terminal errors over SSH, keep 24-bit Truecolor inside tmux for Claude Code and OpenCode, and resume sessions on your phone.
+- [AI Agent Alerts, Context Limits & Quotas on Your Phone](https://roamtty.com/blog/claude-code-codex-alerts-context-usage-on-phone/): Track Claude Code and Codex permission pauses, /compact timing, and 5-hour or weekly quotas from your phone without brittle webhook relays.
 - [Avoid AI CLI Lock-In: Switch Claude, Codex, OpenCode & Pi](https://roamtty.com/blog/switch-ai-coding-clis-without-vendor-lock-in/): Hit a rate limit, outage, or refusal in one coding CLI? Keep Claude Code, Codex, agy, OpenCode, and Pi on the same host and switch mid-task from your phone.
 - [Isolate AI Coding Agents in a Linux VM or VPS Over SSH](https://roamtty.com/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/): Keep autonomous Claude Code, Codex, and OpenCode sessions off your main laptop using a Hetzner VPS or Linux VM behind Tailscale, tmux, and mosh from a phone.
 - [Running Pi Coding Agent on Your Phone Over SSH, tmux & Mosh](https://roamtty.com/blog/pi-coding-agent-on-phone/): Run the minimal Pi coding agent (pi-coding-agent) from iPhone or Android via SSH, tmux & mosh with native tool-state hooks, /tree shortcuts & zero relays.
@@ -68,6 +71,9 @@
 - [Roamtty 更新日志：iOS、Android 与桌面插件版本记录](https://roamtty.com/zh/changelog/): Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：扁平会话列表、15 种语言、桌面 tmux 多窗口续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 低延迟。
 - [Roamtty 支持与常见问题：防封号、价格与下载](https://roamtty.com/zh/support/): Roamtty 帮助中心：原机直连防封号原理、Android 与 iPhone 商店下载、买断定价说明、mosh/tmux 排错与联系方式。
 - [使用条款 · Roamtty](https://roamtty.com/zh/terms/): Roamtty 使用条款。
+- [用 git worktree 与 tmux 并行跑多个 AI 编程 Agent](https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/): 用 git worktree 与 tmux 窗口并行运行 Claude Code、Codex 与 OpenCode，避开文件冲突与 .env 缺失坑，并在手机上统一巡检全部会话。
+- [Ghostty + tmux 远程 SSH 跑 AI 编程：Terminfo 与真彩色](https://roamtty.com/zh/blog/ghostty-tmux-ssh-ai-coding/): 解决 Ghostty 连接 SSH 报错 xterm-ghostty 未知终端，配置 tmux 真彩色与剪贴板同步，离开电脑后在手机上继续运行 AI 编程会话。
+- [Claude Code 与 Codex 审批提醒、上下文压缩与配额监控](https://roamtty.com/zh/blog/claude-code-codex-alerts-context-usage-on-phone/): 离开电脑跑 Claude Code 与 Codex 时如何处理审批卡住、上下文膨胀与 5 小时配额耗尽：对比官方推送、Hook 脚本与本地直连监控方案。
 - [别把工作流锁死在单一厂商：在手机上随时切换 Claude、Codex、OpenCode 与 Pi](https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/): 遇到限额、拒答或模型波动时不用中断开发：在同一台主机上并行保留 Claude Code、Codex、agy、OpenCode 与 Pi，共享仓库上下文并在手机端一键切换会话。
 - [把 AI 编程 Agent 隔离进 Linux 虚拟机或 VPS：Tailscale 与手机 SSH 实战](https://roamtty.com/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/): 不让自动执行的 Claude Code、Codex 或 OpenCode 碰主力电脑的密钥和文件：用廉价 Linux VPS 或本地虚拟机做沙箱，配合 Tailscale、tmux 和 mosh 从手机直连管理。
 - [在手机上用 Pi Coding Agent：SSH、tmux 与零中转远程实战](https://roamtty.com/zh/blog/pi-coding-agent-on-phone/): 通过 Tailscale + SSH + tmux + mosh 在 iPhone 与 Android 上远程运行极简终端编程助手 Pi（pi-coding-agent），支持原生扩展状态同步、/tree 分支会话与桌面续接。

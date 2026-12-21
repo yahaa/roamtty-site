@@ -5,8 +5,32 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>用 git worktree 与 tmux 并行跑多个 AI 编程 Agent</title>
+    <link href="https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/"/>
+    <id>https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>用 git worktree 与 tmux 窗口并行运行 Claude Code、Codex 与 OpenCode，避开文件冲突与 .env 缺失坑，并在手机上统一巡检全部会话。</summary>
+  </entry>
+  <entry>
+    <title>Ghostty + tmux 远程 SSH 跑 AI 编程：Terminfo 与真彩色</title>
+    <link href="https://roamtty.com/zh/blog/ghostty-tmux-ssh-ai-coding/"/>
+    <id>https://roamtty.com/zh/blog/ghostty-tmux-ssh-ai-coding/</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>解决 Ghostty 连接 SSH 报错 xterm-ghostty 未知终端，配置 tmux 真彩色与剪贴板同步，离开电脑后在手机上继续运行 AI 编程会话。</summary>
+  </entry>
+  <entry>
+    <title>Claude Code 与 Codex 审批提醒、上下文压缩与配额监控</title>
+    <link href="https://roamtty.com/zh/blog/claude-code-codex-alerts-context-usage-on-phone/"/>
+    <id>https://roamtty.com/zh/blog/claude-code-codex-alerts-context-usage-on-phone/</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>离开电脑跑 Claude Code 与 Codex 时如何处理审批卡住、上下文膨胀与 5 小时配额耗尽：对比官方推送、Hook 脚本与本地直连监控方案。</summary>
+  </entry>
   <entry>
     <title>别把工作流锁死在单一厂商：在手机上随时切换 Claude、Codex、OpenCode 与 Pi</title>
     <link href="https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/"/>

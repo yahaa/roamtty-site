@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>git worktree 与 tmux 并行跑 AI Agent 指南 · Roamtty</title>
+<meta name="description" content="用 git worktree 与 tmux 窗口并行运行 Claude Code、Codex 与 OpenCode，避开文件冲突与 .env 缺失坑，并在手机上统一巡检全部会话。">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/parallel-ai-coding-agents-git-worktree-tmux/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/parallel-ai-coding-agents-git-worktree-tmux/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="git worktree 与 tmux 并行跑 AI Agent 指南 · Roamtty">
+<meta property="og:description" content="用 git worktree 与 tmux 窗口并行运行 Claude Code、Codex 与 OpenCode，避开文件冲突与 .env 缺失坑，并在手机上统一巡检全部会话。">
+<meta property="og:url" content="https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-parallel-ai-coding-agents-git-worktree-tmux.jpg?v=ce20964bb7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="git worktree 与 tmux 并行跑 AI Agent 指南 · Roamtty">
+<meta name="twitter:description" content="用 git worktree 与 tmux 窗口并行运行 Claude Code、Codex 与 OpenCode，避开文件冲突与 .env 缺失坑，并在手机上统一巡检全部会话。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-parallel-ai-coding-agents-git-worktree-tmux.jpg?v=ce20964bb7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "用 git worktree 与 tmux 并行跑多个 AI 编程 Agent", "item": "https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/"}]}, {"@type": "BlogPosting", "headline": "用 git worktree 与 tmux 并行跑多个 AI 编程 Agent", "description": "用 git worktree 与 tmux 窗口并行运行 Claude Code、Codex 与 OpenCode，避开文件冲突与 .env 缺失坑，并在手机上统一巡检全部会话。", "url": "https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/", "wordCount": 2216, "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-parallel-ai-coding-agents-git-worktree-tmux.jpg?v=ce20964bb7", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一台电脑同时跑几个并行 AI 编程 Agent 比较合适？", "acceptedAnswer": {"@type": "Answer", "text": "普通笔记本或 Mac mini 通常同时跑 3 到 4 个最顺手。超过 5 个后，多份编译和测试会抢内存和 CPU，光审 Diff 花的时间就会超过并发省下来的时间。"}}, {"@type": "Question", "name": "每个 git worktree 都要重新装一遍 node_modules 或虚拟环境吗？", "acceptedAnswer": {"@type": "Answer", "text": "使用 pnpm 或 uv 时，全局缓存靠硬链接复用，新 worktree 里安装依赖通常只需几秒且几乎不额外占磁盘。不要把可写的 node_modules 直接软链接给两个同时装包的 Agent，容易写坏依赖树。"}}, {"@type": "Question", "name": "为什么建议一个 Agent 一个 tmux 窗口，而不是单窗口四分屏？", "acceptedAnswer": {"@type": "Answer", "text": "独立窗口能保留完整的终端宽度，看 Diff 不乱换行，也方便手机和平板单屏查看，还能让 Roamtty 按 #{window_id} 独立挂载每个任务。桌面与手机端配合细节可参考 iTerm2 + tmux 指南 和 mosh + tmux 防断连配置。"}}, {"@type": "Question", "name": "在 Roamtty 里关掉一个桌面 worktree 卡片，会把电脑上的任务杀掉吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。对于从桌面接管的独立窗口，在手机端关闭卡片只会退出临时分组视图，电脑后台的父 tmux 窗口和 Agent 进程会继续运行，直到你主动结束它。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/blog/parallel-ai-coding-agents-git-worktree-tmux/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why-collide">为什么不能在同一个目录里同时开两个 Agent</a></li><li><a href="#compare">四种多 Agent 并行方案对比</a></li><li><a href="#setup">第一步：用一条命令拉起隔离的 worktree 与 tmux 窗口</a></li><li><a href="#gitignored">第二步：避开 worktree 最常见的两个坑（忽略文件与端口冲突）</a></li><li><a href="#phone">第三步：离开工位后在手机上巡检多个并行窗口</a></li><li><a href="#cleanup">第四步：小步提交与安全回收旧 worktree</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
+<h1>用 git worktree 与 tmux 并行跑多个 AI 编程 Agent</h1>
+<p class="meta"><time datetime="2026-12-22">2026 年 12 月 22 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-parallel-ai-coding-agents-git-worktree-tmux.jpg?v=ce20964bb7" width="1200" height="630" fetchpriority="high" alt="用 git worktree 与 tmux 并行跑多个 AI 编程 Agent"></figure>
+<p>把每个并行运行的 AI 编程 Agent 放进独立的 <code>git worktree</code> 目录和独立的 <code>tmux</code> 窗口。各分支互不覆盖文件与锁文件，离开工位后也能在手机上把三到六个并行任务放进同一张列表里逐个巡检和审批。</p>
+
+<h2 id="why-collide">为什么不能在同一个目录里同时开两个 Agent</h2>
+<p>在同一个仓库目录里开两个终端标签页分别跑 Claude Code 和 Codex，通常撑不过两分钟就会出事故。一边刚切分支或执行 <code>git add</code>，另一边正好写文件，紧接着 <code>.git/index.lock</code> 报错，测试进程互相踩临时目录，连 <code>npm install</code> 或 <code>cargo build</code> 的产物都会串味。</p>
+<p>直接 <code>git clone</code> 几份虽然能隔离，但一个几 GB 的大仓库克隆四份非常占空间，本地分支还各自孤立。用 <code>git worktree</code> 可以共享同一份 <code>.git</code> 对象库，同时为每个分支分配独立的工作目录。再配合每个目录一个命名的 <code>tmux</code> 窗口，合上笔记本盖子或切换手机网络时，所有 Agent 依然在后台继续干活。</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 270" role="img" aria-label="一份共享 git 对象库驱动三个独立 worktree 目录与 tmux 窗口，电脑和手机各自巡检">
+<defs>
+<marker id="wtz-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="wtz-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="10" y="14" width="166" height="242" rx="14"/>
+<text class="bold" x="93" y="42" text-anchor="middle">共享仓库底座</text>
+<rect class="box" x="24" y="62" width="138" height="74" rx="10"/>
+<text class="mono" x="93" y="92" text-anchor="middle">~/src/app/.git</text>
+<text class="muted" x="93" y="116" text-anchor="middle">共享一份对象库</text>
+<rect class="box" x="24" y="152" width="138" height="86" rx="10"/>
+<text class="bold" x="93" y="180" text-anchor="middle">统一规则文件</text>
+<text class="mono" x="93" y="202" text-anchor="middle">AGENTS.md</text>
+<text class="mono" x="93" y="222" text-anchor="middle">.worktreeinclude</text>
+
+<line class="line" x1="176" y1="78" x2="216" y2="56" marker-end="url(#wtz-h)"/>
+<line class="line" x1="176" y1="135" x2="216" y2="135" marker-end="url(#wtz-h)"/>
+<line class="line" x1="176" y1="192" x2="216" y2="214" marker-end="url(#wtz-h)"/>
+
+<rect class="hl" x="220" y="14" width="320" height="242" rx="14"/>
+<text class="bold" x="380" y="38" text-anchor="middle">tmux 会话 agents（一个窗口对应一个 worktree）</text>
+<rect class="box" x="236" y="50" width="288" height="58" rx="8"/>
+<text class="mono" x="250" y="73">agents:@1 · ../app-auth (feat/auth)</text>
+<text class="muted" x="250" y="95">claude --worktree feat-auth</text>
+<rect class="box" x="236" y="116" width="288" height="58" rx="8"/>
+<text class="mono" x="250" y="139">agents:@2 · ../app-tests (fix/tests)</text>
+<text class="muted" x="250" y="161">codex（独立测试分支）</text>
+<rect class="box" x="236" y="182" width="288" height="58" rx="8"/>
+<text class="mono" x="250" y="205">agents:@3 · ../app-docs (docs/api)</text>
+<text class="muted" x="250" y="227">opencode（或 agy / pi）</text>
+
+<line class="line-acc" x1="544" y1="100" x2="582" y2="90" marker-start="url(#wtz-a)" marker-end="url(#wtz-a)"/>
+<line class="line-acc" x1="544" y1="172" x2="582" y2="182" marker-start="url(#wtz-a)" marker-end="url(#wtz-a)"/>
+
+<rect class="group" x="586" y="14" width="164" height="242" rx="14"/>
+<text class="bold" x="668" y="42" text-anchor="middle">桌面与手机双端巡检</text>
+<rect class="box" x="600" y="58" width="136" height="74" rx="10"/>
+<text class="bold" x="668" y="88" text-anchor="middle">电脑端</text>
+<text class="muted" x="668" y="110" text-anchor="middle">iTerm2 / Ghostty</text>
+<rect class="box" x="600" y="150" width="136" height="88" rx="10"/>
+<text class="bold" x="668" y="178" text-anchor="middle">手机端 Roamtty</text>
+<text class="muted" x="668" y="200" text-anchor="middle">独立分组视图</text>
+<text class="muted" x="668" y="220" text-anchor="middle">切窗不抢焦点</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 440" role="img" aria-label="共享 git 对象库配合三个独立 worktree 窗口与手机端分组视图架构图">
+<defs>
+<marker id="wtzm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="12" y="10" width="336" height="72" rx="12"/>
+<text class="bold" x="180" y="34" text-anchor="middle">共享仓库底座（~/src/app/.git）</text>
+<text class="mono" x="180" y="60" text-anchor="middle">AGENTS.md · .worktreeinclude</text>
+
+<line class="line-acc" x1="180" y1="84" x2="180" y2="112" marker-end="url(#wtzm-a)"/>
+
+<rect class="hl" x="12" y="116" width="336" height="196" rx="12"/>
+<text class="bold" x="180" y="140" text-anchor="middle">tmux 会话 agents</text>
+<rect class="box" x="26" y="152" width="308" height="44" rx="8"/>
+<text class="mono" x="38" y="179">:@1 ../app-auth · claude</text>
+<rect class="box" x="26" y="204" width="308" height="44" rx="8"/>
+<text class="mono" x="38" y="231">:@2 ../app-tests · codex</text>
+<rect class="box" x="26" y="256" width="308" height="44" rx="8"/>
+<text class="mono" x="38" y="283">:@3 ../app-docs · opencode</text>
+
+<line class="line-acc" x1="180" y1="316" x2="180" y2="344" marker-start="url(#wtzm-a)" marker-end="url(#wtzm-a)"/>
+
+<rect class="group" x="12" y="348" width="336" height="80" rx="12"/>
+<text class="bold" x="180" y="372" text-anchor="middle">电脑与手机独立视角</text>
+<text class="muted" x="180" y="396" text-anchor="middle">电脑停在 :@1 时，手机用 Roamtty</text>
+<text class="muted" x="180" y="414" text-anchor="middle">独立查看 :@2 与 :@3，互不干扰</text>
+</svg>
+<figcaption>所有 Agent 共享一份 git 历史，但各自独占目录、分支和 tmux 窗口。</figcaption>
+</figure>
+
+<h2 id="compare">四种多 Agent 并行方案对比</h2>
+<p>在引入第三方编排工具之前，先看清原生 <code>git worktree</code> + <code>tmux</code> 与其他做法的边界：</p>
+<div class="table-wrap"><table data-cols="5">
+<thead>
+<tr><th>方案</th><th>文件隔离</th><th>磁盘开销</th><th>CLI 绑定</th><th>手机端巡检体验</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="方案">同目录开多个标签页</td><td data-label="文件隔离">无（频繁踩文件与 git 锁）</td><td data-label="磁盘开销">最低</td><td data-label="CLI 绑定">无</td><td data-label="手机端巡检体验">Diff 混乱，随时报错</td></tr>
+<tr><td data-label="方案"><code>git worktree</code> + <code>tmux</code> 窗口</td><td data-label="文件隔离">按分支完全隔离目录</td><td data-label="磁盘开销">低（共享 <code>.git</code>）</td><td data-label="CLI 绑定">无（任意 CLI 混跑）</td><td data-label="手机端巡检体验">一个窗口一张卡片，清晰好切</td></tr>
+<tr><td data-label="方案">多份完整 <code>git clone</code></td><td data-label="文件隔离">完全隔离</td><td data-label="磁盘开销">大仓库占用成倍增长</td><td data-label="CLI 绑定">无</td><td data-label="手机端巡检体验">可行，但分支同步麻烦</td></tr>
+<tr><td data-label="方案">桌面 TUI / Electron 面板（如 <code>workmux</code> 等）</td><td data-label="文件隔离">底层同样靠 worktree</td><td data-label="磁盘开销">中低</td><td data-label="CLI 绑定">部分只适配 Claude</td><td data-label="手机端巡检体验">依赖桌面界面，出门仍需 SSH/tmux</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="setup">第一步：用一条命令拉起隔离的 worktree 与 tmux 窗口</h2>
+<p>Claude Code 已经内置 worktree 和 tmux 选项，一条命令即可新建分支、独立目录和对应会话：</p>
+<pre><code># Claude Code 原生新建 worktree 并挂载到经典 tmux 会话
+claude --worktree feat-billing --tmux=classic
+
+# 或者直接按 GitHub PR 编号拉起独立 worktree
+claude --worktree "#142"</code></pre>
+<p>如果你同时混用 Claude Code、Codex、OpenCode、Antigravity（<code>agy</code>）或 Pi，在 <code>~/.zshrc</code> 或 <code>~/.bashrc</code> 里加一个十几行的函数，就能统一管理所有 CLI：</p>
+<pre><code># 用法：wt-agent &lt;分支短名&gt; &lt;启动命令&gt;
+# 示例：wt-agent fix-retry codex
+wt-agent() {
+  local slug="$1"
+  shift
+  local root=$(git rev-parse --show-toplevel)
+  local base=$(basename "$root")
+  local dir="$(dirname "$root")/${base}-${slug}"
+  git worktree add "$dir" -b "agent/${slug}" main || return 1
+  tmux has-session -t agents 2&gt;/dev/null || tmux new-session -d -s agents -n main -c "$root"
+  tmux new-window -t agents -n "$slug" -c "$dir" "$*"
+}
+
+# 并行拉起三个互不干扰的分支任务
+wt-agent auth-refactor claude
+wt-agent retry-tests codex
+wt-agent api-docs opencode</code></pre>
+<p>建议每个 Agent 独占一个 <code>tmux</code> 窗口，不要在单个窗口里硬切四个小分屏。四分屏在大显示器上勉强能看，换到笔记本半屏或手机竖屏就会挤成一团。</p>
+
+<h2 id="gitignored">第二步：避开 worktree 最常见的两个坑（忽略文件与端口冲突）</h2>
+<p><code>git worktree add</code> 只会检出 Git 跟踪的文件。所有写在 <code>.gitignore</code> 里的本地依赖，比如 <code>.env.local</code>、移动端签名配置或预编译好的本地动态库目录，在新 worktree 里默认都是空的。</p>
+<p>开工前先处理这几件事：</p>
+<ol class="steps">
+<li>使用 Claude Code 时，在仓库根目录建一个 <code>.worktreeinclude</code> 文件，列出需要自动复制到每个新 worktree 的忽略文件（例如 <code>.env.local</code>、<code>local.properties</code>）。</li>
+<li>使用其他 CLI 时，在上面的 <code>wt-agent</code> 函数里紧接 <code>git worktree add</code> 之后复制必需的环境变量文件，或对只读的大型 vendor 目录做软链接。</li>
+<li>为并行开发的本地服务分配不同端口（例如窗口 1 用 <code>PORT=3001</code>，窗口 2 用 <code>PORT=3002</code>），避免两个 Agent 跑测试时撞上同一个 <code>localhost:3000</code>。</li>
+<li>按模块划清边界：比如让 Agent A 改 <code>src/billing/</code>，Agent B 补 <code>tests/e2e/</code>，合并时几乎不会产生冲突。</li>
+</ol>
+<p class="note">清理带软链接的 worktree 时，切记先解除软链接再删目录，不要直接对软链接目标执行 <code>rm -rf</code>，优先使用 <code>git worktree remove</code>。</p>
+
+<h2 id="phone">第三步：离开工位后在手机上巡检多个并行窗口</h2>
+<div class="pair">
+<div>
+<p>同时跑四五个 Agent，真正耗精力的是不停切窗口确认谁跑完了、谁卡在授权提示上。出门吃顿饭或通勤时，靠纯手工切原始 tmux 很容易漏看进度。</p>
+<p>把每个 worktree 放进独立 <code>tmux</code> 窗口后，<a href="/zh/">Roamtty</a> 通过直连 SSH 或 <code>mosh</code>（内置用户态 Tailscale / Headscale 组网），能把这台机器上所有的并行任务放进手机的同一张列表里：</p>
+<ol class="steps">
+<li>每台主机只用一条共享 SSH 自动同步六款官方 CLI 的活跃桌面 <code>tmux</code> 会话，并按不可变的 <code>#{window_id}</code>（如 <code>agents:@1</code>、<code>agents:@2</code>）分别展开每个窗口。</li>
+<li>顶部的状态筛选（<strong>全部</strong>、<strong>未读</strong>、<strong>运行中</strong>、<strong>已完成</strong>）和未读红点让你一眼挑出刚跑完或等待确认的分支，不用盲目挨个翻。</li>
+<li>手机端通过临时分组视图（<code>destroy-unattached on</code>）挂载目标窗口：你在手机上看 <code>agents:@2</code> 时，电脑屏幕上的 <code>agents:@1</code> 不会被切走；手机上关闭卡片也只会断开分组视图，不会杀掉后台窗口。</li>
+</ol>
+</div>
+<figure>
+<img src="/assets/screens/sessions-zh.webp?v=0e16ffc7bd" width="900" height="1800" loading="lazy" alt="Roamtty 会话列表展示多个并行运行的 Claude Code、Codex 与 OpenCode 窗口状态与上下文占用">
+<figcaption>实机截图：在一张列表里集中查看多个并行 worktree 的运行状态与上下文百分比。</figcaption>
+</figure>
+</div>
+
+<div class="pair">
+<div>
+<p>进入任意终端后，点右上角上下文圆环下方的会话切换器，就能按彩色图标和目录名一键跳转到 <code>auth-refactor</code>、<code>retry-tests</code> 或 <code>api-docs</code>。想验收窗口 2 在 <code>3002</code> 端口跑起来的页面，直接轻点终端里打印的 <code>localhost</code> 链接即可通过按需 SSH 隧道打开（详见<a href="/zh/blog/preview-remote-localhost-on-phone/">手机预览远程 localhost 指南</a>）。</p>
+<p>如果某个主力模型中途撞上限流，可配合<a href="/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/">多 CLI 切换方案</a>直接接力；高权限实验分支则建议放进<a href="/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/">独立 Linux 虚拟机沙盒</a>隔离运行。</p>
+</div>
+<figure>
+<img src="/assets/screens/switcher-zh.webp?v=df7bde061a" width="900" height="1800" loading="lazy" alt="Roamtty 终端右上角会话切换浮层展示彩色 CLI 图标与目录名">
+<figcaption>实机截图：在终端内点右上角切换器，一步直达其他并行分支窗口。</figcaption>
+</figure>
+</div>
+
+<h2 id="cleanup">第四步：小步提交与安全回收旧 worktree</h2>
+<p>在仓库的 <code>AGENTS.md</code> 里约定每完成一个子步骤就做一次小提交。等分支验收并合并回主干后，顺手清掉目录和闲置 tmux 窗口，防止磁盘和后台进程越积越多：</p>
+<pre><code># 查看当前全部 worktree，合并后安全清理
+git worktree list
+git worktree remove ../app-auth-refactor
+git branch -d agent/auth-refactor
+tmux kill-window -t agents:auth-refactor
+
+# 如果手动删过目录，用 prune 清理残留元数据
+git worktree prune</code></pre>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>一台电脑同时跑几个并行 AI 编程 Agent 比较合适？</summary>
+<p>普通笔记本或 Mac mini 通常同时跑 3 到 4 个最顺手。超过 5 个后，多份编译和测试会抢内存和 CPU，光审 Diff 花的时间就会超过并发省下来的时间。</p></details>
+<details><summary>每个 git worktree 都要重新装一遍 node_modules 或虚拟环境吗？</summary>
+<p>使用 pnpm 或 uv 时，全局缓存靠硬链接复用，新 worktree 里安装依赖通常只需几秒且几乎不额外占磁盘。不要把可写的 <code>node_modules</code> 直接软链接给两个同时装包的 Agent，容易写坏依赖树。</p></details>
+<details><summary>为什么建议一个 Agent 一个 tmux 窗口，而不是单窗口四分屏？</summary>
+<p>独立窗口能保留完整的终端宽度，看 Diff 不乱换行，也方便手机和平板单屏查看，还能让 Roamtty 按 <code>#{window_id}</code> 独立挂载每个任务。桌面与手机端配合细节可参考 <a href="/zh/blog/iterm2-tmux-guide/">iTerm2 + tmux 指南</a> 和 <a href="/zh/blog/mosh-tmux-phone/">mosh + tmux 防断连配置</a>。</p></details>
+<details><summary>在 Roamtty 里关掉一个桌面 worktree 卡片，会把电脑上的任务杀掉吗？</summary>
+<p>不会。对于从桌面接管的独立窗口，在手机端关闭卡片只会退出临时分组视图，电脑后台的父 <code>tmux</code> 窗口和 Agent 进程会继续运行，直到你主动结束它。</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode 与 Pi 官方 CLI，支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><div class="store-item"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;listing=ai-coding&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_parallel-ai-coding-agents-git-worktree-tmux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="Google Play · 手机扫码下载" title="手机扫码下载"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 57 57" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="57" height="57" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M10 2.5h1M14 2.5h1M16 2.5h5M23 2.5h1M26 2.5h1M29 2.5h1M32 2.5h2M35 2.5h2M38 2.5h1M40 2.5h5M48 2.5h7M2 3.5h1M8 3.5h1M17 3.5h1M20 3.5h2M23 3.5h1M26 3.5h1M28 3.5h2M34 3.5h1M36 3.5h2M39 3.5h1M41 3.5h1M43 3.5h3M48 3.5h1M54 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M11 4.5h1M13 4.5h2M16 4.5h3M22 4.5h1M24 4.5h3M30 4.5h2M33 4.5h2M39 4.5h2M45 4.5h1M48 4.5h1M50 4.5h3M54 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M11 5.5h2M14 5.5h8M23 5.5h2M27 5.5h1M29 5.5h1M31 5.5h2M34 5.5h1M36 5.5h3M41 5.5h4M46 5.5h1M48 5.5h1M50 5.5h3M54 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M11 6.5h2M15 6.5h1M19 6.5h1M21 6.5h2M24 6.5h1M26 6.5h5M32 6.5h2M37 6.5h5M43 6.5h2M48 6.5h1M50 6.5h3M54 6.5h1M2 7.5h1M8 7.5h1M14 7.5h8M23 7.5h1M25 7.5h2M30 7.5h2M33 7.5h1M40 7.5h3M44 7.5h1M48 7.5h1M54 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h1M38 8.5h1M40 8.5h1M42 8.5h1M44 8.5h1M46 8.5h1M48 8.5h7M10 9.5h2M15 9.5h1M18 9.5h3M22 9.5h2M26 9.5h1M30 9.5h2M33 9.5h1M35 9.5h2M40 9.5h1M42 9.5h2M2 10.5h2M5 10.5h2M8 10.5h1M11 10.5h2M14 10.5h1M16 10.5h3M20 10.5h1M24 10.5h7M32 10.5h2M35 10.5h1M37 10.5h2M42 10.5h2M45 10.5h2M48 10.5h1M54 10.5h1M4 11.5h1M6 11.5h2M10 11.5h2M13 11.5h1M16 11.5h2M19 11.5h2M22 11.5h2M25 11.5h2M28 11.5h1M31 11.5h2M34 11.5h4M39 11.5h3M43 11.5h2M46 11.5h4M51 11.5h1M53 11.5h1M7 12.5h3M12 12.5h1M14 12.5h10M27 12.5h1M29 12.5h1M31 12.5h1M34 12.5h1M36 12.5h1M39 12.5h1M42 12.5h1M45 12.5h4M50 12.5h2M2 13.5h1M5 13.5h1M9 13.5h4M14 13.5h4M26 13.5h2M30 13.5h3M34 13.5h4M40 13.5h1M42 13.5h1M45 13.5h2M48 13.5h1M51 13.5h1M54 13.5h1M3 14.5h2M7 14.5h2M11 14.5h4M16 14.5h1M20 14.5h1M24 14.5h1M26 14.5h2M30 14.5h1M32 14.5h1M34 14.5h1M36 14.5h1M38 14.5h3M42 14.5h1M45 14.5h1M50 14.5h2M53 14.5h2M3 15.5h3M9 15.5h2M12 15.5h1M14 15.5h2M17 15.5h1M22 15.5h4M28 15.5h1M30 15.5h4M35 15.5h1M37 15.5h2M40 15.5h5M46 15.5h2M50 15.5h4M2 16.5h1M6 16.5h3M14 16.5h2M17 16.5h3M22 16.5h1M24 16.5h1M28 16.5h3M34 16.5h2M38 16.5h1M41 16.5h2M45 16.5h1M47 16.5h1M49 16.5h2M52 16.5h1M54 16.5h1M2 17.5h1M4 17.5h4M9 17.5h2M12 17.5h1M15 17.5h4M21 17.5h1M23 17.5h8M33 17.5h1M36 17.5h1M39 17.5h2M44 17.5h4M52 17.5h3M2 18.5h1M8 18.5h1M11 18.5h4M16 18.5h1M22 18.5h1M26 18.5h1M29 18.5h2M32 18.5h5M38 18.5h1M40 18.5h2M48 18.5h1M50 18.5h2M54 18.5h1M2 19.5h1M4 19.5h1M7 19.5h1M12 19.5h2M15 19.5h1M18 19.5h6M26 19.5h4M32 19.5h1M35 19.5h2M39 19.5h1M41 19.5h1M44 19.5h2M47 19.5h3M51 19.5h3M5 20.5h2M8 20.5h2M12 20.5h2M16 20.5h1M18 20.5h1M20 20.5h2M23 20.5h3M30 20.5h1M33 20.5h3M37 20.5h3M41 20.5h2M47 20.5h1M52 20.5h1M54 20.5h1M2 21.5h3M6 21.5h2M13 21.5h2M16 21.5h1M19 21.5h2M24 21.5h1M26 21.5h1M28 21.5h2M31 21.5h3M35 21.5h2M41 21.5h2M44 21.5h1M48 21.5h1M50 21.5h1M52 21.5h1M3 22.5h1M8 22.5h3M13 22.5h2M20 22.5h3M24 22.5h6M31 22.5h1M35 22.5h4M40 22.5h4M46 22.5h1M48 22.5h5M54 22.5h1M2 23.5h1M5 23.5h1M7 23.5h1M10 23.5h1M12 23.5h1M17 23.5h2M21 23.5h2M25 23.5h3M31 23.5h4M36 23.5h1M39 23.5h11M3 24.5h1M5 24.5h1M7 24.5h2M10 24.5h1M12 24.5h1M15 24.5h1M17 24.5h1M19 24.5h3M23 24.5h3M27 24.5h1M31 24.5h1M35 24.5h4M43 24.5h1M45 24.5h2M48 24.5h3M3 25.5h1M5 25.5h3M10 25.5h1M14 25.5h1M16 25.5h3M20 25.5h1M24 25.5h1M26 25.5h2M29 25.5h7M37 25.5h1M41 25.5h1M44 25.5h2M47 25.5h1M49 25.5h1M54 25.5h1M4 26.5h1M6 26.5h5M12 26.5h1M14 26.5h1M17 26.5h4M22 26.5h1M24 26.5h7M34 26.5h1M38 26.5h1M40 26.5h1M42 26.5h10M54 26.5h1M2 27.5h1M4 27.5h1M6 27.5h1M10 27.5h14M25 27.5h2M30 27.5h3M34 27.5h2M37 27.5h2M40 27.5h1M43 27.5h2M46 27.5h1M50 27.5h1M52 27.5h3M2 28.5h3M6 28.5h1M8 28.5h1M10 28.5h1M12 28.5h4M17 28.5h1M19 28.5h2M24 28.5h1M26 28.5h1M28 28.5h1M30 28.5h2M33 28.5h1M35 28.5h1M37 28.5h1M39 28.5h4M46 28.5h1M48 28.5h1M50 28.5h1M54 28.5h1M2 29.5h5M10 29.5h2M13 29.5h2M17 29.5h1M19 29.5h2M22 29.5h3M26 29.5h1M30 29.5h3M35 29.5h1M37 29.5h1M40 29.5h1M44 29.5h1M46 29.5h1M50 29.5h3M54 29.5h1M3 30.5h1M6 30.5h5M13 30.5h2M16 30.5h1M18 30.5h4M25 30.5h6M32 30.5h3M38 30.5h1M41 30.5h1M44 30.5h7M4 31.5h2M12 31.5h3M16 31.5h3M21 31.5h1M23 31.5h1M27 31.5h2M30 31.5h1M32 31.5h1M35 31.5h2M38 31.5h2M44 31.5h2M47 31.5h1M49 31.5h5M2 32.5h2M7 32.5h2M11 32.5h1M13 32.5h1M15 32.5h2M18 32.5h1M25 32.5h1M28 32.5h2M31 32.5h1M34 32.5h2M37 32.5h3M43 32.5h1M45 32.5h1M48 32.5h1M50 32.5h1M54 32.5h1M5 33.5h1M7 33.5h1M10 33.5h1M13 33.5h1M16 33.5h3M23 33.5h2M27 33.5h3M31 33.5h3M37 33.5h1M39 33.5h1M41 33.5h3M48 33.5h1M51 33.5h3M2 34.5h2M8 34.5h1M12 34.5h1M14 34.5h2M18 34.5h2M21 34.5h1M24 34.5h1M32 34.5h1M36 34.5h1M38 34.5h1M42 34.5h2M45 34.5h1M48 34.5h2M51 34.5h2M54 34.5h1M2 35.5h1M4 35.5h4M11 35.5h1M13 35.5h4M18 35.5h1M20 35.5h2M23 35.5h1M25 35.5h1M29 35.5h4M35 35.5h2M38 35.5h3M42 35.5h4M48 35.5h1M50 35.5h4M4 36.5h2M7 36.5h4M13 36.5h4M19 36.5h2M23 36.5h1M25 36.5h2M28 36.5h4M33 36.5h1M35 36.5h2M38 36.5h1M41 36.5h1M46 36.5h1M50 36.5h1M52 36.5h1M2 37.5h1M6 37.5h2M10 37.5h2M15 37.5h1M18 37.5h1M21 37.5h2M28 37.5h3M34 37.5h1M36 37.5h2M39 37.5h2M45 37.5h2M50 37.5h2M54 37.5h1M5 38.5h1M8 38.5h1M11 38.5h2M14 38.5h4M20 38.5h1M22 38.5h5M28 38.5h1M30 38.5h2M34 38.5h1M36 38.5h1M38 38.5h3M42 38.5h1M44 38.5h3M48 38.5h1M51 38.5h1M53 38.5h1M2 39.5h2M5 39.5h1M10 39.5h2M13 39.5h1M17 39.5h1M20 39.5h1M22 39.5h4M27 39.5h1M29 39.5h4M35 39.5h1M38 39.5h1M40 39.5h5M47 39.5h4M53 39.5h2M3 40.5h3M7 40.5h2M10 40.5h1M12 40.5h2M16 40.5h1M18 40.5h1M20 40.5h1M23 40.5h2M26 40.5h4M31 40.5h1M34 40.5h2M38 40.5h3M42 40.5h2M46 40.5h1M48 40.5h3M52 40.5h1M54 40.5h1M4 41.5h1M7 41.5h1M10 41.5h1M12 41.5h1M18 41.5h4M23 41.5h8M35 41.5h1M39 41.5h1M41 41.5h1M44 41.5h3M50 41.5h3M4 42.5h1M7 42.5h2M11 42.5h1M13 42.5h3M17 42.5h1M19 42.5h4M25 42.5h4M32 42.5h1M34 42.5h1M38 42.5h1M40 42.5h1M43 42.5h1M46 42.5h1M49 42.5h1M51 42.5h1M2 43.5h3M6 43.5h2M11 43.5h1M13 43.5h1M17 43.5h1M20 43.5h1M23 43.5h1M26 43.5h1M28 43.5h2M32 43.5h2M35 43.5h2M38 43.5h2M41 43.5h2M44 43.5h2M47 43.5h4M52 43.5h1M2 44.5h2M5 44.5h4M10 44.5h1M15 44.5h1M17 44.5h1M20 44.5h1M22 44.5h1M25 44.5h1M27 44.5h1M31 44.5h1M33 44.5h1M37 44.5h1M41 44.5h3M45 44.5h4M50 44.5h1M52 44.5h1M54 44.5h1M3 45.5h2M13 45.5h1M16 45.5h3M20 45.5h4M25 45.5h1M31 45.5h3M36 45.5h2M42 45.5h1M44 45.5h1M46 45.5h1M48 45.5h2M52 45.5h2M5 46.5h1M8 46.5h2M12 46.5h3M17 46.5h1M19 46.5h4M24 46.5h1M26 46.5h5M32 46.5h1M36 46.5h3M40 46.5h1M42 46.5h1M44 46.5h7M52 46.5h1M10 47.5h1M14 47.5h1M17 47.5h3M21 47.5h3M25 47.5h2M30 47.5h4M36 47.5h2M39 47.5h8M50 47.5h1M52 47.5h2M2 48.5h7M15 48.5h2M18 48.5h1M22 48.5h2M26 48.5h1M28 48.5h1M30 48.5h1M34 48.5h3M41 48.5h3M46 48.5h1M48 48.5h1M50 48.5h1M52 48.5h2M2 49.5h1M8 49.5h1M15 49.5h3M19 49.5h1M21 49.5h1M26 49.5h1M30 49.5h1M33 49.5h5M44 49.5h3M50 49.5h2M2 50.5h1M4 50.5h3M8 50.5h1M10 50.5h1M12 50.5h1M14 50.5h2M18 50.5h1M21 50.5h11M34 50.5h3M38 50.5h1M42 50.5h1M44 50.5h8M53 50.5h2M2 51.5h1M4 51.5h3M8 51.5h1M10 51.5h3M14 51.5h2M20 51.5h1M26 51.5h1M28 51.5h8M37 51.5h1M39 51.5h4M44 51.5h1M47 51.5h2M52 51.5h1M2 52.5h1M4 52.5h3M8 52.5h1M12 52.5h1M14 52.5h2M18 52.5h1M20 52.5h3M24 52.5h3M28 52.5h1M30 52.5h1M37 52.5h1M40 52.5h1M45 52.5h1M47 52.5h4M2 53.5h1M8 53.5h1M10 53.5h2M14 53.5h1M18 53.5h1M21 53.5h1M23 53.5h2M27 53.5h1M32 53.5h1M35 53.5h1M37 53.5h4M44 53.5h5M50 53.5h3M54 53.5h1M2 54.5h7M10 54.5h6M17 54.5h2M20 54.5h2M26 54.5h1M29 54.5h1M33 54.5h2M38 54.5h2M44 54.5h5"/></svg></div><strong class="qr-title">Android 扫码直达</strong><small class="qr-sub">美区 US$2.99 买断 · 无订阅</small></div></div><div class="store-item"><a class="store" href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_blog_parallel-ai-coding-agents-git-wo&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="App Store · 手机扫码下载" title="手机扫码下载"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 45 45" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="45" height="45" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M11 2.5h1M15 2.5h2M19 2.5h1M21 2.5h1M25 2.5h2M28 2.5h1M30 2.5h1M32 2.5h2M36 2.5h7M2 3.5h1M8 3.5h1M10 3.5h4M15 3.5h3M19 3.5h1M24 3.5h1M29 3.5h2M32 3.5h1M34 3.5h1M36 3.5h1M42 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M11 4.5h1M13 4.5h1M15 4.5h1M17 4.5h1M19 4.5h6M28 4.5h2M34 4.5h1M36 4.5h1M38 4.5h3M42 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h1M14 5.5h1M16 5.5h1M18 5.5h1M22 5.5h1M24 5.5h1M27 5.5h3M31 5.5h1M36 5.5h1M38 5.5h3M42 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M11 6.5h3M15 6.5h1M17 6.5h1M20 6.5h1M24 6.5h1M30 6.5h5M36 6.5h1M38 6.5h3M42 6.5h1M2 7.5h1M8 7.5h1M10 7.5h2M14 7.5h1M17 7.5h3M22 7.5h1M24 7.5h1M26 7.5h1M29 7.5h3M34 7.5h1M36 7.5h1M42 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h7M11 9.5h1M13 9.5h2M17 9.5h1M23 9.5h2M29 9.5h2M32 9.5h1M34 9.5h1M2 10.5h5M8 10.5h6M15 10.5h1M17 10.5h4M22 10.5h1M24 10.5h1M26 10.5h3M31 10.5h1M33 10.5h1M35 10.5h1M37 10.5h1M39 10.5h1M41 10.5h1M2 11.5h1M9 11.5h2M12 11.5h1M14 11.5h1M16 11.5h1M21 11.5h1M23 11.5h1M25 11.5h1M28 11.5h1M30 11.5h5M36 11.5h4M3 12.5h7M13 12.5h1M17 12.5h1M20 12.5h1M23 12.5h1M26 12.5h5M32 12.5h1M35 12.5h1M38 12.5h1M2 13.5h1M4 13.5h4M10 13.5h1M12 13.5h1M16 13.5h1M23 13.5h4M28 13.5h1M30 13.5h1M34 13.5h1M38 13.5h2M41 13.5h1M2 14.5h4M7 14.5h2M10 14.5h1M13 14.5h2M17 14.5h1M20 14.5h2M24 14.5h1M27 14.5h2M31 14.5h3M39 14.5h4M5 15.5h1M9 15.5h3M16 15.5h3M22 15.5h1M24 15.5h2M32 15.5h2M36 15.5h5M42 15.5h1M2 16.5h4M7 16.5h3M11 16.5h5M19 16.5h1M21 16.5h1M23 16.5h1M29 16.5h4M35 16.5h1M38 16.5h3M2 17.5h1M6 17.5h1M9 17.5h5M16 17.5h1M18 17.5h1M21 17.5h4M26 17.5h1M30 17.5h1M34 17.5h2M38 17.5h2M41 17.5h1M2 18.5h1M4 18.5h1M6 18.5h4M13 18.5h1M15 18.5h1M18 18.5h5M24 18.5h2M27 18.5h3M31 18.5h1M33 18.5h1M37 18.5h1M40 18.5h1M3 19.5h1M6 19.5h2M10 19.5h1M12 19.5h2M15 19.5h2M19 19.5h1M21 19.5h1M23 19.5h1M25 19.5h1M31 19.5h4M36 19.5h3M41 19.5h2M2 20.5h1M8 20.5h3M12 20.5h1M15 20.5h5M22 20.5h1M28 20.5h2M35 20.5h1M37 20.5h2M3 21.5h1M5 21.5h3M13 21.5h3M17 21.5h1M19 21.5h2M23 21.5h1M25 21.5h1M28 21.5h2M35 21.5h2M38 21.5h2M41 21.5h2M2 22.5h2M5 22.5h1M7 22.5h3M16 22.5h3M21 22.5h1M25 22.5h5M31 22.5h1M37 22.5h1M39 22.5h4M7 23.5h1M9 23.5h2M12 23.5h1M14 23.5h1M17 23.5h1M20 23.5h1M23 23.5h1M25 23.5h1M27 23.5h1M30 23.5h9M42 23.5h1M3 24.5h2M6 24.5h1M8 24.5h1M10 24.5h1M12 24.5h1M15 24.5h1M17 24.5h2M20 24.5h1M23 24.5h2M28 24.5h2M31 24.5h1M34 24.5h2M37 24.5h1M40 24.5h1M2 25.5h5M9 25.5h1M11 25.5h2M14 25.5h1M17 25.5h1M23 25.5h1M25 25.5h1M30 25.5h1M34 25.5h1M36 25.5h2M39 25.5h1M41 25.5h1M2 26.5h7M11 26.5h1M14 26.5h2M17 26.5h6M26 26.5h3M30 26.5h2M34 26.5h2M40 26.5h3M2 27.5h1M5 27.5h1M10 27.5h1M13 27.5h1M16 27.5h1M21 27.5h1M23 27.5h3M27 27.5h1M30 27.5h1M32 27.5h7M42 27.5h1M2 28.5h1M5 28.5h2M8 28.5h1M14 28.5h1M17 28.5h2M20 28.5h1M24 28.5h1M26 28.5h4M31 28.5h2M35 28.5h1M37 28.5h1M39 28.5h2M3 29.5h2M9 29.5h1M12 29.5h2M16 29.5h3M21 29.5h3M29 29.5h1M37 29.5h1M4 30.5h1M8 30.5h3M12 30.5h1M14 30.5h1M20 30.5h1M22 30.5h1M24 30.5h1M26 30.5h4M31 30.5h1M37 30.5h4M42 30.5h1M2 31.5h2M5 31.5h1M7 31.5h1M10 31.5h1M12 31.5h1M16 31.5h4M21 31.5h1M23 31.5h1M25 31.5h1M28 31.5h1M30 31.5h13M2 32.5h1M4 32.5h2M7 32.5h8M16 32.5h1M19 32.5h1M22 32.5h1M24 32.5h1M28 32.5h3M36 32.5h2M2 33.5h1M5 33.5h1M7 33.5h1M9 33.5h1M12 33.5h2M18 33.5h1M22 33.5h2M28 33.5h2M34 33.5h6M2 34.5h1M4 34.5h5M10 34.5h6M18 34.5h2M21 34.5h2M25 34.5h1M27 34.5h1M30 34.5h9M40 34.5h2M10 35.5h1M12 35.5h5M19 35.5h1M21 35.5h1M24 35.5h2M30 35.5h5M38 35.5h1M40 35.5h1M42 35.5h1M2 36.5h7M10 36.5h3M14 36.5h4M19 36.5h1M23 36.5h2M28 36.5h4M33 36.5h2M36 36.5h1M38 36.5h1M40 36.5h2M2 37.5h1M8 37.5h1M12 37.5h1M14 37.5h2M17 37.5h5M23 37.5h4M29 37.5h1M33 37.5h2M38 37.5h1M41 37.5h1M2 38.5h1M4 38.5h3M8 38.5h1M10 38.5h1M12 38.5h2M16 38.5h3M22 38.5h1M24 38.5h1M26 38.5h4M31 38.5h1M34 38.5h5M40 38.5h1M2 39.5h1M4 39.5h3M8 39.5h1M10 39.5h1M14 39.5h1M17 39.5h1M20 39.5h2M24 39.5h5M30 39.5h4M39 39.5h2M42 39.5h1M2 40.5h1M4 40.5h3M8 40.5h1M10 40.5h2M17 40.5h2M20 40.5h1M23 40.5h1M28 40.5h2M31 40.5h1M35 40.5h2M38 40.5h3M2 41.5h1M8 41.5h1M10 41.5h3M14 41.5h1M16 41.5h2M20 41.5h1M22 41.5h2M25 41.5h2M28 41.5h3M34 41.5h1M36 41.5h2M39 41.5h1M41 41.5h1M2 42.5h7M10 42.5h1M12 42.5h1M15 42.5h1M17 42.5h3M22 42.5h1M27 42.5h3M31 42.5h1M33 42.5h1M35 42.5h1M37 42.5h1M40 42.5h1"/></svg></div><strong class="qr-title">iPhone / iPad 扫码直达</strong><small class="qr-sub">美区 US$2.99 买断 · 无订阅</small></div></div></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/">别把工作流锁死在单一厂商：在手机上随时切换 Claude、Codex、OpenCode 与 Pi</a></li><li><a href="/zh/blog/iterm2-tmux-guide/">iTerm2 怎么用 tmux：新手照抄就能上手的 Mac 指南</a></li><li><a href="/zh/blog/claude-code-codex-alerts-context-usage-on-phone/">Claude Code 与 Codex 审批提醒、上下文压缩与配额监控</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty 更新日志：iOS、Android 与桌面插件版本记录</title>
-<meta name="description" content="Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：扁平会话列表、15 种语言、桌面 tmux 多窗口续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 低延迟。">
+<meta name="description" content="Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/zh/changelog/">
 <link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/changelog/">
@@ -20,16 +20,16 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Roamtty 更新日志：iOS、Android 与桌面插件版本记录">
-<meta property="og:description" content="Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：扁平会话列表、15 种语言、桌面 tmux 多窗口续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 低延迟。">
+<meta property="og:description" content="Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。">
 <meta property="og:url" content="https://roamtty.com/zh/changelog/">
 <meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roamtty 更新日志：iOS、Android 与桌面插件版本记录">
-<meta name="twitter:description" content="Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：扁平会话列表、15 种语言、桌面 tmux 多窗口续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 低延迟。">
+<meta name="twitter:description" content="Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "item": "https://roamtty.com/zh/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "description": "Roamtty iOS、Android 与 roamtty-desktop 插件完整更新日志：扁平会话列表、15 种语言、桌面 tmux 多窗口续接、GNOME/KDE Wayland 虚拟主屏与中文输入、5G 低延迟。", "url": "https://roamtty.com/zh/changelog/", "dateModified": "2026-12-19", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "主机端如何自动升级到 roamtty-desktop v0.9.43？", "acceptedAnswer": {"@type": "Answer", "text": "无需手动执行命令。手机升级到 iOS 1.0.17 或 Android 0.1.20 后，打开远程桌面或实时语音会自动检测旧插件，经 SSH 下载并核验 SHA-256 的 v0.9.43 二进制文件原子替换（主机无外网时由手机代下经 SFTP 传上去）。"}}, {"@type": "Question", "name": "如何获取 Roamtty iOS 与 Android 的最新版本？", "acceptedAnswer": {"@type": "Answer", "text": "新版本会在 App Store 与 Google Play 审核通过后直接推送，主机端 roamtty-desktop 插件会在连接时自动同步升级。"}}, {"@type": "Question", "name": "升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 tmux / psmux 任务也不会中断。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "item": "https://roamtty.com/zh/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "description": "Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。", "url": "https://roamtty.com/zh/changelog/", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "升级到 iOS 1.0.19 / Android 0.1.21 后，主机端需要重新安装 roamtty-desktop 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。如果主机已经升级到 roamtty-desktop v0.9.43，本次客户端更新会直接复用；若是更早的插件版本，打开远程桌面或实时语音时仍会自动经 SSH 下载并核验 SHA-256 的 v0.9.43 二进制原子替换（主机无外网时由手机代下经 SFTP 上传）。"}}, {"@type": "Question", "name": "主机依赖自动检查会改动我的 Shell 配置或自动安装 AI 工具吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。依赖补齐只针对 Python 3、SQLite、端口查询工具以及 DeepSeek 压缩日志所需的 zstd，仅在添加主机开启自动安装或老主机首次主动用到相关功能时执行，后台轮询不安装；AI CLI 只做存在性检测，不会自动安装，也不会修改 .bashrc / .zshrc 等启动文件。"}}, {"@type": "Question", "name": "如何获取 Roamtty iOS 与 Android 的最新版本？", "acceptedAnswer": {"@type": "Answer", "text": "新版本会在 Google Play 与 App Store 审核通过后直接推送（双商店生效时间可能相差数小时至一天），主机端 roamtty-desktop 插件会在连接时自动同步升级。"}}, {"@type": "Question", "name": "升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 tmux / psmux 任务也不会中断。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -44,6 +44,8 @@
 <summary class="toc-title">目录</summary>
 <ol>
 <li><a href="#summary">版本总览</a></li>
+<li><a href="#v2026-12-22">iOS 1.0.19 · Android 0.1.21 · v0.9.43</a></li>
+<li><a href="#v2026-12-20">iOS 1.0.18（商店多语言）</a></li>
 <li><a href="#v2026-12-19">iOS 1.0.17 · Android 0.1.20 · v0.9.43</a></li>
 <li><a href="#v2026-12-16">iOS 1.0.16 · Android 0.1.19 · v0.9.35</a></li>
 <li><a href="#v2026-12-13">iOS 1.0.12 · Android 0.1.14 · v0.9.32</a></li>
@@ -58,7 +60,7 @@
 <h1>Roamtty 更新日志</h1>
 <p class="meta">iOS 16+ · Android 8.0+ · 主机插件 <code>roamtty-desktop</code>（macOS 13+、Linux X11/Wayland、Windows 10/11）。</p>
 
-<p>这里记录 <strong>Roamtty iOS</strong>、<strong>Roamtty Android</strong> 和主机端插件 <strong><code>roamtty-desktop</code></strong> 的历次版本更新。最新版本（<strong>iOS 1.0.17</strong>、<strong>Android 0.1.20</strong>、<strong><code>roamtty-desktop</code> v0.9.43</strong>）内置 Tailscale / Headscale 组网直连，新增远程桌面语音通话麦克风与最高 120fps 自适应高刷，推出单 SSH 跨主机自动同步、紧凑/标准会话列表与彩色图标终端切会话浮层，并优化继续会话智能排序、预览双击全屏与三平台音频稳定性。</p>
+<p>这里记录 <strong>Roamtty iOS</strong>、<strong>Roamtty Android</strong> 和主机端插件 <strong><code>roamtty-desktop</code></strong> 的历次版本更新。最新版本（<strong>iOS 1.0.19</strong>、<strong>Android 0.1.21</strong>，主机插件沿用 <strong><code>roamtty-desktop</code> v0.9.43</strong>）新增 <strong>DeepSeek CLI（<code>dsh-tui</code> / <code>dst</code>）</strong>与 <strong>Oh My Pi（<code>omp</code>）</strong>共 8 款官方 AI CLI 支持，在创建会话前检测主机安装状态，新增主机脚本依赖按需安装与老主机首次使用补检，加入 5 种会话排序、标准卡片置顶角标、终端右侧安全区防遮挡，并修复 Codex 大段命令、补丁或图片输入下的状态更新超时。</p>
 
 <h2 id="summary">版本总览</h2>
 <div class="table-wrap"><table data-cols="5">
@@ -66,6 +68,8 @@
 <tr><th>发布日期</th><th>iOS</th><th>Android</th><th><code>roamtty-desktop</code></th><th>核心变更</th></tr>
 </thead>
 <tbody>
+<tr><td data-label="发布日期">2026-12-22</td><td data-label="iOS"><code>1.0.19</code></td><td data-label="Android"><code>0.1.21</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="核心变更">新增 DeepSeek CLI（<code>dsh-tui</code>）与 Oh My Pi（<code>omp</code>）共 8 款官方 CLI、创建前检测安装状态、缺失主机脚本依赖按需补齐、5 种会话排序与置顶角标、终端右侧防遮挡、修复 Codex 大输入状态超时</td></tr>
+<tr><td data-label="发布日期">2026-12-20</td><td data-label="iOS"><code>1.0.18</code></td><td data-label="Android"><code>0.1.20</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="核心变更">新增 14 种 App Store 商店语言（共 16 种），与 App 内 15 种界面语言对齐</td></tr>
 <tr><td data-label="发布日期">2026-12-19</td><td data-label="iOS"><code>1.0.17</code></td><td data-label="Android"><code>0.1.20</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="核心变更">内置 Tailscale / Headscale 组网直连、远程桌面语音通话麦克风与 120fps 自适应高刷、单 SSH 跨主机同步与紧凑/标准会话列表、彩色图标终端切会话、继续会话智能排序</td></tr>
 <tr><td data-label="发布日期">2026-12-16</td><td data-label="iOS"><code>1.0.16</code></td><td data-label="Android"><code>0.1.19</code></td><td data-label="roamtty-desktop"><code>v0.9.35</code></td><td data-label="核心变更">会话列表无分组改版与置顶/未读提示、终端右上角切会话弹框与 5 项幽灵工具栏、虚拟屏横竖屏原地快切、共 15 种界面语言、修复断连卡片丢失与多设备重连互踢</td></tr>
 <tr><td data-label="发布日期">2026-12-13</td><td data-label="iOS"><code>1.0.12</code></td><td data-label="Android"><code>0.1.14</code></td><td data-label="roamtty-desktop"><code>v0.9.32</code></td><td data-label="核心变更">桌面 <code>tmux</code> 多窗口续接、GNOME/KDE Wayland 与 Linux 中文输入、虚拟屏默认主屏、5G 抗抖动低延迟、主机 CPU/内存限流、<code>16:7.2</code> 精简主机卡片、高频排序与 iPad 双列网格</td></tr>
@@ -74,6 +78,43 @@
 </tbody>
 </table></div>
 <p>上一版 <code>1.0.12</code> / <code>0.1.14</code> 的架构改动与实机截图见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a>》，也可以直接查看<a href="/zh/docs/">完整使用文档</a>和<a href="/zh/support/">支持与常见问题</a>。</p>
+
+<h2 id="v2026-12-22">iOS 1.0.19 · Android 0.1.21 · <code>roamtty-desktop</code> v0.9.43（2026-12-22）</h2>
+<p>本期同步推送 Android <code>0.1.21</code>（<a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a>）与 iOS <code>1.0.19</code>（<a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a>，各区商店审核生效时间略有先后）。主机端远程桌面插件继续使用 <code>roamtty-desktop</code> <code>v0.9.43</code>，已升级过插件的主机无需重复安装。</p>
+
+<h3>新增 DeepSeek CLI 与 Oh My Pi，共支持 8 款官方 AI CLI</h3>
+<ul>
+<li><strong>DeepSeek CLI（<code>dsh-tui</code>，短别名 <code>dst</code>）</strong>：完整支持 <code>@deepseek-ai/dsh</code> 与 <code>@deepseek-harness-tui/dsh-tui</code>，覆盖计划（<code>--plan</code>）/ 普通 / YOLO（<code>--yolo</code>）三种权限模式、状态 Hook（<code>--patch</code>）、明文与 <code>.jsonl.zstd</code> 压缩会话用量统计、电脑桌面未挂载 <code>tmux</code> 会话只读识别、一键 <code>/compact</code>、带原对话 ID 重启续接，以及专属小幽灵快捷指令。</li>
+<li><strong>Oh My Pi（<code>omp</code>）</strong>：接入模块化 Agent 注册表，支持计划（<code>--config ~/.roamtty/omp-plan.yml</code>）/ 普通（<code>--approval-mode always-ask</code>）/ YOLO（<code>--yolo</code>）模式、非侵入式 <code>~/.roamtty/omp-ext.js</code> 扩展 Hook（含审批与计划确认提醒）、上下文窗口与 Token 统计（与 <code>pi</code> 自动去重）、桌面 <code>tmux</code> 识别、重启续接，以及专属小幽灵快捷指令。</li>
+<li>小幽灵快捷指令环同步扩展至 9 款 AI CLI（8 款可启动官方 CLI 加 Gemini CLI），覆盖全部 15 种界面语言。</li>
+</ul>
+
+<h3>创建会话前检测主机安装状态</h3>
+<ul>
+<li>在新建会话（首页 <strong>+</strong>、主机详情与文件浏览器入口）前，自动经 SSH 检测主机是否已安装所选 CLI（POSIX 环境检查登录 <code>PATH</code> 及 Homebrew、<code>~/.local/bin</code>、mise、asdf、volta、bun、cargo、pnpm、nvm/fnm 等常见路径；Windows 使用 PowerShell <code>Get-Command</code>）。</li>
+<li>选择主机时按<strong>可用主机</strong>与<strong>未安装</strong>分组展示，行内可点<strong>重新检测</strong>；未安装的主机会阻止误创建。</li>
+<li>启动页在加载目录的同时并行复检，检测中或未安装时禁用创建按钮，展示简洁提示条，并提供<strong>重新检测</strong>与<strong>改开终端</strong>快捷入口。</li>
+</ul>
+
+<h3>主机脚本依赖按需安装与老主机自动补检</h3>
+<ul>
+<li>添加主机时沿用现有自动安装开关，经 SSH 检查 <code>Python 3</code>、<code>SQLite</code>、常用命令行工具与端口查询工具（如 <code>ss</code>），只安装缺失项并在安装后复检；如遇缺少包管理器、权限不足或 <code>PATH</code> 异常，会明确说明原因。</li>
+<li>已有主机在首次主动使用依赖相关功能时自动检查并按需补齐，后台轮询采样不会触发安装。</li>
+<li>检测到主机装有 DeepSeek CLI 或存在本地会话目录但 Python 缺少 Zstandard 解码能力时，按需安装 <code>zstd</code> 以支持压缩日志统计。AI CLI 本身只检测、不自动安装，也不会改动用户的 Shell 启动文件。</li>
+</ul>
+
+<h3>会话排序菜单、置顶角标与终端交互修复</h3>
+<ul>
+<li><strong>5 种会话排序</strong>：会话列表顶部新增排序图标按钮（竖屏位于 <strong>+</strong> 左侧，横屏位于顶部工具条），可在<strong>按主机</strong>、<strong>按状态</strong>、<strong>按最近活跃</strong>、<strong>按 Agent</strong>、<strong>按上下文</strong>之间切换，紧凑模式与标准模式通用并自动记住设置。</li>
+<li><strong>标准卡片置顶角标</strong>：标准卡片模式下的置顶会话新增左上角图钉角标与柔和边框，避开 40pt 图标与运行中跑马灯环；紧凑模式继续使用顶部独立<strong>置顶</strong>分区。</li>
+<li><strong>终端右侧安全区与防遮挡</strong>：终端 <strong>Esc / 回车</strong> 按钮限制在右侧主轴安全范围内，不会顶进状态栏或压住右上角按钮与底部圆角；弹出 <code>↑</code> / <code>↓</code> / <code>←</code> 方向键时，小幽灵与方向键作为整体上下避让，不再把 Esc / 回车挤歪。</li>
+<li><strong>修复 Codex 大输入状态超时</strong>：改用引号分段解析顶层元数据，仍保持 3 秒 Hook 超时上限；512 KiB 补丁解析耗时从约 10.5 秒降至约 0.2 秒，避免 Codex 处理大段命令、补丁或图片时出现状态更新延迟或超时。</li>
+</ul>
+
+<h2 id="v2026-12-20">iOS 1.0.18（2026-12-20）</h2>
+<ul>
+<li>新增 14 种 App Store 商店语言（共 16 种本地化商店页），与 App 内 15 种界面语言保持一致；Android 维持 <code>0.1.20</code>，主机插件维持 <code>v0.9.43</code>。</li>
+</ul>
 
 <h2 id="v2026-12-19">iOS 1.0.17 · Android 0.1.20 · <code>roamtty-desktop</code> v0.9.43（2026-12-19）</h2>
 <ul>
@@ -142,10 +183,12 @@
 </ul>
 
 <h2 id="faq">常见问题</h2>
-<details><summary>主机端如何自动升级到 roamtty-desktop v0.9.43？</summary>
-<p>无需手动执行命令。手机升级到 iOS 1.0.17 或 Android 0.1.20 后，打开远程桌面或实时语音会自动检测旧插件，经 SSH 下载并核验 SHA-256 的 <code>v0.9.43</code> 二进制文件原子替换（主机无外网时由手机代下经 SFTP 传上去）。</p></details>
+<details><summary>升级到 iOS 1.0.19 / Android 0.1.21 后，主机端需要重新安装 roamtty-desktop 吗？</summary>
+<p>不需要。如果主机已经升级到 <code>roamtty-desktop</code> <code>v0.9.43</code>，本次客户端更新会直接复用；若是更早的插件版本，打开远程桌面或实时语音时仍会自动经 SSH 下载并核验 SHA-256 的 <code>v0.9.43</code> 二进制原子替换（主机无外网时由手机代下经 SFTP 上传）。</p></details>
+<details><summary>主机依赖自动检查会改动我的 Shell 配置或自动安装 AI 工具吗？</summary>
+<p>不会。依赖补齐只针对 <code>Python 3</code>、<code>SQLite</code>、端口查询工具以及 DeepSeek 压缩日志所需的 <code>zstd</code>，仅在添加主机开启自动安装或老主机首次主动用到相关功能时执行，后台轮询不安装；AI CLI 只做存在性检测，不会自动安装，也不会修改 <code>.bashrc</code> / <code>.zshrc</code> 等启动文件。</p></details>
 <details><summary>如何获取 Roamtty iOS 与 Android 的最新版本？</summary>
-<p>新版本会在 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 审核通过后直接推送，主机端 <code>roamtty-desktop</code> 插件会在连接时自动同步升级。</p></details>
+<p>新版本会在 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 与 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a> 审核通过后直接推送（双商店生效时间可能相差数小时至一天），主机端 <code>roamtty-desktop</code> 插件会在连接时自动同步升级。</p></details>
 <details><summary>升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？</summary>
 <p>不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 <code>tmux</code> / <code>psmux</code> 任务也不会中断。</p></details>
 </div>
@@ -155,7 +198,7 @@
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi、Oh My Pi、DeepSeek 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
 <script>(function(){function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>

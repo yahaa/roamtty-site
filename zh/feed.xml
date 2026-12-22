@@ -84,7 +84,7 @@
     <link href="https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/</id>
     <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>用手机经 Tailscale 与 SSH 直连 Windows 10/11 运行 Claude Code、Codex 与 agy：对比原生 OpenSSH + psmux 与 WSL2 mosh、修复管理员公钥 icacls 权限并开启虚拟主屏。</summary>
   </entry>
   <entry>
@@ -100,7 +100,7 @@
     <link href="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"/>
     <id>https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/</id>
     <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$2.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。</summary>
   </entry>
   <entry>
@@ -108,7 +108,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。</summary>
   </entry>
   <entry>
@@ -116,7 +116,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。</summary>
   </entry>
   <entry>
@@ -124,7 +124,7 @@
     <link href="https://roamtty.com/zh/blog/mobile-ssh-clients-compared/"/>
     <id>https://roamtty.com/zh/blog/mobile-ssh-clients-compared/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。</summary>
   </entry>
   <entry>
@@ -180,7 +180,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-architecture/"/>
     <id>https://roamtty.com/zh/blog/roamtty-architecture/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>拆解 Roamtty 纯本地无后端的工程实现：双端原生分层、SSH/mosh/tmux 保活、只读 AI Agent Hook 与额度解析、Opus+RED 语音管线，以及不监听公网端口的远程桌面。</summary>
   </entry>
   <entry>

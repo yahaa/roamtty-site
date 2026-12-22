@@ -84,7 +84,7 @@
     <link href="https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/windows-ssh-psmux-ai-coding-on-phone/</id>
     <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Connect your phone to Windows 10/11 via SSH &amp; Tailscale to run Claude Code, Codex &amp; agy: OpenSSH + psmux vs WSL2 mosh, admin key ACLs &amp; virtual display.</summary>
   </entry>
   <entry>
@@ -100,7 +100,7 @@
     <link href="https://roamtty.com/blog/ipad-ssh-mosh-ai-coding/"/>
     <id>https://roamtty.com/blog/ipad-ssh-mosh-ai-coding/</id>
     <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Turn your iPad into a remote coding terminal with SSH, native mosh &amp; tmux: compare Roamtty ($2.99 once) vs Blink Shell &amp; Prompt 3, plus 2-column grids &amp; PiP.</summary>
   </entry>
   <entry>
@@ -108,7 +108,7 @@
     <link href="https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12, Android 0.1.14 &amp; v0.9.32: desktop tmux multi-window continuation, GNOME/KDE Wayland, virtual primary display, 5G latency &amp; slim cards.</summary>
   </entry>
   <entry>
@@ -116,7 +116,7 @@
     <link href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.</summary>
   </entry>
   <entry>
@@ -124,7 +124,7 @@
     <link href="https://roamtty.com/blog/mobile-ssh-clients-compared/"/>
     <id>https://roamtty.com/blog/mobile-ssh-clients-compared/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Compare Termius, Blink Shell, Moshi, TermRover, Prompt 3, ConnectBot, Termux, and Roamtty on pricing, mosh roaming, AI CLI workflows, and remote desktop.</summary>
   </entry>
   <entry>
@@ -180,7 +180,7 @@
     <link href="https://roamtty.com/blog/roamtty-architecture/"/>
     <id>https://roamtty.com/blog/roamtty-architecture/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Inside Roamtty’s zero-backend architecture: native Android/iOS cores, mosh/tmux roaming, read-only AI hooks, Opus+RED voice, and zero-port remote desktop PiP.</summary>
   </entry>
   <entry>

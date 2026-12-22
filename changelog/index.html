@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty Changelog: iOS, Android &amp; Desktop Plugin Releases</title>
-<meta name="description" content="Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.">
+<meta name="description" content="Release notes for Roamtty iOS, Android &amp; roamtty-desktop: DeepSeek CLI &amp; Oh My Pi, install checks, host dependency setup, sorting &amp; Tailscale.">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://roamtty.com/changelog/">
@@ -20,16 +20,16 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Roamtty Changelog: iOS, Android &amp; Desktop Plugin Releases">
-<meta property="og:description" content="Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.">
+<meta property="og:description" content="Release notes for Roamtty iOS, Android &amp; roamtty-desktop: DeepSeek CLI &amp; Oh My Pi, install checks, host dependency setup, sorting &amp; Tailscale.">
 <meta property="og:url" content="https://roamtty.com/changelog/">
 <meta property="og:image" content="https://roamtty.com/assets/og-en.jpg?v=f659f0c8e6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roamtty Changelog: iOS, Android &amp; Desktop Plugin Releases">
-<meta name="twitter:description" content="Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.">
+<meta name="twitter:description" content="Release notes for Roamtty iOS, Android &amp; roamtty-desktop: DeepSeek CLI &amp; Oh My Pi, install checks, host dependency setup, sorting &amp; Tailscale.">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-en.jpg?v=f659f0c8e6">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty Changelog: iOS, Android & Desktop Plugin Releases", "item": "https://roamtty.com/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty Changelog: iOS, Android & Desktop Plugin Releases", "description": "Verified release notes for Roamtty iOS, Android, and roamtty-desktop: desktop tmux continuation, GNOME/KDE Wayland, virtual primary display, and 5G latency.", "url": "https://roamtty.com/changelog/", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=f659f0c8e6", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I upgrade my host to roamtty-desktop v0.9.43?", "acceptedAnswer": {"@type": "Answer", "text": "No manual command is needed. Once your phone updates to iOS 1.0.17 or Android 0.1.20, opening Remote Desktop or Live Voice automatically checks the installed host plugin, downloads the SHA-256-verified v0.9.43 binary over SSH (or uploads via SFTP if your host has no internet), and upgrades atomically."}}, {"@type": "Question", "name": "How do I get the latest Roamtty iOS and Android updates?", "acceptedAnswer": {"@type": "Answer", "text": "Updates roll out directly through the App Store and Google Play once review finishes, with automatic in-app updates for the roamtty-desktop host plugin."}}, {"@type": "Question", "name": "Will upgrading reset my saved hosts, SSH keys, or tmux sessions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Saved hosts, hardware-backed credentials, SHA-256 host fingerprints, and existing SessionJournal records stay intact across upgrades, and running tmux / psmux sessions on your computers keep running undisturbed."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty Changelog: iOS, Android & Desktop Plugin Releases", "item": "https://roamtty.com/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty Changelog: iOS, Android & Desktop Plugin Releases", "description": "Release notes for Roamtty iOS, Android & roamtty-desktop: DeepSeek CLI & Oh My Pi, install checks, host dependency setup, sorting & Tailscale.", "url": "https://roamtty.com/changelog/", "dateModified": "2026-12-22", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-en.jpg?v=f659f0c8e6", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does updating to iOS 1.0.19 / Android 0.1.21 require reinstalling roamtty-desktop?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hosts already running roamtty-desktop v0.9.43 stay compatible with no reinstall. If a host still has an older plugin, opening Remote Desktop or Live Voice automatically downloads and verifies the SHA-256 v0.9.43 binary over SSH (or uploads via SFTP when the host has no internet) and upgrades atomically."}}, {"@type": "Question", "name": "Does the host dependency check edit my shell profile or auto-install AI CLIs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dependency provisioning only installs missing helper tools (Python 3, SQLite, port inspection utilities, and on-demand zstd for DeepSeek compressed logs) when auto-install is enabled on Add Host or on first active use for an existing host. Background polling never installs packages, AI CLIs are only detected (never auto-installed), and shell startup files are left untouched."}}, {"@type": "Question", "name": "How do I get the latest Roamtty iOS and Android updates?", "acceptedAnswer": {"@type": "Answer", "text": "Updates roll out directly through Google Play and the App Store once store review clears (platform review timing can differ slightly), and the roamtty-desktop host plugin syncs automatically on connect."}}, {"@type": "Question", "name": "Will upgrading reset my saved hosts, SSH keys, or tmux sessions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Saved hosts, hardware-backed credentials, SHA-256 host fingerprints, and existing SessionJournal records stay intact across upgrades, and running tmux / psmux sessions on your computers keep running undisturbed."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +44,8 @@
 <summary class="toc-title">Contents</summary>
 <ol>
 <li><a href="#summary">Release overview</a></li>
+<li><a href="#v2026-12-22">iOS 1.0.19 · Android 0.1.21 · v0.9.43</a></li>
+<li><a href="#v2026-12-20">iOS 1.0.18 (App Store locales)</a></li>
 <li><a href="#v2026-12-19">iOS 1.0.17 · Android 0.1.20 · v0.9.43</a></li>
 <li><a href="#v2026-12-16">iOS 1.0.16 · Android 0.1.19 · v0.9.35</a></li>
 <li><a href="#v2026-12-13">iOS 1.0.12 · Android 0.1.14 · v0.9.32</a></li>
@@ -58,7 +60,7 @@
 <h1>Roamtty Changelog</h1>
 <p class="meta">iOS 16+ · Android 8.0+ · Host plugin <code>roamtty-desktop</code> (macOS 13+, Linux X11/Wayland, Windows 10/11).</p>
 
-<p>Release notes for <strong>Roamtty for iOS</strong>, <strong>Roamtty for Android</strong>, and the SSH-bootstrapped host plugin <strong><code>roamtty-desktop</code></strong>. The latest release (<strong>iOS 1.0.17</strong>, <strong>Android 0.1.20</strong>, and <strong><code>roamtty-desktop</code> v0.9.43</strong>) adds built-in Tailscale and Headscale networking, remote desktop voice microphone calls and adaptive high refresh up to 120fps, single-SSH per-host session sync with compact/standard session lists and a redesigned colored-logo terminal switcher, plus smarter continue-session ranking and double-tap fullscreen previews.</p>
+<p>Release notes for <strong>Roamtty for iOS</strong>, <strong>Roamtty for Android</strong>, and the SSH-bootstrapped host plugin <strong><code>roamtty-desktop</code></strong>. The latest release (<strong>iOS 1.0.19</strong> and <strong>Android 0.1.21</strong>, staying on <strong><code>roamtty-desktop</code> v0.9.43</strong>) adds <strong>DeepSeek CLI (<code>dsh-tui</code> / <code>dst</code>)</strong> and <strong>Oh My Pi (<code>omp</code>)</strong> for 8 supported official CLIs, verifies agent installation before starting a session, installs missing host script dependencies on demand, adds a 5-way session sort menu with pinned card badges, keeps right-rail terminal controls clear of overlays, and fixes a Codex hook timeout on large commands, patches, or images.</p>
 
 <h2 id="summary">Release overview</h2>
 <div class="table-wrap"><table data-cols="5">
@@ -66,6 +68,8 @@
 <tr><th>Release date</th><th>iOS</th><th>Android</th><th><code>roamtty-desktop</code></th><th>Headline changes</th></tr>
 </thead>
 <tbody>
+<tr><td data-label="Release date">2026-12-22</td><td data-label="iOS"><code>1.0.19</code></td><td data-label="Android"><code>0.1.21</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="Headline changes">DeepSeek CLI (<code>dsh-tui</code>) &amp; Oh My Pi (<code>omp</code>) support (8 official CLIs), pre-launch agent install checks, on-demand host script dependency setup, 5-way session sort &amp; pin corner badge, right-rail terminal avoidance, Codex large-input hook timeout fix</td></tr>
+<tr><td data-label="Release date">2026-12-20</td><td data-label="iOS"><code>1.0.18</code></td><td data-label="Android"><code>0.1.20</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="Headline changes">Added 14 App Store storefront languages (16 total) aligned with the 15 in-app UI languages</td></tr>
 <tr><td data-label="Release date">2026-12-19</td><td data-label="iOS"><code>1.0.17</code></td><td data-label="Android"><code>0.1.20</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="Headline changes">Built-in Tailscale &amp; Headscale networking, remote desktop voice calls &amp; adaptive 120fps high refresh, single-SSH per-host sync, compact/standard session lists &amp; colored-logo terminal switcher, smarter continue-session ranking</td></tr>
 <tr><td data-label="Release date">2026-12-16</td><td data-label="iOS"><code>1.0.16</code></td><td data-label="Android"><code>0.1.19</code></td><td data-label="roamtty-desktop"><code>v0.9.35</code></td><td data-label="Headline changes">Flat session list with host chips, pins &amp; unread dots, top-right terminal session switcher popover &amp; 5-tool ghost dock, fast in-place virtual-display rotation, 15 interface languages, preserved disconnected cards &amp; multi-device tmux fix</td></tr>
 <tr><td data-label="Release date">2026-12-13</td><td data-label="iOS"><code>1.0.12</code></td><td data-label="Android"><code>0.1.14</code></td><td data-label="roamtty-desktop"><code>v0.9.32</code></td><td data-label="Headline changes">Desktop <code>tmux</code> multi-window continuation, GNOME/KDE Wayland &amp; CJK input, Virtual Primary Display, 5G jitter &amp; low-latency tuning, host CPU/memory caps, slim <code>16:7.2</code> OS host cards, frecency ranking, iPad 2-column grids</td></tr>
@@ -74,6 +78,43 @@
 </tbody>
 </table></div>
 <p>For screenshots and technical notes on the previous <code>1.0.12</code> / <code>0.1.14</code> architectural release, see <a href="/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 &amp; 0.1.14: Wayland, tmux Continuation &amp; 5G</a>, or browse the <a href="/docs/">documentation</a> and <a href="/support/">Support &amp; FAQ</a>.</p>
+
+<h2 id="v2026-12-22">iOS 1.0.19 · Android 0.1.21 · <code>roamtty-desktop</code> v0.9.43 (2026-12-22)</h2>
+<p>Rolling out as Android <code>0.1.21</code> on <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_pages_changelog">Google Play</a> and iOS <code>1.0.19</code> on the <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=en_pages_changelog&amp;mt=8">App Store</a> (storefront review timing can differ slightly between platforms). The host plugin stays at <code>roamtty-desktop</code> <code>v0.9.43</code>, so hosts already running <code>v0.9.43</code> need no reinstall.</p>
+
+<h3>DeepSeek CLI and Oh My Pi (8 official AI CLIs total)</h3>
+<ul>
+<li><strong>DeepSeek CLI (<code>dsh-tui</code>, alias <code>dst</code>)</strong>: full support for <code>@deepseek-ai/dsh</code> and <code>@deepseek-harness-tui/dsh-tui</code>, including Plan (<code>--plan</code>), Standard, and YOLO (<code>--yolo</code>) modes, <code>--patch</code> status hooks, plain and <code>.jsonl.zstd</code> compressed session usage tracking, read-only inspection of unhooked desktop <code>tmux</code> sessions, one-tap <code>/compact</code>, conversation-preserving restart, and dedicated Ghost quick commands.</li>
+<li><strong>Oh My Pi (<code>omp</code>)</strong>: backed by a modular Agent Registry, adding Plan (<code>--config ~/.roamtty/omp-plan.yml</code>), Standard (<code>--approval-mode always-ask</code>), and YOLO (<code>--yolo</code>) launch modes, a non-invasive <code>~/.roamtty/omp-ext.js</code> hook for tool approvals and plan reviews, context and token telemetry deduplicated cleanly with <code>pi</code>, unhooked desktop <code>tmux</code> discovery, conversation-preserving restart, and dedicated Ghost quick commands.</li>
+<li>Ghost quick-command rings now cover 9 AI CLIs (the 8 launchable official CLIs plus Gemini CLI) with full 15-language localization.</li>
+</ul>
+
+<h3>Pre-launch agent installation checks</h3>
+<ul>
+<li>Before creating a session from Home <strong>+</strong>, Host details, or the File Browser, Roamtty checks over SSH whether the selected CLI is installed (inspecting login <code>PATH</code> plus Homebrew, <code>~/.local/bin</code>, mise, asdf, volta, bun, cargo, pnpm, and nvm/fnm on POSIX hosts, and <code>Get-Command</code> on Windows PowerShell).</li>
+<li>Host selection groups saved machines into available hosts and hosts missing the selected agent, with an inline <strong>Re-check</strong> action and clear blocking on missing hosts.</li>
+<li>The launch screen runs a live SSH check in parallel with directory loading, disables creation while checking or when missing, shows a quiet status strip, and offers quick <strong>Re-check</strong> and <strong>Open terminal</strong> actions.</li>
+</ul>
+
+<h3>On-demand host script dependency setup</h3>
+<ul>
+<li>Adding a host reuses the existing auto-install option to check for missing helper dependencies over SSH (<code>Python 3</code>, <code>SQLite</code>, core CLI tools, and port inspection such as <code>ss</code>), installs only what is missing, and re-verifies. If a package manager, permission, or valid <code>PATH</code> is absent, Roamtty reports why.</li>
+<li>Existing hosts are checked the first time you actively open a feature that requires those dependencies; background polling never installs packages.</li>
+<li>When DeepSeek CLI or its session directory is found without Zstandard decoding in Python, Roamtty installs <code>zstd</code> on demand so compressed usage logs parse cleanly. Coding agents themselves are only detected, never auto-installed, and user shell startup files are never modified.</li>
+</ul>
+
+<h3>Session sorting, pin badges, and terminal &amp; Codex fixes</h3>
+<ul>
+<li><strong>5-way session sort menu</strong>: added a sort icon button in the Sessions header (left of <strong>+</strong> in portrait, and in the top bar in landscape) with <strong>By host</strong>, <strong>By status</strong>, <strong>By recent activity</strong>, <strong>By agent</strong>, and <strong>By context</strong>. Your choice persists across restarts in both Compact and Standard modes.</li>
+<li><strong>Clearer pinned cards</strong>: pinned sessions in Standard Card mode now show a top-left corner pin and subtle accent rim clear of the agent icon and running ring, while Compact mode keeps its top Pinned group.</li>
+<li><strong>Safe-area right-rail controls</strong>: clamped the terminal <strong>Esc / Enter</strong> button below top-right controls and above bottom corners or the keyboard; when <code>↑</code> / <code>↓</code> / <code>←</code> arrows appear around the Ghost pet, the pet and arrows move vertically together instead of shifting Esc / Enter sideways.</li>
+<li><strong>Codex large-input hook timeout fix</strong>: switched <code>PreToolUse</code> metadata extraction to quoted top-level scanning while keeping the 3-second hook timeout, cutting 512 KiB patch parsing from ~10.5 s to ~0.2 s so Codex status updates stay responsive on large commands, patches, or images.</li>
+</ul>
+
+<h2 id="v2026-12-20">iOS 1.0.18 (2026-12-20)</h2>
+<ul>
+<li>Added 14 App Store storefront languages (16 localized listings total) aligned with the 15 in-app UI languages. Android stayed on <code>0.1.20</code> and <code>roamtty-desktop</code> stayed on <code>v0.9.43</code>.</li>
+</ul>
 
 <h2 id="v2026-12-19">iOS 1.0.17 · Android 0.1.20 · <code>roamtty-desktop</code> v0.9.43 (2026-12-19)</h2>
 <ul>
@@ -142,10 +183,12 @@
 </ul>
 
 <h2 id="faq">FAQ</h2>
-<details><summary>How do I upgrade my host to roamtty-desktop v0.9.43?</summary>
-<p>No manual command is needed. Once your phone updates to iOS 1.0.17 or Android 0.1.20, opening Remote Desktop or Live Voice automatically checks the installed host plugin, downloads the SHA-256-verified <code>v0.9.43</code> binary over SSH (or uploads via SFTP if your host has no internet), and upgrades atomically.</p></details>
+<details><summary>Does updating to iOS 1.0.19 / Android 0.1.21 require reinstalling roamtty-desktop?</summary>
+<p>No. Hosts already running <code>roamtty-desktop</code> <code>v0.9.43</code> stay compatible with no reinstall. If a host still has an older plugin, opening Remote Desktop or Live Voice automatically downloads and verifies the SHA-256 <code>v0.9.43</code> binary over SSH (or uploads via SFTP when the host has no internet) and upgrades atomically.</p></details>
+<details><summary>Does the host dependency check edit my shell profile or auto-install AI CLIs?</summary>
+<p>No. Dependency provisioning only installs missing helper tools (<code>Python 3</code>, <code>SQLite</code>, port inspection utilities, and on-demand <code>zstd</code> for DeepSeek compressed logs) when auto-install is enabled on Add Host or on first active use for an existing host. Background polling never installs packages, AI CLIs are only detected (never auto-installed), and shell startup files are left untouched.</p></details>
 <details><summary>How do I get the latest Roamtty iOS and Android updates?</summary>
-<p>Updates roll out directly through the <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=en_pages_changelog&amp;mt=8">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_pages_changelog">Google Play</a> once review finishes, with automatic in-app updates for the <code>roamtty-desktop</code> host plugin.</p></details>
+<p>Updates roll out directly through <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_pages_changelog">Google Play</a> and the <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=en_pages_changelog&amp;mt=8">App Store</a> once store review clears (platform review timing can differ slightly), and the <code>roamtty-desktop</code> host plugin syncs automatically on connect.</p></details>
 <details><summary>Will upgrading reset my saved hosts, SSH keys, or tmux sessions?</summary>
 <p>No. Saved hosts, hardware-backed credentials, SHA-256 host fingerprints, and existing <code>SessionJournal</code> records stay intact across upgrades, and running <code>tmux</code> / <code>psmux</code> sessions on your computers keep running undisturbed.</p></details>
 </div>
@@ -155,7 +198,7 @@
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode and Pi are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode, Pi, Oh My Pi and DeepSeek are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
 <script>(function(){function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>

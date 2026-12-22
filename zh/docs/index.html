@@ -29,7 +29,7 @@
 <meta name="twitter:title" content="Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面">
 <meta name="twitter:description" content="Roamtty 完整使用文档：主机准备与插件自动安装、桌面 tmux 多窗口续接、官方 AI Agent 配额与语音、虚拟主屏与 Wayland 远程桌面、Tailscale 组网。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "item": "https://roamtty.com/zh/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "description": "Roamtty 完整使用文档：主机准备与插件自动安装、桌面 tmux 多窗口续接、官方 AI Agent 配额与语音、虚拟主屏与 Wayland 远程桌面、Tailscale 组网。", "url": "https://roamtty.com/zh/docs/", "dateModified": "2026-12-19", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可选：在主机本地查看 SHA-256 指纹", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "自建 Headscale（不依赖 Tailscale 账号）", "acceptedAnswer": {"@type": "Answer", "text": "准备一台带公网 IP 的 VPS 和域名（如 hs.example.com），放行 TCP 80 / 443： wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb 编辑 /etc/headscale/config.yaml： server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # 不能与 server_url 同域名 用 Caddy 反代 HTTPS（/etc/caddy/Caddyfile）： hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h 主机：sudo tailscale up --login-server https://hs.example.com --authkey <密钥> 手机：在 Tailscale 客户端填入自定义服务器 https://hs.example.com 并完成认证。"}}, {"@type": "Question", "name": "自建 DERP 中继（降低国内延迟）", "acceptedAnswer": {"@type": "Answer", "text": "如果已经用 Headscale，可直接在 config.yaml 开启内置 DERP 并放行 UDP 3478： derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] 使用 Tailscale 官方服务或部署独立中继（含国内高位端口与无域名 IP 方案），见《自建 DERP 中继教程》。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "item": "https://roamtty.com/zh/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "description": "Roamtty 完整使用文档：主机准备与插件自动安装、桌面 tmux 多窗口续接、官方 AI Agent 配额与语音、虚拟主屏与 Wayland 远程桌面、Tailscale 组网。", "url": "https://roamtty.com/zh/docs/", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可选：在主机本地查看 SHA-256 指纹", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "自建 Headscale（不依赖 Tailscale 账号）", "acceptedAnswer": {"@type": "Answer", "text": "准备一台带公网 IP 的 VPS 和域名（如 hs.example.com），放行 TCP 80 / 443： wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb 编辑 /etc/headscale/config.yaml： server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # 不能与 server_url 同域名 用 Caddy 反代 HTTPS（/etc/caddy/Caddyfile）： hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h 主机：sudo tailscale up --login-server https://hs.example.com --authkey <密钥> 手机：在 Tailscale 客户端填入自定义服务器 https://hs.example.com 并完成认证。"}}, {"@type": "Question", "name": "自建 DERP 中继（降低国内延迟）", "acceptedAnswer": {"@type": "Answer", "text": "如果已经用 Headscale，可直接在 config.yaml 开启内置 DERP 并放行 UDP 3478： derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] 使用 Tailscale 官方服务或部署独立中继（含国内高位端口与无域名 IP 方案），见《自建 DERP 中继教程》。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -63,7 +63,7 @@
 <h1>使用文档</h1>
 <p class="meta">适用于 Android 8.0+ 与 iOS 16+。最近迭代见<a href="/zh/changelog/">更新日志</a>，常见疑问见<a href="/zh/support/">支持页面</a>，反馈请发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>。</p>
 
-<p>Roamtty 是纯本地 SSH 与远程桌面客户端，没有后端服务器也不设云端账号。Claude Code、Codex、Grok、Antigravity CLI（<code>agy</code>）、OpenCode 与 Pi 始终运行在你自己的电脑、原出口 IP 与官方登录态下，不经第三方中转，也不读取你的账号凭据。</p>
+<p>Roamtty 是纯本地 SSH 与远程桌面客户端，没有后端服务器也不设云端账号。Claude Code、Codex、Grok、Antigravity CLI（<code>agy</code>）、OpenCode、Pi、Oh My Pi（<code>omp</code>）与 DeepSeek CLI（<code>dsh-tui</code> / <code>dst</code>）始终运行在你自己的电脑、原出口 IP 与官方登录态下，不经第三方中转，也不读取你的账号凭据。</p>
 
 <h2 id="quickstart">快速开始</h2>
 <ol class="steps">
@@ -81,7 +81,7 @@
 <li><strong>macOS</strong>：系统设置 → 通用 → 共享 → 打开“远程登录”</li>
 <li><strong>Windows</strong>：在可选功能中安装“OpenSSH 服务器”，管理员 PowerShell 执行 <code>Start-Service sshd</code></li>
 </ul>
-<p>按各自官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code>、<code>agy</code>、<code>opencode</code> 或 <code>pi</code>，并<strong>先在主机本地登录一次</strong>。Roamtty 不自带模型额度，也不经手账号或 API Key。</p>
+<p>按各自官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code>、<code>agy</code>、<code>opencode</code>、<code>pi</code>、<code>omp</code> 或 <code>dsh-tui</code>（短别名 <code>dst</code>），并<strong>先在主机本地登录一次</strong>。Roamtty 不自带模型额度，也不经手账号或 API Key。</p>
 <p><code>tmux</code>（Windows 下为 <code>psmux</code>）与 <code>mosh</code> 可直接在主机卡片的 <strong>⋮ → 安装插件</strong> 里一键安装（Linux 自动调用包管理器，macOS 识别 Homebrew / MacPorts，Windows 通过 winget 安装 <code>psmux</code>）。</p>
 </div>
 <figure><img src="/assets/screens/hosts-zh.webp?v=0a1df029cc" width="900" height="1800" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
@@ -92,7 +92,7 @@
 <p>打开主机页点右上角 <strong>+</strong>，填写名称、地址（域名、局域网 IP 或 Tailscale <code>100.x.y.z</code>）、用户名和端口。</p>
 <ul>
 <li><strong>认证方式</strong>：支持密码（仅主动勾选时加密保存在本机）、私钥（Ed25519 / RSA，支持 OpenSSH / PEM 与加密私钥，私钥口令永不落盘）以及交互式认证。</li>
-<li><strong>会话模式与自动装插件</strong>：保持默认的 <strong>tmux</strong>（Windows 主机自动对应 <code>psmux</code>）；添加主机默认开启幂等自动安装缺失的 <code>tmux</code>/<code>psmux</code> 与 <code>mosh</code>，已有环境自动跳过不覆盖。</li>
+<li><strong>会话模式、插件与脚本依赖自动安装</strong>：保持默认的 <strong>tmux</strong>（Windows 主机自动对应 <code>psmux</code>）；添加主机默认开启幂等自动安装缺失的 <code>tmux</code>/<code>psmux</code>、<code>mosh</code> 及主机脚本依赖（<code>Python 3</code>、<code>SQLite</code>、常用命令行与端口查询工具 <code>ss</code>，以及 DeepSeek 压缩日志所需的 <code>zstd</code>），已有环境自动跳过不覆盖，老主机在首次主动使用相关功能时自动补检（后台轮询不安装，AI CLI 只检测不自动安装，也不改用户启动文件）。</li>
 <li><strong>主机指纹校验</strong>：首次连接须核对服务器 SHA-256 指纹；后续若指纹变化会强制拦截，确认是重装、换密钥或开启 Tailscale SSH 后，再通过主机菜单的<strong>“重新核验…”</strong>更新。iPhone 首次连接局域网主机时，按系统提示允许“本地网络”权限即可。</li>
 <li><strong><code>16:7.2</code> 精简 OS 主机卡片与高频排序</strong>：主机卡片采用柔和的 OS 专属静态渐变封面、底部信息条左侧 <code>40dp</code>/<code>40pt</code> 全彩系统徽标与轻量桌面入口提示条，离线主机保持全彩对比度（仅以左上角“离线”胶囊标示），并按常用频次自动优先排序；iPad 端自动排版为双列网格。轻点封面直达远程桌面，轻点底部信息条查看主机详情，点右侧 <strong>⋮</strong> 快速开终端、看文件、启 Agent、装插件、编辑或删除。</li>
 </ul>
@@ -105,30 +105,30 @@
 
 <h2 id="agent">AI Agent、配额与实时语音</h2>
 <div class="pair"><div>
-<p>点<strong>“+”</strong>打开新建会话面板，依次选择 Agent（Claude Code、Codex、Grok、Antigravity CLI、OpenCode、Pi）或纯终端、目标主机（含内置 Tailscale 发现的在线电脑）、起始目录与权限模式（会自动记住上次选择）；电脑上已在运行的 tmux 会话则会自动同步到首页会话列表，无需手动查找：</p>
+<p>点<strong>“+”</strong>打开新建会话面板，依次选择 Agent（Claude Code、Codex、Grok、Antigravity CLI、OpenCode、Pi、Oh My Pi <code>omp</code>、DeepSeek CLI <code>dsh-tui</code>）或纯终端、目标主机（含内置 Tailscale 发现的在线电脑，创建前会自动检测主机是否已安装所选 CLI，按“可用主机 / 未安装”分组并提供重新检测与改开终端入口）、起始目录与权限模式（会自动记住上次选择）；电脑上已在运行的 tmux 会话则会自动同步到首页会话列表，无需手动查找：</p>
 <ul>
-<li><strong>计划 / 只读</strong>：Claude Code、Antigravity 与 OpenCode 先输出计划、确认后再改文件；Codex、Grok 与 Pi 以只读模式运行。</li>
+<li><strong>计划 / 只读</strong>：Claude Code、Antigravity、OpenCode、Oh My Pi 与 DeepSeek CLI 先输出计划、确认后再改文件；Codex、Grok 与 Pi 以只读模式运行。</li>
 <li><strong>普通</strong>：改文件或执行命令前先询问确认。</li>
 <li><strong>YOLO</strong>：跳过所有确认提示，仅建议在可信环境或隔离分支使用。</li>
 </ul>
-<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用（覆盖 Claude Code、Codex、Antigravity、OpenCode 与 Pi）、本会话 Token 统计以及 5 小时 / 7 天剩余额度（识别 <code>CODEX_HOME</code>，查看时自动刷新 Codex 与 macOS SSH <code>agy</code> 实时配额），也可一键触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
+<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用（覆盖 Claude Code、Codex、Antigravity、OpenCode、Pi、Oh My Pi 与 DeepSeek CLI）、本会话 Token 统计以及 5 小时 / 7 天剩余额度（识别 <code>CODEX_HOME</code>，查看时自动刷新 Codex 与 macOS SSH <code>agy</code> 实时配额），也可一键触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
 <p><strong>终端实时语音（Antigravity &amp; Codex）</strong>：在 <code>agy</code> 或 Codex CLI 终端中，轻点右侧小幽灵展开操作栏，点<strong>电话图标</strong>即可开启全双工实时语音。音频以 20 ms Opus 帧加自适应 RED 冗余经加密 UDP 直连你的主机（UDP 被拦自动回退 SSH），不经中继、不存录音，支持随时插话打断、在短时 tmux 终端掉线重连期间保持通话，以及 300 秒内续连。</p>
 <p>通话中小幽灵旁会显示状态微胶囊（计时 / 聆听中 / AI 回复中 / 已静音 / 网络不稳定），点按展开通话浮窗可一键<strong>静音</strong>、切换<strong>扬声器 / 听筒 / 蓝牙</strong>音频路由、展开操作栏或挂断；纯命令行无头 Linux 服务器同样可用。详见《<a href="/zh/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>》。</p>
 </div>
 <figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-zh.webp?v=f9b70560c2" width="900" height="1800" loading="lazy" alt="新建会话面板，选择 Claude Code、Codex、Grok、Antigravity、OpenCode 与 Pi 官方 CLI"><figcaption>新建会话 · 6 大官方 CLI</figcaption></figure>
+<figure><img src="/assets/screens/launch-zh.webp?v=f9b70560c2" width="900" height="1800" loading="lazy" alt="新建会话面板，支持选择 Claude Code、Codex、Grok、Antigravity、OpenCode、Pi、Oh My Pi 与 DeepSeek CLI"><figcaption>新建会话 · 支持 8 款官方 CLI</figcaption></figure>
 <figure><img src="/assets/screens/voice-zh.webp?v=7a77220ae8" width="900" height="1800" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
 <figure><img src="/assets/screens/usage-zh.webp?v=53ff11ae9a" width="900" height="1800" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
 <div class="pair"><div>
-<p>首页会话页通过每台主机单 SSH 连接在启动时自动同步远端 <code>tmux</code> 会话，支持点击左上角<strong>会话 · N ▾</strong>自由切换<strong>紧凑卡片</strong>（按置顶与主机分组）和<strong>标准卡片</strong>两种视图，配备顶部状态筛选胶囊（<strong>全部</strong>、<strong>未读</strong>、<strong>运行中</strong>、<strong>已完成</strong>）、未读完成圆点与运行中 Agent 图标外环的陶土色彗星跑马灯（iPad 与横屏自动采用双列网格）：</p>
+<p>首页会话页通过每台主机单 SSH 连接在启动时自动同步远端 <code>tmux</code> 会话，支持点击左上角<strong>会话 · N ▾</strong>自由切换<strong>紧凑卡片</strong>（按置顶与主机分组）和<strong>标准卡片</strong>两种视图，并可在右上角排序按钮切换 5 种排序（<strong>按主机</strong>、<strong>按状态</strong>、<strong>按最近活跃</strong>、<strong>按 Agent</strong>、<strong>按上下文</strong>，自动保存）。配备顶部状态筛选胶囊（<strong>全部</strong>、<strong>未读</strong>、<strong>运行中</strong>、<strong>已完成</strong>）、未读完成圆点、标准卡片左上角置顶图钉角标与运行中 Agent 图标外环的陶土色彗星跑马灯（iPad 与横屏自动采用双列网格）：</p>
 <ul>
-<li><strong>紧凑卡片与 <code>❯</code> 提示符</strong>：紧凑视图按主机分组收纳单行任务，标准视图展示前置主机标签、<code>❯</code> 提示符与同一横行的状态/上下文/累计 Token 用量，单击卡片直接进入会话并清除未读圆点。</li>
-<li><strong>电脑桌面 <code>tmux</code> 自动同步与多窗口隔离</strong>：打开应用即只读同步电脑上已运行的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode 与 Pi 桌面会话，还原原生对话标题、运行状态、上下文与 Token 用量，无需改电脑配置。多窗口会话按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图独立接入，电脑和手机互不抢焦点、多设备重连不互踢；重启 Agent 自动续接原对话。</li>
+<li><strong>紧凑卡片与 <code>❯</code> 提示符</strong>：紧凑视图按置顶与主机分组收纳单行任务，标准视图展示左上角置顶角标、前置主机标签、<code>❯</code> 提示符与同一横行的状态/上下文/累计 Token 用量，单击卡片直接进入会话并清除未读圆点。</li>
+<li><strong>电脑桌面 <code>tmux</code> 自动同步与多窗口隔离</strong>：打开应用即只读同步电脑上已运行的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode、Pi、Oh My Pi（<code>omp</code>）与 DeepSeek CLI（<code>dsh-tui</code> / <code>dst</code>）桌面会话，还原原生对话标题、运行状态、上下文与 Token 用量，无需改电脑配置。多窗口会话按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图独立接入，电脑和手机互不抢焦点、多设备重连不互踢；重启 Agent 自动续接原对话。</li>
 <li>长按卡片可<strong>置顶 / 取消置顶</strong>、<strong>重命名</strong>（留空恢复自动标题）、<strong>关闭</strong>（结束远端 tmux 会话；若为桌面多窗口独立视图则只退出视图不杀原会话）或在主机离线时强制移除卡片。</li>
 <li>装有 <code>mosh</code> 时终端默认走加密 UDP，支持单调状态同步、快速 RTO 重传、启动与重连自动同步终端尺寸，8 秒收不到回应自动回退 SSH。</li>
 </ul>
@@ -152,8 +152,8 @@
 <tr><td data-label="手势 / 操作">点击链接</td><td data-label="效果">浏览器打开；<code>localhost</code> 地址直接进入端口预览</td></tr>
 </tbody>
 </table></div>
-<p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>（在 Pi 等隐藏光标的 TUI 界面中同样稳定锚定不跳动）；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围也会自动出现 <code>↑</code> / <code>↓</code> / <code>←</code> 方便挑命令。横屏左侧提供一键隐藏键盘按钮。</p>
-<p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序切换的快捷指令，7 款 AI CLI（<strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Grok</strong>、<strong>Gemini CLI</strong>、<strong>Antigravity CLI</strong>、<strong>OpenCode</strong>、<strong>Pi</strong>）统一 7 项布局，中轴固定为 <code>⇧Tab</code> 与 <code>^C</code>，无 tmux <code>^B</code> 及 OSC 52 冲突，并为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code>）配备专用问题回答快捷键（普通 Shell 提供 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>），滑到目标项松手即发送；切会话入口位于右上角上下文环下方，<strong>点按小幽灵</strong>展开 5 项<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
+<p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>（在 Pi 等隐藏光标的 TUI 界面中同样稳定锚定在右侧安全区内，不顶进状态栏或底部圆角）；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围会自动浮出 <code>↑</code> / <code>↓</code> / <code>←</code> 并整体上下避让，不会把 Esc / 回车挤偏。横屏左侧提供一键隐藏键盘按钮。</p>
+<p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序切换的快捷指令，覆盖 9 款 AI CLI（<strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Grok</strong>、<strong>Gemini CLI</strong>、<strong>Antigravity CLI</strong>、<strong>OpenCode</strong>、<strong>Pi</strong>、<strong>Oh My Pi</strong>、<strong>DeepSeek CLI</strong>），中轴固定为 <code>⇧Tab</code> 与 <code>^C</code>，无 tmux <code>^B</code> 及 OSC 52 冲突，并为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code>）配备专用问题回答快捷键（普通 Shell 提供 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>），滑到目标项松手即发送；切会话入口位于右上角上下文环下方，<strong>点按小幽灵</strong>展开 5 项<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
 <ul>
 <li><strong>右上角活动会话弹框</strong>：移至右上角上下文环下方，一键查看跨主机全部活动会话、快速切换会话、直达主机详情、重启或关闭当前连接。</li>
 <li><strong>远程桌面</strong> · 通过显示器图标在全屏桌面和终端小窗之间选择。<a href="#desktop">按版本查看手势</a></li>
@@ -257,7 +257,7 @@
 <p>用 <a href="https://tailscale.com/">Tailscale</a> 把手机和电脑接进同一个加密私有内网，不用公网 IP，也不必往路由器开端口（完整实操见《<a href="/zh/blog/tailscale-ssh-tmux-phone-guide/">Tailscale + SSH + tmux + mosh 指南</a>》）：</p>
 <ol class="steps">
 <li><strong>主机</strong>：Linux 运行 <code>curl -fsSL https://tailscale.com/install.sh | sh &amp;&amp; sudo tailscale up</code>；macOS 与 Windows 从 <a href="https://tailscale.com/download">tailscale.com/download</a> 安装。</li>
-<li><strong>手机</strong>：安装 Tailscale App 并登录同一账号。</li>
+<li><strong>手机</strong>：可直接在 Roamtty 内登录内置的用户态 Tailscale / Headscale 组网（免装额外客户端、登出重登保留节点密钥与 IP，并自动发现节点），或使用系统中的官方 Tailscale App。</li>
 <li>用主机分配的 <code>100.x.y.z</code> 地址（执行 <code>tailscale ip -4</code> 查看）在 Roamtty 中添加主机。</li>
 </ol>
 <ul>
@@ -322,7 +322,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <tr><td data-label="提示或现象">mosh 连不上或报 UTF-8 / PATH 错误</td><td data-label="排查与处理">检查防火墙 UDP 60000–61000、UTF-8 locale 或 macOS <code>~/.zshenv</code> 路径（详查《<a href="/zh/blog/mosh-utf8-udp-troubleshooting/">mosh 排查指南</a>》）</td></tr>
 <tr><td data-label="提示或现象">实时语音无法接通</td><td data-label="排查与处理">确认当前会话运行着 <code>agy</code> 或 Codex CLI；UDP 被网络拦截时会自动回退 SSH，若提示插件版本过旧按提示更新即可</td></tr>
 <tr><td data-label="提示或现象">每台主机最多 8 个会话</td><td data-label="排查与处理">长按关闭该主机不再需要的会话卡片</td></tr>
-<tr><td data-label="提示或现象">Agent 未登录或找不到</td><td data-label="排查与处理">用同一用户在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> 可正常启动且已登录</td></tr>
+<tr><td data-label="提示或现象">Agent 未登录或找不到</td><td data-label="排查与处理">新建会话前会自动检测安装状态；如提示未安装，请先在普通终端确认 <code>claude</code> / <code>codex</code> / <code>grok</code> / <code>agy</code> / <code>opencode</code> / <code>pi</code> / <code>omp</code> / <code>dsh-tui</code> 可运行且已登录，再点“重新检测”</td></tr>
 </tbody>
 </table></div>
 <p>仍未解决？请发邮件至 <a href="mailto:support@roamtty.com">support@roamtty.com</a>（切勿附上密码、私钥或真实服务器地址）。</p>
@@ -333,7 +333,7 @@ sudo headscale preauthkeys create --user 1 --reusable --expiration 24h</code></p
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
 <span>© 2026 Roamtty</span>
-<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi、Oh My Pi、DeepSeek 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
 <script>(function(){function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
 </body>

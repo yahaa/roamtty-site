@@ -93,7 +93,7 @@ tmux new -A -s sandbox-api</code></pre>
 <p>在 Roamtty（iOS 1.0.17+ 与 Android 0.1.20+）里，既可以沿用系统里的 Tailscale 客户端，也可以直接在应用内登录内置用户态 Tailscale / Headscale（<code>tsnet</code>）。应用内组网不占用手机系统的全局通道槽位，SSH、<code>mosh</code> 和 <code>localhost</code> 隧道预览都能直接走通，重登也会保留原本的节点 IP。首次握手时 Roamtty 会严格核验并钉住 SHA-256 主机指纹，沙箱重装或公钥变动时会立刻拦截提醒。</p>
 </div>
 <figure>
-<img src="/assets/screens/hosts-zh.webp?v=0a1df029cc" width="900" height="1800" loading="lazy" alt="Roamtty 主机列表实机截图：通过 Tailscale 私有地址分别管理沙箱 Linux 与主力主机">
+<img src="/assets/screens/hosts-zh.webp?v=5c1a551c52" width="900" height="1800" loading="lazy" alt="Roamtty 主机列表实机截图：通过 Tailscale 私有地址分别管理沙箱 Linux 与主力主机">
 <figcaption>实机界面：把沙箱 VPS 和主力开发机分成不同主机卡片，通过 Tailscale 私有地址直连。</figcaption>
 </figure>
 </div>
@@ -109,7 +109,7 @@ tmux new -A -s sandbox-api</code></pre>
 </ol>
 </div>
 <figure>
-<img src="/assets/screens/terminal-zh.webp?v=ddefd32c82" width="900" height="1800" loading="lazy" alt="Roamtty 手机终端实机截图：直连远端 Linux 主机查看代码变更与终端输出">
+<img src="/assets/screens/terminal-zh.webp?v=60d587c299" width="900" height="1800" loading="lazy" alt="Roamtty 手机终端实机截图：直连远端 Linux 主机查看代码变更与终端输出">
 <figcaption>实机界面：单条加密通道审 diff、批确认、看沙箱内的 localhost 页面。</figcaption>
 </figure>
 </div>

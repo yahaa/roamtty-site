@@ -73,7 +73,7 @@
 <p>重启会话时会先读取保存的 <code>@roamtty_session</code> 或 <code>@roamtty_codex_thread</code> 再重建窗格，优先恢复原有对话上下文。同时修复了 OpenCode <code>session_v2</code> 多工具长回合下的提问与耗时识别，给 <code>agy statusline</code> 加上约 5 ms 零 fork 的纯 POSIX <code>/bin/sh</code> 缓存快路径防止超时报错，并对任务完成通知做了跨切窗和轮询抖动去重。</p>
 </div>
 <figure>
-<img src="/assets/screens/showcase/iphone-resume-zh.webp?v=339044e463" width="1206" height="2622" loading="lazy" alt="Roamtty 在 iPhone 上续接电脑端已运行的 AI 编程 tmux 会话并完整展示运行状态与上下文">
+<img src="/assets/screens/showcase/iphone-resume-zh.webp?v=0ce7d9747b" width="1206" height="2622" loading="lazy" alt="Roamtty 在 iPhone 上续接电脑端已运行的 AI 编程 tmux 会话并完整展示运行状态与上下文">
 <figcaption>实机界面：出门直接续接电脑上已有的 AI 编程会话，多窗口隔离互不抢焦点。</figcaption>
 </figure>
 </div>
@@ -86,7 +86,7 @@
 <p><code>v0.9.30</code> 打通了 Linux 下的中文、日文、韩文与 Emoji 输入，避开 XKB 重载丢字和 Mutter 崩溃。Wayland 通过 GNOME Shell 的 <code>roamtty-bridge</code> <code>CommitText</code> 接口配合保留原剪贴板的智能粘贴兜底；X11 用纯 Rust <code>UTF8_STRING</code> 同步传输，按窗口类型智能粘贴并自动恢复原剪贴板。</p>
 </div>
 <figure>
-<img src="/assets/screens/showcase/iphone-touch-zh.webp?v=c3dcd93d99" width="1206" height="2622" loading="lazy" alt="Roamtty 在 iPhone 全屏触控设为系统主屏的虚拟屏桌面">
+<img src="/assets/screens/showcase/iphone-touch-zh.webp?v=9674e04315" width="1206" height="2622" loading="lazy" alt="Roamtty 在 iPhone 全屏触控设为系统主屏的虚拟屏桌面">
 <figcaption>虚拟屏默认成为系统主屏，单指滚动操作，系统程序坞、任务栏与新窗口直出手机。</figcaption>
 </figure>
 </div>
@@ -130,7 +130,7 @@
 </ul>
 </div>
 <figure>
-<img src="/assets/screens/showcase/ipad-resume-zh.webp?v=07a7a34fcf" width="2064" height="2752" loading="lazy" alt="Roamtty 在 iPad 上展示双列会话与主机网格并续接电脑端会话">
+<img src="/assets/screens/showcase/ipad-resume-zh.webp?v=4bdb99dbed" width="2064" height="2752" loading="lazy" alt="Roamtty 在 iPad 上展示双列会话与主机网格并续接电脑端会话">
 <figcaption>iPad 端首页统一封顶双列网格，搭配 16:7.2 精简主机卡片，信息密度更均衡。</figcaption>
 </figure>
 </div>

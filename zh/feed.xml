@@ -5,8 +5,32 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>零数据留存（ZDR）手机 AI 编程：OpenRouter ZDR 与直连 SSH</title>
+    <link href="https://roamtty.com/zh/blog/zero-data-retention-ai-coding-ssh-phone/"/>
+    <id>https://roamtty.com/zh/blog/zero-data-retention-ai-coding-ssh-phone/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>结合 OpenRouter Verified ZDR、AWS Bedrock/Vertex 或本地 Ollama 与直连 Tailscale SSH、纯本地手机终端，堵住代码、提示词与密钥在云端中转泄漏的三道关口。</summary>
+  </entry>
+  <entry>
+    <title>手机远程用 Oh My Pi（omp）：SSH、tmux 与多模型路由实战</title>
+    <link href="https://roamtty.com/zh/blog/oh-my-pi-omp-on-phone/"/>
+    <id>https://roamtty.com/zh/blog/oh-my-pi-omp-on-phone/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>在 iPhone 或 Android 上通过 Tailscale + SSH + tmux/psmux + mosh 远程运行 Oh My Pi（omp），支持 Rust 内核、Hashline、多模型路由与 omp-ext.js 状态同步。</summary>
+  </entry>
+  <entry>
+    <title>手机远程用 DeepSeek CLI（dsh-tui）：SSH、tmux 与 mosh 实操</title>
+    <link href="https://roamtty.com/zh/blog/deepseek-cli-dsh-tui-on-phone/"/>
+    <id>https://roamtty.com/zh/blog/deepseek-cli-dsh-tui-on-phone/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>在 iPhone 或 Android 上经 Tailscale + SSH + tmux + mosh 直连主机运行 DeepSeek CLI（dsh-tui / dst），原生支持 .jsonl.zstd 用量解析、桌面续接与零端口暴露。</summary>
+  </entry>
   <entry>
     <title>用 git worktree 与 tmux 并行跑多个 AI 编程 Agent</title>
     <link href="https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/"/>
@@ -36,7 +60,7 @@
     <link href="https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/"/>
     <id>https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>遇到限额、拒答或模型波动时不用中断开发：在同一台主机上并行保留 Claude Code、Codex、agy、OpenCode 与 Pi，共享仓库上下文并在手机端一键切换会话。</summary>
   </entry>
   <entry>
@@ -44,7 +68,7 @@
     <link href="https://roamtty.com/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/"/>
     <id>https://roamtty.com/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>不让自动执行的 Claude Code、Codex 或 OpenCode 碰主力电脑的密钥和文件：用廉价 Linux VPS 或本地虚拟机做沙箱，配合 Tailscale、tmux 和 mosh 从手机直连管理。</summary>
   </entry>
   <entry>
@@ -52,7 +76,7 @@
     <link href="https://roamtty.com/zh/blog/pi-coding-agent-on-phone/"/>
     <id>https://roamtty.com/zh/blog/pi-coding-agent-on-phone/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>通过 Tailscale + SSH + tmux + mosh 在 iPhone 与 Android 上远程运行极简终端编程助手 Pi（pi-coding-agent），支持原生扩展状态同步、/tree 分支会话与桌面续接。</summary>
   </entry>
   <entry>
@@ -76,7 +100,7 @@
     <link href="https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/"/>
     <id>https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>官方 claude remote-control 不支持 ANTHROPIC_API_KEY、Amazon Bedrock 与 Vertex AI。通过 Tailscale + SSH + tmux + mosh 在手机直连原机跑任意认证模式的 Claude Code。</summary>
   </entry>
   <entry>
@@ -92,7 +116,7 @@
     <link href="https://roamtty.com/zh/blog/opencode-cli-on-phone/"/>
     <id>https://roamtty.com/zh/blog/opencode-cli-on-phone/</id>
     <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>不暴露公网端口、不走第三方中转，在 iPhone 或 Android 上用 SSH + tmux + mosh 直连电脑跑官方 OpenCode CLI，支持桌面多窗口无感续接、长工具链进度追踪与画中画。</summary>
   </entry>
   <entry>

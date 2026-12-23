@@ -5,8 +5,32 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Zero Data Retention (ZDR) AI Coding from Your Phone Over SSH</title>
+    <link href="https://roamtty.com/blog/zero-data-retention-ai-coding-ssh-phone/"/>
+    <id>https://roamtty.com/blog/zero-data-retention-ai-coding-ssh-phone/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Pair OpenRouter Verified ZDR, Bedrock, Vertex, or Ollama with Tailscale SSH and a local-only mobile terminal so prompts and keys stay off cloud relays.</summary>
+  </entry>
+  <entry>
+    <title>Running Oh My Pi (omp) on Your Phone Over SSH, tmux &amp; Mosh</title>
+    <link href="https://roamtty.com/blog/oh-my-pi-omp-on-phone/"/>
+    <id>https://roamtty.com/blog/oh-my-pi-omp-on-phone/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Run Oh My Pi (omp) from iPhone or Android over SSH, tmux/psmux &amp; mosh with Rust LSP/DAP tools, OpenRouter ZDR routing, omp-ext.js hooks &amp; desktop pickup.</summary>
+  </entry>
+  <entry>
+    <title>Running DeepSeek CLI (dsh-tui) on Your Phone via SSH &amp; tmux</title>
+    <link href="https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/"/>
+    <id>https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Run DeepSeek Harness CLI (dsh-tui / dst) with DeepSeek V4.1-Flash on iPhone or Android via SSH, tmux &amp; mosh with .jsonl.zstd telemetry and zero web ports.</summary>
+  </entry>
   <entry>
     <title>Run Parallel AI Coding Agents with git worktree and tmux</title>
     <link href="https://roamtty.com/blog/parallel-ai-coding-agents-git-worktree-tmux/"/>
@@ -36,7 +60,7 @@
     <link href="https://roamtty.com/blog/switch-ai-coding-clis-without-vendor-lock-in/"/>
     <id>https://roamtty.com/blog/switch-ai-coding-clis-without-vendor-lock-in/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>Hit a rate limit, outage, or refusal in one coding CLI? Keep Claude Code, Codex, agy, OpenCode, and Pi on the same host and switch mid-task from your phone.</summary>
   </entry>
   <entry>
@@ -44,7 +68,7 @@
     <link href="https://roamtty.com/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/"/>
     <id>https://roamtty.com/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>Keep autonomous Claude Code, Codex, and OpenCode sessions off your main laptop using a Hetzner VPS or Linux VM behind Tailscale, tmux, and mosh from a phone.</summary>
   </entry>
   <entry>
@@ -52,7 +76,7 @@
     <link href="https://roamtty.com/blog/pi-coding-agent-on-phone/"/>
     <id>https://roamtty.com/blog/pi-coding-agent-on-phone/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>Run the minimal Pi coding agent (pi-coding-agent) from iPhone or Android via SSH, tmux &amp; mosh with native tool-state hooks, /tree shortcuts &amp; zero relays.</summary>
   </entry>
   <entry>
@@ -76,7 +100,7 @@
     <link href="https://roamtty.com/blog/claude-remote-control-api-key-bedrock-ssh/"/>
     <id>https://roamtty.com/blog/claude-remote-control-api-key-bedrock-ssh/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>claude remote-control rejects ANTHROPIC_API_KEY, Bedrock, and Vertex AI. Run API-key or enterprise Claude Code from your phone over direct SSH, tmux, and mosh.</summary>
   </entry>
   <entry>
@@ -92,7 +116,7 @@
     <link href="https://roamtty.com/blog/opencode-cli-on-phone/"/>
     <id>https://roamtty.com/blog/opencode-cli-on-phone/</id>
     <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-23T00:00:00Z</updated>
     <summary>Run OpenCode on your Mac, Linux server, or Windows PC from iPhone or Android via Tailscale + SSH + tmux + mosh—no exposed web ports, plus desktop continuation.</summary>
   </entry>
   <entry>

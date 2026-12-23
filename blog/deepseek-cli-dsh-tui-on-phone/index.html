@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeepSeek CLI (dsh-tui) on Phone: SSH &amp; tmux · Roamtty</title>
+<meta name="description" content="Run DeepSeek Harness CLI (dsh-tui / dst) with DeepSeek V4.1-Flash on iPhone or Android via SSH, tmux &amp; mosh with .jsonl.zstd telemetry and zero web ports.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/deepseek-cli-dsh-tui-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="DeepSeek CLI (dsh-tui) on Phone: SSH &amp; tmux · Roamtty">
+<meta property="og:description" content="Run DeepSeek Harness CLI (dsh-tui / dst) with DeepSeek V4.1-Flash on iPhone or Android via SSH, tmux &amp; mosh with .jsonl.zstd telemetry and zero web ports.">
+<meta property="og:url" content="https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-deepseek-cli-dsh-tui-on-phone.jpg?v=5c421bde45">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeepSeek CLI (dsh-tui) on Phone: SSH &amp; tmux · Roamtty">
+<meta name="twitter:description" content="Run DeepSeek Harness CLI (dsh-tui / dst) with DeepSeek V4.1-Flash on iPhone or Android via SSH, tmux &amp; mosh with .jsonl.zstd telemetry and zero web ports.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-deepseek-cli-dsh-tui-on-phone.jpg?v=5c421bde45">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Running DeepSeek CLI (dsh-tui) on Your Phone via SSH & tmux", "item": "https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Running DeepSeek CLI (dsh-tui) on Your Phone via SSH & tmux", "description": "Run DeepSeek Harness CLI (dsh-tui / dst) with DeepSeek V4.1-Flash on iPhone or Android via SSH, tmux & mosh with .jsonl.zstd telemetry and zero web ports.", "url": "https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/", "wordCount": 1312, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/deepseek-cli-dsh-tui-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-deepseek-cli-dsh-tui-on-phone.jpg?v=5c421bde45", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Roamtty auto-install DeepSeek CLI (dsh-tui) on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty only detects whether dsh-tui / dst is installed before starting a session and never auto-installs AI CLIs or edits your shell profile. When auto-install is enabled, it only installs missing helper dependencies such as tmux, mosh, Python 3, SQLite, or zstd for reading compressed DeepSeek logs."}}, {"@type": "Question", "name": "Can I run DeepSeek CLI against a local Ollama model instead of the hosted DeepSeek API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Because dsh-tui executes directly on your own computer, any OpenAI-compatible local endpoint or DeepSeek API key configured on that host works unchanged. Roamtty has no backend server and never reads or proxies your keys (see our zero data retention mobile SSH guide)."}}, {"@type": "Question", "name": "What is the difference between dsh-tui and dst?", "acceptedAnswer": {"@type": "Answer", "text": "dst is the short command alias for dsh-tui. Roamtty’s pre-launch SSH check recognizes both binaries across standard login PATH locations and Node version managers."}}, {"@type": "Question", "name": "How does DeepSeek CLI compare with Oh My Pi (omp) and OpenCode on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "DeepSeek CLI pairs tightly with DeepSeek Harness profiles, --patch overlays, and DeepSeek V4.1 parallel tool calls, whereas Oh My Pi (omp) and OpenCode focus on multi-provider routing across 50+ model backends. Because Roamtty manages all eight CLIs in one list, you can keep them side by side (see Oh My Pi on your phone and switching between AI CLIs)."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="nav-cta" href="#get-roamtty">Get App</a><a class="lang" href="/zh/blog/deepseek-cli-dsh-tui-on-phone/" hreflang="zh" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#why-deepseek-cli">Why developers pair DeepSeek V4.1-Flash with a remote SSH host</a></li><li><a href="#compare">Three ways to drive DeepSeek Harness from a phone</a></li><li><a href="#setup">Step 1: Install DeepSeek CLI (dsh-tui), tmux, and mosh on your host</a></li><li><a href="#roamtty-dsh">Step 2: Launch modes, .jsonl.zstd telemetry, and pre-launch checks</a></li><li><a href="#mobile-workflow">Step 3: Steer slash commands, context, and desktop tmux sessions</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>Running DeepSeek CLI (dsh-tui) on Your Phone via SSH &amp; tmux</h1>
+<p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-deepseek-cli-dsh-tui-on-phone.jpg?v=5c421bde45" width="1200" height="630" fetchpriority="high" alt="Running DeepSeek CLI (dsh-tui) on Your Phone via SSH &amp; tmux"></figure>
+<p>To run <strong>DeepSeek CLI</strong> (<code>dsh-tui</code> / short alias <code>dst</code>, built on DeepSeek Harness <code>@deepseek-ai/dsh</code>) from your phone without opening a web port, start <code>dsh-tui</code> inside <code>tmux</code> on your Mac or Linux host and connect over Tailscale, SSH, and <code>mosh</code>. Roamtty (iOS 1.0.19 / Android 0.1.21) launches and tracks <code>dsh-tui</code> natively with Plan, Standard, and YOLO modes, <code>--patch</code> status hooks, compressed <code>.jsonl.zstd</code> log parsing, and read-only desktop <code>tmux</code> pickup.</p>
+
+<h2 id="why-deepseek-cli">Why developers pair DeepSeek V4.1-Flash with a remote SSH host</h2>
+<p>DeepSeek’s December 2026 <code>V4.1-Flash-1214</code> checkpoint added native parallel tool calling on top of a 1M-token context window and open MIT weights, slashing multi-file read and test round-trips at a fraction of flagship subscription costs. When subscription plans hit sudden rate limits, regional cancellations, or four-figure tier pricing, running <code>dsh-tui</code> against DeepSeek’s API or a local Ollama endpoint on your own machine keeps work moving without switching workflows.</p>
+<p>Because <code>dsh</code> is modular (Cordis plugin profiles plus a full-screen TUI similar to Claude Code), running it on an always-on Linux box or <a href="/blog/mac-mini-ai-agent-server-tailscale/">headless Mac mini</a> lets long tool chains finish even after you lock your phone or step onto 5G.</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Phone running Roamtty over Tailscale SSH and mosh to a remote tmux session running DeepSeek CLI dsh-tui with zstd session logs and DeepSeek API or Ollama">
+<defs>
+<marker id="dsh-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="dsh-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="10" y="14" width="194" height="222" rx="14"/>
+<text class="bold" x="107" y="40" text-anchor="middle">Phone (Roamtty)</text>
+<rect class="box" x="24" y="58" width="166" height="72" rx="10"/>
+<text class="bold" x="107" y="84" text-anchor="middle">Launch &amp; Sync</text>
+<text class="mono" x="107" y="104" text-anchor="middle">Pre-launch check</text>
+<text class="muted" x="107" y="120" text-anchor="middle">Plan / Std / YOLO</text>
+<rect class="box" x="24" y="146" width="166" height="72" rx="10"/>
+<text class="bold" x="107" y="172" text-anchor="middle">Context &amp; Dock</text>
+<text class="mono" x="107" y="192" text-anchor="middle">/compact · Ghost</text>
+<text class="muted" x="107" y="208" text-anchor="middle">Local-only keys</text>
+
+<line class="line-acc" x1="206" y1="125" x2="294" y2="125" marker-start="url(#dsh-a)" marker-end="url(#dsh-a)"/>
+<text class="muted" x="250" y="106" text-anchor="middle">Tailscale</text>
+<text class="mono" x="250" y="148" text-anchor="middle">SSH / mosh v2</text>
+
+<rect class="hl" x="298" y="14" width="270" height="222" rx="14"/>
+<text class="bold" x="433" y="40" text-anchor="middle">Your Dev Host (tmux)</text>
+<rect class="box" x="316" y="58" width="234" height="76" rx="10"/>
+<text class="bold" x="433" y="83" text-anchor="middle">DeepSeek CLI (dsh-tui / dst)</text>
+<text class="mono" x="433" y="103" text-anchor="middle">--plan · --yolo · --patch</text>
+<text class="muted" x="433" y="122" text-anchor="middle">Parallel tool calls · Git repo</text>
+<rect class="box" x="316" y="148" width="234" height="70" rx="10"/>
+<text class="bold" x="433" y="172" text-anchor="middle">Read-Only Telemetry</text>
+<text class="mono" x="433" y="192" text-anchor="middle">.jsonl &amp; .jsonl.zstd</text>
+<text class="muted" x="433" y="208" text-anchor="middle">On-demand zstd · Zero ports</text>
+
+<line class="line" x1="570" y1="125" x2="626" y2="125" marker-end="url(#dsh-h)"/>
+
+<rect class="group" x="630" y="44" width="120" height="162" rx="14"/>
+<text class="bold" x="690" y="76" text-anchor="middle">Model API</text>
+<rect class="box" x="642" y="92" width="96" height="44" rx="8"/>
+<text class="mono" x="690" y="119" text-anchor="middle">DeepSeek</text>
+<rect class="box" x="642" y="148" width="96" height="44" rx="8"/>
+<text class="mono" x="690" y="175" text-anchor="middle">Ollama</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 416" role="img" aria-label="Vertical architecture showing Roamtty connecting over SSH and mosh to DeepSeek CLI dsh-tui inside tmux on a host">
+<defs>
+<marker id="dshm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="dshm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="12" y="10" width="336" height="86" rx="12"/>
+<text class="bold" x="180" y="36" text-anchor="middle">Phone · Roamtty (Local-Only)</text>
+<text class="mono" x="180" y="60" text-anchor="middle">Pre-launch check · Plan / Std / YOLO</text>
+<text class="muted" x="180" y="80" text-anchor="middle">Context ring · /compact · Ghost shortcuts</text>
+
+<line class="line-acc" x1="180" y1="98" x2="180" y2="134" marker-start="url(#dshm-a)" marker-end="url(#dshm-a)"/>
+<text class="muted" x="262" y="121" text-anchor="middle">Tailscale + SSH / mosh</text>
+
+<rect class="hl" x="12" y="140" width="336" height="162" rx="12"/>
+<text class="bold" x="180" y="166" text-anchor="middle">Dev Host · Persistent tmux</text>
+<rect class="box" x="26" y="180" width="308" height="52" rx="8"/>
+<text class="mono" x="180" y="202" text-anchor="middle">dsh-tui / dst (--plan · --yolo · --patch)</text>
+<text class="muted" x="180" y="222" text-anchor="middle">Runs inside your own repo &amp; login session</text>
+<rect class="box" x="26" y="242" width="308" height="46" rx="8"/>
+<text class="mono" x="180" y="263" text-anchor="middle">.jsonl &amp; .jsonl.zstd log reader</text>
+<text class="muted" x="180" y="280" text-anchor="middle">On-demand zstd · Zero open web ports</text>
+
+<line class="line" x1="180" y1="304" x2="180" y2="334" marker-end="url(#dshm-h)"/>
+
+<rect class="group" x="12" y="340" width="336" height="64" rx="12"/>
+<text class="bold" x="180" y="366" text-anchor="middle">DeepSeek API (V4.1-Flash) or Local Ollama</text>
+<text class="muted" x="180" y="388" text-anchor="middle">Keys stay on your host; Roamtty never relays tokens</text>
+</svg>
+<figcaption>Your phone talks directly to DeepSeek CLI inside tmux over SSH or mosh, while API keys and compressed session logs stay on your own host.</figcaption>
+</figure>
+
+<h2 id="compare">Three ways to drive DeepSeek Harness from a phone</h2>
+<p>DeepSeek Harness supports web, headless, and TUI profiles. Picking the right mobile transport comes down to network exposure, cellular stability, and whether you need a real shell beside the agent:</p>
+<div class="table-wrap"><table data-cols="4">
+<thead>
+<tr><th>Dimension</th><th><code>dsh --profile web</code> over a tunnel</th><th>Plain mobile SSH client</th><th>Direct SSH + <code>tmux</code> + <code>mosh</code> in Roamtty</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="Dimension">Exposed surface</td><td data-label="dsh --profile web over a tunnel">Runs a local web server (needs reverse proxy or Tailscale)</td><td data-label="Plain mobile SSH client">SSH port only (or Tailscale IP)</td><td data-label="Direct SSH + tmux + mosh in Roamtty"><strong>SSH + ephemeral UDP only</strong>; zero listening web ports</td></tr>
+<tr><td data-label="Dimension">Wi-Fi to 5G switch</td><td data-label="dsh --profile web over a tunnel">Browser tab reloads or drops WebSocket</td><td data-label="Plain mobile SSH client">TCP SSH stalls without mosh</td><td data-label="Direct SSH + tmux + mosh in Roamtty"><strong>Native mosh v2</strong> UDP roaming (8 s SSH fallback)</td></tr>
+<tr><td data-label="Dimension">Session telemetry</td><td data-label="dsh --profile web over a tunnel">Web UI only</td><td data-label="Plain mobile SSH client">None (manual <code>tmux ls</code>)</td><td data-label="Direct SSH + tmux + mosh in Roamtty"><strong><code>--patch</code> hooks + <code>.jsonl.zstd</code> parsing</strong> (auto <code>zstd</code> check)</td></tr>
+<tr><td data-label="Dimension">Pre-launch &amp; desktop pickup</td><td data-label="dsh --profile web over a tunnel">Must start web profile ahead of time</td><td data-label="Plain mobile SSH client">Manual attach; yanks desktop tab</td><td data-label="Direct SSH + tmux + mosh in Roamtty"><strong>Pre-launch install check + grouped desktop <code>tmux</code> pickup</strong></td></tr>
+<tr><td data-label="Dimension">Browser OAuth &amp; <code>localhost</code></td><td data-label="dsh --profile web over a tunnel">Text chat only</td><td data-label="Plain mobile SSH client">Pure text terminal</td><td data-label="Direct SSH + tmux + mosh in Roamtty"><strong>120fps Virtual Display PiP &amp; SSH <code>localhost</code> preview</strong></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="setup">Step 1: Install DeepSeek CLI (dsh-tui), tmux, and mosh on your host</h2>
+<p>DeepSeek Harness requires Node.js <code>24.22.3+</code> (or <code>26.13.1+</code>) and <code>pnpm</code> 10+. Install the core CLI and TUI bundle on your Linux machine or Mac, confirm your DeepSeek API key or local Ollama endpoint works with <code>dsh-tui doctor</code>, and start inside <code>tmux</code>:</p>
+<pre><code># 1. Install tmux and mosh on the host
+# Ubuntu / Debian: sudo apt update &amp;&amp; sudo apt install -y openssh-server tmux mosh zstd
+# macOS Homebrew:  brew install tmux mosh zstd
+
+# 2. Install DeepSeek Harness CLI and the TUI bundle
+npm install -g @deepseek-ai/dsh @deepseek-harness-tui/dsh-tui
+
+# 3. Verify environment and model catalog locally
+dsh-tui doctor
+
+# 4. Launch inside a persistent tmux session (dsh-tui or short alias dst)
+tmux new -A -s dsh-work
+cd ~/my-project
+dsh-tui</code></pre>
+<p>Behind a home or office router, put the machine on <a href="/blog/tailscale-ssh-tmux-phone-guide/">Tailscale</a> (or sign in to Roamtty’s built-in userspace Tailscale / Headscale engine) so port 22 stays unreachable from the public internet. For copy-ready per-OS commands including Apple Silicon Homebrew <code>PATH</code> fixes, use the <a href="/tools/mobile-ssh-setup/">Mobile SSH Setup Generator</a>.</p>
+
+<h2 id="roamtty-dsh">Step 2: Launch modes, .jsonl.zstd telemetry, and pre-launch checks</h2>
+<div class="pair">
+<div>
+<p>Roamtty iOS <code>1.0.19</code> and Android <code>0.1.21</code> treat DeepSeek CLI as a first-class official CLI right alongside Claude Code, Codex, Grok, Antigravity (<code>agy</code>), OpenCode, Pi, and Oh My Pi (<code>omp</code>):</p>
+<ul>
+<li>Before you create a session, Roamtty checks over SSH whether <code>dsh-tui</code> or <code>dst</code> exists on each saved host (scanning login <code>PATH</code>, Homebrew, <code>~/.local/bin</code>, nvm, fnm, pnpm, volta, mise, asdf, and bun). Hosts are grouped into available vs missing with quick Re-check and Open terminal actions.</li>
+<li>Pick <strong>Plan</strong> (passes <code>--plan</code> so DeepSeek maps out edits read-only first), <strong>Standard</strong>, or <strong>YOLO</strong> (passes <code>--yolo</code> for trusted sandboxes). Roamtty wires non-invasive <code>--patch</code> status hooks for live Running and Waiting states without modifying your global profile.</li>
+<li>DeepSeek Harness compresses session logs with Zstandard (<code>.jsonl.zstd</code>). If Python on your host lacks Zstandard decoding, Roamtty installs <code>zstd</code> on demand when auto-install is enabled (never auto-installing AI CLIs and never editing shell startup files), so context rings, cumulative tokens, and one-tap <code>/compact</code> work reliably.</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/launch-en.webp?v=2cc18f2ebc" width="900" height="1800" loading="lazy" alt="Roamtty New Session sheet listing 8 official AI CLIs including DeepSeek CLI, Oh My Pi, Claude Code, and Codex">
+<figcaption>Real capture: launch DeepSeek CLI alongside seven other official CLIs with live pre-launch host checks.</figcaption>
+</figure>
+</div>
+
+<h2 id="mobile-workflow">Step 3: Steer slash commands, context, and desktop tmux sessions</h2>
+<div class="pair">
+<div>
+<p>DeepSeek TUI’s day-to-day flow leans on slash commands (<code>/model</code>, <code>/permissions</code>, <code>/plan</code>, <code>/compact</code>, <code>/resume</code>) and double-<code>Esc</code> rewinds. Doing that smoothly on a phone takes a few mobile-specific ergonomics:</p>
+<ol class="steps">
+<li>Tap the top-right context ring anytime to check model usage, token totals, and trigger <code>/compact</code> in one tap before parallel tool outputs bloat your context window.</li>
+<li>Hold the right-edge floating ghost for DeepSeek-specific quick commands centered around <code>⇧Tab</code>, <code>Esc</code>, and <code>^C</code>, or type <code>/</code> to pop <code>↑</code> / <code>↓</code> / <code>←</code> arrows cleanly clear of the Esc / Enter rail.</li>
+<li>Already started <code>dsh-tui</code> at your desk inside a multi-window <code>tmux</code> session? Open Roamtty and pick it up via immutable <code>&lt;session&gt;:@&lt;window_id&gt;</code> grouped views without yanking your desktop tab, and restart with conversation history intact when needed.</li>
+</ol>
+<p>If DeepSeek spins up a local preview server or needs a browser check, tap the printed <code>localhost</code> link (<a href="/blog/preview-remote-localhost-on-phone/">localhost preview guide</a>) or long-press the monitor icon for floating Virtual Display PiP (<a href="/blog/mobile-computer-use-2fa-login/">2FA PiP guide</a>).</p>
+</div>
+<figure>
+<img src="/assets/screens/usage-en.webp?v=262d0be129" width="900" height="1800" loading="lazy" alt="Roamtty top-right context ring and session token usage sheet inside an AI coding terminal">
+<figcaption>Real capture: monitor context percentage and send /compact in one tap before long tool chains fill the window.</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Does Roamtty auto-install DeepSeek CLI (dsh-tui) on my computer?</summary>
+<p>No. Roamtty only detects whether <code>dsh-tui</code> / <code>dst</code> is installed before starting a session and never auto-installs AI CLIs or edits your shell profile. When auto-install is enabled, it only installs missing helper dependencies such as <code>tmux</code>, <code>mosh</code>, <code>Python 3</code>, <code>SQLite</code>, or <code>zstd</code> for reading compressed DeepSeek logs.</p></details>
+<details><summary>Can I run DeepSeek CLI against a local Ollama model instead of the hosted DeepSeek API?</summary>
+<p>Yes. Because <code>dsh-tui</code> executes directly on your own computer, any OpenAI-compatible local endpoint or DeepSeek API key configured on that host works unchanged. Roamtty has no backend server and never reads or proxies your keys (see our <a href="/blog/zero-data-retention-ai-coding-ssh-phone/">zero data retention mobile SSH guide</a>).</p></details>
+<details><summary>What is the difference between dsh-tui and dst?</summary>
+<p><code>dst</code> is the short command alias for <code>dsh-tui</code>. Roamtty’s pre-launch SSH check recognizes both binaries across standard login <code>PATH</code> locations and Node version managers.</p></details>
+<details><summary>How does DeepSeek CLI compare with Oh My Pi (omp) and OpenCode on a phone?</summary>
+<p>DeepSeek CLI pairs tightly with DeepSeek Harness profiles, <code>--patch</code> overlays, and DeepSeek V4.1 parallel tool calls, whereas Oh My Pi (<code>omp</code>) and OpenCode focus on multi-provider routing across 50+ model backends. Because Roamtty manages all eight CLIs in one list, you can keep them side by side (see <a href="/blog/oh-my-pi-omp-on-phone/">Oh My Pi on your phone</a> and <a href="/blog/switch-ai-coding-clis-without-vendor-lock-in/">switching between AI CLIs</a>).</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode, Pi, Oh My Pi (<code>omp</code>) and DeepSeek CLI (<code>dsh-tui</code>) with mosh/tmux, live voice and borderless floating desktop PiP.</p><div class="stores"><div class="store-item"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;listing=ai-coding&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_blog_deepseek-cli-dsh-tui-on-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="Google Play · Phone QR code" title="Phone QR code"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 53 53" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="53" height="53" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M14 2.5h1M17 2.5h3M22 2.5h1M24 2.5h1M28 2.5h2M32 2.5h1M36 2.5h3M42 2.5h1M44 2.5h7M2 3.5h1M8 3.5h1M12 3.5h1M16 3.5h1M18 3.5h3M23 3.5h2M26 3.5h2M29 3.5h2M35 3.5h8M44 3.5h1M50 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M12 4.5h3M17 4.5h1M20 4.5h2M28 4.5h1M30 4.5h3M34 4.5h2M37 4.5h1M41 4.5h2M44 4.5h1M46 4.5h3M50 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h4M15 5.5h2M19 5.5h2M23 5.5h8M32 5.5h3M36 5.5h4M41 5.5h1M44 5.5h1M46 5.5h3M50 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M10 6.5h1M16 6.5h1M19 6.5h1M21 6.5h1M23 6.5h7M32 6.5h2M38 6.5h2M44 6.5h1M46 6.5h3M50 6.5h1M2 7.5h1M8 7.5h1M11 7.5h1M14 7.5h3M21 7.5h1M23 7.5h2M28 7.5h2M31 7.5h1M34 7.5h3M38 7.5h1M40 7.5h1M44 7.5h1M50 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h1M38 8.5h1M40 8.5h1M42 8.5h1M44 8.5h7M11 9.5h2M14 9.5h2M19 9.5h6M28 9.5h1M30 9.5h1M32 9.5h1M34 9.5h1M38 9.5h2M2 10.5h2M7 10.5h3M14 10.5h2M18 10.5h3M22 10.5h1M24 10.5h5M31 10.5h3M36 10.5h3M42 10.5h1M46 10.5h2M2 11.5h1M4 11.5h4M10 11.5h1M13 11.5h1M15 11.5h1M17 11.5h2M21 11.5h6M28 11.5h6M35 11.5h3M39 11.5h8M48 11.5h2M2 12.5h2M7 12.5h2M10 12.5h1M15 12.5h2M20 12.5h4M25 12.5h2M28 12.5h1M33 12.5h4M38 12.5h1M40 12.5h1M43 12.5h2M46 12.5h2M50 12.5h1M2 13.5h1M4 13.5h1M6 13.5h1M9 13.5h2M12 13.5h1M15 13.5h3M19 13.5h1M21 13.5h3M25 13.5h1M27 13.5h5M34 13.5h1M37 13.5h1M39 13.5h3M43 13.5h1M46 13.5h2M49 13.5h2M3 14.5h2M8 14.5h1M10 14.5h1M12 14.5h1M14 14.5h1M16 14.5h1M20 14.5h2M23 14.5h1M26 14.5h1M30 14.5h1M32 14.5h1M34 14.5h1M38 14.5h1M41 14.5h1M43 14.5h1M45 14.5h2M50 14.5h1M2 15.5h1M4 15.5h2M9 15.5h6M16 15.5h2M25 15.5h3M31 15.5h4M37 15.5h3M41 15.5h1M43 15.5h3M49 15.5h1M2 16.5h1M5 16.5h1M7 16.5h2M13 16.5h1M15 16.5h1M19 16.5h1M21 16.5h1M23 16.5h1M28 16.5h1M33 16.5h4M38 16.5h1M40 16.5h3M46 16.5h1M48 16.5h3M2 17.5h3M6 17.5h1M9 17.5h1M11 17.5h7M23 17.5h2M27 17.5h1M31 17.5h1M33 17.5h2M37 17.5h1M39 17.5h1M41 17.5h1M43 17.5h1M45 17.5h1M47 17.5h2M50 17.5h1M2 18.5h1M7 18.5h3M15 18.5h1M17 18.5h4M22 18.5h1M24 18.5h3M28 18.5h1M31 18.5h3M38 18.5h2M42 18.5h2M45 18.5h1M47 18.5h1M49 18.5h2M2 19.5h1M5 19.5h1M12 19.5h1M15 19.5h3M21 19.5h1M24 19.5h1M26 19.5h2M31 19.5h3M35 19.5h1M37 19.5h3M41 19.5h1M43 19.5h2M6 20.5h7M14 20.5h1M17 20.5h1M19 20.5h1M24 20.5h1M26 20.5h2M30 20.5h1M38 20.5h1M40 20.5h2M46 20.5h1M49 20.5h2M2 21.5h1M5 21.5h1M9 21.5h1M11 21.5h4M16 21.5h1M20 21.5h1M23 21.5h1M29 21.5h2M32 21.5h5M39 21.5h3M43 21.5h4M49 21.5h2M2 22.5h1M5 22.5h1M7 22.5h3M11 22.5h1M14 22.5h2M17 22.5h2M20 22.5h1M22 22.5h5M28 22.5h1M31 22.5h1M36 22.5h4M41 22.5h3M45 22.5h1M48 22.5h3M2 23.5h1M4 23.5h2M7 23.5h1M12 23.5h3M18 23.5h1M21 23.5h2M24 23.5h1M26 23.5h8M35 23.5h3M40 23.5h1M42 23.5h8M3 24.5h1M5 24.5h6M12 24.5h1M15 24.5h1M17 24.5h4M24 24.5h5M30 24.5h1M35 24.5h3M40 24.5h1M42 24.5h6M49 24.5h2M2 25.5h2M6 25.5h1M10 25.5h2M13 25.5h1M17 25.5h3M21 25.5h4M28 25.5h1M32 25.5h1M34 25.5h2M39 25.5h2M42 25.5h1M46 25.5h2M50 25.5h1M4 26.5h3M8 26.5h1M10 26.5h4M16 26.5h1M19 26.5h3M23 26.5h2M26 26.5h1M28 26.5h1M30 26.5h3M34 26.5h5M42 26.5h1M44 26.5h1M46 26.5h1M50 26.5h1M3 27.5h2M6 27.5h1M10 27.5h4M16 27.5h2M21 27.5h1M23 27.5h2M28 27.5h5M35 27.5h1M37 27.5h3M42 27.5h1M46 27.5h1M48 27.5h1M3 28.5h9M14 28.5h2M17 28.5h3M21 28.5h1M24 28.5h6M33 28.5h1M35 28.5h3M40 28.5h1M42 28.5h9M2 29.5h2M5 29.5h2M13 29.5h1M15 29.5h2M18 29.5h4M23 29.5h3M31 29.5h1M33 29.5h1M35 29.5h2M39 29.5h1M41 29.5h2M46 29.5h1M48 29.5h2M2 30.5h1M5 30.5h4M11 30.5h5M17 30.5h4M22 30.5h1M24 30.5h1M31 30.5h1M33 30.5h1M35 30.5h1M38 30.5h4M43 30.5h6M50 30.5h1M2 31.5h1M7 31.5h1M12 31.5h4M17 31.5h1M19 31.5h1M21 31.5h1M25 31.5h3M29 31.5h1M31 31.5h2M35 31.5h1M37 31.5h3M41 31.5h1M43 31.5h1M45 31.5h1M49 31.5h1M6 32.5h3M10 32.5h1M12 32.5h1M20 32.5h1M28 32.5h4M35 32.5h1M38 32.5h1M41 32.5h2M44 32.5h4M50 32.5h1M4 33.5h2M7 33.5h1M10 33.5h1M13 33.5h3M17 33.5h2M25 33.5h1M27 33.5h4M32 33.5h4M39 33.5h4M45 33.5h1M47 33.5h1M50 33.5h1M2 34.5h2M8 34.5h1M10 34.5h1M12 34.5h1M15 34.5h1M18 34.5h3M22 34.5h3M27 34.5h3M31 34.5h3M37 34.5h3M41 34.5h1M43 34.5h1M46 34.5h3M4 35.5h1M10 35.5h4M15 35.5h5M22 35.5h1M25 35.5h2M28 35.5h7M36 35.5h5M43 35.5h1M45 35.5h3M3 36.5h1M5 36.5h2M8 36.5h1M11 36.5h1M13 36.5h4M19 36.5h3M24 36.5h1M27 36.5h1M33 36.5h1M35 36.5h4M40 36.5h1M42 36.5h3M48 36.5h3M3 37.5h5M9 37.5h5M15 37.5h3M20 37.5h1M22 37.5h1M25 37.5h2M28 37.5h1M30 37.5h2M34 37.5h2M41 37.5h1M45 37.5h2M3 38.5h1M5 38.5h1M7 38.5h4M13 38.5h2M16 38.5h2M20 38.5h2M26 38.5h3M30 38.5h1M32 38.5h1M34 38.5h1M36 38.5h1M38 38.5h1M41 38.5h1M44 38.5h1M47 38.5h1M49 38.5h2M5 39.5h3M9 39.5h1M12 39.5h2M15 39.5h3M19 39.5h1M21 39.5h1M24 39.5h3M29 39.5h2M32 39.5h2M35 39.5h1M39 39.5h1M42 39.5h4M47 39.5h2M3 40.5h1M7 40.5h3M12 40.5h1M15 40.5h2M20 40.5h2M25 40.5h1M27 40.5h1M30 40.5h1M34 40.5h1M36 40.5h1M38 40.5h4M43 40.5h3M48 40.5h3M3 41.5h3M9 41.5h1M11 41.5h1M13 41.5h1M15 41.5h1M17 41.5h1M21 41.5h1M25 41.5h3M33 41.5h1M35 41.5h3M39 41.5h3M45 41.5h1M47 41.5h3M2 42.5h3M8 42.5h4M13 42.5h1M15 42.5h1M17 42.5h4M22 42.5h1M24 42.5h6M31 42.5h3M37 42.5h3M41 42.5h9M10 43.5h1M12 43.5h6M21 43.5h1M24 43.5h1M28 43.5h1M30 43.5h3M34 43.5h1M37 43.5h3M41 43.5h2M46 43.5h4M2 44.5h7M10 44.5h3M15 44.5h3M20 44.5h1M22 44.5h1M24 44.5h1M26 44.5h1M28 44.5h1M31 44.5h1M34 44.5h1M37 44.5h1M39 44.5h1M42 44.5h1M44 44.5h1M46 44.5h1M50 44.5h1M2 45.5h1M8 45.5h1M10 45.5h1M12 45.5h2M15 45.5h1M17 45.5h1M19 45.5h2M24 45.5h1M28 45.5h1M30 45.5h2M34 45.5h2M37 45.5h1M39 45.5h1M41 45.5h2M46 45.5h2M49 45.5h2M2 46.5h1M4 46.5h3M8 46.5h1M11 46.5h1M14 46.5h2M17 46.5h4M22 46.5h1M24 46.5h5M33 46.5h1M35 46.5h1M37 46.5h2M41 46.5h6M48 46.5h3M2 47.5h1M4 47.5h3M8 47.5h1M11 47.5h2M14 47.5h2M18 47.5h1M22 47.5h1M27 47.5h1M31 47.5h7M39 47.5h2M43 47.5h1M48 47.5h2M2 48.5h1M4 48.5h3M8 48.5h1M11 48.5h1M19 48.5h4M24 48.5h1M26 48.5h4M31 48.5h1M35 48.5h3M40 48.5h2M43 48.5h1M45 48.5h1M2 49.5h1M8 49.5h1M10 49.5h1M12 49.5h1M14 49.5h3M18 49.5h3M22 49.5h2M26 49.5h2M30 49.5h5M39 49.5h1M42 49.5h3M47 49.5h1M50 49.5h1M2 50.5h7M10 50.5h2M13 50.5h1M16 50.5h2M20 50.5h2M24 50.5h4M30 50.5h1M33 50.5h3M38 50.5h6M45 50.5h3M50 50.5h1"/></svg></div><strong class="qr-title">Scan on Android</strong><small class="qr-sub">US$2.99 once · No subscription</small></div></div><div class="store-item"><a class="store" href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=en_blog_deepseek-cli-dsh-tui-on-phone&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="App Store · Phone QR code" title="Phone QR code"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 45 45" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="45" height="45" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M10 2.5h2M17 2.5h1M19 2.5h1M22 2.5h2M25 2.5h2M29 2.5h2M32 2.5h1M34 2.5h1M36 2.5h7M2 3.5h1M8 3.5h1M10 3.5h1M13 3.5h1M19 3.5h1M21 3.5h4M27 3.5h2M30 3.5h4M36 3.5h1M42 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M10 4.5h1M14 4.5h2M17 4.5h2M21 4.5h3M25 4.5h2M28 4.5h5M34 4.5h1M36 4.5h1M38 4.5h3M42 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h1M12 5.5h2M16 5.5h1M19 5.5h2M22 5.5h1M25 5.5h3M29 5.5h2M32 5.5h1M36 5.5h1M38 5.5h3M42 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M12 6.5h3M16 6.5h1M20 6.5h5M27 6.5h6M36 6.5h1M38 6.5h3M42 6.5h1M2 7.5h1M8 7.5h1M10 7.5h1M14 7.5h3M18 7.5h2M21 7.5h1M23 7.5h2M27 7.5h2M30 7.5h2M33 7.5h1M36 7.5h1M42 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h7M11 9.5h4M17 9.5h4M23 9.5h1M25 9.5h2M29 9.5h1M31 9.5h1M34 9.5h1M2 10.5h2M6 10.5h3M12 10.5h1M16 10.5h1M18 10.5h4M23 10.5h2M26 10.5h1M31 10.5h1M34 10.5h1M37 10.5h1M39 10.5h4M2 11.5h5M12 11.5h1M14 11.5h2M17 11.5h1M22 11.5h1M25 11.5h1M29 11.5h4M35 11.5h4M40 11.5h2M2 12.5h1M4 12.5h3M8 12.5h2M11 12.5h1M14 12.5h1M17 12.5h3M23 12.5h3M28 12.5h2M31 12.5h2M36 12.5h2M42 12.5h1M3 13.5h4M10 13.5h5M16 13.5h1M18 13.5h3M23 13.5h1M28 13.5h1M31 13.5h1M34 13.5h1M36 13.5h2M39 13.5h1M41 13.5h1M6 14.5h4M12 14.5h5M20 14.5h1M22 14.5h3M26 14.5h1M29 14.5h3M34 14.5h2M41 14.5h2M4 15.5h2M10 15.5h1M12 15.5h1M15 15.5h1M18 15.5h1M21 15.5h1M23 15.5h3M27 15.5h4M32 15.5h1M34 15.5h1M36 15.5h3M41 15.5h2M3 16.5h2M6 16.5h1M8 16.5h1M10 16.5h2M15 16.5h1M18 16.5h1M20 16.5h2M23 16.5h3M29 16.5h2M34 16.5h4M39 16.5h2M42 16.5h1M4 17.5h2M7 17.5h1M10 17.5h2M14 17.5h1M16 17.5h1M19 17.5h5M26 17.5h1M29 17.5h1M31 17.5h3M35 17.5h2M39 17.5h1M41 17.5h2M2 18.5h2M5 18.5h7M13 18.5h1M16 18.5h5M23 18.5h3M31 18.5h1M34 18.5h2M37 18.5h1M39 18.5h1M41 18.5h1M4 19.5h2M7 19.5h1M9 19.5h1M12 19.5h2M17 19.5h1M19 19.5h1M22 19.5h1M25 19.5h1M28 19.5h2M31 19.5h2M35 19.5h6M42 19.5h1M6 20.5h5M12 20.5h6M20 20.5h1M22 20.5h1M24 20.5h8M36 20.5h1M42 20.5h1M3 21.5h1M5 21.5h2M15 21.5h1M17 21.5h2M23 21.5h2M26 21.5h1M28 21.5h5M36 21.5h2M39 21.5h1M42 21.5h1M2 22.5h1M4 22.5h1M6 22.5h1M8 22.5h1M12 22.5h1M15 22.5h1M18 22.5h1M22 22.5h2M25 22.5h2M30 22.5h6M41 22.5h1M3 23.5h3M7 23.5h1M9 23.5h1M11 23.5h1M14 23.5h3M20 23.5h3M25 23.5h1M28 23.5h5M35 23.5h8M2 24.5h3M7 24.5h2M13 24.5h3M17 24.5h1M19 24.5h1M23 24.5h1M25 24.5h2M28 24.5h2M32 24.5h1M34 24.5h3M38 24.5h1M40 24.5h1M42 24.5h1M3 25.5h1M5 25.5h1M7 25.5h1M9 25.5h1M11 25.5h1M13 25.5h1M17 25.5h4M23 25.5h2M26 25.5h1M29 25.5h1M31 25.5h2M34 25.5h1M38 25.5h2M41 25.5h2M2 26.5h1M4 26.5h1M6 26.5h5M14 26.5h1M16 26.5h1M18 26.5h3M23 26.5h1M25 26.5h2M29 26.5h3M33 26.5h1M39 26.5h1M42 26.5h1M2 27.5h3M9 27.5h1M13 27.5h1M15 27.5h1M17 27.5h1M22 27.5h1M24 27.5h2M28 27.5h5M36 27.5h5M42 27.5h1M5 28.5h4M13 28.5h1M17 28.5h1M19 28.5h1M25 28.5h1M27 28.5h6M35 28.5h2M38 28.5h3M42 28.5h1M3 29.5h2M9 29.5h1M11 29.5h2M14 29.5h1M16 29.5h2M19 29.5h8M29 29.5h4M35 29.5h2M38 29.5h1M42 29.5h1M7 30.5h2M10 30.5h1M14 30.5h4M20 30.5h2M23 30.5h2M26 30.5h1M28 30.5h1M31 30.5h1M33 30.5h3M37 30.5h2M41 30.5h2M2 31.5h2M5 31.5h1M7 31.5h1M9 31.5h1M11 31.5h2M15 31.5h1M18 31.5h2M22 31.5h1M25 31.5h1M27 31.5h3M31 31.5h2M35 31.5h4M42 31.5h1M5 32.5h2M8 32.5h2M11 32.5h1M16 32.5h1M18 32.5h1M20 32.5h1M22 32.5h1M25 32.5h1M28 32.5h5M34 32.5h1M38 32.5h1M42 32.5h1M4 33.5h3M9 33.5h2M14 33.5h1M19 33.5h2M22 33.5h4M28 33.5h5M34 33.5h2M39 33.5h1M42 33.5h1M2 34.5h3M6 34.5h4M12 34.5h3M16 34.5h4M23 34.5h1M25 34.5h1M28 34.5h12M10 35.5h1M12 35.5h3M17 35.5h1M19 35.5h1M22 35.5h4M28 35.5h3M32 35.5h1M34 35.5h1M38 35.5h2M41 35.5h2M2 36.5h7M12 36.5h2M15 36.5h4M20 36.5h1M23 36.5h1M25 36.5h2M28 36.5h2M31 36.5h4M36 36.5h1M38 36.5h1M40 36.5h3M2 37.5h1M8 37.5h1M10 37.5h1M12 37.5h2M15 37.5h1M17 37.5h1M21 37.5h1M23 37.5h1M28 37.5h4M33 37.5h2M38 37.5h1M41 37.5h2M2 38.5h1M4 38.5h3M8 38.5h1M10 38.5h2M13 38.5h1M15 38.5h1M18 38.5h1M21 38.5h1M23 38.5h2M26 38.5h1M31 38.5h1M33 38.5h7M41 38.5h1M2 39.5h1M4 39.5h3M8 39.5h1M11 39.5h2M14 39.5h3M20 39.5h1M22 39.5h4M29 39.5h3M34 39.5h2M41 39.5h2M2 40.5h1M4 40.5h3M8 40.5h1M11 40.5h4M17 40.5h1M19 40.5h1M23 40.5h3M28 40.5h2M32 40.5h1M35 40.5h1M37 40.5h1M39 40.5h2M42 40.5h1M2 41.5h1M8 41.5h1M10 41.5h2M13 41.5h1M16 41.5h4M22 41.5h4M28 41.5h1M30 41.5h3M34 41.5h3M38 41.5h2M41 41.5h2M2 42.5h7M10 42.5h3M16 42.5h1M18 42.5h2M21 42.5h1M23 42.5h1M31 42.5h1M34 42.5h4M39 42.5h1M41 42.5h1"/></svg></div><strong class="qr-title">Scan on iPhone / iPad</strong><small class="qr-sub">US$2.99 once · No subscription</small></div></div></div><p class="post-cta-note"><strong>US$2.99 once in the US · No subscription · 100% local keys.</strong> Android 8.0+ &amp; iOS 16+.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/oh-my-pi-omp-on-phone/">Running Oh My Pi (omp) on Your Phone Over SSH, tmux &amp; Mosh</a></li><li><a href="/blog/switch-ai-coding-clis-without-vendor-lock-in/">Avoid AI CLI Lock-In: Switch Claude, Codex, OpenCode &amp; Pi</a></li><li><a href="/blog/zero-data-retention-ai-coding-ssh-phone/">Zero Data Retention (ZDR) AI Coding from Your Phone Over SSH</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode, Pi, Oh My Pi and DeepSeek are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oh My Pi (omp) on Phone: SSH, tmux &amp; Routing · Roamtty</title>
+<meta name="description" content="Run Oh My Pi (omp) from iPhone or Android over SSH, tmux/psmux &amp; mosh with Rust LSP/DAP tools, OpenRouter ZDR routing, omp-ext.js hooks &amp; desktop pickup.">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/blog/oh-my-pi-omp-on-phone/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/oh-my-pi-omp-on-phone/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/oh-my-pi-omp-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/oh-my-pi-omp-on-phone/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty Blog" href="https://roamtty.com/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Oh My Pi (omp) on Phone: SSH, tmux &amp; Routing · Roamtty">
+<meta property="og:description" content="Run Oh My Pi (omp) from iPhone or Android over SSH, tmux/psmux &amp; mosh with Rust LSP/DAP tools, OpenRouter ZDR routing, omp-ext.js hooks &amp; desktop pickup.">
+<meta property="og:url" content="https://roamtty.com/blog/oh-my-pi-omp-on-phone/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-oh-my-pi-omp-on-phone.jpg?v=9c0d3d240d">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oh My Pi (omp) on Phone: SSH, tmux &amp; Routing · Roamtty">
+<meta name="twitter:description" content="Run Oh My Pi (omp) from iPhone or Android over SSH, tmux/psmux &amp; mosh with Rust LSP/DAP tools, OpenRouter ZDR routing, omp-ext.js hooks &amp; desktop pickup.">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-oh-my-pi-omp-on-phone.jpg?v=9c0d3d240d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://roamtty.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://roamtty.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Running Oh My Pi (omp) on Your Phone Over SSH, tmux & Mosh", "item": "https://roamtty.com/blog/oh-my-pi-omp-on-phone/"}]}, {"@type": "BlogPosting", "headline": "Running Oh My Pi (omp) on Your Phone Over SSH, tmux & Mosh", "description": "Run Oh My Pi (omp) from iPhone or Android over SSH, tmux/psmux & mosh with Rust LSP/DAP tools, OpenRouter ZDR routing, omp-ext.js hooks & desktop pickup.", "url": "https://roamtty.com/blog/oh-my-pi-omp-on-phone/", "wordCount": 1191, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/blog/oh-my-pi-omp-on-phone/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-oh-my-pi-omp-on-phone.jpg?v=9c0d3d240d", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "If I have both Pi (pi) and Oh My Pi (omp) installed, will Roamtty mix up their sessions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roamtty tracks omp through its own hook (~/.roamtty/omp-ext.js) and deduplicates session telemetry separately from pi (~/.roamtty/pi-ext.js), so both appear accurately in your session list and Agent sort view."}}, {"@type": "Question", "name": "Does Oh My Pi work on Windows from a phone without WSL2?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. omp ships a standalone native Windows binary, and Roamtty automatically pairs native Windows OpenSSH hosts with psmux for persistent sessions. Use WSL2 only if you specifically want UDP mosh roaming on Windows (see our Windows OpenSSH + psmux guide)."}}, {"@type": "Question", "name": "Does Roamtty touch my ~/.omp/agent/config.yml or models.yml?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plan mode passes a separate overlay file (~/.roamtty/omp-plan.yml), Standard passes --approval-mode always-ask, and the status hook activates only inside Roamtty-managed panes. Your global omp provider keys, LSP settings, and themes stay untouched."}}, {"@type": "Question", "name": "Can I switch between Oh My Pi, Claude Code, Codex, and DeepSeek CLI on the same repo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Because omp reads existing .claude, .codex, and AGENTS.md workspace rules automatically, you can hand off branches using plain git diff or isolate parallel agents with git worktree (see parallel worktrees in tmux and switching between AI CLIs)."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="Main"><a class="opt" href="/#features">Features</a><a class="opt keep" href="/docs/">Docs</a><a class="opt keep" href="/blog/" aria-current="page">Blog</a><a class="opt" href="/support/">Support</a><a class="opt" href="/privacy/">Privacy</a><a class="nav-cta" href="#get-roamtty">Get App</a><a class="lang" href="/zh/blog/oh-my-pi-omp-on-phone/" hreflang="zh" lang="zh-CN">中文</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="Contents"><details class="toc-fold"><summary class="toc-title">Contents</summary><ol><li><a href="#why-omp">Why developers move from minimal Pi to Oh My Pi (omp)</a></li><li><a href="#omp-vs-pi">Oh My Pi (omp) vs minimal Pi: which one to install on your host</a></li><li><a href="#setup">Step 1: Install Oh My Pi (omp), tmux/psmux, and mosh</a></li><li><a href="#roamtty-omp">Step 2: How Roamtty tracks omp approvals, plans, and sessions</a></li><li><a href="#mobile-controls">Step 3: One-thumb approvals, desktop pickup, and remote previews</a></li><li><a href="#faq">FAQ</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/blog/">← All posts</a></p>
+<h1>Running Oh My Pi (omp) on Your Phone Over SSH, tmux &amp; Mosh</h1>
+<p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-oh-my-pi-omp-on-phone.jpg?v=9c0d3d240d" width="1200" height="630" fetchpriority="high" alt="Running Oh My Pi (omp) on Your Phone Over SSH, tmux &amp; Mosh"></figure>
+<p>To run <strong>Oh My Pi</strong> (<code>omp</code>, the Rust-powered fork of Pi at <code>can1357/oh-my-pi</code>) from your phone with zero cloud terminal relays, start <code>omp</code> inside <code>tmux</code> on Linux or macOS (or native <code>psmux</code> on Windows with no WSL required) and connect over Tailscale, SSH, and <code>mosh</code>. Roamtty (iOS 1.0.19 / Android 0.1.21) adds dedicated <code>omp</code> support with Plan, Standard, and YOLO modes, a non-invasive <code>~/.roamtty/omp-ext.js</code> approval hook, telemetry deduplicated cleanly with <code>pi</code>, and desktop session pickup.</p>
+
+<h2 id="why-omp">Why developers move from minimal Pi to Oh My Pi (omp)</h2>
+<p>Minimal <code>pi</code> keeps its core to four primitives so you build everything yourself in TypeScript. <strong>Oh My Pi (<code>omp</code>)</strong> takes the opposite route: it keeps Pi’s terminal-first speed while compiling heavy search, AST parsing, and sandboxing into a native Rust core, adding hash-anchored line edits (Hashline) so smaller or cheaper models stop mangling line numbers, and wiring native LSP and DAP operations straight into the CLI.</p>
+<p>It also routes across 50+ model providers out of the box (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter with Verified ZDR, Neon AI Gateway, or local Ollama) and inherits existing <code>.claude</code>, <code>.codex</code>, <code>.cursor</code>, and MCP workspace configs on first run. If one vendor cancels a promo subscription or hits a rate limit, you edit one model selection instead of rebuilding your workspace.</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Phone running Roamtty over Tailscale SSH and mosh to Oh My Pi omp inside tmux or Windows psmux routing to multiple model providers">
+<defs>
+<marker id="omp-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="omp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="10" y="14" width="194" height="222" rx="14"/>
+<text class="bold" x="107" y="40" text-anchor="middle">Phone (Roamtty)</text>
+<rect class="box" x="24" y="58" width="166" height="72" rx="10"/>
+<text class="bold" x="107" y="84" text-anchor="middle">Session Cards</text>
+<text class="mono" x="107" y="104" text-anchor="middle">omp vs pi deduped</text>
+<text class="muted" x="107" y="120" text-anchor="middle">5-way sort · Pins</text>
+<rect class="box" x="24" y="146" width="166" height="72" rx="10"/>
+<text class="bold" x="107" y="172" text-anchor="middle">Approvals &amp; Ring</text>
+<text class="mono" x="107" y="192" text-anchor="middle">omp-ext.js alerts</text>
+<text class="muted" x="107" y="208" text-anchor="middle">Plan / Std / YOLO</text>
+
+<line class="line-acc" x1="206" y1="125" x2="294" y2="125" marker-start="url(#omp-a)" marker-end="url(#omp-a)"/>
+<text class="muted" x="250" y="106" text-anchor="middle">Tailscale</text>
+<text class="mono" x="250" y="148" text-anchor="middle">SSH / mosh v2</text>
+
+<rect class="hl" x="298" y="14" width="268" height="222" rx="14"/>
+<text class="bold" x="432" y="40" text-anchor="middle">Host (tmux or Win psmux)</text>
+<rect class="box" x="316" y="58" width="232" height="78" rx="10"/>
+<text class="bold" x="432" y="83" text-anchor="middle">Oh My Pi (omp · Rust Core)</text>
+<text class="mono" x="432" y="103" text-anchor="middle">Hashline · LSP · DAP</text>
+<text class="muted" x="432" y="122" text-anchor="middle">Reads .claude / .codex / MCP</text>
+<rect class="box" x="316" y="148" width="232" height="70" rx="10"/>
+<text class="bold" x="432" y="172" text-anchor="middle">Local Hook &amp; Modes</text>
+<text class="mono" x="432" y="192" text-anchor="middle">~/.roamtty/omp-ext.js</text>
+<text class="muted" x="432" y="208" text-anchor="middle">always-ask · omp-plan.yml</text>
+
+<line class="line" x1="568" y1="125" x2="624" y2="125" marker-end="url(#omp-h)"/>
+
+<rect class="group" x="628" y="26" width="122" height="198" rx="14"/>
+<text class="bold" x="689" y="54" text-anchor="middle">50+ Backends</text>
+<rect class="box" x="640" y="68" width="98" height="38" rx="8"/>
+<text class="mono" x="689" y="92" text-anchor="middle">OpenRouter</text>
+<rect class="box" x="640" y="116" width="98" height="38" rx="8"/>
+<text class="mono" x="689" y="140" text-anchor="middle">Claude / GPT</text>
+<rect class="box" x="640" y="164" width="98" height="38" rx="8"/>
+<text class="mono" x="689" y="188" text-anchor="middle">Ollama / ZDR</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 416" role="img" aria-label="Vertical architecture showing Roamtty driving Oh My Pi omp over SSH and tmux or Windows psmux across multiple model providers">
+<defs>
+<marker id="ompm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="ompm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="12" y="10" width="336" height="86" rx="12"/>
+<text class="bold" x="180" y="36" text-anchor="middle">Phone · Roamtty (Local-Only)</text>
+<text class="mono" x="180" y="60" text-anchor="middle">Plan / always-ask / YOLO · 5-way sort</text>
+<text class="muted" x="180" y="80" text-anchor="middle">Separate omp telemetry · Ghost shortcuts</text>
+
+<line class="line-acc" x1="180" y1="98" x2="180" y2="134" marker-start="url(#ompm-a)" marker-end="url(#ompm-a)"/>
+<text class="muted" x="262" y="121" text-anchor="middle">Tailscale + SSH / mosh</text>
+
+<rect class="hl" x="12" y="140" width="336" height="162" rx="12"/>
+<text class="bold" x="180" y="166" text-anchor="middle">Host · tmux (Linux/Mac) or psmux (Win)</text>
+<rect class="box" x="26" y="180" width="308" height="52" rx="8"/>
+<text class="mono" x="180" y="202" text-anchor="middle">omp (Rust core · Hashline · LSP · DAP)</text>
+<text class="muted" x="180" y="222" text-anchor="middle">Inherits .claude, .codex &amp; MCP configs</text>
+<rect class="box" x="26" y="242" width="308" height="46" rx="8"/>
+<text class="mono" x="180" y="263" text-anchor="middle">~/.roamtty/omp-ext.js</text>
+<text class="muted" x="180" y="280" text-anchor="middle">Tool approval &amp; plan review events</text>
+
+<line class="line" x1="180" y1="304" x2="180" y2="334" marker-end="url(#ompm-h)"/>
+
+<rect class="group" x="12" y="340" width="336" height="64" rx="12"/>
+<text class="bold" x="180" y="366" text-anchor="middle">OpenRouter Verified ZDR · Claude · Ollama</text>
+<text class="muted" x="180" y="388" text-anchor="middle">Configured in models.yml on your host only</text>
+</svg>
+<figcaption>Oh My Pi runs natively on Linux, macOS, or Windows (no WSL required), while Roamtty handles SSH/mosh roaming and local approval hooks.</figcaption>
+</figure>
+
+<h2 id="omp-vs-pi">Oh My Pi (omp) vs minimal Pi: which one to install on your host</h2>
+<p>Both tools can live side by side on the same machine, and Roamtty tracks their context and token records separately without mixing them up:</p>
+<div class="table-wrap"><table data-cols="3">
+<thead>
+<tr><th>Dimension</th><th>Minimal Pi (<code>pi</code>)</th><th>Oh My Pi (<code>omp</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="Dimension">Core design</td><td data-label="Minimal Pi (pi)">Minimal 4-tool core (<code>read</code>, <code>write</code>, <code>edit</code>, <code>bash</code>)</td><td data-label="Oh My Pi (omp)">Batteries-included Rust core (in-process search, AST, sandbox)</td></tr>
+<tr><td data-label="Dimension">Editing &amp; IDE features</td><td data-label="Minimal Pi (pi)">Lightweight diff edits + custom TypeScript extensions</td><td data-label="Oh My Pi (omp)"><strong>Hash-anchored edits (Hashline)</strong> + native LSP &amp; DAP</td></tr>
+<tr><td data-label="Dimension">Windows support</td><td data-label="Minimal Pi (pi)">Best inside WSL2 Linux</td><td data-label="Oh My Pi (omp)"><strong>Standalone native Windows binary</strong> (pairs with OpenSSH + <code>psmux</code>)</td></tr>
+<tr><td data-label="Dimension">Workspace inheritance</td><td data-label="Minimal Pi (pi)">Pi-native config and extensions</td><td data-label="Oh My Pi (omp)">Auto-reads existing <code>.claude</code>, <code>.codex</code>, <code>.cursor</code> &amp; MCP rules</td></tr>
+<tr><td data-label="Dimension">Roamtty hook &amp; modes</td><td data-label="Minimal Pi (pi)"><code>~/.roamtty/pi-ext.js</code> (<a href="/blog/pi-coding-agent-on-phone/">Pi mobile guide</a>)</td><td data-label="Oh My Pi (omp)"><strong><code>~/.roamtty/omp-ext.js</code></strong> + Plan / <code>always-ask</code> / YOLO</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="setup">Step 1: Install Oh My Pi (omp), tmux/psmux, and mosh</h2>
+<p>Pick the native installer for your host OS. On Windows 10/11, pairing native <code>omp</code> with OpenSSH Server and <code>psmux</code> skips WSL2 completely (full Windows SSH setup in our <a href="/blog/windows-ssh-psmux-ai-coding-on-phone/">Windows OpenSSH + psmux guide</a>):</p>
+<pre><code># macOS / Linux (standalone installer, or Homebrew: brew install can1357/tap/omp)
+curl -fsSL https://omp.sh/install | sh
+# or with Bun: bun install -g @oh-my-pi/pi-coding-agent
+
+# Windows PowerShell (native, no WSL required)
+irm https://omp.sh/install.ps1 | iex
+winget install marlocarlo.psmux
+
+# Verify and start inside persistent tmux on Linux / macOS
+omp --version
+tmux new -A -s omp-work
+cd ~/my-project
+omp --approval-mode always-ask</code></pre>
+<p>Want to route <code>omp</code> through OpenRouter Verified ZDR, DeepSeek, or a unified gateway with zero vendor lock-in? Configure your providers once in <code>~/.omp/agent/models.yml</code> (and tool approval defaults in <code>~/.omp/agent/config.yml</code>) on the host. See our <a href="/blog/zero-data-retention-ai-coding-ssh-phone/">Zero Data Retention (ZDR) mobile AI coding guide</a> for strict non-retention provider routing.</p>
+
+<h2 id="roamtty-omp">Step 2: How Roamtty tracks omp approvals, plans, and sessions</h2>
+<div class="pair">
+<div>
+<p>In Roamtty iOS <code>1.0.19</code> and Android <code>0.1.21</code>, <code>omp</code> runs through a modular Agent Registry rather than piggybacking on <code>pi</code>:</p>
+<ul>
+<li>Choose <strong>Plan</strong> (<code>--config ~/.roamtty/omp-plan.yml</code>), <strong>Standard</strong> (<code>--approval-mode always-ask</code>), or <strong>YOLO</strong> (<code>--yolo</code>) from the New Session sheet. Pre-launch SSH checks verify <code>omp</code> is present on the target host before creating a pane.</li>
+<li>A tiny local script (<code>~/.roamtty/omp-ext.js</code>) reports tool approvals, plan reviews, and turn completion directly over your existing SSH session. Context percentage and cumulative tokens stay cleanly separated even if you also run <code>pi</code> on the same host.</li>
+<li>With Roamtty’s 5-way session sort menu (Host, Status, Recent, Agent, Context) and pinned corner badges, you can keep an <code>omp</code> refactor pinned next to Claude Code or DeepSeek CLI in one auto-synced list.</li>
+</ul>
+</div>
+<figure>
+<img src="/assets/screens/sessions-en.webp?v=7eb5298e95" width="900" height="1800" loading="lazy" alt="Roamtty session list showing active AI coding sessions with live status, elapsed time, and context usage">
+<figcaption>Real capture: sort by Agent, Status, or Context and keep Oh My Pi sessions distinct from Pi in one list.</figcaption>
+</figure>
+</div>
+
+<h2 id="mobile-controls">Step 3: One-thumb approvals, desktop pickup, and remote previews</h2>
+<div class="pair">
+<div>
+<p>Because <code>omp</code> runs interactive plan reviews, LSP diagnostics, and multi-provider model switches inside a dense TUI, clean touch ergonomics matter when you are away from a keyboard:</p>
+<ol class="steps">
+<li>Hold the floating right-edge ghost to pop Oh My Pi’s dedicated quick-command ring for <code>⇧Tab</code>, <code>Esc</code>, <code>^C</code>, and slash navigation without hitting <code>tmux</code> prefix conflicts.</li>
+<li>Started <code>omp</code> on your desktop inside a multi-window <code>tmux</code> session? Attach from your phone via immutable <code>&lt;session&gt;:@&lt;window_id&gt;</code> grouped views so desktop tabs stay put, and restart any stalled pane with conversation history preserved.</li>
+<li>When <code>omp</code> launches a local server or DAP test runner, tap any <code>localhost</code> URL for an on-demand SSH tunnel preview (<a href="/blog/preview-remote-localhost-on-phone/">localhost preview guide</a>), or tap the monitor icon for up-to-120fps Virtual Primary Display remote desktop.</li>
+</ol>
+</div>
+<figure>
+<img src="/assets/screens/ring-en.webp?v=2f00f0c40e" width="900" height="1800" loading="lazy" alt="Roamtty floating ghost quick-command ring for one-handed AI CLI shortcuts">
+<figcaption>Real capture: hold the ghost to trigger Oh My Pi shortcuts and approvals one-handed.</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>If I have both Pi (pi) and Oh My Pi (omp) installed, will Roamtty mix up their sessions?</summary>
+<p>No. Roamtty tracks <code>omp</code> through its own hook (<code>~/.roamtty/omp-ext.js</code>) and deduplicates session telemetry separately from <code>pi</code> (<code>~/.roamtty/pi-ext.js</code>), so both appear accurately in your session list and Agent sort view.</p></details>
+<details><summary>Does Oh My Pi work on Windows from a phone without WSL2?</summary>
+<p>Yes. <code>omp</code> ships a standalone native Windows binary, and Roamtty automatically pairs native Windows OpenSSH hosts with <code>psmux</code> for persistent sessions. Use WSL2 only if you specifically want UDP <code>mosh</code> roaming on Windows (see our <a href="/blog/windows-ssh-psmux-ai-coding-on-phone/">Windows OpenSSH + psmux guide</a>).</p></details>
+<details><summary>Does Roamtty touch my ~/.omp/agent/config.yml or models.yml?</summary>
+<p>No. Plan mode passes a separate overlay file (<code>~/.roamtty/omp-plan.yml</code>), Standard passes <code>--approval-mode always-ask</code>, and the status hook activates only inside Roamtty-managed panes. Your global <code>omp</code> provider keys, LSP settings, and themes stay untouched.</p></details>
+<details><summary>Can I switch between Oh My Pi, Claude Code, Codex, and DeepSeek CLI on the same repo?</summary>
+<p>Yes. Because <code>omp</code> reads existing <code>.claude</code>, <code>.codex</code>, and <code>AGENTS.md</code> workspace rules automatically, you can hand off branches using plain <code>git diff</code> or isolate parallel agents with <code>git worktree</code> (see <a href="/blog/parallel-ai-coding-agents-git-worktree-tmux/">parallel worktrees in tmux</a> and <a href="/blog/switch-ai-coding-clis-without-vendor-lock-in/">switching between AI CLIs</a>).</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">Try Roamtty — the mobile terminal built for AI Agents</p><p>Connect directly to your own host for official Claude Code, Codex, Antigravity (<code>agy</code>), Grok, OpenCode, Pi, Oh My Pi (<code>omp</code>) and DeepSeek CLI (<code>dsh-tui</code>) with mosh/tmux, live voice and borderless floating desktop PiP.</p><div class="stores"><div class="store-item"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;listing=ai-coding&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Den_blog_oh-my-pi-omp-on-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="Google Play · Phone QR code" title="Phone QR code"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 53 53" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="53" height="53" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M12 2.5h1M17 2.5h3M22 2.5h1M24 2.5h1M28 2.5h2M32 2.5h1M36 2.5h3M42 2.5h1M44 2.5h7M2 3.5h1M8 3.5h1M11 3.5h1M18 3.5h2M23 3.5h2M26 3.5h2M29 3.5h2M35 3.5h8M44 3.5h1M50 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M13 4.5h1M15 4.5h1M17 4.5h1M19 4.5h1M21 4.5h1M24 4.5h1M28 4.5h1M30 4.5h3M34 4.5h2M37 4.5h1M41 4.5h2M44 4.5h1M46 4.5h3M50 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h2M13 5.5h2M16 5.5h1M18 5.5h3M23 5.5h2M26 5.5h5M32 5.5h3M36 5.5h4M41 5.5h1M44 5.5h1M46 5.5h3M50 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M10 6.5h1M13 6.5h3M18 6.5h1M21 6.5h1M23 6.5h7M32 6.5h2M38 6.5h2M44 6.5h1M46 6.5h3M50 6.5h1M2 7.5h1M8 7.5h1M11 7.5h1M13 7.5h1M15 7.5h2M18 7.5h1M21 7.5h1M23 7.5h2M28 7.5h2M31 7.5h1M34 7.5h3M38 7.5h1M40 7.5h1M44 7.5h1M50 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h1M38 8.5h1M40 8.5h1M42 8.5h1M44 8.5h7M11 9.5h1M15 9.5h1M17 9.5h8M28 9.5h1M30 9.5h1M32 9.5h1M34 9.5h1M38 9.5h2M2 10.5h2M7 10.5h3M13 10.5h3M18 10.5h3M22 10.5h7M31 10.5h3M36 10.5h3M42 10.5h1M46 10.5h2M2 11.5h2M5 11.5h2M9 11.5h3M14 11.5h2M17 11.5h2M21 11.5h4M26 11.5h1M28 11.5h6M35 11.5h3M39 11.5h8M48 11.5h2M2 12.5h2M5 12.5h1M8 12.5h3M12 12.5h1M15 12.5h2M19 12.5h1M21 12.5h3M28 12.5h1M33 12.5h4M38 12.5h1M40 12.5h1M43 12.5h2M46 12.5h2M50 12.5h1M3 13.5h2M7 13.5h1M9 13.5h1M11 13.5h4M16 13.5h2M21 13.5h3M25 13.5h1M27 13.5h5M34 13.5h1M37 13.5h1M39 13.5h3M43 13.5h1M46 13.5h2M49 13.5h2M2 14.5h1M4 14.5h2M8 14.5h1M10 14.5h1M13 14.5h2M17 14.5h5M23 14.5h1M26 14.5h1M30 14.5h1M32 14.5h1M34 14.5h1M38 14.5h1M41 14.5h1M43 14.5h1M45 14.5h2M50 14.5h1M6 15.5h2M9 15.5h2M14 15.5h1M23 15.5h5M31 15.5h4M37 15.5h3M41 15.5h1M43 15.5h3M49 15.5h1M2 16.5h2M6 16.5h3M11 16.5h1M13 16.5h1M15 16.5h1M17 16.5h3M28 16.5h1M33 16.5h4M38 16.5h1M40 16.5h3M46 16.5h1M48 16.5h3M4 17.5h2M7 17.5h1M9 17.5h1M12 17.5h1M15 17.5h2M18 17.5h1M22 17.5h3M27 17.5h1M31 17.5h1M33 17.5h2M37 17.5h1M39 17.5h1M41 17.5h1M43 17.5h1M45 17.5h1M47 17.5h2M50 17.5h1M2 18.5h1M4 18.5h6M12 18.5h2M15 18.5h1M17 18.5h4M22 18.5h1M24 18.5h3M28 18.5h1M31 18.5h3M38 18.5h2M42 18.5h2M45 18.5h1M47 18.5h1M49 18.5h2M5 19.5h1M10 19.5h1M14 19.5h4M21 19.5h1M24 19.5h2M27 19.5h1M31 19.5h3M35 19.5h1M37 19.5h3M41 19.5h1M43 19.5h2M5 20.5h1M8 20.5h4M13 20.5h5M24 20.5h1M27 20.5h1M30 20.5h1M38 20.5h1M40 20.5h2M46 20.5h1M49 20.5h2M4 21.5h2M9 21.5h1M11 21.5h1M15 21.5h1M19 21.5h2M23 21.5h1M29 21.5h2M32 21.5h5M39 21.5h3M43 21.5h4M49 21.5h2M2 22.5h2M5 22.5h2M8 22.5h2M11 22.5h1M18 22.5h9M28 22.5h1M31 22.5h1M36 22.5h4M41 22.5h3M45 22.5h1M48 22.5h3M2 23.5h2M5 23.5h3M12 23.5h8M21 23.5h2M26 23.5h8M35 23.5h3M40 23.5h1M42 23.5h8M2 24.5h3M6 24.5h5M12 24.5h4M19 24.5h3M23 24.5h6M30 24.5h1M35 24.5h3M40 24.5h1M42 24.5h6M49 24.5h2M2 25.5h3M6 25.5h1M10 25.5h1M13 25.5h2M19 25.5h1M21 25.5h4M28 25.5h1M32 25.5h1M34 25.5h2M39 25.5h2M42 25.5h1M46 25.5h2M50 25.5h1M2 26.5h2M6 26.5h1M8 26.5h1M10 26.5h1M12 26.5h1M14 26.5h1M16 26.5h1M19 26.5h3M23 26.5h2M26 26.5h1M28 26.5h1M30 26.5h3M34 26.5h5M42 26.5h1M44 26.5h1M46 26.5h1M50 26.5h1M2 27.5h1M5 27.5h2M10 27.5h1M14 27.5h1M16 27.5h2M21 27.5h1M24 27.5h1M28 27.5h5M35 27.5h1M37 27.5h3M42 27.5h1M46 27.5h1M48 27.5h1M3 28.5h1M6 28.5h5M13 28.5h6M20 28.5h2M24 28.5h6M33 28.5h1M35 28.5h3M40 28.5h1M42 28.5h9M4 29.5h1M6 29.5h2M10 29.5h4M18 29.5h1M20 29.5h2M23 29.5h3M31 29.5h1M33 29.5h1M35 29.5h2M39 29.5h1M41 29.5h2M46 29.5h1M48 29.5h2M2 30.5h2M6 30.5h1M8 30.5h1M10 30.5h2M15 30.5h2M18 30.5h3M22 30.5h1M24 30.5h1M31 30.5h1M33 30.5h1M35 30.5h1M38 30.5h4M43 30.5h6M50 30.5h1M2 31.5h1M5 31.5h1M7 31.5h1M9 31.5h1M12 31.5h3M17 31.5h1M21 31.5h1M25 31.5h3M29 31.5h1M31 31.5h2M35 31.5h1M37 31.5h3M41 31.5h1M43 31.5h1M45 31.5h1M49 31.5h1M3 32.5h1M5 32.5h2M8 32.5h1M10 32.5h1M12 32.5h3M20 32.5h1M28 32.5h4M35 32.5h1M38 32.5h1M41 32.5h2M44 32.5h4M50 32.5h1M7 33.5h1M10 33.5h2M15 33.5h1M17 33.5h2M21 33.5h3M25 33.5h1M27 33.5h4M32 33.5h4M39 33.5h4M45 33.5h1M47 33.5h1M50 33.5h1M7 34.5h3M11 34.5h3M15 34.5h1M18 34.5h3M22 34.5h3M27 34.5h3M31 34.5h3M37 34.5h3M41 34.5h1M43 34.5h1M46 34.5h3M3 35.5h1M10 35.5h1M13 35.5h7M22 35.5h1M25 35.5h2M28 35.5h7M36 35.5h5M43 35.5h1M45 35.5h3M3 36.5h3M7 36.5h2M13 36.5h1M21 36.5h1M24 36.5h1M27 36.5h1M33 36.5h1M35 36.5h4M40 36.5h1M42 36.5h3M48 36.5h3M2 37.5h1M6 37.5h2M10 37.5h2M13 37.5h3M17 37.5h1M20 37.5h1M22 37.5h1M24 37.5h3M28 37.5h1M30 37.5h2M34 37.5h2M41 37.5h1M45 37.5h2M4 38.5h1M7 38.5h2M11 38.5h6M18 38.5h1M20 38.5h2M26 38.5h3M30 38.5h1M32 38.5h1M34 38.5h1M36 38.5h1M38 38.5h1M41 38.5h1M44 38.5h1M47 38.5h1M49 38.5h2M3 39.5h3M9 39.5h3M13 39.5h1M15 39.5h1M17 39.5h1M21 39.5h1M24 39.5h3M29 39.5h2M32 39.5h2M35 39.5h1M39 39.5h1M42 39.5h4M47 39.5h2M3 40.5h1M7 40.5h2M10 40.5h2M15 40.5h2M20 40.5h2M25 40.5h1M27 40.5h1M30 40.5h1M34 40.5h1M36 40.5h1M38 40.5h4M43 40.5h3M48 40.5h3M3 41.5h3M13 41.5h1M15 41.5h1M17 41.5h2M21 41.5h1M25 41.5h3M33 41.5h1M35 41.5h3M39 41.5h3M45 41.5h1M47 41.5h3M2 42.5h3M8 42.5h1M10 42.5h1M13 42.5h1M15 42.5h1M17 42.5h4M22 42.5h8M31 42.5h3M37 42.5h3M41 42.5h10M10 43.5h1M13 43.5h5M21 43.5h1M24 43.5h1M28 43.5h1M30 43.5h3M34 43.5h1M37 43.5h3M41 43.5h2M46 43.5h4M2 44.5h7M10 44.5h1M17 44.5h1M22 44.5h3M26 44.5h1M28 44.5h1M31 44.5h1M34 44.5h1M37 44.5h1M39 44.5h1M42 44.5h1M44 44.5h1M46 44.5h1M50 44.5h1M2 45.5h1M8 45.5h1M10 45.5h4M16 45.5h2M19 45.5h1M24 45.5h1M28 45.5h1M30 45.5h2M34 45.5h2M37 45.5h1M39 45.5h1M41 45.5h2M46 45.5h2M49 45.5h2M2 46.5h1M4 46.5h3M8 46.5h1M11 46.5h1M13 46.5h8M22 46.5h1M24 46.5h5M33 46.5h1M35 46.5h1M37 46.5h2M41 46.5h6M48 46.5h3M2 47.5h1M4 47.5h3M8 47.5h1M11 47.5h2M14 47.5h1M16 47.5h3M22 47.5h1M27 47.5h1M31 47.5h7M39 47.5h2M43 47.5h1M48 47.5h2M2 48.5h1M4 48.5h3M8 48.5h1M11 48.5h4M17 48.5h5M24 48.5h1M26 48.5h4M31 48.5h1M35 48.5h3M40 48.5h2M43 48.5h1M45 48.5h1M2 49.5h1M8 49.5h1M10 49.5h1M14 49.5h7M22 49.5h2M26 49.5h2M30 49.5h5M39 49.5h1M42 49.5h3M47 49.5h1M50 49.5h1M2 50.5h7M10 50.5h1M12 50.5h2M16 50.5h2M20 50.5h2M24 50.5h4M30 50.5h1M33 50.5h3M38 50.5h6M45 50.5h3M50 50.5h1"/></svg></div><strong class="qr-title">Scan on Android</strong><small class="qr-sub">US$2.99 once · No subscription</small></div></div><div class="store-item"><a class="store" href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=en_blog_oh-my-pi-omp-on-phone&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="App Store · Phone QR code" title="Phone QR code"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 41 41" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="41" height="41" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M12 2.5h4M18 2.5h1M20 2.5h8M32 2.5h7M2 3.5h1M8 3.5h1M10 3.5h2M16 3.5h3M22 3.5h2M28 3.5h3M32 3.5h1M38 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M11 4.5h1M16 4.5h1M18 4.5h1M22 4.5h4M28 4.5h3M32 4.5h1M34 4.5h3M38 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h2M13 5.5h1M15 5.5h2M19 5.5h1M21 5.5h2M27 5.5h3M32 5.5h1M34 5.5h3M38 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M13 6.5h2M16 6.5h1M18 6.5h4M24 6.5h3M28 6.5h1M30 6.5h1M32 6.5h1M34 6.5h3M38 6.5h1M2 7.5h1M8 7.5h1M10 7.5h1M12 7.5h1M14 7.5h1M17 7.5h3M24 7.5h1M27 7.5h1M29 7.5h1M32 7.5h1M38 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h7M17 9.5h2M20 9.5h1M22 9.5h4M28 9.5h3M2 10.5h5M8 10.5h5M15 10.5h1M22 10.5h1M24 10.5h1M27 10.5h2M31 10.5h1M33 10.5h1M35 10.5h1M37 10.5h1M2 11.5h3M10 11.5h1M13 11.5h1M15 11.5h1M19 11.5h1M21 11.5h6M28 11.5h1M30 11.5h1M35 11.5h3M4 12.5h2M8 12.5h1M10 12.5h1M16 12.5h4M22 12.5h2M26 12.5h1M28 12.5h2M31 12.5h1M33 12.5h1M35 12.5h2M38 12.5h1M2 13.5h1M5 13.5h1M7 13.5h1M11 13.5h1M16 13.5h2M21 13.5h1M23 13.5h1M25 13.5h1M29 13.5h1M33 13.5h1M35 13.5h1M37 13.5h1M3 14.5h2M7 14.5h2M10 14.5h1M12 14.5h5M19 14.5h1M24 14.5h1M27 14.5h6M34 14.5h3M38 14.5h1M2 15.5h2M11 15.5h3M15 15.5h1M18 15.5h1M20 15.5h8M30 15.5h1M33 15.5h1M36 15.5h2M3 16.5h2M6 16.5h3M10 16.5h2M14 16.5h4M19 16.5h2M23 16.5h2M26 16.5h4M32 16.5h1M36 16.5h3M4 17.5h2M7 17.5h1M9 17.5h1M12 17.5h2M16 17.5h2M20 17.5h4M26 17.5h1M28 17.5h2M31 17.5h1M33 17.5h3M38 17.5h1M3 18.5h1M6 18.5h4M14 18.5h6M25 18.5h1M27 18.5h6M34 18.5h3M38 18.5h1M2 19.5h1M5 19.5h2M9 19.5h1M11 19.5h5M18 19.5h4M24 19.5h3M28 19.5h1M30 19.5h1M33 19.5h1M36 19.5h2M2 20.5h2M6 20.5h4M14 20.5h5M23 20.5h2M27 20.5h1M29 20.5h3M36 20.5h3M3 21.5h1M9 21.5h1M11 21.5h4M17 21.5h2M20 21.5h1M23 21.5h2M26 21.5h1M29 21.5h1M31 21.5h1M38 21.5h1M2 22.5h1M6 22.5h1M8 22.5h3M15 22.5h1M19 22.5h1M21 22.5h2M25 22.5h1M27 22.5h3M31 22.5h8M2 23.5h1M4 23.5h2M12 23.5h2M15 23.5h1M19 23.5h3M23 23.5h4M30 23.5h1M33 23.5h1M35 23.5h1M37 23.5h1M2 24.5h2M6 24.5h1M8 24.5h3M12 24.5h1M16 24.5h4M22 24.5h2M26 24.5h1M28 24.5h4M37 24.5h2M2 25.5h1M4 25.5h1M9 25.5h1M12 25.5h1M14 25.5h1M16 25.5h2M23 25.5h3M28 25.5h1M30 25.5h3M38 25.5h1M2 26.5h1M4 26.5h3M8 26.5h4M15 26.5h2M18 26.5h2M22 26.5h1M27 26.5h1M32 26.5h3M36 26.5h3M2 27.5h2M7 27.5h1M10 27.5h1M12 27.5h2M16 27.5h1M18 27.5h1M20 27.5h2M23 27.5h5M33 27.5h1M35 27.5h1M37 27.5h1M2 28.5h1M4 28.5h2M7 28.5h2M11 28.5h1M17 28.5h3M26 28.5h4M31 28.5h1M33 28.5h1M35 28.5h1M37 28.5h2M2 29.5h1M4 29.5h1M6 29.5h1M10 29.5h1M13 29.5h1M17 29.5h2M22 29.5h2M25 29.5h2M28 29.5h2M31 29.5h1M38 29.5h1M2 30.5h1M4 30.5h3M8 30.5h2M12 30.5h2M15 30.5h2M22 30.5h1M27 30.5h8M36 30.5h1M10 31.5h3M15 31.5h1M18 31.5h2M21 31.5h1M24 31.5h4M30 31.5h1M34 31.5h2M2 32.5h7M10 32.5h1M17 32.5h3M23 32.5h1M26 32.5h1M30 32.5h1M32 32.5h1M34 32.5h2M37 32.5h2M2 33.5h1M8 33.5h1M11 33.5h2M17 33.5h2M21 33.5h1M23 33.5h1M26 33.5h1M28 33.5h1M30 33.5h1M34 33.5h1M37 33.5h2M2 34.5h1M4 34.5h3M8 34.5h1M10 34.5h2M14 34.5h3M19 34.5h1M22 34.5h1M25 34.5h1M27 34.5h8M36 34.5h1M2 35.5h1M4 35.5h3M8 35.5h1M10 35.5h4M15 35.5h1M19 35.5h3M24 35.5h3M29 35.5h1M31 35.5h2M34 35.5h2M2 36.5h1M4 36.5h3M8 36.5h1M10 36.5h3M14 36.5h4M19 36.5h1M22 36.5h2M26 36.5h1M28 36.5h2M33 36.5h1M36 36.5h3M2 37.5h1M8 37.5h1M10 37.5h4M16 37.5h2M21 37.5h1M23 37.5h1M25 37.5h1M30 37.5h1M32 37.5h1M34 37.5h2M38 37.5h1M2 38.5h7M10 38.5h2M13 38.5h4M19 38.5h1M22 38.5h1M27 38.5h1M31 38.5h8"/></svg></div><strong class="qr-title">Scan on iPhone / iPad</strong><small class="qr-sub">US$2.99 once · No subscription</small></div></div></div><p class="post-cta-note"><strong>US$2.99 once in the US · No subscription · 100% local keys.</strong> Android 8.0+ &amp; iOS 16+.</p><p class="post-cta-links"><a href="/#demo">Watch the demo · 2:45 →</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/alternatives/">Compare Clients</a><a href="/support/">Support &amp; FAQ</a></p></aside>
+<section class="related"><h2>Related reading</h2><ul><li><a href="/blog/pi-coding-agent-on-phone/">Running Pi Coding Agent on Your Phone Over SSH, tmux &amp; Mosh</a></li><li><a href="/blog/deepseek-cli-dsh-tui-on-phone/">Running DeepSeek CLI (dsh-tui) on Your Phone via SSH &amp; tmux</a></li><li><a href="/blog/zero-data-retention-ai-coding-ssh-phone/">Zero Data Retention (ZDR) AI Coding from Your Phone Over SSH</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="Footer"><a href="/docs/">Documentation</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/tools/mobile-ssh-setup/">SSH Setup Tool</a><a href="/tools/mosh-troubleshooter/">Mosh Troubleshooter</a><a href="/support/">Support & contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2026 Roamtty</span>
+<p class="tm">Claude Code, Codex, Grok, Antigravity, OpenCode, Pi, Oh My Pi and DeepSeek are trademarks of their respective owners; Roamtty is not affiliated with them. Google Play is a trademark of Google LLC. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← Swipe table horizontally →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

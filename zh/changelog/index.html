@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty 更新日志：iOS、Android 与桌面插件版本记录</title>
-<meta name="description" content="Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。">
+<meta name="description" content="Roamtty iOS 1.0.21、Android 0.1.24 与 roamtty-desktop v0.9.49 更新日志：长断网自动重连、外接键鼠/触控板/手写笔、16:10 主机卡、一键卸载与 8 款 AI CLI。">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/zh/changelog/">
 <link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/changelog/">
@@ -20,16 +20,16 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Roamtty 更新日志：iOS、Android 与桌面插件版本记录">
-<meta property="og:description" content="Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。">
+<meta property="og:description" content="Roamtty iOS 1.0.21、Android 0.1.24 与 roamtty-desktop v0.9.49 更新日志：长断网自动重连、外接键鼠/触控板/手写笔、16:10 主机卡、一键卸载与 8 款 AI CLI。">
 <meta property="og:url" content="https://roamtty.com/zh/changelog/">
 <meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roamtty 更新日志：iOS、Android 与桌面插件版本记录">
-<meta name="twitter:description" content="Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。">
+<meta name="twitter:description" content="Roamtty iOS 1.0.21、Android 0.1.24 与 roamtty-desktop v0.9.49 更新日志：长断网自动重连、外接键鼠/触控板/手写笔、16:10 主机卡、一键卸载与 8 款 AI CLI。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "item": "https://roamtty.com/zh/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "description": "Roamtty iOS、Android 与 roamtty-desktop 完整更新日志：支持 DeepSeek CLI 与 Oh My Pi（共 8 款官方 CLI）、创建前安装检测、主机依赖自动补齐、会话排序、内置 Tailscale 与虚拟主屏。", "url": "https://roamtty.com/zh/changelog/", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "升级到 iOS 1.0.19 / Android 0.1.21 后，主机端需要重新安装 roamtty-desktop 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。如果主机已经升级到 roamtty-desktop v0.9.43，本次客户端更新会直接复用；若是更早的插件版本，打开远程桌面或实时语音时仍会自动经 SSH 下载并核验 SHA-256 的 v0.9.43 二进制原子替换（主机无外网时由手机代下经 SFTP 上传）。"}}, {"@type": "Question", "name": "主机依赖自动检查会改动我的 Shell 配置或自动安装 AI 工具吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。依赖补齐只针对 Python 3、SQLite、端口查询工具以及 DeepSeek 压缩日志所需的 zstd，仅在添加主机开启自动安装或老主机首次主动用到相关功能时执行，后台轮询不安装；AI CLI 只做存在性检测，不会自动安装，也不会修改 .bashrc / .zshrc 等启动文件。"}}, {"@type": "Question", "name": "如何获取 Roamtty iOS 与 Android 的最新版本？", "acceptedAnswer": {"@type": "Answer", "text": "新版本会在 Google Play 与 App Store 审核通过后直接推送（双商店生效时间可能相差数小时至一天），主机端 roamtty-desktop 插件会在连接时自动同步升级。"}}, {"@type": "Question", "name": "升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 tmux / psmux 任务也不会中断。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "item": "https://roamtty.com/zh/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty 更新日志：iOS、Android 与桌面插件版本记录", "description": "Roamtty iOS 1.0.21、Android 0.1.24 与 roamtty-desktop v0.9.49 更新日志：长断网自动重连、外接键鼠/触控板/手写笔、16:10 主机卡、一键卸载与 8 款 AI CLI。", "url": "https://roamtty.com/zh/changelog/", "dateModified": "2026-12-27", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "roamtty-desktop v0.9.49 怎么升级，不想用时能干净卸载吗？", "acceptedAnswer": {"@type": "Answer", "text": "打开远程桌面或实时语音时，应用会自动经 SSH 下载并核验 SHA-256 的 roamtty-desktop 二进制完成原子升级（主机无外网时由手机代下经 SFTP 上传）。首次安装前会清楚展示改动目录与权限范围；后续在远程桌面操作 → 卸载此电脑上的桌面插件里即可一键停止并清理主机目录（Windows 端 v0.9.49 会先校验虚拟屏驱动归属，不误删已有驱动）。"}}, {"@type": "Question", "name": "主机依赖自动检查会改动我的 Shell 配置或自动安装 AI 工具吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。依赖补齐只针对 Python 3、SQLite、端口查询工具以及 DeepSeek 压缩日志所需的 zstd，仅在添加主机开启自动安装或老主机首次主动用到相关功能时执行，后台轮询不安装；AI CLI 只做存在性检测，不会自动安装，也不会修改 .bashrc / .zshrc 等启动文件。"}}, {"@type": "Question", "name": "如何获取 Roamtty iOS 与 Android 的最新版本？", "acceptedAnswer": {"@type": "Answer", "text": "新版本会在 Google Play 与 App Store 审核通过后直接推送（双商店生效时间可能相差数小时至一天），主机端 roamtty-desktop 插件会在连接时自动同步升级。"}}, {"@type": "Question", "name": "升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 tmux / psmux 任务也不会中断。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -44,6 +44,8 @@
 <summary class="toc-title">目录</summary>
 <ol>
 <li><a href="#summary">版本总览</a></li>
+<li><a href="#v2026-12-26">roamtty-desktop v0.9.49 与键鼠手写笔更新</a></li>
+<li><a href="#v2026-12-25">iOS 1.0.21 · Android 0.1.24 · v0.9.44</a></li>
 <li><a href="#v2026-12-22">iOS 1.0.19 · Android 0.1.21 · v0.9.43</a></li>
 <li><a href="#v2026-12-20">iOS 1.0.18（商店多语言）</a></li>
 <li><a href="#v2026-12-19">iOS 1.0.17 · Android 0.1.20 · v0.9.43</a></li>
@@ -60,7 +62,7 @@
 <h1>Roamtty 更新日志</h1>
 <p class="meta">iOS 16+ · Android 8.0+ · 主机插件 <code>roamtty-desktop</code>（macOS 13+、Linux X11/Wayland、Windows 10/11）。</p>
 
-<p>这里记录 <strong>Roamtty iOS</strong>、<strong>Roamtty Android</strong> 和主机端插件 <strong><code>roamtty-desktop</code></strong> 的历次版本更新。最新版本（<strong>iOS 1.0.19</strong>、<strong>Android 0.1.21</strong>，主机插件沿用 <strong><code>roamtty-desktop</code> v0.9.43</strong>）新增 <strong>DeepSeek CLI（<code>dsh-tui</code> / <code>dst</code>）</strong>与 <strong>Oh My Pi（<code>omp</code>）</strong>共 8 款官方 AI CLI 支持，在创建会话前检测主机安装状态，新增主机脚本依赖按需安装与老主机首次使用补检，加入 5 种会话排序、标准卡片置顶角标、终端右侧安全区防遮挡，并修复 Codex 大段命令、补丁或图片输入下的状态更新超时。</p>
+<p>这里记录 <strong>Roamtty iOS</strong>、<strong>Roamtty Android</strong> 和主机端插件 <strong><code>roamtty-desktop</code></strong> 的历次版本更新。最新商店正式版（<strong>iOS 1.0.21</strong>、<strong>Android 0.1.24</strong>）重点强化长时间 SSH 断网后的可见终端自动重连与内嵌“立即重试”，统一 iPad / 安卓平板与手机横屏布局，升级 <code>16:10</code> 拟真显示框主机卡与编辑风主机详情页，新增全屏桌面右上角常驻窗口/键盘入口、终端鼠标感知点击与 macOS 权限预检；已发布的主机插件 <strong><code>roamtty-desktop</code> v0.9.49</strong> 及配套客户端迭代则带来外接鼠标（含侧键 4/5 与 macOS 组合键滚轮）、iPad/MacBook 触控板、Apple Pencil / 安卓手写笔、单指双击拖拽、透明安装清单与一键卸载插件，以及 Antigravity <code>⌥M</code>（<code>Alt+M</code>）快捷指令。</p>
 
 <h2 id="summary">版本总览</h2>
 <div class="table-wrap"><table data-cols="5">
@@ -68,6 +70,8 @@
 <tr><th>发布日期</th><th>iOS</th><th>Android</th><th><code>roamtty-desktop</code></th><th>核心变更</th></tr>
 </thead>
 <tbody>
+<tr><td data-label="发布日期">2026-12-26</td><td data-label="iOS">下期推送</td><td data-label="Android">下期推送</td><td data-label="roamtty-desktop"><code>v0.9.49</code></td><td data-label="核心变更">原生外接鼠标（侧键 4/5 与 macOS 组合键滚轮）、iPad/MacBook 触控板、Apple Pencil 与安卓手写笔、单指双击拖拽、首次安装透明清单与一键卸载插件（Windows 按需服务 + 局域网/Tailnet 防火墙 + 驱动归属校验）、Antigravity <code>⌥M</code>（<code>Alt+M</code>）、iOS 长按选区与内存泄漏修复</td></tr>
+<tr><td data-label="发布日期">2026-12-25</td><td data-label="iOS"><code>1.0.21</code></td><td data-label="Android"><code>0.1.24</code></td><td data-label="roamtty-desktop"><code>v0.9.44</code></td><td data-label="核心变更">长断网可见终端自动恢复、切网即时唤醒与内嵌“立即重试”、Mosh 侧通道降级兜底、iPad 与安卓平板宽屏布局统一、<code>16:10</code> 拟真显示框主机卡与编辑风主机详情页、全屏桌面常驻窗口/键盘入口、终端鼠标感知点击与四方向键、macOS 权限预检与 KDE Plasma v1 授权保持</td></tr>
 <tr><td data-label="发布日期">2026-12-22</td><td data-label="iOS"><code>1.0.19</code></td><td data-label="Android"><code>0.1.21</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="核心变更">新增 DeepSeek CLI（<code>dsh-tui</code>）与 Oh My Pi（<code>omp</code>）共 8 款官方 CLI、创建前检测安装状态、缺失主机脚本依赖按需补齐、5 种会话排序与置顶角标、终端右侧防遮挡、修复 Codex 大输入状态超时</td></tr>
 <tr><td data-label="发布日期">2026-12-20</td><td data-label="iOS"><code>1.0.18</code></td><td data-label="Android"><code>0.1.20</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="核心变更">新增 14 种 App Store 商店语言（共 16 种），与 App 内 15 种界面语言对齐</td></tr>
 <tr><td data-label="发布日期">2026-12-19</td><td data-label="iOS"><code>1.0.17</code></td><td data-label="Android"><code>0.1.20</code></td><td data-label="roamtty-desktop"><code>v0.9.43</code></td><td data-label="核心变更">内置 Tailscale / Headscale 组网直连、远程桌面语音通话麦克风与 120fps 自适应高刷、单 SSH 跨主机同步与紧凑/标准会话列表、彩色图标终端切会话、继续会话智能排序</td></tr>
@@ -77,7 +81,55 @@
 <tr><td data-label="发布日期">2026-11–12</td><td data-label="iOS"><code>1.0.x</code></td><td data-label="Android"><code>0.1.x</code></td><td data-label="roamtty-desktop"><code>v0.9.x</code></td><td data-label="核心变更">6 大官方 AI CLI（Claude Code、Codex、Grok、Antigravity <code>agy</code>、OpenCode、Pi）、<code>agy</code> 与 Codex 全双工实时语音、原生 mosh v2、SFTP 与 <code>localhost</code> 预览、5 种界面语言</td></tr>
 </tbody>
 </table></div>
-<p>上一版 <code>1.0.12</code> / <code>0.1.14</code> 的架构改动与实机截图见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a>》，也可以直接查看<a href="/zh/docs/">完整使用文档</a>和<a href="/zh/support/">支持与常见问题</a>。</p>
+<p>上一版 <code>1.0.12</code> / <code>0.1.14</code> 的架构改动与实机截图见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a>》，外接键鼠/触控板/手写笔远程桌面实战见《<a href="/zh/blog/tablet-mouse-trackpad-stylus-remote-desktop/">iPad 与安卓平板外接鼠标、触控板与手写笔远程控电脑指南</a>》，也可以直接查看<a href="/zh/docs/">完整使用文档</a>和<a href="/zh/support/">支持与常见问题</a>。</p>
+
+<h2 id="v2026-12-26"><code>roamtty-desktop</code> v0.9.49 与外接键鼠 / 一键卸载更新（2026-12-26）</h2>
+<p>主机插件 <code>roamtty-desktop</code> <code>v0.9.49</code> 已正式发布并同步至两端最新主干，随下一期 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a> 与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 客户端更新一起推送。</p>
+
+<h3>外接鼠标、iPad / MacBook 触控板、Apple Pencil 与安卓手写笔</h3>
+<ul>
+<li><strong>硬件指针自动融合</strong>：在“屏幕触控”和“触控板指针”两种模式下均自动识别蓝牙 / USB 鼠标、iPad 妙控键盘 / MacBook 触控板、Apple Pencil 与安卓手写笔，支持 1:1 悬停、单光标融合（画面内自动隐藏本地重复指针）、即时拖拽、滚轮与双指连续滚动及触控板双指捏合缩放。</li>
+<li><strong>鼠标侧键 4/5 与 macOS 组合键滚轮（<code>v0.9.45</code>–<code>v0.9.49</code>）</strong>：跨 macOS、Linux（X11/Wayland）与 Windows 透传鼠标侧键 4（后退）与侧键 5（前进），在 macOS 保留 <code>Cmd+滚轮</code> 等修饰键滚轮操作并丢弃溢出滚轮增量。</li>
+<li><strong>单指双击拖拽</strong>：支持第二次按下不松直接滑动拖拽选文或移窗（触控模式立即拖拽，触控板模式 90 ms 稳定后拖拽），并修复 iOS 双指双击缩放回退与边缘手势失效。</li>
+</ul>
+
+<h3>桌面插件透明安装清单、Windows 按需服务与一键卸载</h3>
+<ul>
+<li><strong>首次安装透明披露卡片</strong>：首次部署 <code>roamtty-desktop</code> 前明确展示写入目录（<code>~/.roamtty</code>、macOS <code>LaunchAgents</code> 或 Windows <code>ProgramData</code>）、macOS Apple Developer ID 公证签名、Linux 普通用户按需直跑（无常驻服务、不改防火墙）及 Windows 服务/防火墙范围。</li>
+<li><strong>Windows 按需服务与窄口径防火墙（<code>v0.9.46</code>–<code>v0.9.49</code>）</strong>：Windows 服务改为按需唤醒、无开机自启；UDP 60000–61000 防火墙规则严格限定在本地内网与 Tailnet 网段（<code>fe80::/64</code>、私网与 Tailscale，绝不暴露公网）。</li>
+<li><strong>一键卸载与驱动归属校验</strong>：在远程桌面<strong>操作</strong>菜单内支持一键卸载主机插件；Windows 端 <code>v0.9.49</code> 卸载前会核验虚拟屏驱动归属，保留非 Roamtty 创建或共享的驱动与证书，遇到驱动占用时保留清理记录供安全重试。</li>
+</ul>
+
+<h3>Antigravity <code>⌥M</code> 快捷指令与终端细节修复</h3>
+<ul>
+<li><strong>Antigravity <code>⌥M</code>（<code>Alt+M</code>）</strong>：双端小幽灵 Antigravity CLI 快捷指令环新增 <code>⌥M</code>（发送 <code>ESC m</code>），一键立即发送队列中等待的消息。</li>
+<li><strong>终端选区、Codex Hook 与资源清理修复</strong>：优化 iOS 终端长按框选文字与弹出键盘时的侧滑返回；修复会话刷新遮挡筛选胶囊、进一步压缩 Codex 工具状态上报耗时；修复已关闭终端在主机网格和会话卡中残留的内存泄漏、关闭端口预览时的清理竞态，以及 Android 图片附件 PNG 转换与超大图解码保护。</li>
+</ul>
+
+<h2 id="v2026-12-25">iOS 1.0.21 · Android 0.1.24 · <code>roamtty-desktop</code> v0.9.44（2026-12-25）</h2>
+<p>已在 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a>（iOS <code>1.0.21</code>）与 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a>（Android <code>0.1.24</code>）正式上线。</p>
+
+<h3>长断网可见终端自动恢复与 Mosh 稳定性</h3>
+<ul>
+<li><strong>长时间断网持续自动重连</strong>：长时间 SSH 或移动网络中断后回到前景，可见终端会持续自动重连，不再因短时重试预算耗尽而停在报错态。</li>
+<li><strong>后台同步不打断重连与切网即时唤醒</strong>：背景会话标题与元数据同步不再干扰进行中的终端恢复；Wi-Fi 与蜂窝网络恢复或切换时立即触发挂起的重连。</li>
+<li><strong>内嵌“立即重试”与 Mosh 降级兜底</strong>：重连等待超过 10 秒时，可直接在终端进度提示卡内点击<strong>立即重试</strong>；自动淘汰连接池中的失效 SSH 控制连接，Mosh 侧通道降级时平滑回退到主机快照。</li>
+</ul>
+
+<h3>平板宽屏统一、16:10 拟真主机卡与编辑风主机详情页</h3>
+<ul>
+<li><strong>iPad 与安卓平板宽屏对齐</strong>：所有页面在 iPad 与安卓平板上与手机横屏统一宽屏排版，横屏主机状态筛选移入顶部 <code>HomeCompactBar</code> 与会话筛选保持一致。</li>
+<li><strong><code>16:10</code> 拟真显示框主机卡</strong>：升级主机卡片为端正的 <code>16:10</code> 显示框并提亮各系统桌面预览，同时为纯命令行无头主机保留专属终端插画。</li>
+<li><strong>主机详情页视觉重构</strong>：采用编辑感标签栏、实体触感指标卡片与状态栏无缝衔接的柔和氛围背景。</li>
+</ul>
+
+<h3>全屏桌面常驻快捷入口、终端鼠标感知点击与 macOS / KDE 权限</h3>
+<ul>
+<li><strong>全屏右上角常驻窗口与键盘按钮</strong>：小幽灵隐藏时，右上角仍常驻<strong>窗口</strong>（轻点看窗口总览，长按开窗口菜单或将主屏窗口移入虚拟屏）与<strong>键盘</strong>按钮；轻点小幽灵展开精简后的 5 项悬浮坞（<strong>显示</strong>、<strong>文件</strong>、<strong>通话</strong>、<strong>锁屏</strong>、<strong>设置</strong>）。</li>
+<li><strong>终端鼠标感知点击与四方向键</strong>：在开启鼠标追踪的 TUI 中将有效轻点转为单次鼠标左键点击（同时保留编辑与选区手势），提供一次性左键点击选项，并将四个方向键集中排布在小幽灵旁。</li>
+<li><strong>macOS 权限预检与 KDE Plasma v1 授权保持（<code>v0.9.44</code>）</strong>：创建虚拟屏前先检查 macOS 屏幕录制与辅助功能权限（<code>doctor --json --request-permissions</code>），撤销权限后自动复检；在不支持 <code>restore_token</code> 的 KDE Plasma v1 后端上直接复用当前 RemoteDesktop 授权会话。</li>
+<li><strong>Agent 与终端性能</strong>：Antigravity（<code>agy</code>）上下文进度条对齐模型自动压缩阈值（Gemini Neon/Carbon 默认 512k），紧凑分组在全部 5 种排序下均优先置顶“运行中”会话，压缩纯文本回滚缓冲并合并滚动回调。</li>
+</ul>
 
 <h2 id="v2026-12-22">iOS 1.0.19 · Android 0.1.21 · <code>roamtty-desktop</code> v0.9.43（2026-12-22）</h2>
 <p>本期同步推送 Android <code>0.1.21</code>（<a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a>）与 iOS <code>1.0.19</code>（<a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a>，各区商店审核生效时间略有先后）。主机端远程桌面插件继续使用 <code>roamtty-desktop</code> <code>v0.9.43</code>，已升级过插件的主机无需重复安装。</p>
@@ -183,8 +235,8 @@
 </ul>
 
 <h2 id="faq">常见问题</h2>
-<details><summary>升级到 iOS 1.0.19 / Android 0.1.21 后，主机端需要重新安装 roamtty-desktop 吗？</summary>
-<p>不需要。如果主机已经升级到 <code>roamtty-desktop</code> <code>v0.9.43</code>，本次客户端更新会直接复用；若是更早的插件版本，打开远程桌面或实时语音时仍会自动经 SSH 下载并核验 SHA-256 的 <code>v0.9.43</code> 二进制原子替换（主机无外网时由手机代下经 SFTP 上传）。</p></details>
+<details><summary>roamtty-desktop v0.9.49 怎么升级，不想用时能干净卸载吗？</summary>
+<p>打开远程桌面或实时语音时，应用会自动经 SSH 下载并核验 SHA-256 的 <code>roamtty-desktop</code> 二进制完成原子升级（主机无外网时由手机代下经 SFTP 上传）。首次安装前会清楚展示改动目录与权限范围；后续在远程桌面<strong>操作 → 卸载此电脑上的桌面插件</strong>里即可一键停止并清理主机目录（Windows 端 <code>v0.9.49</code> 会先校验虚拟屏驱动归属，不误删已有驱动）。</p></details>
 <details><summary>主机依赖自动检查会改动我的 Shell 配置或自动安装 AI 工具吗？</summary>
 <p>不会。依赖补齐只针对 <code>Python 3</code>、<code>SQLite</code>、端口查询工具以及 DeepSeek 压缩日志所需的 <code>zstd</code>，仅在添加主机开启自动安装或老主机首次主动用到相关功能时执行，后台轮询不安装；AI CLI 只做存在性检测，不会自动安装，也不会修改 <code>.bashrc</code> / <code>.zshrc</code> 等启动文件。</p></details>
 <details><summary>如何获取 Roamtty iOS 与 Android 的最新版本？</summary>

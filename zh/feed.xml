@@ -5,14 +5,22 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>iPad 与安卓平板外接鼠标、触控板与手写笔远程控电脑指南</title>
+    <link href="https://roamtty.com/zh/blog/tablet-mouse-trackpad-stylus-remote-desktop/"/>
+    <id>https://roamtty.com/zh/blog/tablet-mouse-trackpad-stylus-remote-desktop/</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>用 iPad 或安卓平板配外接鼠标（含侧键 4/5）、妙控键盘触控板、Apple Pencil 或手写笔经 SSH 虚拟主屏远程控 Mac / Windows / Linux，单光标融合且零公网端口。</summary>
+  </entry>
   <entry>
     <title>零数据留存（ZDR）手机 AI 编程：OpenRouter ZDR 与直连 SSH</title>
     <link href="https://roamtty.com/zh/blog/zero-data-retention-ai-coding-ssh-phone/"/>
     <id>https://roamtty.com/zh/blog/zero-data-retention-ai-coding-ssh-phone/</id>
     <published>2026-12-23T00:00:00Z</published>
-    <updated>2026-12-23T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>结合 OpenRouter Verified ZDR、AWS Bedrock/Vertex 或本地 Ollama 与直连 Tailscale SSH、纯本地手机终端，堵住代码、提示词与密钥在云端中转泄漏的三道关口。</summary>
   </entry>
   <entry>
@@ -20,7 +28,7 @@
     <link href="https://roamtty.com/zh/blog/oh-my-pi-omp-on-phone/"/>
     <id>https://roamtty.com/zh/blog/oh-my-pi-omp-on-phone/</id>
     <published>2026-12-23T00:00:00Z</published>
-    <updated>2026-12-23T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>在 iPhone 或 Android 上通过 Tailscale + SSH + tmux/psmux + mosh 远程运行 Oh My Pi（omp），支持 Rust 内核、Hashline、多模型路由与 omp-ext.js 状态同步。</summary>
   </entry>
   <entry>
@@ -28,7 +36,7 @@
     <link href="https://roamtty.com/zh/blog/deepseek-cli-dsh-tui-on-phone/"/>
     <id>https://roamtty.com/zh/blog/deepseek-cli-dsh-tui-on-phone/</id>
     <published>2026-12-23T00:00:00Z</published>
-    <updated>2026-12-23T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>在 iPhone 或 Android 上经 Tailscale + SSH + tmux + mosh 直连主机运行 DeepSeek CLI（dsh-tui / dst），原生支持 .jsonl.zstd 用量解析、桌面续接与零端口暴露。</summary>
   </entry>
   <entry>
@@ -36,7 +44,7 @@
     <link href="https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/"/>
     <id>https://roamtty.com/zh/blog/parallel-ai-coding-agents-git-worktree-tmux/</id>
     <published>2026-12-22T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>用 git worktree 与 tmux 窗口并行运行 Claude Code、Codex 与 OpenCode，避开文件冲突与 .env 缺失坑，并在手机上统一巡检全部会话。</summary>
   </entry>
   <entry>
@@ -44,7 +52,7 @@
     <link href="https://roamtty.com/zh/blog/ghostty-tmux-ssh-ai-coding/"/>
     <id>https://roamtty.com/zh/blog/ghostty-tmux-ssh-ai-coding/</id>
     <published>2026-12-22T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>解决 Ghostty 连接 SSH 报错 xterm-ghostty 未知终端，配置 tmux 真彩色与剪贴板同步，离开电脑后在手机上继续运行 AI 编程会话。</summary>
   </entry>
   <entry>
@@ -52,7 +60,7 @@
     <link href="https://roamtty.com/zh/blog/claude-code-codex-alerts-context-usage-on-phone/"/>
     <id>https://roamtty.com/zh/blog/claude-code-codex-alerts-context-usage-on-phone/</id>
     <published>2026-12-22T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>离开电脑跑 Claude Code 与 Codex 时如何处理审批卡住、上下文膨胀与 5 小时配额耗尽：对比官方推送、Hook 脚本与本地直连监控方案。</summary>
   </entry>
   <entry>
@@ -60,7 +68,7 @@
     <link href="https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/"/>
     <id>https://roamtty.com/zh/blog/switch-ai-coding-clis-without-vendor-lock-in/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-23T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>遇到限额、拒答或模型波动时不用中断开发：在同一台主机上并行保留 Claude Code、Codex、agy、OpenCode 与 Pi，共享仓库上下文并在手机端一键切换会话。</summary>
   </entry>
   <entry>
@@ -68,7 +76,7 @@
     <link href="https://roamtty.com/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/"/>
     <id>https://roamtty.com/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-23T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>不让自动执行的 Claude Code、Codex 或 OpenCode 碰主力电脑的密钥和文件：用廉价 Linux VPS 或本地虚拟机做沙箱，配合 Tailscale、tmux 和 mosh 从手机直连管理。</summary>
   </entry>
   <entry>
@@ -84,7 +92,7 @@
     <link href="https://roamtty.com/zh/blog/mac-mini-ai-agent-server-tailscale/"/>
     <id>https://roamtty.com/zh/blog/mac-mini-ai-agent-server-tailscale/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>把 Apple Silicon Mac mini 配置成 24 小时无头 AI 编程母舰：pmset 防休眠、内置 Tailscale 直连、tmux/mosh 保活跑 Claude Code 与 Codex，免显卡欺骗器解锁虚拟主屏。</summary>
   </entry>
   <entry>
@@ -100,7 +108,7 @@
     <link href="https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/"/>
     <id>https://roamtty.com/zh/blog/claude-remote-control-api-key-bedrock-ssh/</id>
     <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-23T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>官方 claude remote-control 不支持 ANTHROPIC_API_KEY、Amazon Bedrock 与 Vertex AI。通过 Tailscale + SSH + tmux + mosh 在手机直连原机跑任意认证模式的 Claude Code。</summary>
   </entry>
   <entry>
@@ -108,7 +116,7 @@
     <link href="https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/windows-ssh-psmux-ai-coding-on-phone/</id>
     <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>用手机经 Tailscale 与 SSH 直连 Windows 10/11 运行 Claude Code、Codex 与 agy：对比原生 OpenSSH + psmux 与 WSL2 mosh、修复管理员公钥 icacls 权限并开启虚拟主屏。</summary>
   </entry>
   <entry>
@@ -124,7 +132,7 @@
     <link href="https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/"/>
     <id>https://roamtty.com/zh/blog/ipad-ssh-mosh-ai-coding/</id>
     <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>用 iPad 跑 SSH、原生 mosh 与 tmux 远程驱动电脑里的 Claude Code、Codex 与 OpenCode：对比 Roamtty（US$2.99 买断）、Blink Shell 与 Prompt 3，附双列布局与虚拟主屏。</summary>
   </entry>
   <entry>
@@ -132,7 +140,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。</summary>
   </entry>
   <entry>
@@ -140,7 +148,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。</summary>
   </entry>
   <entry>
@@ -148,7 +156,7 @@
     <link href="https://roamtty.com/zh/blog/mobile-ssh-clients-compared/"/>
     <id>https://roamtty.com/zh/blog/mobile-ssh-clients-compared/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>对比 Termius、Blink Shell、Moshi、TermRover、Prompt 3、ConnectBot、Termux 与 Roamtty，按收费模式、mosh、AI Agent 与远程桌面帮你选到顺手的手机终端。</summary>
   </entry>
   <entry>
@@ -156,7 +164,7 @@
     <link href="https://roamtty.com/zh/blog/mobile-computer-use-2fa-login/"/>
     <id>https://roamtty.com/zh/blog/mobile-computer-use-2fa-login/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>外出用手机指挥 AI Agent 做浏览器自动化，遇到账号登录、OAuth 授权或二次验证时，怎么在终端里拉出远程桌面画中画亲自接管。</summary>
   </entry>
   <entry>
@@ -164,7 +172,7 @@
     <link href="https://roamtty.com/zh/blog/codex-cli-on-phone/"/>
     <id>https://roamtty.com/zh/blog/codex-cli-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>Codex CLI 有手机远程控制吗？通过 Tailscale + SSH + tmux + mosh 在 iPhone 或 Android 直连电脑或无头 Linux 跑 Codex，支持全双工语音、额度监控与桌面续接。</summary>
   </entry>
   <entry>
@@ -172,7 +180,7 @@
     <link href="https://roamtty.com/zh/blog/claude-code-codex-on-phone/"/>
     <id>https://roamtty.com/zh/blog/claude-code-codex-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>外出不带电脑时，在手机上使用 Claude Code、Codex 与 Antigravity（agy）的三种常见做法：官方远程控制、云端沙箱与直连本机 SSH + tmux + mosh。</summary>
   </entry>
   <entry>
@@ -180,7 +188,7 @@
     <link href="https://roamtty.com/zh/blog/build-mobile-apps-on-phone/"/>
     <id>https://roamtty.com/zh/blog/build-mobile-apps-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>家里常开一台 Mac、手头一部手机加 Roamtty：语音提需求、传截图修 UI、远端编译、内网 OTA 装包真机验收，一套能跑通的移动 App 迭代链路。</summary>
   </entry>
   <entry>
@@ -188,7 +196,7 @@
     <link href="https://roamtty.com/zh/blog/antigravity-cli-on-phone/"/>
     <id>https://roamtty.com/zh/blog/antigravity-cli-on-phone/</id>
     <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>在 iPhone 或 Android 上使用 Antigravity CLI（agy）与 /voice 实时语音模式：对比 --remote-control 与直连 SSH + tmux + mosh 全双工语音桥接，支持无头 Linux 与 5G 切网不断话。</summary>
   </entry>
   <entry>
@@ -196,7 +204,7 @@
     <link href="https://roamtty.com/zh/blog/tailscale-ssh-tmux-phone-guide/"/>
     <id>https://roamtty.com/zh/blog/tailscale-ssh-tmux-phone-guide/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>不暴露公网端口、不走第三方中转，用 Tailscale、SSH、tmux 和 mosh 把家里或公司的电脑接进手机，随时继续跑 Claude Code、Codex 与 agy。</summary>
   </entry>
   <entry>
@@ -220,7 +228,7 @@
     <link href="https://roamtty.com/zh/blog/voice-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/voice-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>不想在手机小键盘上敲长需求？对比系统听写、官方 App 语音模式与直连主机的全双工实时语音（agy 与 Codex CLI），附移动语音开发的实用习惯。</summary>
   </entry>
   <entry>
@@ -228,7 +236,7 @@
     <link href="https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面怎么办？对比 VNC/RDP、RustDesk、Moonlight 与基于 SSH 引导的远程桌面方案。</summary>
   </entry>
   <entry>
@@ -236,7 +244,7 @@
     <link href="https://roamtty.com/zh/blog/preview-remote-localhost-on-phone/"/>
     <id>https://roamtty.com/zh/blog/preview-remote-localhost-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-15T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>远程服务器上的前端开发服务只监听 127.0.0.1？对比绑定 0.0.0.0、SSH 本地转发、Tailscale Serve 与 Roamtty 一键端口预览的适用场景。</summary>
   </entry>
   <entry>

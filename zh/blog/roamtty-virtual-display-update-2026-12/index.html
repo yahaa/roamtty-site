@@ -29,7 +29,7 @@
 <meta name="twitter:title" content="Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构">
 <meta name="twitter:description" content="Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构", "item": "https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构", "description": "Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。", "url": "https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/", "wordCount": 2472, "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "主机端如何升级到 roamtty-desktop v0.9.22 以使用手机虚拟屏？", "acceptedAnswer": {"@type": "Answer", "text": "无需手动敲命令。把手机端更新到 iOS 1.0.11 或 Android 0.1.13 后，打开对应主机的远程桌面时会自动检测旧版本，经 SSH 拉取经过 SHA-256 校验的 v0.9.22 二进制文件并完成替换。Windows 主机如需支持锁屏与 Winlogon 解锁，请以管理员身份运行一次 roamtty-desktop.exe install。"}}, {"@type": "Question", "name": "纯 SSH 系统解锁会把电脑密码传到服务器或经 UDP 发送吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。Roamtty 没有任何后端服务器；保存的密码仅加密存于手机硬件级 iOS Keychain 或 Android Keystore 中，每次发送前需先通过本机生物识别验证，且 UNLOCK 指令在传输层禁止走 UDP，只通过已验证主机指纹的 SSH 加密通道发送给你的电脑。"}}, {"@type": "Question", "name": "开启手机虚拟屏后，还能切回原物理显示器或把主屏窗口挪过来吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。在全屏桌面点开右侧小幽灵进入显示浮窗，即可在“手机虚拟屏”和原物理显示器间一键切换；点开窗口浮窗则能勾选原主屏上的单个或全部窗口，直接移入手机虚拟屏操作。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构", "item": "https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"}]}, {"@type": "BlogPosting", "headline": "Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构", "description": "Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。", "url": "https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/", "wordCount": 2472, "datePublished": "2026-12-10", "dateModified": "2026-12-27", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "主机端如何升级到 roamtty-desktop v0.9.22 以使用手机虚拟屏？", "acceptedAnswer": {"@type": "Answer", "text": "无需手动敲命令。把手机端更新到 iOS 1.0.11 或 Android 0.1.13 后，打开对应主机的远程桌面时会自动检测旧版本，经 SSH 拉取经过 SHA-256 校验的 v0.9.22 二进制文件并完成替换。Windows 主机如需支持锁屏与 Winlogon 解锁，请以管理员身份运行一次 roamtty-desktop.exe install。"}}, {"@type": "Question", "name": "纯 SSH 系统解锁会把电脑密码传到服务器或经 UDP 发送吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。Roamtty 没有任何后端服务器；保存的密码仅加密存于手机硬件级 iOS Keychain 或 Android Keystore 中，每次发送前需先通过本机生物识别验证，且 UNLOCK 指令在传输层禁止走 UDP，只通过已验证主机指纹的 SSH 加密通道发送给你的电脑。"}}, {"@type": "Question", "name": "开启手机虚拟屏后，还能切回原物理显示器或把主屏窗口挪过来吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。在全屏桌面点开右侧小幽灵进入显示浮窗，即可在“手机虚拟屏”和原物理显示器间一键切换；点开窗口浮窗则能勾选原主屏上的单个或全部窗口，直接移入手机虚拟屏操作。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -46,7 +46,7 @@
 <p class="meta"><time datetime="2026-12-10">2026 年 12 月 10 日</time></p>
 <figure class="post-cover"><img src="/assets/og/blog-roamtty-virtual-display-update-2026-12.jpg?v=3f21edf4e7" width="1200" height="630" fetchpriority="high" alt="Roamtty 2026 年 12 月更新：手机虚拟屏、系统解锁与卡片重构"></figure>
 <p>Roamtty 2026 年 12 月更新包含 <strong>iOS 1.0.11</strong>、<strong>Android 0.1.13</strong> 和主机端插件 <strong><code>roamtty-desktop</code> v0.9.22</strong>。本次新增覆盖 macOS、Linux X11 和 Windows 的独立手机虚拟屏、可自由 2D 缩放的终端画中画、带 4 档帧率和一键锁屏的右侧液态玻璃悬浮坞，以及纯 SSH 三层系统解锁、单行紧凑 S3 会话卡片、固定顺序主机卡片和重排后的 7-Agent 快捷指令。</p>
-<p class="note">已有更新版本：查看更新日志中的 <a href="/zh/changelog/#v2026-12-22">iOS 1.0.19 / Android 0.1.21 / <code>roamtty-desktop</code> v0.9.43</a> 以及《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">iOS 1.0.12 / Android 0.1.14 Wayland 与 5G 更新</a>》。</p>
+<p class="note">已有更新版本：查看更新日志中的 <a href="/zh/changelog/">iOS 1.0.21 / Android 0.1.24 / <code>roamtty-desktop</code> v0.9.49</a> 以及《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">iOS 1.0.12 / Android 0.1.14 Wayland 与 5G 更新</a>》。</p>
 
 <h2 id="virtual-display">手机虚拟屏、自由 2D 画中画与液态玻璃坞</h2>
 <div class="pair">
@@ -56,7 +56,7 @@
 <p>在终端上方，无边框画中画支持任意拖动宽高和位置，虚拟屏分辨率会跟着实时同步，弹出输入法键盘也不错位。轻点画面呼出自动隐藏的视频内控件，长按终端桌面图标直接进全屏。全屏下点右侧小幽灵会展开与终端工具栏等大的液态玻璃胶囊坞（<code>48dp</code>/<code>48pt</code>，横屏自动切双列），放了<strong>显示</strong>、<strong>窗口</strong>、<strong>键盘</strong>、<strong>文件</strong>、一键<strong>锁屏</strong>和<strong>设置</strong> 6 项功能，并加入 <strong>4 档帧率</strong>（<code>30 / 60 / 90 / 120</code>）、弹出键盘时自动把输入区域移到键盘上方，以及 iOS 全屏虚拟屏下的左边缘右滑返回。</p>
 </div>
 <figure>
-<img src="/assets/screens/pip-zh.webp?v=5f6f4d5611" width="900" height="1800" loading="lazy" alt="Roamtty 终端内可自由 2D 缩放的无边框手机虚拟屏画中画小窗">
+<img src="/assets/screens/pip-zh.webp?v=5f6f4d5611" width="900" height="1956" loading="lazy" alt="Roamtty 终端内可自由 2D 缩放的无边框手机虚拟屏画中画小窗">
 <figcaption>实机界面：终端内自由 2D 缩放无边框画中画并实时同步虚拟屏，长按进入全屏。</figcaption>
 </figure>
 </div>
@@ -82,8 +82,8 @@
 <p>会话卡片改用单行紧凑布局（S3）：底部左侧显示“状态 + 耗时”，右侧用纯文本显示“上下文占用 + 累计 Token”，并成同一横行。去掉多余的 <code>mosh</code>/<code>tmux</code> 标签、底部进度条、列表通话角标和行内按钮后，点卡片任意位置就能直接进终端。运行中的任务仍留在顶部<strong>运行中</strong>分区，配陶土色彗星跑马灯图标环。</p>
 <p>16:9 主机卡片统一改为 <code>1dp</code>/<code>1pt</code> 边框，桌面活跃连接时加粗到 <code>2dp</code>/<code>2pt</code> 绿或琥珀色。纯命令行无头主机不再显示平灰块，而是按系统着色的波浪纹背景配 <code>&gt;_</code> 终端徽标；主机列表改为按保存顺序固定排列，不再因为最近访问而上下跳动。</p>
 <div class="figs">
-<figure><img src="/assets/screens/sessions-zh.webp?v=f64a53a60b" width="900" height="1800" loading="lazy" alt="Roamtty 单行紧凑 S3 会话卡片与运行中彗星跑马灯高亮"><figcaption>S3 单行紧凑会话卡片与运行中高亮</figcaption></figure>
-<figure><img src="/assets/screens/hosts-zh.webp?v=5c1a551c52" width="900" height="1800" loading="lazy" alt="Roamtty 固定顺序 16:9 主机屏幕卡片、统一边框与无头波浪纹背景"><figcaption>固定顺序 16:9 主机卡片与无头波浪纹</figcaption></figure>
+<figure><img src="/assets/screens/sessions-zh.webp?v=f64a53a60b" width="900" height="1956" loading="lazy" alt="Roamtty 单行紧凑 S3 会话卡片与运行中彗星跑马灯高亮"><figcaption>S3 单行紧凑会话卡片与运行中高亮</figcaption></figure>
+<figure><img src="/assets/screens/hosts-zh.webp?v=5c1a551c52" width="900" height="1956" loading="lazy" alt="Roamtty 固定顺序 16:9 主机屏幕卡片、统一边框与无头波浪纹背景"><figcaption>固定顺序 16:9 主机卡片与无头波浪纹</figcaption></figure>
 </div>
 
 <h2 id="quick-commands">7 款 AI Agent 快捷指令重排</h2>
@@ -92,7 +92,7 @@
 <p>在终端里长按右侧小幽灵，会弹出对应当前前台 AI CLI 的快捷指令。我们按手机 SSH + <code>tmux</code> 的实际使用情况逐个复核了全部 <strong>7 款 Agent 快捷指令</strong>：统一成 7 项，把最常用的 <code>⇧Tab</code> 固定在正左中轴（第 4 项）、<code>^C</code> 放在紧挨其下的第 5 项，去掉会和 tmux 默认前缀冲突的 <code>^B</code> 以及被 Roamtty OSC 52 防护拦截的远端剪贴板组合键，并更新了全部 5 种界面语言（简中、繁中、English、日本語、한국어）的标签与说明。</p>
 </div>
 <figure>
-<img src="/assets/screens/ring-zh.webp?v=831933da73" width="900" height="1800" loading="lazy" alt="Roamtty 长按右侧小幽灵弹出的统一 7 项 AI Agent 快捷指令">
+<img src="/assets/screens/ring-zh.webp?v=831933da73" width="900" height="1956" loading="lazy" alt="Roamtty 长按右侧小幽灵弹出的统一 7 项 AI Agent 快捷指令">
 <figcaption>7 款官方 AI CLI 统一 7 项快捷指令，中轴固定 Shift+Tab 与 Ctrl+C，无 tmux 冲突。</figcaption>
 </figure>
 </div>

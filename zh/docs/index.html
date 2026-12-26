@@ -29,7 +29,7 @@
 <meta name="twitter:title" content="Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面">
 <meta name="twitter:description" content="Roamtty 完整使用文档：主机准备与插件自动安装、桌面 tmux 多窗口续接、官方 AI Agent 配额与语音、虚拟主屏与 Wayland 远程桌面、Tailscale 组网。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "item": "https://roamtty.com/zh/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "description": "Roamtty 完整使用文档：主机准备与插件自动安装、桌面 tmux 多窗口续接、官方 AI Agent 配额与语音、虚拟主屏与 Wayland 远程桌面、Tailscale 组网。", "url": "https://roamtty.com/zh/docs/", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可选：在主机本地查看 SHA-256 指纹", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "自建 Headscale（不依赖 Tailscale 账号）", "acceptedAnswer": {"@type": "Answer", "text": "准备一台带公网 IP 的 VPS 和域名（如 hs.example.com），放行 TCP 80 / 443： wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb 编辑 /etc/headscale/config.yaml： server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # 不能与 server_url 同域名 用 Caddy 反代 HTTPS（/etc/caddy/Caddyfile）： hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h 主机：sudo tailscale up --login-server https://hs.example.com --authkey <密钥> 手机：在 Tailscale 客户端填入自定义服务器 https://hs.example.com 并完成认证。"}}, {"@type": "Question", "name": "自建 DERP 中继（降低国内延迟）", "acceptedAnswer": {"@type": "Answer", "text": "如果已经用 Headscale，可直接在 config.yaml 开启内置 DERP 并放行 UDP 3478： derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] 使用 Tailscale 官方服务或部署独立中继（含国内高位端口与无域名 IP 方案），见《自建 DERP 中继教程》。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "item": "https://roamtty.com/zh/docs/"}]}, {"@type": "TechArticle", "headline": "Roamtty 使用文档：SSH、mosh、tmux、实时语音与远程桌面", "description": "Roamtty 完整使用文档：主机准备与插件自动安装、桌面 tmux 多窗口续接、官方 AI Agent 配额与语音、虚拟主屏与 Wayland 远程桌面、Tailscale 组网。", "url": "https://roamtty.com/zh/docs/", "dateModified": "2026-12-27", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/docs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可选：在主机本地查看 SHA-256 指纹", "acceptedAnswer": {"@type": "Answer", "text": "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done"}}, {"@type": "Question", "name": "自建 Headscale（不依赖 Tailscale 账号）", "acceptedAnswer": {"@type": "Answer", "text": "准备一台带公网 IP 的 VPS 和域名（如 hs.example.com），放行 TCP 80 / 443： wget -O headscale.deb https://github.com/juanfont/headscale/releases/download/v0.29.5/headscale_0.29.5_linux_amd64.deb sudo apt install ./headscale.deb 编辑 /etc/headscale/config.yaml： server_url: https://hs.example.com listen_addr: 127.0.0.1:8080 dns: magic_dns: true base_domain: ts.example.net # 不能与 server_url 同域名 用 Caddy 反代 HTTPS（/etc/caddy/Caddyfile）： hs.example.com { reverse_proxy 127.0.0.1:8080 } sudo systemctl enable --now headscale && sudo systemctl reload caddy sudo headscale users create me sudo headscale preauthkeys create --user 1 --reusable --expiration 24h 主机：sudo tailscale up --login-server https://hs.example.com --authkey <密钥> 手机：在 Tailscale 客户端填入自定义服务器 https://hs.example.com 并完成认证。"}}, {"@type": "Question", "name": "自建 DERP 中继（降低国内延迟）", "acceptedAnswer": {"@type": "Answer", "text": "如果已经用 Headscale，可直接在 config.yaml 开启内置 DERP 并放行 UDP 3478： derp: server: enabled: true region_id: 999 region_code: \"headscale\" region_name: \"Headscale Embedded DERP\" verify_clients: true stun_listen_addr: \"0.0.0.0:3478\" private_key_path: /var/lib/headscale/derp_server_private.key automatically_add_embedded_derp_region: true ipv4: 203.0.113.10 urls: - https://controlplane.tailscale.com/derpmap/default paths: [] 使用 Tailscale 官方服务或部署独立中继（含国内高位端口与无域名 IP 方案），见《自建 DERP 中继教程》。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -84,7 +84,7 @@
 <p>按各自官方文档安装 <code>claude</code>、<code>codex</code>、<code>grok</code>、<code>agy</code>、<code>opencode</code>、<code>pi</code>、<code>omp</code> 或 <code>dsh-tui</code>（短别名 <code>dst</code>），并<strong>先在主机本地登录一次</strong>。Roamtty 不自带模型额度，也不经手账号或 API Key。</p>
 <p><code>tmux</code>（Windows 下为 <code>psmux</code>）与 <code>mosh</code> 可直接在主机卡片的 <strong>⋮ → 安装插件</strong> 里一键安装（Linux 自动调用包管理器，macOS 识别 Homebrew / MacPorts，Windows 通过 winget 安装 <code>psmux</code>）。</p>
 </div>
-<figure><img src="/assets/screens/hosts-zh.webp?v=5c1a551c52" width="900" height="1800" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
+<figure><img src="/assets/screens/hosts-zh.webp?v=5c1a551c52" width="900" height="1956" loading="lazy" alt="主机列表"><figcaption>主机列表</figcaption></figure>
 </div>
 
 <h2 id="hosts">添加主机</h2>
@@ -94,7 +94,7 @@
 <li><strong>认证方式</strong>：支持密码（仅主动勾选时加密保存在本机）、私钥（Ed25519 / RSA，支持 OpenSSH / PEM 与加密私钥，私钥口令永不落盘）以及交互式认证。</li>
 <li><strong>会话模式、插件与脚本依赖自动安装</strong>：保持默认的 <strong>tmux</strong>（Windows 主机自动对应 <code>psmux</code>）；添加主机默认开启幂等自动安装缺失的 <code>tmux</code>/<code>psmux</code>、<code>mosh</code> 及主机脚本依赖（<code>Python 3</code>、<code>SQLite</code>、常用命令行与端口查询工具 <code>ss</code>，以及 DeepSeek 压缩日志所需的 <code>zstd</code>），已有环境自动跳过不覆盖，老主机在首次主动使用相关功能时自动补检（后台轮询不安装，AI CLI 只检测不自动安装，也不改用户启动文件）。</li>
 <li><strong>主机指纹校验</strong>：首次连接须核对服务器 SHA-256 指纹；后续若指纹变化会强制拦截，确认是重装、换密钥或开启 Tailscale SSH 后，再通过主机菜单的<strong>“重新核验…”</strong>更新。iPhone 首次连接局域网主机时，按系统提示允许“本地网络”权限即可。</li>
-<li><strong><code>16:7.2</code> 精简 OS 主机卡片与高频排序</strong>：主机卡片采用柔和的 OS 专属静态渐变封面、底部信息条左侧 <code>40dp</code>/<code>40pt</code> 全彩系统徽标与轻量桌面入口提示条，离线主机保持全彩对比度（仅以左上角“离线”胶囊标示），并按常用频次自动优先排序；iPad 端自动排版为双列网格。轻点封面直达远程桌面，轻点底部信息条查看主机详情，点右侧 <strong>⋮</strong> 快速开终端、看文件、启 Agent、装插件、编辑或删除。</li>
+<li><strong><code>16:10</code> 拟真显示框主机卡与高频排序</strong>：主机卡片采用端正的 <code>16:10</code> 拟真显示框与明亮的各系统桌面预览（无头命令行服务器保留专属终端插画）、底部信息条左侧 <code>40dp</code>/<code>40pt</code> 全彩系统徽标、可达性与 DNS + TCP 延迟；离线主机保持全彩对比度（仅以左上角“离线”胶囊标示），常用主机优先排序；iPad 与安卓平板共享统一宽屏排版（双列网格，横屏状态筛选位于顶部 <code>HomeCompactBar</code>）。轻点封面直达远程桌面，轻点底部信息条进入编辑风主机详情页，点右侧 <strong>⋮</strong> 快速开终端、看文件、启 Agent、装插件、编辑或删除。</li>
 </ul>
 <details><summary>可选：在主机本地查看 SHA-256 指纹</summary>
 <pre><code>for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done</code></pre>
@@ -111,16 +111,16 @@
 <li><strong>普通</strong>：改文件或执行命令前先询问确认。</li>
 <li><strong>YOLO</strong>：跳过所有确认提示，仅建议在可信环境或隔离分支使用。</li>
 </ul>
-<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红）。点开用量面板可查看当前模型与思考等级、上下文占用（覆盖 Claude Code、Codex、Antigravity、OpenCode、Pi、Oh My Pi 与 DeepSeek CLI）、本会话 Token 统计以及 5 小时 / 7 天剩余额度（识别 <code>CODEX_HOME</code>，查看时自动刷新 Codex 与 macOS SSH <code>agy</code> 实时配额），也可一键触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
+<p><strong>上下文环、压缩与额度</strong>：Agent 终端右上角常驻圆形上下文进度环（75% 以下为中性灰，75%–89% 变琥珀黄，90% 以上变珊瑚红；Antigravity <code>agy</code> 进度已对齐模型自动压缩阈值，例如 Gemini Neon/Carbon 默认 512k）。点开用量面板可查看当前模型与思考等级、上下文占用（覆盖 Claude Code、Codex、Antigravity、OpenCode、Pi、Oh My Pi 与 DeepSeek CLI）、本会话 Token 统计以及 5 小时 / 7 天剩余额度（识别 <code>CODEX_HOME</code>，查看时自动刷新 Codex 与 macOS SSH <code>agy</code> 实时配额），也可一键触发 <code>/compact</code> 压缩上下文。主机详情页顶部也会汇总 7 天 / 30 天 AI 用量。</p>
 <p><strong>终端实时语音（Antigravity &amp; Codex）</strong>：在 <code>agy</code> 或 Codex CLI 终端中，轻点右侧小幽灵展开操作栏，点<strong>电话图标</strong>即可开启全双工实时语音。音频以 20 ms Opus 帧加自适应 RED 冗余经加密 UDP 直连你的主机（UDP 被拦自动回退 SSH），不经中继、不存录音，支持随时插话打断、在短时 tmux 终端掉线重连期间保持通话，以及 300 秒内续连。</p>
 <p>通话中小幽灵旁会显示状态微胶囊（计时 / 聆听中 / AI 回复中 / 已静音 / 网络不稳定），点按展开通话浮窗可一键<strong>静音</strong>、切换<strong>扬声器 / 听筒 / 蓝牙</strong>音频路由、展开操作栏或挂断；纯命令行无头 Linux 服务器同样可用。详见《<a href="/zh/blog/voice-ai-coding-on-phone/">手机语音写代码指南</a>》。</p>
 </div>
 <figure><img src="/assets/screens/agent-zh.webp?v=99ac7420e0" width="720" height="1600" loading="lazy" alt="选择 Agent 与权限模式"><figcaption>启动 AI Agent</figcaption></figure>
 </div>
 <div class="figs">
-<figure><img src="/assets/screens/launch-zh.webp?v=4638262a3b" width="900" height="1800" loading="lazy" alt="新建会话面板，支持选择 Claude Code、Codex、Grok、Antigravity、OpenCode、Pi、Oh My Pi 与 DeepSeek CLI"><figcaption>新建会话 · 支持 8 款官方 CLI</figcaption></figure>
-<figure><img src="/assets/screens/voice-zh.webp?v=cfa8afe642" width="900" height="1800" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
-<figure><img src="/assets/screens/usage-zh.webp?v=c7f2b4534d" width="900" height="1800" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
+<figure><img src="/assets/screens/launch-zh.webp?v=4638262a3b" width="900" height="1956" loading="lazy" alt="新建会话面板，支持选择 Claude Code、Codex、Grok、Antigravity、OpenCode、Pi、Oh My Pi 与 DeepSeek CLI"><figcaption>新建会话 · 支持 8 款官方 CLI</figcaption></figure>
+<figure><img src="/assets/screens/voice-zh.webp?v=cfa8afe642" width="900" height="1956" loading="lazy" alt="终端内实时语音对话"><figcaption>终端实时语音对话</figcaption></figure>
+<figure><img src="/assets/screens/usage-zh.webp?v=c7f2b4534d" width="900" height="1956" loading="lazy" alt="右上角上下文使用进度与 5 小时周额度详情"><figcaption>上下文进度与 5h / 周额度</figcaption></figure>
 </div>
 
 <h2 id="sessions">会话列表</h2>
@@ -130,10 +130,10 @@
 <li><strong>紧凑卡片与 <code>❯</code> 提示符</strong>：紧凑视图按置顶与主机分组收纳单行任务，标准视图展示左上角置顶角标、前置主机标签、<code>❯</code> 提示符与同一横行的状态/上下文/累计 Token 用量，单击卡片直接进入会话并清除未读圆点。</li>
 <li><strong>电脑桌面 <code>tmux</code> 自动同步与多窗口隔离</strong>：打开应用即只读同步电脑上已运行的 Claude Code、Codex、<code>agy</code>、Grok、OpenCode、Pi、Oh My Pi（<code>omp</code>）与 DeepSeek CLI（<code>dsh-tui</code> / <code>dst</code>）桌面会话，还原原生对话标题、运行状态、上下文与 Token 用量，无需改电脑配置。多窗口会话按不可变 <code>#{window_id}</code>（<code>&lt;session&gt;:@&lt;window_id&gt;</code>）通过临时分组视图独立接入，电脑和手机互不抢焦点、多设备重连不互踢；重启 Agent 自动续接原对话。</li>
 <li>长按卡片可<strong>置顶 / 取消置顶</strong>、<strong>重命名</strong>（留空恢复自动标题）、<strong>关闭</strong>（结束远端 tmux 会话；若为桌面多窗口独立视图则只退出视图不杀原会话）或在主机离线时强制移除卡片。</li>
-<li>装有 <code>mosh</code> 时终端默认走加密 UDP，支持单调状态同步、快速 RTO 重传、启动与重连自动同步终端尺寸，8 秒收不到回应自动回退 SSH。</li>
+<li>装有 <code>mosh</code> 时终端默认走加密 UDP，支持单调状态同步、快速 RTO 重传、启动与重连自动同步终端尺寸、侧通道降级时自动回退主机快照，以及 8 秒无回应自动回退 SSH。遇到长时间 SSH 或蜂窝断网时，可见终端会持续自动重连、切网即时唤醒，等待超过 10 秒可在进度卡内一键点<strong>立即重试</strong>。</li>
 </ul>
 </div>
-<figure><img src="/assets/screens/sessions-zh.webp?v=f64a53a60b" width="900" height="1800" loading="lazy" alt="会话列表：单行紧凑卡片与运行中彗星跑马灯高亮"><figcaption>会话状态与单行紧凑卡片</figcaption></figure>
+<figure><img src="/assets/screens/sessions-zh.webp?v=f64a53a60b" width="900" height="1956" loading="lazy" alt="会话列表：单行紧凑卡片与运行中彗星跑马灯高亮"><figcaption>会话状态与单行紧凑卡片</figcaption></figure>
 </div>
 
 <h2 id="terminal">终端手势与操作栏</h2>
@@ -142,8 +142,8 @@
 <tr><th>手势 / 操作</th><th>效果</th></tr>
 </thead>
 <tbody>
-<tr><td data-label="手势 / 操作">点击光标行（上下 2 行内）</td><td data-label="效果">弹出或收起键盘（点击屏幕其他区域不会误弹）；按回车后 15 秒无输入自动收起</td></tr>
-<tr><td data-label="手势 / 操作">双击 / 三击</td><td data-label="效果">发送 <code>Tab</code> 补全（小幽灵旁浮出 <code>↑</code> / <code>↓</code> / <code>←</code> 选候选项）/ 粘贴剪贴板</td></tr>
+<tr><td data-label="手势 / 操作">点击光标行（上下 2 行内）</td><td data-label="效果">弹出或收起键盘（在开启鼠标追踪的 TUI 里，点击其他区域会转为单次鼠标左键点击，并支持一次性左键点击选项）；按回车后 15 秒无输入自动收起</td></tr>
+<tr><td data-label="手势 / 操作">双击 / 三击</td><td data-label="效果">发送 <code>Tab</code> 补全（小幽灵旁浮出四方向键选候选项）/ 粘贴剪贴板</td></tr>
 <tr><td data-label="手势 / 操作">左右滑动</td><td data-label="效果">发送 <code>←</code> / <code>→</code>（先点亮 <code>Shift</code> 再左滑发送 <code>Shift+←</code>）；滑动后按住不放跳到行首 / 行尾</td></tr>
 <tr><td data-label="手势 / 操作">上下滑动</td><td data-label="效果">浏览输出历史（tmux 会话滚动远端历史，滑回底部继续跟随）</td></tr>
 <tr><td data-label="手势 / 操作">双指捏合</td><td data-label="效果">缩放终端字号</td></tr>
@@ -152,8 +152,8 @@
 <tr><td data-label="手势 / 操作">点击链接</td><td data-label="效果">浏览器打开；<code>localhost</code> 地址直接进入端口预览</td></tr>
 </tbody>
 </table></div>
-<p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>（在 Pi 等隐藏光标的 TUI 界面中同样稳定锚定在右侧安全区内，不顶进状态栏或底部圆角）；输入以 <code>/</code> 开头的斜杠命令时，小幽灵周围会自动浮出 <code>↑</code> / <code>↓</code> / <code>←</code> 并整体上下避让，不会把 Esc / 回车挤偏。横屏左侧提供一键隐藏键盘按钮。</p>
-<p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序切换的快捷指令，覆盖 9 款 AI CLI（<strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Grok</strong>、<strong>Gemini CLI</strong>、<strong>Antigravity CLI</strong>、<strong>OpenCode</strong>、<strong>Pi</strong>、<strong>Oh My Pi</strong>、<strong>DeepSeek CLI</strong>），中轴固定为 <code>⇧Tab</code> 与 <code>^C</code>，无 tmux <code>^B</code> 及 OSC 52 冲突，并为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code>）配备专用问题回答快捷键（普通 Shell 提供 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>），滑到目标项松手即发送；切会话入口位于右上角上下文环下方，<strong>点按小幽灵</strong>展开 5 项<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
+<p>光标行末尾常驻一个随状态切换的按键：输入时为 <strong>Esc</strong>，停下后切换为<strong>回车</strong>（在 Pi 等隐藏光标的 TUI 界面中同样稳定锚定在右侧安全区内，不顶进状态栏或底部圆角）；输入以 <code>/</code> 开头的斜杠命令时，小幽灵旁会整体浮出四方向键并上下避让，不会把 Esc / 回车挤偏。横屏左侧提供一键隐藏键盘按钮，键盘展开时也支持侧滑返回。</p>
+<p>屏幕右侧的<strong>小幽灵</strong>平时闲置几秒后会淡出，轻触屏幕立即出现：<strong>长按小幽灵</strong>弹出随前台程序切换的快捷指令，覆盖 9 款 AI CLI（<strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Grok</strong>、<strong>Gemini CLI</strong>、<strong>Antigravity CLI</strong>、<strong>OpenCode</strong>、<strong>Pi</strong>、<strong>Oh My Pi</strong>、<strong>DeepSeek CLI</strong>），中轴固定为 <code>⇧Tab</code> 与 <code>^C</code>，无 tmux <code>^B</code> 及 OSC 52 冲突，并为 Codex（<code>⇧←</code> / <code>⇧→</code>）与 Antigravity（<code>^K</code> 及立即发送队列消息的 <code>⌥M</code> / <code>Alt+M</code>）配备专用快捷键（普通 Shell 提供 <code>Ctrl</code> / <code>Shift</code> / <code>Fn</code> → <code>F1–F12</code>），滑到目标项松手即发送；切会话入口位于右上角上下文环下方，<strong>点按小幽灵</strong>展开 5 项<strong>终端操作栏</strong>（横屏空间充足时自动排成双列紧凑面板）：</p>
 <ul>
 <li><strong>右上角活动会话弹框</strong>：移至右上角上下文环下方，一键查看跨主机全部活动会话、快速切换会话、直达主机详情、重启或关闭当前连接。</li>
 <li><strong>远程桌面</strong> · 通过显示器图标在全屏桌面和终端小窗之间选择。<a href="#desktop">按版本查看手势</a></li>
@@ -163,10 +163,10 @@
 <li><strong>常用命令与左侧终端设置浮窗</strong>：普通 Shell 会话操作栏带远端 Shell 历史常用命令（Agent 会话自动隐藏，避免误触）；左侧对齐的终端设置浮窗内含<strong>编辑文本</strong>（草稿框，发送文本与回车分开）、粘贴、行内字号步进器、固定 / 取消固定操作栏与隐藏操作栏。</li>
 </ul>
 <div class="figs">
-<figure><img src="/assets/screens/terminal-zh.webp?v=60d587c299" width="900" height="1800" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
-<figure><img src="/assets/screens/switcher-zh.webp?v=1f91fdb335" width="900" height="1800" loading="lazy" alt="右上角切会话弹框"><figcaption>右上角切会话弹框</figcaption></figure>
-<figure><img src="/assets/screens/ring-zh.webp?v=831933da73" width="900" height="1800" loading="lazy" alt="快捷指令"><figcaption>按住小幽灵：快捷指令</figcaption></figure>
-<figure><img src="/assets/screens/toolbar-zh.webp?v=2a4f181590" width="900" height="1800" loading="lazy" alt="终端操作栏"><figcaption>点按小幽灵：终端操作栏</figcaption></figure>
+<figure><img src="/assets/screens/terminal-zh.webp?v=60d587c299" width="900" height="1956" loading="lazy" alt="Agent 终端"><figcaption>Agent 终端</figcaption></figure>
+<figure><img src="/assets/screens/switcher-zh.webp?v=1f91fdb335" width="900" height="1956" loading="lazy" alt="右上角切会话弹框"><figcaption>右上角切会话弹框</figcaption></figure>
+<figure><img src="/assets/screens/ring-zh.webp?v=831933da73" width="900" height="1956" loading="lazy" alt="快捷指令"><figcaption>按住小幽灵：快捷指令</figcaption></figure>
+<figure><img src="/assets/screens/toolbar-zh.webp?v=2a4f181590" width="900" height="1956" loading="lazy" alt="终端操作栏"><figcaption>点按小幽灵：终端操作栏</figcaption></figure>
 <figure><img src="/assets/screens/commands-zh.webp?v=ab9b3c194e" width="720" height="1600" loading="lazy" alt="常用命令"><figcaption>常用命令（Shell 会话）</figcaption></figure>
 </div>
 
@@ -178,10 +178,10 @@
 <li><strong>端口预览</strong>：点击终端里的 <code>localhost</code> 链接，或直接点主机监控里的监听端口，经按需 SSH 隧道在手机内预览远端本地 Web 服务（原理与对比见《<a href="/zh/blog/preview-remote-localhost-on-phone/">手机预览远程 localhost 网页</a>》）。</li>
 </ul>
 <div class="figs">
-<figure><img src="/assets/screens/port-preview-zh.webp?v=0bc0d569b1" width="720" height="1600" loading="lazy" alt="localhost 端口预览"><figcaption>localhost 端口预览</figcaption></figure>
-<figure><img src="/assets/screens/files-zh.webp?v=3d779d09b2" width="900" height="2000" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
+<figure><img src="/assets/screens/port-preview-zh.webp?v=0bc0d569b1" width="720" height="1564" loading="lazy" alt="localhost 端口预览"><figcaption>localhost 端口预览</figcaption></figure>
+<figure><img src="/assets/screens/files-zh.webp?v=3d779d09b2" width="900" height="1956" loading="lazy" alt="文件浏览"><figcaption>文件浏览</figcaption></figure>
 <figure><img src="/assets/screens/markdown-zh.webp?v=5661309fb6" width="720" height="1600" loading="lazy" alt="Markdown 预览"><figcaption>Markdown 预览</figcaption></figure>
-<figure><img src="/assets/screens/monitor-zh.webp?v=8b8613a06e" width="900" height="2000" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
+<figure><img src="/assets/screens/monitor-zh.webp?v=8b8613a06e" width="900" height="1956" loading="lazy" alt="主机监控"><figcaption>主机监控</figcaption></figure>
 <figure><img src="/assets/screens/plugins-zh.webp?v=defd6e4276" width="720" height="1600" loading="lazy" alt="安装插件"><figcaption>一键安装插件</figcaption></figure>
 </div>
 
@@ -195,35 +195,37 @@
 </tbody>
 </table></div>
 <p>使用全屏虚拟屏时，桌面会适配手机比例。在触控模式下，保持原始缩放，单指上下滑动即可滚动页面。需要对照代码时，把桌面留在当前会话的小窗里。拖动边角可改变大小，轻点小窗即可操作，控件闲置时自动隐藏。</p>
-<p>首次使用自动经 SSH 安装并校验 SHA-256 的 Rust 插件 <code>roamtty-desktop</code>，不监听公网 TCP 端口；版本过旧时自动升级。退出画面后后台默认保活 10 分钟（可在设置调整），再次进入约 1 秒恢复。更多更新细节见《<a href="/zh/changelog/">完整更新日志</a>》、《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Wayland 与 5G 更新说明</a>》与《<a href="/zh/blog/mobile-computer-use-2fa-login/">AI 遇到登录或 2FA 怎么接管</a>》。</p>
+<p>首次安装前会弹出透明清单，清楚列出对应系统的目录与权限范围，经 SSH 自动部署并校验 SHA-256 的 Rust 插件 <code>roamtty-desktop</code>（不监听公网 TCP 端口），后续版本过旧自动升级，也可在桌面<strong>操作</strong>菜单里<strong>一键卸载</strong>。退出画面后后台默认保活 10 分钟（可在设置调整），再次进入约 1 秒恢复。更多细节见《<a href="/zh/changelog/">完整更新日志</a>》、《<a href="/zh/blog/tablet-mouse-trackpad-stylus-remote-desktop/">外接鼠标、触控板与手写笔远程桌面指南</a>》、《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Wayland 与 5G 更新说明</a>》与《<a href="/zh/blog/mobile-computer-use-2fa-login/">AI 遇到登录或 2FA 怎么接管</a>》。</p>
 <ul>
-<li><strong>虚拟主屏（<code>v0.9.43</code>）</strong>：在 <strong>macOS 13+</strong>、<strong>Linux（X11、GNOME Mutter Wayland 与 wlroots）</strong> 与 <strong>Windows 10/11</strong> 上创建匹配手机比例的独立<strong>虚拟屏</strong>，默认自动提升为系统主屏（macOS 程序坞、Windows 完整任务栏直接出现在手机上，可在显示浮窗按主机开关 <code>--no-virtual-primary</code>），支持横竖屏原地快速旋转、最高 120fps 自适应高刷、远程桌面语音通话麦克风、HiDPI 与 <code>大 / 标准 / 小</code> 三档缩放、虚拟屏 / 原主屏切换、多选移入主屏窗口，以及断开时 <code>REQ_CLOSE</code> 回收并恢复原布局。</li>
-<li><strong>右侧液态玻璃悬浮胶囊坞</strong>：全屏轻点右侧小幽灵展开 6 项液态玻璃控制坞，包含<strong>显示</strong>（虚拟屏 / 原主屏切换、主屏开关与缩放浮窗）、<strong>窗口</strong>（窗口总览、显示桌面与多选移入主屏窗口浮窗）、<strong>键盘</strong>（覆盖 macOS、Windows 与 Linux Wayland/X11 的完整中日韩文输入法、物理 HID 键与 iOS 外接键盘，键盘弹出时自动将当前输入框平移至键盘上方）、<strong>文件</strong>、一键<strong>锁屏</strong>，以及<strong>设置</strong>（屏幕触控 / 鼠标指针、<strong>4 档帧率</strong> <code>30 / 60 / 90 / 120</code>、自动/流畅/清晰/原画画质、系统声音、剪贴板同步、仅观看模式、悬浮虚拟鼠标、按需开启的可拖动实时网络浮窗与断开后锁屏）。</li>
+<li><strong>虚拟主屏（<code>v0.9.49</code>）</strong>：在 <strong>macOS 13+</strong>、<strong>Linux（X11、GNOME Mutter Wayland 与 wlroots）</strong> 与 <strong>Windows 10/11</strong> 上创建匹配手机或平板比例的独立<strong>虚拟屏</strong>，默认自动提升为系统主屏（macOS 程序坞、Windows 完整任务栏直接出现在屏幕上，可在显示浮窗按主机开关 <code>--no-virtual-primary</code>），支持横竖屏原地快速旋转、最高 120fps 自适应高刷、远程桌面语音通话麦克风、HiDPI 与 <code>大 / 标准 / 小</code> 三档缩放、虚拟屏 / 原主屏切换、多选移入主屏窗口，以及断开时 <code>REQ_CLOSE</code> 回收并恢复原布局。</li>
+<li><strong>全屏右上角常驻快捷入口与右侧悬浮坞</strong>：即使小幽灵隐藏，右上角仍常驻<strong>窗口</strong>（轻点看窗口总览，长按开窗口菜单、显示桌面或将主屏窗口移入虚拟屏）与<strong>键盘</strong>（覆盖 macOS、Windows 与 Linux Wayland/X11 的完整中日韩文输入法、物理 HID 键与 iOS 外接键盘，键盘弹出时画面自动平移避让）。轻点小幽灵展开精简后的 5 项悬浮控制坞：<strong>显示</strong>、<strong>文件</strong>、<strong>通话</strong>、一键<strong>锁屏</strong>，以及<strong>设置</strong>（屏幕触控 / 触控板指针、<strong>4 档帧率</strong> <code>30 / 60 / 90 / 120</code>、自动/流畅/清晰/原画画质、系统声音、剪贴板同步、仅观看模式、悬浮虚拟鼠标、按需开启的可拖动实时网络浮窗、操作菜单内一键卸载插件与断开后锁屏）。</li>
+<li><strong>原生外接鼠标、触控板与手写笔</strong>：在“屏幕触控”和“触控板指针”两种模式下均自动识别蓝牙 / USB 鼠标（左右中键、滚轮、跨系统侧键 4/5 后退/前进及 macOS 组合键滚轮）、iPad 妙控键盘 / MacBook 触控板（1:1 悬停、单光标融合、双指连续滚动与捏合缩放）、Apple Pencil 与安卓手写笔。</li>
 <li><strong>三层纯 SSH 系统解锁</strong>：远端 macOS、Linux 或 Windows 锁屏时（甚至在首帧视频画面到来前），即可通过纯 SSH 加密的 <code>UNLOCK</code> 通道从手机直接解锁：轻点底部<strong>清透液态玻璃生物识别球</strong>（Face ID / Touch ID / Android 生物识别，复用已保存 SSH 密码或每台主机独立的锁屏密码/PIN）、变形为内联密码胶囊手动输入，或在设置中点击<strong>输入系统密码</strong>。</li>
 </ul>
 <div class="table-wrap"><table data-cols="2">
 <thead>
-<tr><th>手势</th><th>效果（屏幕触控 / 鼠标指针）</th></tr>
+<tr><th>手势 / 指针</th><th>效果（屏幕触控 / 触控板指针）</th></tr>
 </thead>
 <tbody>
-<tr><td data-label="手势">单指轻点 / 双击</td><td data-label="效果（屏幕触控 / 鼠标指针）">左键单击 / 双击</td></tr>
-<tr><td data-label="手势">双指轻点，或单指长按松手</td><td data-label="效果（屏幕触控 / 鼠标指针）">右键</td></tr>
-<tr><td data-label="手势">三指轻点</td><td data-label="效果（屏幕触控 / 鼠标指针）">中键</td></tr>
-<tr><td data-label="手势">单指长按移动 / 双指长按移动</td><td data-label="效果（屏幕触控 / 鼠标指针）">左键拖拽 / 右键拖拽</td></tr>
-<tr><td data-label="手势">单指滑动 / 双指滑动</td><td data-label="效果（屏幕触控 / 鼠标指针）">触控模式下单指惯性滚动（缩放后平移画面）；双指始终滚动远端窗口</td></tr>
-<tr><td data-label="手势">双指捏合 / 双指双击</td><td data-label="效果（屏幕触控 / 鼠标指针）">本地缩放画面（最高 5×）/ 切换 2.5× 缩放</td></tr>
-<tr><td data-label="手势">从画面边缘向内滑</td><td data-label="效果（屏幕触控 / 鼠标指针）">把光标推到主机边缘或触发角（从黑边向内滑，或 iOS 全屏虚拟屏左边缘右滑，触发系统返回）</td></tr>
-<tr><td data-label="手势">三指上滑 / 下滑 / 左右滑</td><td data-label="效果（屏幕触控 / 鼠标指针）">所有窗口 / 显示桌面 / 切换桌面空间</td></tr>
+<tr><td data-label="手势 / 指针">单指轻点 / 双击</td><td data-label="效果（屏幕触控 / 触控板指针）">左键单击 / 双击（第二次按下不松直接滑动可拖拽：触控模式立即拖拽，触控板模式 90 ms 稳定后拖拽）</td></tr>
+<tr><td data-label="手势 / 指针">双指轻点，或单指长按松手</td><td data-label="效果（屏幕触控 / 触控板指针）">右键</td></tr>
+<tr><td data-label="手势 / 指针">三指轻点</td><td data-label="效果（屏幕触控 / 触控板指针）">中键</td></tr>
+<tr><td data-label="手势 / 指针">单指长按移动 / 双指长按移动</td><td data-label="效果（屏幕触控 / 触控板指针）">左键拖拽 / 右键拖拽</td></tr>
+<tr><td data-label="手势 / 指针">单指滑动 / 双指滑动</td><td data-label="效果（屏幕触控 / 触控板指针）">触控模式下单指惯性滚动（缩放后平移画面）；双指始终滚动远端窗口</td></tr>
+<tr><td data-label="手势 / 指针">双指捏合 / 双指双击</td><td data-label="效果（屏幕触控 / 触控板指针）">本地缩放画面（最高 5×）/ 切换 2.5× 缩放</td></tr>
+<tr><td data-label="手势 / 指针">外接鼠标 / 触控板 / 手写笔</td><td data-label="效果（屏幕触控 / 触控板指针）">自动识别 1:1 悬停、单光标融合、左右中键与侧键 4/5、滚轮与 macOS 组合键滚轮、触控板捏合缩放</td></tr>
+<tr><td data-label="手势 / 指针">从画面边缘向内滑</td><td data-label="效果（屏幕触控 / 触控板指针）">把光标推到主机边缘或触发角（从黑边向内滑，或 iOS 全屏虚拟屏左边缘右滑，触发系统返回）</td></tr>
+<tr><td data-label="手势 / 指针">三指上滑 / 下滑 / 左右滑</td><td data-label="效果（屏幕触控 / 触控板指针）">所有窗口 / 显示桌面 / 切换桌面空间</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Linux</strong>：完整覆盖 <strong>X11</strong>（原子 RandR 虚拟主屏、多窗口移入、一键锁屏解锁与 <code>UTF8_STRING</code> 中文输入）、<strong>GNOME Wayland</strong>（原生 Mutter <code>RecordVirtual</code> 1×/2× HiDPI 虚拟主屏、PAM 解锁、窗口桥接与 <code>roamtty-bridge</code> 中文输入，免重复弹窗）、<strong>KDE Plasma 6 / Portal Wayland</strong>（<code>xdg-desktop-portal</code> + PipeWire，首次确认后持久化 <code>restore_token</code> 免弹窗，支持 PAM 解锁）及 <strong>wlroots 系 Wayland</strong>（<code>sway</code>、<code>Hyprland</code>、<code>labwc</code>、<code>river</code>）。</li>
-<li><strong>macOS 13+</strong>：首次打开时在“系统设置 → 隐私与安全性”为 <em>Roamtty Desktop</em> 开启“屏幕与系统音频录制”和“辅助功能”；支持虚拟主屏、多窗口移入、一键锁屏与冷态锁屏解锁。</li>
-<li><strong>Windows 10 1903+ / 11</strong>：需已登录桌面会话（支持 IddCx / 内置签名 MttVDD 虚拟主屏与 HiDPI 缩放）；以管理员运行 <code>roamtty-desktop.exe install</code> 安装系统服务（保留目录 ACL 权限）后支持锁屏与 Winlogon 解锁。</li>
+<li><strong>Linux</strong>：仅写入 <code>~/.roamtty</code> 普通用户目录、按需运行且不建系统服务也不改防火墙。完整覆盖 <strong>X11</strong>（原子 RandR 虚拟主屏、多窗口移入、一键锁屏解锁与 <code>UTF8_STRING</code> 中文输入）、<strong>GNOME Wayland</strong>（原生 Mutter <code>RecordVirtual</code> 1×/2× HiDPI 虚拟主屏、PAM 解锁、窗口桥接与 <code>roamtty-bridge</code> 中文输入，免重复弹窗）、<strong>KDE Plasma 6 / Portal Wayland</strong>（<code>xdg-desktop-portal</code> + PipeWire，首次确认后持久化 <code>restore_token</code> 或在 v1 后端直接复用活跃授权，支持 PAM 解锁）及 <strong>wlroots 系 Wayland</strong>（<code>sway</code>、<code>Hyprland</code>、<code>labwc</code>、<code>river</code>）。</li>
+<li><strong>macOS 13+</strong>：Apple Developer ID 公证签名。打开虚拟屏前会先预检“屏幕与系统音频录制”和“辅助功能”权限（<code>doctor --json --request-permissions</code>），权限被撤销时自动复检；支持虚拟主屏、多窗口移入、一键锁屏与冷态锁屏解锁。</li>
+<li><strong>Windows 10 1903+ / 11</strong>：需已登录桌面会话（支持 IddCx / 内置签名 MttVDD 虚拟主屏与 HiDPI 缩放）；以管理员运行 <code>roamtty-desktop.exe install</code> 注册<strong>按需唤醒</strong>系统服务（无开机自启），UDP 60000–61000 防火墙规则仅限局域网与 Tailnet 网段；管理员卸载（<code>v0.9.49+</code>）会先核验虚拟屏驱动归属，不误删已有驱动。</li>
 </ul>
 <p>流媒体优先走加密 UDP（60000–61000）+ Cauchy Reed-Solomon 前向纠错（<code>min_parity = 2</code>）、5G 锯齿抖动 GCC、12 帧突发队列、多帧 RTT 自适应乱序缓冲、输入即刻唤醒抓帧与零重排 H.264 SPS VUI，被防火墙阻挡时 3 秒内自动切换三通道优先级 SSH 回退，且空闲态主机 CPU 零空转；同一台主机同时仅限一台手机控制。</p>
 <div class="figs">
-<figure><img src="/assets/screens/pip-zh.webp?v=5f6f4d5611" width="900" height="1800" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
+<figure><img src="/assets/screens/pip-zh.webp?v=5f6f4d5611" width="900" height="1956" loading="lazy" alt="终端画中画桌面"><figcaption>终端画中画</figcaption></figure>
 <figure><img src="/assets/screens/desktop-zh.webp?v=af0095cdb7" width="720" height="1564" loading="lazy" alt="竖屏桌面"><figcaption>竖屏桌面</figcaption></figure>
 <figure><img src="/assets/screens/desktop-windows-zh.webp?v=f0d3f0ca3d" width="720" height="1600" loading="lazy" alt="所有窗口"><figcaption>所有窗口</figcaption></figure>
 </div>
@@ -242,7 +244,7 @@
 </ul>
 <p>同抽屉菜单里的<strong>“帮助 / 关于”</strong>内置完整手势速查、当前版本号、隐私政策与第三方许可（iPhone 端还支持查看并按需主动分享本机排查日志，不会自动上传）。</p>
 </div>
-<figure><img src="/assets/screens/settings-zh.webp?v=5d6f137cef" width="900" height="1800" loading="lazy" alt="设置"><figcaption>设置</figcaption></figure>
+<figure><img src="/assets/screens/settings-zh.webp?v=5d6f137cef" width="900" height="1956" loading="lazy" alt="设置"><figcaption>设置</figcaption></figure>
 </div>
 
 <h2 id="background">后台与锁屏</h2>

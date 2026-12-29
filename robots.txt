@@ -1,3 +1,32 @@
+# Roamtty search and AI retrieval crawler policy
+# LLM-friendly documentation: https://roamtty.com/llms.txt
+# Extended AI reference digest: https://roamtty.com/llms-full.txt
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://roamtty.com/sitemap.xml

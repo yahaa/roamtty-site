@@ -5,8 +5,40 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>iPhone Duo 折叠屏 SSH 终端与远程桌面：半折叠与双栏 AI 编程指南</title>
+    <link href="https://roamtty.com/zh/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/"/>
+    <id>https://roamtty.com/zh/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>把 iPhone Duo 变成口袋里的 AI 编程工作站：解析展开双栏、书本对折、半折叠下半屏键盘与外屏避让，配合 SSH、mosh v2 与 120fps 虚拟主屏直连电脑。</summary>
+  </entry>
+  <entry>
+    <title>手机远程桌面写代码文字发虚怎么解决：HiDPI 虚拟屏与高码率调优</title>
+    <link href="https://roamtty.com/zh/blog/crisp-hidpi-remote-desktop-text-on-phone/"/>
+    <id>https://roamtty.com/zh/blog/crisp-hidpi-remote-desktop-text-on-phone/</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>手机连 Mac、Windows 与 Linux Wayland 远程桌面看代码文字发虚、滚动起块？拆解二次缩放与码率瓶颈，以及 16 px 像素对齐和 200 Mbps 自适应调优方案。</summary>
+  </entry>
+  <entry>
+    <title>2026 Android 跑 Claude Code 与 Codex：6 款 SSH 与 mosh 终端对比</title>
+    <link href="https://roamtty.com/zh/blog/best-android-ssh-mosh-app-claude-code-codex/"/>
+    <id>https://roamtty.com/zh/blog/best-android-ssh-mosh-app-claude-code-codex/</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>2026 年 Android 手机和平板远程运行 Claude Code、Codex 与 OpenCode 选哪款 SSH 客户端？实测对比 Roamtty、Termux、ConnectBot、Termius、Moshi 与 JuiceSSH。</summary>
+  </entry>
+  <entry>
+    <title>2026 iPhone 与 iPad 远程跑 Claude Code / Codex：7 款 iOS SSH 与 mosh 终端实测对比</title>
+    <link href="https://roamtty.com/zh/blog/best-ios-ssh-mosh-app-claude-code-codex/"/>
+    <id>https://roamtty.com/zh/blog/best-ios-ssh-mosh-app-claude-code-codex/</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>对比 2026 年 iPhone 与 iPad 远程跑 Claude Code 与 Codex 的 7 款应用：Roamtty（US$2.99 买断）、Moshi、Happy、Blink Shell、Prompt 3、Termius 与 La Terminal。</summary>
+  </entry>
   <entry>
     <title>iPad 与安卓平板外接鼠标、触控板与手写笔远程控电脑指南</title>
     <link href="https://roamtty.com/zh/blog/tablet-mouse-trackpad-stylus-remote-desktop/"/>
@@ -140,7 +172,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-27T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。</summary>
   </entry>
   <entry>
@@ -148,7 +180,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-27T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。</summary>
   </entry>
   <entry>
@@ -236,7 +268,7 @@
     <link href="https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/zh/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-27T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <summary>手机远程写代码遇到浏览器排版、OAuth 弹窗或模拟器画面怎么办？对比 VNC/RDP、RustDesk、Moonlight 与基于 SSH 引导的远程桌面方案。</summary>
   </entry>
   <entry>

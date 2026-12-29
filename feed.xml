@@ -5,8 +5,40 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>iPhone Duo SSH Terminal &amp; Remote Desktop for AI Coding</title>
+    <link href="https://roamtty.com/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/"/>
+    <id>https://roamtty.com/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Turn an iPhone Duo into a pocket coding workstation with SSH, native mosh v2, tmux &amp; 120fps Virtual Primary Display across open, book, and half-folded modes.</summary>
+  </entry>
+  <entry>
+    <title>Fix Blurry Text on Mobile Remote Desktop for Coding (HiDPI)</title>
+    <link href="https://roamtty.com/blog/crisp-hidpi-remote-desktop-text-on-phone/"/>
+    <id>https://roamtty.com/blog/crisp-hidpi-remote-desktop-text-on-phone/</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Stop blurry IDE and terminal text on mobile remote desktop across Mac, Windows &amp; Linux Wayland using 1:1 HiDPI virtual displays and adaptive 200 Mbps UDP.</summary>
+  </entry>
+  <entry>
+    <title>Best Android SSH &amp; Mosh App for Claude Code &amp; Codex (2026)</title>
+    <link href="https://roamtty.com/blog/best-android-ssh-mosh-app-claude-code-codex/"/>
+    <id>https://roamtty.com/blog/best-android-ssh-mosh-app-claude-code-codex/</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Compare the 6 best Android SSH &amp; mosh apps for Claude Code, Codex &amp; OpenCode in 2026: Roamtty ($2.99 once), Termux, ConnectBot, Termius, Moshi &amp; JuiceSSH.</summary>
+  </entry>
+  <entry>
+    <title>Best iOS SSH &amp; Mosh App for Claude Code &amp; Codex (2026)</title>
+    <link href="https://roamtty.com/blog/best-ios-ssh-mosh-app-claude-code-codex/"/>
+    <id>https://roamtty.com/blog/best-ios-ssh-mosh-app-claude-code-codex/</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Best iPhone &amp; iPad SSH &amp; mosh apps for Claude Code &amp; Codex in 2026: compare Roamtty ($2.99 once), Moshi, Happy, Blink Shell, Prompt 3, Termius &amp; La Terminal.</summary>
+  </entry>
   <entry>
     <title>External Mouse, Trackpad &amp; Stylus on Tablet Remote Desktop</title>
     <link href="https://roamtty.com/blog/tablet-mouse-trackpad-stylus-remote-desktop/"/>
@@ -140,7 +172,7 @@
     <link href="https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-27T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12, Android 0.1.14 &amp; v0.9.32: desktop tmux multi-window continuation, GNOME/KDE Wayland, virtual primary display, 5G latency &amp; slim cards.</summary>
   </entry>
   <entry>
@@ -148,7 +180,7 @@
     <link href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-27T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.</summary>
   </entry>
   <entry>
@@ -236,7 +268,7 @@
     <link href="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-27T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <summary>Need a desktop browser, OAuth popup, or simulator while coding on your phone? Compare VNC/RDP, RustDesk, Moonlight, and SSH-bootstrapped remote desktop.</summary>
   </entry>
   <entry>

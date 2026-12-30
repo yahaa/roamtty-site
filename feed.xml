@@ -5,14 +5,30 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Supervise Autonomous AI Coding Agents from Your Phone (Plan, Diff &amp; Rollback)</title>
+    <link href="https://roamtty.com/blog/supervise-autonomous-ai-coding-agents-on-phone/"/>
+    <id>https://roamtty.com/blog/supervise-autonomous-ai-coding-agents-on-phone/</id>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Keep autonomous Claude Code, Codex, and OpenCode sessions in check from your phone using Plan mode, git checkpoints, live diff review, and rollback.</summary>
+  </entry>
+  <entry>
+    <title>Use Local MCP Servers &amp; SKILL.md on Phone over SSH (Zero Open Ports)</title>
+    <link href="https://roamtty.com/blog/local-mcp-servers-agent-skills-on-phone/"/>
+    <id>https://roamtty.com/blog/local-mcp-servers-agent-skills-on-phone/</id>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Use local stdio MCP servers, FastAPI 0.169 FastMCP on 127.0.0.1, and SKILL.md playbooks from your phone over SSH, tmux, and mosh without open ports.</summary>
+  </entry>
   <entry>
     <title>iPhone Duo SSH Terminal &amp; Remote Desktop for AI Coding</title>
     <link href="https://roamtty.com/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/"/>
     <id>https://roamtty.com/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/</id>
     <published>2026-12-29T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>Turn an iPhone Duo into a pocket coding workstation with SSH, native mosh v2, tmux &amp; 120fps Virtual Primary Display across open, book, and half-folded modes.</summary>
   </entry>
   <entry>
@@ -268,7 +284,7 @@
     <link href="https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/"/>
     <id>https://roamtty.com/blog/remote-desktop-for-ai-coding-on-phone/</id>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>Need a desktop browser, OAuth popup, or simulator while coding on your phone? Compare VNC/RDP, RustDesk, Moonlight, and SSH-bootstrapped remote desktop.</summary>
   </entry>
   <entry>

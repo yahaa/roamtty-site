@@ -24,6 +24,14 @@
     <summary>Use local stdio MCP servers, FastAPI 0.169 FastMCP on 127.0.0.1, and SKILL.md playbooks from your phone over SSH, tmux, and mosh without open ports.</summary>
   </entry>
   <entry>
+    <title>Run Local LLMs (Ollama &amp; llama.cpp) with Coding CLIs on Phone</title>
+    <link href="https://roamtty.com/blog/local-llm-ollama-llama-cpp-coding-agents-phone/"/>
+    <id>https://roamtty.com/blog/local-llm-ollama-llama-cpp-coding-agents-phone/</id>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Drive local Ollama, llama.cpp, or MLX models with Claude Code, Codex, and OpenCode from your phone over SSH, tmux, and mosh without opening API ports.</summary>
+  </entry>
+  <entry>
     <title>iPhone Duo SSH Terminal &amp; Remote Desktop for AI Coding</title>
     <link href="https://roamtty.com/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/"/>
     <id>https://roamtty.com/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/</id>
@@ -36,7 +44,7 @@
     <link href="https://roamtty.com/blog/crisp-hidpi-remote-desktop-text-on-phone/"/>
     <id>https://roamtty.com/blog/crisp-hidpi-remote-desktop-text-on-phone/</id>
     <published>2026-12-29T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>Stop blurry IDE and terminal text on mobile remote desktop across Mac, Windows &amp; Linux Wayland using 1:1 HiDPI virtual displays and adaptive 200 Mbps UDP.</summary>
   </entry>
   <entry>
@@ -188,7 +196,7 @@
     <link href="https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12, Android 0.1.14 &amp; v0.9.32: desktop tmux multi-window continuation, GNOME/KDE Wayland, virtual primary display, 5G latency &amp; slim cards.</summary>
   </entry>
   <entry>
@@ -196,7 +204,7 @@
     <link href="https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11, Android 0.1.13 &amp; desktop plugin v0.9.22: Virtual Display, 2D PiP, biometric OS unlock, single-row cards, and 7-agent quick commands.</summary>
   </entry>
   <entry>

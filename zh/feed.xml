@@ -24,6 +24,14 @@
     <summary>在手机上通过 SSH、tmux 与 mosh 使用主机本地 stdio MCP、FastAPI 0.169 FastMCP 与 SKILL.md 技能包，不暴露 HTTP 端口，也能看上下文占比与画中画过 OAuth。</summary>
   </entry>
   <entry>
+    <title>手机 SSH 跑本地大模型：用 Ollama 与 llama.cpp 驱动编程 CLI</title>
+    <link href="https://roamtty.com/zh/blog/local-llm-ollama-llama-cpp-coding-agents-phone/"/>
+    <id>https://roamtty.com/zh/blog/local-llm-ollama-llama-cpp-coding-agents-phone/</id>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>在 Mac Studio 或 Linux 主机上用 Ollama、llama.cpp 跑本地大模型，通过 Tailscale、SSH、tmux 与 mosh 从手机驱动 Claude Code、Codex 与 OpenCode，无需暴露 API 端口。</summary>
+  </entry>
+  <entry>
     <title>iPhone Duo 折叠屏 SSH 终端与远程桌面：半折叠与双栏 AI 编程指南</title>
     <link href="https://roamtty.com/zh/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/"/>
     <id>https://roamtty.com/zh/blog/iphone-duo-foldable-ssh-remote-desktop-ai-coding/</id>
@@ -36,7 +44,7 @@
     <link href="https://roamtty.com/zh/blog/crisp-hidpi-remote-desktop-text-on-phone/"/>
     <id>https://roamtty.com/zh/blog/crisp-hidpi-remote-desktop-text-on-phone/</id>
     <published>2026-12-29T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>手机连 Mac、Windows 与 Linux Wayland 远程桌面看代码文字发虚、滚动起块？拆解二次缩放与码率瓶颈，以及 16 px 像素对齐和 200 Mbps 自适应调优方案。</summary>
   </entry>
   <entry>
@@ -188,7 +196,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/"/>
     <id>https://roamtty.com/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.12、Android 0.1.14 与插件 v0.9.32 更新：桌面 tmux 多窗口续接、GNOME/KDE Wayland 与中文输入、虚拟主屏、5G 低延迟抗抖动、高频排序与精简卡片。</summary>
   </entry>
   <entry>
@@ -196,7 +204,7 @@
     <link href="https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/"/>
     <id>https://roamtty.com/zh/blog/roamtty-virtual-display-update-2026-12/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary>Roamtty iOS 1.0.11、Android 0.1.13 与桌面插件 v0.9.22 更新：macOS / Linux / Windows 手机虚拟屏、自由 2D 画中画、清透液态玻璃系统解锁、单行紧凑会话卡片、固定顺序主机卡片与 7-Agent 快捷指令。</summary>
   </entry>
   <entry>

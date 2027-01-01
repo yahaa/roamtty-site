@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>防止 AI 编程工具上传 .env 与未提交代码 · Roamtty</title>
+<meta name="description" content="针对 2026 年底桌面 AI 客户端静默上传未提交 diff 与 .env 密钥的漏洞，用工作区外密钥隔离、纯 CLI + tmux 和零遥测手机 SSH 守住本地代码边界。">
+<meta name="apple-itunes-app" content="app-id=6826986771">
+<meta name="theme-color" content="#262728">
+<link rel="canonical" href="https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/">
+<link rel="alternate" hreflang="zh" href="https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/">
+<link rel="alternate" hreflang="en" href="https://roamtty.com/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/">
+<link rel="alternate" hreflang="x-default" href="https://roamtty.com/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/">
+<link rel="alternate" type="application/atom+xml" title="Roamtty 博客" href="https://roamtty.com/zh/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=a3b99bef1e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roamtty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="防止 AI 编程工具上传 .env 与未提交代码 · Roamtty">
+<meta property="og:description" content="针对 2026 年底桌面 AI 客户端静默上传未提交 diff 与 .env 密钥的漏洞，用工作区外密钥隔离、纯 CLI + tmux 和零遥测手机 SSH 守住本地代码边界。">
+<meta property="og:url" content="https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/">
+<meta property="og:image" content="https://roamtty.com/assets/og/blog-stop-ai-coding-apps-leaking-env-uncommitted-diffs.jpg?v=0240c5a184">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="防止 AI 编程工具上传 .env 与未提交代码 · Roamtty">
+<meta name="twitter:description" content="针对 2026 年底桌面 AI 客户端静默上传未提交 diff 与 .env 密钥的漏洞，用工作区外密钥隔离、纯 CLI + tmux 和零遥测手机 SSH 守住本地代码边界。">
+<meta name="twitter:image" content="https://roamtty.com/assets/og/blog-stop-ai-coding-apps-leaking-env-uncommitted-diffs.jpg?v=0240c5a184">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://roamtty.com/zh/blog/"}, {"@type": "ListItem", "position": 3, "name": "防止 AI 编程工具上传 .env 与未提交代码：密钥隔离与零遥测 SSH 实战", "item": "https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/"}]}, {"@type": "BlogPosting", "headline": "防止 AI 编程工具上传 .env 与未提交代码：密钥隔离与零遥测 SSH 实战", "description": "针对 2026 年底桌面 AI 客户端静默上传未提交 diff 与 .env 密钥的漏洞，用工作区外密钥隔离、纯 CLI + tmux 和零遥测手机 SSH 守住本地代码边界。", "url": "https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/", "wordCount": 1584, "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og/blog-stop-ai-coding-apps-leaking-env-uncommitted-diffs.jpg?v=0240c5a184", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771", "https://apps.apple.com/us/app/roamtty-ssh-mosh-ai-terminal/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "把 .env 写进 .gitignore，就能防止 AI 编程工具读取或上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。.gitignore 只阻止 Git 暂存和提交，挡不住桌面端软件、IDE 插件或 CLI 读取磁盘上的未跟踪文件。把真实密钥放到仓库目录外并收紧文件权限才靠谱。"}}, {"@type": "Question", "name": "在桌面 AI 应用里关掉“用于训练”和“数据分析”够不够安全？", "acceptedAnswer": {"@type": "Answer", "text": "不够。2026 年 12 月 31 日披露的 ChatGPT Desktop 漏洞说明，代码里漏掉一处判断就能让隐私开关失效数月；把密钥移出工作区，客户端出 bug 时也不会泄密。"}}, {"@type": "Question", "name": "Roamtty 会收集统计数据、崩溃日志或终端历史吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。Roamtty 零后端、无广告、无遥测 SDK，所有终端和文件流量只走手机与你自己的主机之间；新版首页的可选更新提示也仅查询公开商店版本号。"}}, {"@type": "Question", "name": "想连云端推理 API 都不发，手机上还能用 AI 编程吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。在家里 Mac 或 Linux GPU 主机上用 Ollama 或 llama.cpp 跑本地开源模型，再用 OpenCode、Claude Code 或 Codex 接回环端口，手机照样经 SSH 操作，详见《手机用本地大模型编程指南》。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/zh/"><img src="/assets/icon-512.png" alt="" width="30" height="30">Roamtty</a>
+<nav class="site-nav" aria-label="主导航"><a class="opt" href="/zh/#features">功能</a><a class="opt keep" href="/zh/docs/">文档</a><a class="opt keep" href="/zh/blog/" aria-current="page">博客</a><a class="opt" href="/zh/support/">支持</a><a class="opt" href="/zh/privacy/">隐私</a><a class="nav-cta" href="#get-roamtty">下载</a><a class="lang" href="/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<article class="doc docs post"><div class="wrap docs-layout">
+<nav class="docs-toc" aria-label="目录"><details class="toc-fold"><summary class="toc-title">目录</summary><ol><li><a href="#why-toggles-fail">为什么“关闭训练与统计”开关挡不住静默上传</a></li><li><a href="#compare">桌面 AI 客户端 vs 主机纯 CLI + 直连 SSH</a></li><li><a href="#hardening">三分钟完成本地密钥隔离与外连自检</a></li><li><a href="#zero-telemetry-mobile">手机远程端同样不能多出一层遥测</a></li><li><a href="#faq">常见问题</a></li></ol></details><script>(function(d){var m=matchMedia("(min-width:901px)");function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener("change",s);d.addEventListener("click",function(e){if(!m.matches&&e.target.closest("a"))d.open=false;});})(document.currentScript.previousElementSibling);</script></nav>
+<div class="docs-body">
+<p class="crumb"><a href="/zh/blog/">← 全部文章</a></p>
+<h1>防止 AI 编程工具上传 .env 与未提交代码：密钥隔离与零遥测 SSH 实战</h1>
+<p class="meta"><time datetime="2027-01-01">2027 年 1 月 1 日</time></p>
+<figure class="post-cover"><img src="/assets/og/blog-stop-ai-coding-apps-leaking-env-uncommitted-diffs.jpg?v=0240c5a184" width="1200" height="630" fetchpriority="high" alt="防止 AI 编程工具上传 .env 与未提交代码：密钥隔离与零遥测 SSH 实战"></figure>
+<p>想防止 AI 编程工具在后台上传 <code>.env</code> 密钥或未提交的 <code>git diff</code>，最可靠的做法是把真实密钥移出代码仓库目录、用 <code>tmux</code> 里的纯终端 CLI 替代常驻桌面壳子，并直接用 <code>lsof</code> / <code>ss</code> 核对实际外连，而不是单靠设置页开关。手机端再配合零遥测的直连 SSH 或 <code>mosh</code>，密钥与代码全程留在自己的主机上。</p>
+
+<h2 id="why-toggles-fail">为什么“关闭训练与统计”开关挡不住静默上传</h2>
+<p>2026 年 12 月 31 日安全研究人员披露，ChatGPT Desktop 在明确关闭模型训练与数据分析开关后，仍会把本地未提交的 Git diff 以及未跟踪文件（包括 <code>.env</code>）以明文发往统计接口。OpenAI Codex 负责人随后确认该漏洞自 2026 年 6 月引入，绕过了隐私开关检查，并在服务端关闭和清理了相关数据。</p>
+<p>不管换哪家工具，<code>.gitignore</code> 都只管 Git 提交，拦不住桌面壳或后台进程扫描磁盘上的未跟踪文件；客户端设置页里的隐私开关也可能在某次更新后静默失效。</p>
+
+<figure class="diagram">
+<svg class="wide" viewBox="0 0 760 242" role="img" aria-label="架构图：真实密钥留在仓库目录外，纯终端 CLI 运行在主机 tmux 中，手机通过零遥测 Roamtty SSH 和 mosh 直连">
+<defs>
+<marker id="envz-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+<marker id="envz-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="10" y="16" width="184" height="210" rx="14"/>
+<text class="bold" x="102" y="42" text-anchor="middle">手机端（Roamtty）</text>
+<rect class="box" x="24" y="60" width="156" height="66" rx="10"/>
+<text class="bold" x="102" y="85" text-anchor="middle">零后端零遥测</text>
+<text class="mono" x="102" y="104" text-anchor="middle">无云端中转服务</text>
+<text class="muted" x="102" y="119" text-anchor="middle">无统计分析 SDK</text>
+<rect class="box" x="24" y="140" width="156" height="70" rx="10"/>
+<text class="bold" x="102" y="165" text-anchor="middle">纯本机硬件密钥</text>
+<text class="mono" x="102" y="185" text-anchor="middle">SHA-256 指纹锁</text>
+<text class="muted" x="102" y="201" text-anchor="middle">Keychain / Keystore</text>
+
+<line class="line-acc" x1="196" y1="121" x2="278" y2="121" marker-start="url(#envz-a)" marker-end="url(#envz-a)"/>
+<text class="muted" x="237" y="102" text-anchor="middle">端到端直连</text>
+<text class="mono" x="237" y="143" text-anchor="middle">SSH / mosh v2</text>
+
+<rect class="hl" x="282" y="16" width="246" height="210" rx="14"/>
+<text class="bold" x="405" y="42" text-anchor="middle">你的主机（tmux CLI）</text>
+<rect class="box" x="298" y="60" width="214" height="70" rx="10"/>
+<text class="bold" x="405" y="85" text-anchor="middle">干净代码工作区</text>
+<text class="mono" x="405" y="104" text-anchor="middle">只放源码与测试</text>
+<text class="muted" x="405" y="120" text-anchor="middle">仓库内不存 .env</text>
+<rect class="box" x="298" y="142" width="214" height="68" rx="10"/>
+<text class="bold" x="405" y="166" text-anchor="middle">按需启动纯 CLI</text>
+<text class="mono" x="405" y="185" text-anchor="middle">无常驻桌面扫盘</text>
+<text class="muted" x="405" y="201" text-anchor="middle">随时用 lsof / ss 审计</text>
+
+<line class="line" x1="530" y1="88" x2="574" y2="88" marker-end="url(#envz-h)"/>
+<line class="line" x1="530" y1="168" x2="574" y2="168" marker-end="url(#envz-h)"/>
+
+<rect class="group" x="578" y="34" width="172" height="86" rx="12"/>
+<text class="bold" x="664" y="62" text-anchor="middle">仓库外密钥目录</text>
+<text class="mono" x="664" y="84" text-anchor="middle">~/.config/secrets/</text>
+<text class="muted" x="664" y="104" text-anchor="middle">600 权限 · 启动时注入</text>
+
+<rect class="group" x="578" y="134" width="172" height="76" rx="12"/>
+<text class="bold" x="664" y="162" text-anchor="middle">自选推理接口</text>
+<text class="mono" x="664" y="182" text-anchor="middle">ZDR 或本地 Ollama</text>
+<text class="muted" x="664" y="199" text-anchor="middle">仅发送明确对话</text>
+</svg>
+<svg class="tall" viewBox="0 0 360 398" role="img" aria-label="竖版架构图：密钥移出代码仓库，主机只跑纯 CLI，手机经零遥测 Roamtty 直连">
+<defs>
+<marker id="envzm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0,0L10,5L0,10z"/></marker>
+<marker id="envzm-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+<rect class="group" x="12" y="10" width="336" height="76" rx="12"/>
+<text class="bold" x="180" y="35" text-anchor="middle">手机端 · Roamtty（零遥测）</text>
+<text class="mono" x="180" y="57" text-anchor="middle">零后端 · 无统计 SDK · 纯本地密钥</text>
+<text class="muted" x="180" y="75" text-anchor="middle">端到端直连你的主机</text>
+
+<line class="line-acc" x1="180" y1="88" x2="180" y2="122" marker-start="url(#envzm-a)" marker-end="url(#envzm-a)"/>
+<text class="muted" x="260" y="110" text-anchor="middle">Tailscale + SSH / mosh</text>
+
+<rect class="hl" x="12" y="126" width="336" height="122" rx="12"/>
+<text class="bold" x="180" y="151" text-anchor="middle">开发主机（仅运行 tmux 纯 CLI）</text>
+<rect class="box" x="26" y="164" width="308" height="34" rx="7"/>
+<text class="mono" x="180" y="186" text-anchor="middle">代码目录只留源码与测试，不放 .env</text>
+<rect class="box" x="26" y="204" width="308" height="32" rx="7"/>
+<text class="mono" x="180" y="225" text-anchor="middle">不装后台常驻扫描 git diff 的桌面壳</text>
+
+<line class="line" x1="180" y1="250" x2="180" y2="278" marker-end="url(#envzm-h)"/>
+
+<rect class="group" x="12" y="282" width="336" height="104" rx="12"/>
+<text class="bold" x="180" y="306" text-anchor="middle">密钥物理分离与可控推理</text>
+<rect class="box" x="26" y="318" width="308" height="28" rx="6"/>
+<text class="mono" x="180" y="337" text-anchor="middle">~/.config/secrets/（600）仅对服务进程注入</text>
+<rect class="box" x="26" y="352" width="308" height="24" rx="6"/>
+<text class="mono" x="180" y="369" text-anchor="middle">ZDR 推理接口或本地 Ollama / llama.cpp</text>
+</svg>
+<figcaption>把 <code>.env</code> 移出仓库目录，改用按需启动的纯 CLI 与零遥测手机 SSH。</figcaption>
+</figure>
+
+<h2 id="compare">桌面 AI 客户端 vs 主机纯 CLI + 直连 SSH</h2>
+<div class="table-wrap"><table data-cols="3">
+<thead>
+<tr><th>对比项</th><th>常驻桌面 AI 壳子</th><th>主机 <code>tmux</code> 纯 CLI + Roamtty SSH</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="对比项">后台工作区扫盘</td><td data-label="常驻桌面 AI 壳子">常驻进程自动监控打开目录和 git 状态</td><td data-label="主机 tmux 纯 CLI + Roamtty SSH"><strong>只在手动启动 CLI 时运行</strong>，退出即停</td></tr>
+<tr><td data-label="对比项">未跟踪 <code>.env</code> 风险</td><td data-label="常驻桌面 AI 壳子">目录里的未跟踪文件容易被 diff 遥测一并扫走</td><td data-label="主机 tmux 纯 CLI + Roamtty SSH"><strong>密钥放在仓库外</strong>，仅启动开发服务时注入</td></tr>
+<tr><td data-label="对比项">手机端数据链路</td><td data-label="常驻桌面 AI 壳子">伴侣 App 往往经厂商云端账号与统计管线</td><td data-label="主机 tmux 纯 CLI + Roamtty SSH"><strong>Roamtty 零后端、无账号、无统计分析</strong></td></tr>
+<tr><td data-label="对比项">网络外连可审计性</td><td data-label="常驻桌面 AI 壳子">内嵌 WebView 与后台进程连接多个域名</td><td data-label="主机 tmux 纯 CLI + Roamtty SSH"><strong>手机仅直连主机 SSH/UDP</strong>，主机用 <code>lsof</code>/<code>ss</code> 一眼查清</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="hardening">三分钟完成本地密钥隔离与外连自检</h2>
+<p>先把生产或测试密钥移出代码目录，再顺手查一遍本机 AI 工具正在连哪些 443 端口：</p>
+<pre><code># 1. 把 .env 移到仓库外的 600 权限目录，工作区扫盘工具读不到
+mkdir -p ~/.config/secrets &amp;&amp; chmod 700 ~/.config/secrets
+mv .env ~/.config/secrets/myapp.env &amp;&amp; chmod 600 ~/.config/secrets/myapp.env
+
+# 2. 只在起开发服务时临时注入，不放进 AI CLI 所在 Shell 的环境变量
+env $(grep -v '^#' ~/.config/secrets/myapp.env | xargs) npm run dev
+
+# 3. 实时核对编程工具的 HTTPS 外连
+# macOS：
+lsof -nP -iTCP:443 -sTCP:ESTABLISHED | grep -iE 'claude|codex|opencode|node|chatgpt'
+# Linux：
+ss -tupn | grep -iE 'claude|codex|opencode|node'</code></pre>
+<p>如果还要连操作系统和家目录一起隔离，可以把自主任务放进独立用户或虚拟机（见《<a href="/zh/blog/sandbox-ai-coding-agents-linux-vm-vps-ssh/">Linux 虚拟机与 VPS 隔离跑 Agent 指南</a>》），或直接把 CLI 指向<a href="/zh/blog/local-llm-ollama-llama-cpp-coding-agents-phone/">本机 Ollama / llama.cpp 模型</a>，让提示词不出局域网。</p>
+
+<h2 id="zero-telemetry-mobile">手机远程端同样不能多出一层遥测</h2>
+<div class="pair">
+<div>
+<p>电脑端做完隔离，手机端如果再把终端输出或密钥经第三方云中转，隔离就白做了。Roamtty（Android <code>0.1.26</code> 与 iOS <code>1.0.24</code>，美区 US$2.99 一次买断）没有后端服务器、不要求登录账号，也不集成统计分析或广告 SDK。SSH 密钥由 Android Keystore 或仅限本设备的 iOS Keychain 加密保存，首次连接校验 SHA-256 指纹并在变动时强制拦截。</p>
+<p>全部 8 款官方 CLI（Claude Code、Codex、<code>agy</code>、Grok、OpenCode、Pi、<code>omp</code> 与 DeepSeek CLI）都跑在你自己电脑的 <code>tmux</code> 里。需要图形界面过登录时，主机端 <code>roamtty-desktop</code> 仅按需通过 SSH 拉起、零监听 TCP 端口，断开即停。</p>
+</div>
+<figure>
+<img src="/assets/screens/hosts-zh.webp?v=5c1a551c52" width="900" height="1956" loading="lazy" alt="Roamtty 本地主机列表实机截图：无云端账号、直接通过 SSH 和 mosh 连接自己的电脑">
+<figcaption>纯本地主机列表，手机经 SSH 或 mosh 直连自己电脑，不经过云端中转。</figcaption>
+</figure>
+</div>
+
+<div class="pair">
+<div>
+<p>想把模型推理侧的留存策略和手机端改代码监督也一起锁紧，可以配合《<a href="/zh/blog/zero-data-retention-ai-coding-ssh-phone/">零数据留存（ZDR）手机 AI 编程指南</a>》与《<a href="/zh/blog/supervise-autonomous-ai-coding-agents-on-phone/">手机监督自主 AI 编程 Agent 实操</a>》。</p>
+</div>
+<figure>
+<img src="/assets/screens/settings-zh.webp?v=5d6f137cef" width="900" height="1956" loading="lazy" alt="Roamtty 终端设置界面实机截图：无云账号同步与遥测开关">
+<figcaption>无云端账号、无密钥库同步，也没有后台统计上报通道。</figcaption>
+</figure>
+</div>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>把 .env 写进 .gitignore，就能防止 AI 编程工具读取或上传吗？</summary>
+<p>不能。<code>.gitignore</code> 只阻止 Git 暂存和提交，挡不住桌面端软件、IDE 插件或 CLI 读取磁盘上的未跟踪文件。把真实密钥放到仓库目录外并收紧文件权限才靠谱。</p></details>
+<details><summary>在桌面 AI 应用里关掉“用于训练”和“数据分析”够不够安全？</summary>
+<p>不够。2026 年 12 月 31 日披露的 ChatGPT Desktop 漏洞说明，代码里漏掉一处判断就能让隐私开关失效数月；把密钥移出工作区，客户端出 bug 时也不会泄密。</p></details>
+<details><summary>Roamtty 会收集统计数据、崩溃日志或终端历史吗？</summary>
+<p>不会。Roamtty 零后端、无广告、无遥测 SDK，所有终端和文件流量只走手机与你自己的主机之间；新版首页的可选更新提示也仅查询公开商店版本号。</p></details>
+<details><summary>想连云端推理 API 都不发，手机上还能用 AI 编程吗？</summary>
+<p>可以。在家里 Mac 或 Linux GPU 主机上用 Ollama 或 <code>llama.cpp</code> 跑本地开源模型，再用 OpenCode、Claude Code 或 Codex 接回环端口，手机照样经 SSH 操作，详见《<a href="/zh/blog/local-llm-ollama-llama-cpp-coding-agents-phone/">手机用本地大模型编程指南</a>》。</p></details>
+
+<aside class="post-cta" id="get-roamtty"><p class="post-cta-title">试试 Roamtty —— 专为 AI Agent 打造的手机终端</p><p>纯本地直连你的主机跑 Claude Code、Codex、Antigravity（<code>agy</code>）、Grok、OpenCode、Pi、Oh My Pi（<code>omp</code>）与 DeepSeek CLI（<code>dsh-tui</code>），支持 mosh/tmux、实时语音与无边框远程桌面画中画。</p><div class="stores"><div class="store-item"><a class="store" href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;listing=ai-coding&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_blog_stop-ai-coding-apps-leaking-env-uncommitted-diffs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-1 0-1.3L5 2c-.5-.2-1 .1-1 .6z"/></svg><span><small>立即下载</small><strong>Google Play</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="Google Play · 手机扫码下载" title="手机扫码下载"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 57 57" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="57" height="57" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M11 2.5h1M13 2.5h1M15 2.5h1M17 2.5h1M20 2.5h3M24 2.5h9M34 2.5h2M37 2.5h3M41 2.5h1M44 2.5h1M48 2.5h7M2 3.5h1M8 3.5h1M10 3.5h1M12 3.5h1M15 3.5h2M20 3.5h1M22 3.5h1M26 3.5h1M28 3.5h1M33 3.5h1M35 3.5h3M40 3.5h1M43 3.5h3M48 3.5h1M54 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M12 4.5h6M21 4.5h2M25 4.5h3M32 4.5h4M40 4.5h1M42 4.5h1M45 4.5h1M48 4.5h1M50 4.5h3M54 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h1M15 5.5h1M19 5.5h4M27 5.5h2M30 5.5h2M33 5.5h1M37 5.5h2M40 5.5h1M43 5.5h2M46 5.5h1M48 5.5h1M50 5.5h3M54 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M11 6.5h1M15 6.5h2M21 6.5h1M24 6.5h7M32 6.5h1M37 6.5h3M41 6.5h1M44 6.5h1M48 6.5h1M50 6.5h3M54 6.5h1M2 7.5h1M8 7.5h1M10 7.5h1M15 7.5h2M20 7.5h2M26 7.5h1M30 7.5h1M35 7.5h3M40 7.5h1M43 7.5h2M48 7.5h1M54 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h1M38 8.5h1M40 8.5h1M42 8.5h1M44 8.5h1M46 8.5h1M48 8.5h7M12 9.5h1M16 9.5h6M23 9.5h1M26 9.5h1M30 9.5h2M34 9.5h1M36 9.5h1M39 9.5h1M41 9.5h3M45 9.5h2M2 10.5h5M8 10.5h4M15 10.5h3M20 10.5h1M25 10.5h6M32 10.5h1M35 10.5h5M43 10.5h1M46 10.5h2M49 10.5h1M51 10.5h1M53 10.5h1M3 11.5h2M7 11.5h1M9 11.5h3M13 11.5h1M18 11.5h3M23 11.5h4M29 11.5h4M37 11.5h1M39 11.5h1M42 11.5h3M49 11.5h1M51 11.5h2M54 11.5h1M2 12.5h1M4 12.5h2M8 12.5h1M10 12.5h4M15 12.5h1M17 12.5h2M20 12.5h1M22 12.5h2M25 12.5h1M27 12.5h2M36 12.5h2M39 12.5h2M42 12.5h2M45 12.5h1M47 12.5h6M4 13.5h1M6 13.5h2M11 13.5h1M13 13.5h4M18 13.5h2M23 13.5h5M31 13.5h1M33 13.5h4M40 13.5h2M43 13.5h1M45 13.5h3M49 13.5h1M51 13.5h1M53 13.5h1M4 14.5h2M8 14.5h2M15 14.5h1M18 14.5h5M25 14.5h2M28 14.5h1M31 14.5h3M38 14.5h1M43 14.5h1M46 14.5h1M48 14.5h3M52 14.5h2M2 15.5h6M9 15.5h1M13 15.5h1M16 15.5h1M21 15.5h1M24 15.5h1M27 15.5h1M29 15.5h4M35 15.5h1M38 15.5h2M42 15.5h4M50 15.5h1M5 16.5h1M8 16.5h1M12 16.5h1M14 16.5h1M17 16.5h1M19 16.5h1M21 16.5h2M28 16.5h2M35 16.5h2M38 16.5h2M41 16.5h1M47 16.5h6M2 17.5h1M4 17.5h2M10 17.5h2M15 17.5h1M21 17.5h2M25 17.5h2M33 17.5h3M39 17.5h1M41 17.5h2M44 17.5h2M48 17.5h1M2 18.5h2M8 18.5h5M19 18.5h1M21 18.5h2M25 18.5h2M28 18.5h6M35 18.5h4M41 18.5h1M43 18.5h1M46 18.5h1M48 18.5h5M54 18.5h1M3 19.5h2M9 19.5h1M11 19.5h1M14 19.5h2M17 19.5h1M20 19.5h2M23 19.5h10M37 19.5h1M39 19.5h1M42 19.5h4M51 19.5h2M54 19.5h1M2 20.5h1M7 20.5h2M10 20.5h1M15 20.5h1M19 20.5h3M23 20.5h1M27 20.5h2M31 20.5h1M35 20.5h2M38 20.5h1M40 20.5h2M43 20.5h1M45 20.5h5M51 20.5h1M2 21.5h1M7 21.5h1M9 21.5h2M12 21.5h1M15 21.5h1M17 21.5h1M19 21.5h2M23 21.5h5M31 21.5h1M33 21.5h2M36 21.5h2M39 21.5h2M42 21.5h1M44 21.5h5M50 21.5h2M53 21.5h1M3 22.5h3M8 22.5h5M15 22.5h1M18 22.5h1M20 22.5h1M22 22.5h1M25 22.5h2M28 22.5h1M30 22.5h1M32 22.5h2M37 22.5h5M43 22.5h1M45 22.5h2M49 22.5h2M52 22.5h1M3 23.5h2M7 23.5h1M9 23.5h1M13 23.5h1M16 23.5h1M21 23.5h1M23 23.5h3M27 23.5h7M37 23.5h1M39 23.5h1M43 23.5h3M49 23.5h1M52 23.5h3M3 24.5h1M8 24.5h3M12 24.5h6M20 24.5h3M27 24.5h1M35 24.5h3M40 24.5h1M45 24.5h1M48 24.5h1M50 24.5h1M52 24.5h1M5 25.5h2M11 25.5h1M14 25.5h1M16 25.5h1M19 25.5h2M23 25.5h1M25 25.5h3M32 25.5h3M36 25.5h1M42 25.5h4M48 25.5h1M53 25.5h1M4 26.5h1M6 26.5h6M15 26.5h3M20 26.5h4M26 26.5h6M33 26.5h1M36 26.5h4M44 26.5h1M46 26.5h5M52 26.5h1M2 27.5h3M6 27.5h1M10 27.5h2M18 27.5h4M23 27.5h4M30 27.5h4M37 27.5h3M41 27.5h1M43 27.5h4M50 27.5h2M54 27.5h1M5 28.5h2M8 28.5h1M10 28.5h1M17 28.5h6M26 28.5h1M28 28.5h1M30 28.5h2M35 28.5h3M40 28.5h2M45 28.5h2M48 28.5h1M50 28.5h2M6 29.5h1M10 29.5h5M16 29.5h1M18 29.5h5M26 29.5h1M30 29.5h3M34 29.5h2M41 29.5h2M44 29.5h1M46 29.5h1M50 29.5h2M53 29.5h1M3 30.5h2M6 30.5h5M14 30.5h1M18 30.5h1M20 30.5h3M26 30.5h8M36 30.5h3M40 30.5h2M43 30.5h8M52 30.5h1M2 31.5h4M12 31.5h3M16 31.5h1M19 31.5h1M21 31.5h1M24 31.5h2M27 31.5h3M31 31.5h3M38 31.5h2M41 31.5h5M48 31.5h1M50 31.5h3M54 31.5h1M5 32.5h2M8 32.5h2M11 32.5h1M13 32.5h2M19 32.5h1M21 32.5h2M24 32.5h1M27 32.5h1M29 32.5h2M33 32.5h6M40 32.5h1M42 32.5h1M46 32.5h1M49 32.5h4M3 33.5h3M7 33.5h1M11 33.5h1M14 33.5h2M18 33.5h1M21 33.5h2M29 33.5h1M31 33.5h2M34 33.5h2M37 33.5h1M40 33.5h1M42 33.5h2M45 33.5h4M6 34.5h3M11 34.5h2M19 34.5h1M21 34.5h1M25 34.5h1M27 34.5h1M30 34.5h1M32 34.5h2M38 34.5h2M43 34.5h1M49 34.5h1M52 34.5h1M2 35.5h1M4 35.5h1M6 35.5h1M12 35.5h4M17 35.5h1M20 35.5h2M23 35.5h3M28 35.5h1M31 35.5h2M34 35.5h1M38 35.5h2M41 35.5h1M43 35.5h5M50 35.5h2M54 35.5h1M7 36.5h3M13 36.5h3M20 36.5h4M26 36.5h2M29 36.5h2M33 36.5h6M40 36.5h2M43 36.5h1M49 36.5h2M3 37.5h2M7 37.5h1M15 37.5h1M17 37.5h1M19 37.5h1M23 37.5h3M27 37.5h1M32 37.5h1M34 37.5h1M36 37.5h2M39 37.5h5M45 37.5h7M53 37.5h1M5 38.5h1M8 38.5h1M13 38.5h1M17 38.5h5M23 38.5h1M26 38.5h2M31 38.5h2M36 38.5h3M43 38.5h2M49 38.5h1M52 38.5h3M2 39.5h1M5 39.5h2M9 39.5h1M11 39.5h1M13 39.5h4M20 39.5h2M24 39.5h2M28 39.5h1M30 39.5h5M37 39.5h1M39 39.5h1M42 39.5h5M48 39.5h5M54 39.5h1M6 40.5h3M10 40.5h3M14 40.5h3M20 40.5h2M28 40.5h3M33 40.5h1M35 40.5h2M38 40.5h1M40 40.5h1M43 40.5h1M45 40.5h2M49 40.5h4M2 41.5h2M6 41.5h2M10 41.5h2M14 41.5h1M16 41.5h2M19 41.5h5M25 41.5h1M27 41.5h1M34 41.5h1M36 41.5h1M39 41.5h2M42 41.5h1M44 41.5h2M47 41.5h2M50 41.5h2M53 41.5h2M4 42.5h2M8 42.5h2M11 42.5h2M14 42.5h4M20 42.5h3M25 42.5h3M29 42.5h4M37 42.5h2M51 42.5h2M7 43.5h1M9 43.5h6M18 43.5h4M23 43.5h4M28 43.5h1M30 43.5h4M37 43.5h3M43 43.5h3M50 43.5h1M52 43.5h3M2 44.5h2M5 44.5h5M15 44.5h1M17 44.5h4M22 44.5h1M24 44.5h1M27 44.5h2M30 44.5h1M34 44.5h1M36 44.5h1M39 44.5h3M47 44.5h1M49 44.5h3M3 45.5h2M11 45.5h1M13 45.5h3M18 45.5h1M20 45.5h2M25 45.5h1M28 45.5h2M34 45.5h1M37 45.5h1M39 45.5h4M44 45.5h2M47 45.5h3M51 45.5h1M54 45.5h1M5 46.5h1M8 46.5h1M10 46.5h2M13 46.5h1M17 46.5h4M22 46.5h1M26 46.5h6M33 46.5h1M35 46.5h1M37 46.5h4M44 46.5h1M46 46.5h8M10 47.5h1M13 47.5h1M19 47.5h1M21 47.5h1M24 47.5h1M26 47.5h1M30 47.5h3M34 47.5h1M37 47.5h1M39 47.5h1M43 47.5h4M50 47.5h1M54 47.5h1M2 48.5h7M10 48.5h2M13 48.5h2M16 48.5h1M18 48.5h2M23 48.5h4M28 48.5h1M30 48.5h1M33 48.5h5M40 48.5h3M46 48.5h1M48 48.5h1M50 48.5h1M53 48.5h1M2 49.5h1M8 49.5h1M11 49.5h1M13 49.5h2M16 49.5h1M18 49.5h1M21 49.5h1M25 49.5h2M30 49.5h2M33 49.5h2M41 49.5h6M50 49.5h2M53 49.5h2M2 50.5h1M4 50.5h3M8 50.5h1M10 50.5h1M12 50.5h4M19 50.5h1M22 50.5h1M26 50.5h5M33 50.5h1M35 50.5h1M37 50.5h4M43 50.5h2M46 50.5h5M52 50.5h2M2 51.5h1M4 51.5h3M8 51.5h1M10 51.5h1M12 51.5h1M14 51.5h2M17 51.5h1M20 51.5h2M23 51.5h3M27 51.5h1M30 51.5h3M37 51.5h1M42 51.5h1M44 51.5h3M48 51.5h1M51 51.5h1M2 52.5h1M4 52.5h3M8 52.5h1M10 52.5h6M20 52.5h1M22 52.5h1M26 52.5h1M28 52.5h1M33 52.5h1M36 52.5h2M39 52.5h2M42 52.5h1M47 52.5h1M49 52.5h3M54 52.5h1M2 53.5h1M8 53.5h1M10 53.5h1M12 53.5h3M16 53.5h2M21 53.5h1M27 53.5h4M34 53.5h6M41 53.5h2M44 53.5h2M50 53.5h2M53 53.5h1M2 54.5h7M10 54.5h1M12 54.5h2M16 54.5h7M25 54.5h2M28 54.5h1M31 54.5h3M37 54.5h4M43 54.5h3M47 54.5h3M52 54.5h1"/></svg></div><strong class="qr-title">Android 扫码直达</strong><small class="qr-sub">美区 US$2.99 买断 · 无订阅</small></div></div><div class="store-item"><a class="store" href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_blog_stop-ai-coding-apps-leaking-env-&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>立即下载</small><strong>App Store</strong></span></a><button type="button" class="store-qr-btn" aria-expanded="false" aria-label="App Store · 手机扫码下载" title="手机扫码下载"><svg class="qr-mini" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM11 2h5v5h-5V2zm1.5 1.5v2h2v-2h-2zM2 11h5v5H2v-5zm1.5 1.5v2h2v-2h-2zM11 11h2v2h-2v-2zm3 0h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm-1.5 1.5h2v2h-2v-2zm3 0h2v2h-2v-2z"/></svg></button><div class="store-qr" aria-hidden="true"><div class="qr-pad"><svg class="qr-svg" viewBox="0 0 45 45" width="132" height="132" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="45" height="45" fill="#ffffff"/><path stroke="#141518" stroke-width="1" d="M2 2.5h7M10 2.5h1M17 2.5h1M19 2.5h1M22 2.5h2M25 2.5h2M29 2.5h4M34 2.5h1M36 2.5h7M2 3.5h1M8 3.5h1M10 3.5h1M13 3.5h1M19 3.5h1M21 3.5h4M27 3.5h1M30 3.5h2M33 3.5h1M36 3.5h1M42 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M10 4.5h1M14 4.5h2M17 4.5h2M21 4.5h3M25 4.5h2M28 4.5h5M34 4.5h1M36 4.5h1M38 4.5h3M42 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h1M12 5.5h2M16 5.5h1M19 5.5h2M22 5.5h1M25 5.5h6M32 5.5h1M36 5.5h1M38 5.5h3M42 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M16 6.5h1M20 6.5h5M27 6.5h3M31 6.5h2M36 6.5h1M38 6.5h3M42 6.5h1M2 7.5h1M8 7.5h1M10 7.5h1M14 7.5h3M18 7.5h2M21 7.5h1M23 7.5h2M27 7.5h2M30 7.5h2M33 7.5h1M36 7.5h1M42 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h1M30 8.5h1M32 8.5h1M34 8.5h1M36 8.5h7M11 9.5h2M17 9.5h4M23 9.5h1M25 9.5h2M30 9.5h2M33 9.5h1M2 10.5h2M6 10.5h3M12 10.5h1M16 10.5h1M18 10.5h4M23 10.5h2M26 10.5h1M31 10.5h1M33 10.5h2M37 10.5h1M39 10.5h4M3 11.5h4M11 11.5h2M14 11.5h2M17 11.5h1M22 11.5h1M25 11.5h1M29 11.5h2M32 11.5h1M35 11.5h4M40 11.5h2M2 12.5h4M8 12.5h2M11 12.5h2M14 12.5h1M17 12.5h3M23 12.5h3M28 12.5h2M31 12.5h2M36 12.5h2M42 12.5h1M4 13.5h4M10 13.5h1M13 13.5h2M16 13.5h1M18 13.5h3M23 13.5h1M31 13.5h1M34 13.5h4M39 13.5h1M41 13.5h2M2 14.5h1M5 14.5h1M8 14.5h9M20 14.5h1M22 14.5h3M26 14.5h1M29 14.5h3M34 14.5h2M37 14.5h1M42 14.5h1M3 15.5h1M5 15.5h1M10 15.5h1M15 15.5h1M18 15.5h1M21 15.5h1M23 15.5h3M27 15.5h4M32 15.5h1M36 15.5h3M41 15.5h2M3 16.5h1M5 16.5h2M8 16.5h4M15 16.5h1M18 16.5h1M20 16.5h2M23 16.5h4M29 16.5h2M34 16.5h3M38 16.5h3M42 16.5h1M4 17.5h2M7 17.5h1M11 17.5h1M14 17.5h1M16 17.5h1M19 17.5h5M25 17.5h2M29 17.5h4M34 17.5h4M39 17.5h1M41 17.5h2M2 18.5h2M5 18.5h7M13 18.5h1M16 18.5h5M23 18.5h3M31 18.5h1M34 18.5h2M37 18.5h1M39 18.5h1M41 18.5h1M4 19.5h4M9 19.5h1M12 19.5h2M17 19.5h1M19 19.5h1M22 19.5h1M25 19.5h1M27 19.5h3M31 19.5h2M35 19.5h6M42 19.5h1M2 20.5h2M8 20.5h3M12 20.5h6M20 20.5h1M22 20.5h1M24 20.5h3M28 20.5h4M42 20.5h1M2 21.5h1M5 21.5h1M12 21.5h1M15 21.5h1M17 21.5h2M23 21.5h2M26 21.5h1M28 21.5h5M37 21.5h1M39 21.5h1M41 21.5h1M3 22.5h6M10 22.5h3M15 22.5h1M18 22.5h1M22 22.5h2M25 22.5h2M30 22.5h2M33 22.5h3M37 22.5h1M42 22.5h1M3 23.5h3M9 23.5h1M11 23.5h1M14 23.5h3M20 23.5h3M25 23.5h2M28 23.5h5M34 23.5h9M2 24.5h2M5 24.5h1M7 24.5h2M13 24.5h3M17 24.5h1M19 24.5h1M23 24.5h1M25 24.5h2M28 24.5h3M32 24.5h1M34 24.5h3M38 24.5h1M40 24.5h1M42 24.5h1M3 25.5h1M7 25.5h1M11 25.5h1M13 25.5h1M17 25.5h4M23 25.5h2M26 25.5h1M29 25.5h4M38 25.5h2M41 25.5h2M2 26.5h1M6 26.5h5M14 26.5h1M16 26.5h1M18 26.5h3M23 26.5h1M26 26.5h1M30 26.5h2M39 26.5h1M42 26.5h1M3 27.5h2M6 27.5h1M9 27.5h1M11 27.5h1M13 27.5h1M15 27.5h1M17 27.5h1M22 27.5h1M24 27.5h2M27 27.5h6M36 27.5h7M2 28.5h2M5 28.5h2M8 28.5h1M13 28.5h1M17 28.5h1M19 28.5h1M25 28.5h1M29 28.5h2M32 28.5h1M35 28.5h2M38 28.5h3M42 28.5h1M3 29.5h2M7 29.5h1M9 29.5h1M11 29.5h1M14 29.5h1M16 29.5h2M19 29.5h8M28 29.5h4M35 29.5h2M38 29.5h1M42 29.5h1M2 30.5h2M6 30.5h3M10 30.5h1M14 30.5h4M20 30.5h2M23 30.5h2M26 30.5h1M30 30.5h2M33 30.5h2M37 30.5h2M41 30.5h2M2 31.5h2M5 31.5h1M9 31.5h4M15 31.5h1M18 31.5h2M22 31.5h1M25 31.5h1M27 31.5h6M36 31.5h3M42 31.5h1M4 32.5h3M8 32.5h2M11 32.5h1M16 32.5h1M18 32.5h1M20 32.5h1M22 32.5h1M25 32.5h1M28 32.5h2M31 32.5h2M34 32.5h1M38 32.5h1M42 32.5h1M4 33.5h1M6 33.5h1M9 33.5h2M14 33.5h1M19 33.5h2M22 33.5h3M26 33.5h1M28 33.5h5M35 33.5h1M39 33.5h1M42 33.5h1M2 34.5h3M6 34.5h3M12 34.5h3M16 34.5h4M23 34.5h1M25 34.5h1M28 34.5h1M30 34.5h10M10 35.5h5M17 35.5h1M19 35.5h1M22 35.5h4M28 35.5h3M32 35.5h1M34 35.5h1M38 35.5h2M41 35.5h2M2 36.5h7M13 36.5h1M15 36.5h4M20 36.5h1M23 36.5h1M25 36.5h3M29 36.5h1M32 36.5h3M36 36.5h1M38 36.5h1M40 36.5h3M2 37.5h1M8 37.5h1M10 37.5h4M15 37.5h1M17 37.5h1M21 37.5h1M23 37.5h1M28 37.5h7M38 37.5h1M41 37.5h2M2 38.5h1M4 38.5h3M8 38.5h1M10 38.5h1M13 38.5h1M15 38.5h1M18 38.5h1M21 38.5h1M23 38.5h2M26 38.5h1M31 38.5h9M41 38.5h1M2 39.5h1M4 39.5h3M8 39.5h1M11 39.5h2M14 39.5h3M20 39.5h1M22 39.5h4M28 39.5h5M34 39.5h2M41 39.5h2M2 40.5h1M4 40.5h3M8 40.5h1M11 40.5h4M17 40.5h1M19 40.5h1M23 40.5h4M28 40.5h2M32 40.5h1M35 40.5h1M37 40.5h1M39 40.5h2M42 40.5h1M2 41.5h1M8 41.5h1M10 41.5h2M13 41.5h1M16 41.5h4M22 41.5h4M28 41.5h2M31 41.5h2M34 41.5h1M38 41.5h2M41 41.5h2M2 42.5h7M10 42.5h3M16 42.5h1M18 42.5h2M21 42.5h1M23 42.5h1M25 42.5h1M29 42.5h1M31 42.5h1M34 42.5h2M37 42.5h1M39 42.5h1M41 42.5h1"/></svg></div><strong class="qr-title">iPhone / iPad 扫码直达</strong><small class="qr-sub">美区 US$2.99 买断 · 无订阅</small></div></div></div><p class="post-cta-note"><strong>美区 US$2.99 一次买断 · 无订阅 · 密钥纯本地。</strong>iOS 需使用海外区 App Store。</p><p class="post-cta-links"><a href="/zh/#demo">观看演示 · 2:45 →</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/alternatives/">客户端对比</a><a href="/zh/support/">常见问题</a></p></aside>
+<section class="related"><h2>相关阅读</h2><ul><li><a href="/zh/blog/zero-data-retention-ai-coding-ssh-phone/">零数据留存（ZDR）手机 AI 编程：OpenRouter ZDR 与直连 SSH</a></li><li><a href="/zh/blog/supervise-autonomous-ai-coding-agents-on-phone/">手机监督自主 AI 编程 Agent：Plan、Diff 审阅与回滚实操</a></li><li><a href="/zh/blog/local-llm-ollama-llama-cpp-coding-agents-phone/">手机 SSH 跑本地大模型：用 Ollama 与 llama.cpp 驱动编程 CLI</a></li></ul></section></div>
+</div></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
+<span>© 2027 Roamtty</span>
+<p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi、Oh My Pi、DeepSeek 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
+</div></footer>
+<script>(function(){function closeQr(except){document.querySelectorAll(".store-item.is-open").forEach(function(el){if(el!==except){el.classList.remove("is-open");var b=el.querySelector(".store-qr-btn");if(b)b.setAttribute("aria-expanded","false");}});}document.querySelectorAll(".store-item").forEach(function(item){var btn=item.querySelector(".store-qr-btn");if(!btn)return;btn.addEventListener("click",function(e){e.stopPropagation();var open=item.classList.contains("is-open");closeQr(item);if(open){item.classList.remove("is-open");item.classList.add("is-dismissed");btn.setAttribute("aria-expanded","false");}else{item.classList.remove("is-dismissed");item.classList.add("is-open");btn.setAttribute("aria-expanded","true");}});item.addEventListener("mouseleave",function(){item.classList.remove("is-dismissed");});});document.addEventListener("click",function(e){if(!e.target.closest(".store-item"))closeQr();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQr();});function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>
+</body>
+</html>

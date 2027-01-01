@@ -5,8 +5,16 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Stop AI Coding Apps from Uploading .env Files and Uncommitted Diffs</title>
+    <link href="https://roamtty.com/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/"/>
+    <id>https://roamtty.com/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/</id>
+    <published>2027-01-01T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>After the Dec 2026 ChatGPT Desktop local-code telemetry bug, keep .env secrets out of repo folders and drive plain CLIs over zero-telemetry SSH.</summary>
+  </entry>
   <entry>
     <title>Supervise Autonomous AI Coding Agents from Your Phone (Plan, Diff &amp; Rollback)</title>
     <link href="https://roamtty.com/blog/supervise-autonomous-ai-coding-agents-on-phone/"/>

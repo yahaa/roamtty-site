@@ -5,8 +5,16 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>防止 AI 编程工具上传 .env 与未提交代码：密钥隔离与零遥测 SSH 实战</title>
+    <link href="https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/"/>
+    <id>https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/</id>
+    <published>2027-01-01T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>针对 2026 年底桌面 AI 客户端静默上传未提交 diff 与 .env 密钥的漏洞，用工作区外密钥隔离、纯 CLI + tmux 和零遥测手机 SSH 守住本地代码边界。</summary>
+  </entry>
   <entry>
     <title>手机监督自主 AI 编程 Agent：Plan、Diff 审阅与回滚实操</title>
     <link href="https://roamtty.com/zh/blog/supervise-autonomous-ai-coding-agents-on-phone/"/>

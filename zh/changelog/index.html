@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roamtty 更新日志：iOS 与 Android 版本记录</title>
-<meta name="description" content="Roamtty 更新日志（Android 0.1.25、iOS 1.0.23）：主机卡片保留上次桌面画面、连接更快与原画文字更清晰、修复平板遮挡关闭键与 iPhone Duo 折叠适配。">
+<meta name="description" content="Roamtty 更新日志（Android 0.1.26、iOS 1.0.24）：离开终端待回复提醒、修复取消任务误报与等待耗时、首页更新提示、Android 中文双列对齐与 iPhone Duo 适配。">
 <meta name="apple-itunes-app" content="app-id=6826986771">
 <meta name="theme-color" content="#262728">
 <link rel="canonical" href="https://roamtty.com/zh/changelog/">
@@ -21,16 +21,16 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Roamtty 更新日志：iOS 与 Android 版本记录">
-<meta property="og:description" content="Roamtty 更新日志（Android 0.1.25、iOS 1.0.23）：主机卡片保留上次桌面画面、连接更快与原画文字更清晰、修复平板遮挡关闭键与 iPhone Duo 折叠适配。">
+<meta property="og:description" content="Roamtty 更新日志（Android 0.1.26、iOS 1.0.24）：离开终端待回复提醒、修复取消任务误报与等待耗时、首页更新提示、Android 中文双列对齐与 iPhone Duo 适配。">
 <meta property="og:url" content="https://roamtty.com/zh/changelog/">
 <meta property="og:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roamtty 更新日志：iOS 与 Android 版本记录">
-<meta name="twitter:description" content="Roamtty 更新日志（Android 0.1.25、iOS 1.0.23）：主机卡片保留上次桌面画面、连接更快与原画文字更清晰、修复平板遮挡关闭键与 iPhone Duo 折叠适配。">
+<meta name="twitter:description" content="Roamtty 更新日志（Android 0.1.26、iOS 1.0.24）：离开终端待回复提醒、修复取消任务误报与等待耗时、首页更新提示、Android 中文双列对齐与 iPhone Duo 适配。">
 <meta name="twitter:image" content="https://roamtty.com/assets/og-zh.jpg?v=9584578f27">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 更新日志：iOS 与 Android 版本记录", "item": "https://roamtty.com/zh/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty 更新日志：iOS 与 Android 版本记录", "description": "Roamtty 更新日志（Android 0.1.25、iOS 1.0.23）：主机卡片保留上次桌面画面、连接更快与原画文字更清晰、修复平板遮挡关闭键与 iPhone Duo 折叠适配。", "url": "https://roamtty.com/zh/changelog/", "dateModified": "2026-12-31", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771", "https://apps.apple.com/us/app/roamtty-ssh-mosh-ai-terminal/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "主机端远程桌面组件怎么升级，不想用时能干净卸载吗？", "acceptedAnswer": {"@type": "Answer", "text": "打开远程桌面或实时语音时，应用会自动经 SSH 核验 SHA-256 并完成原子升级（当前配套 roamtty-desktop v0.9.50，主机无外网时由手机代下经 SFTP 上传）。首次安装前会清楚展示改动目录与权限范围；后续在远程桌面操作 → 卸载此电脑上的桌面插件里即可一键停止并清理主机目录（Windows 端卸载前会核验虚拟屏驱动归属，不误删已有驱动）。"}}, {"@type": "Question", "name": "主机依赖自动检查会改动我的 Shell 配置或自动安装 AI 工具吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。依赖补齐只针对 Python 3、SQLite、端口查询工具以及 DeepSeek 压缩日志所需的 zstd，仅在添加主机开启自动安装或老主机首次主动用到相关功能时执行，后台轮询不安装；AI CLI 只做存在性检测，不会自动安装，也不会修改 .bashrc / .zshrc 等启动文件。"}}, {"@type": "Question", "name": "如何获取 Roamtty iOS 与 Android 的最新版本？", "acceptedAnswer": {"@type": "Answer", "text": "新版本会在 Google Play 与 App Store 审核通过后直接推送（双商店生效时间可能相差数小时至一天），主机端 roamtty-desktop 插件会在连接时自动同步升级。"}}, {"@type": "Question", "name": "升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 tmux / psmux 任务也不会中断。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://roamtty.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "Roamtty 更新日志：iOS 与 Android 版本记录", "item": "https://roamtty.com/zh/changelog/"}]}, {"@type": "TechArticle", "headline": "Roamtty 更新日志：iOS 与 Android 版本记录", "description": "Roamtty 更新日志（Android 0.1.26、iOS 1.0.24）：离开终端待回复提醒、修复取消任务误报与等待耗时、首页更新提示、Android 中文双列对齐与 iPhone Duo 适配。", "url": "https://roamtty.com/zh/changelog/", "dateModified": "2027-01-01", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://roamtty.com/zh/changelog/"}, "image": {"@type": "ImageObject", "url": "https://roamtty.com/assets/og-zh.jpg?v=9584578f27", "width": 1200, "height": 630}, "author": {"@type": "Organization", "@id": "https://roamtty.com/#organization", "name": "Roamtty", "url": "https://roamtty.com/", "logo": "https://roamtty.com/assets/icon-512.png", "email": "support@roamtty.com", "sameAs": ["https://play.google.com/store/apps/details?id=com.roamtty.app", "https://apps.apple.com/app/id6826986771", "https://apps.apple.com/us/app/roamtty-ssh-mosh-ai-terminal/id6826986771"]}, "publisher": {"@id": "https://roamtty.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "主机端远程桌面组件怎么升级，不想用时能干净卸载吗？", "acceptedAnswer": {"@type": "Answer", "text": "打开远程桌面或实时语音时，应用会自动经 SSH 核验 SHA-256 并完成原子升级（当前配套 roamtty-desktop v0.9.50，主机无外网时由手机代下经 SFTP 上传）。首次安装前会清楚展示改动目录与权限范围；后续在远程桌面操作 → 卸载此电脑上的桌面插件里即可一键停止并清理主机目录（Windows 端卸载前会核验虚拟屏驱动归属，不误删已有驱动）。"}}, {"@type": "Question", "name": "主机依赖自动检查会改动我的 Shell 配置或自动安装 AI 工具吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。依赖补齐只针对 Python 3、SQLite、端口查询工具以及 DeepSeek 压缩日志所需的 zstd，仅在添加主机开启自动安装或老主机首次主动用到相关功能时执行，后台轮询不安装；AI CLI 只做存在性检测，不会自动安装，也不会修改 .bashrc / .zshrc 等启动文件。"}}, {"@type": "Question", "name": "如何获取 Roamtty iOS 与 Android 的最新版本？", "acceptedAnswer": {"@type": "Answer", "text": "新版本会在 Google Play 与 App Store 审核通过后直接推送（双商店生效时间可能相差数小时至一天），主机端 roamtty-desktop 插件会在连接时自动同步升级。"}}, {"@type": "Question", "name": "升级后会影响已保存的主机、SSH 密钥或正在跑的 tmux 任务吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已保存的主机配置、硬件密钥库凭据、SHA-256 主机指纹与历史会话记录都会完整保留，主机上正在运行的 tmux / psmux 任务也不会中断。"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -45,6 +45,7 @@
 <summary class="toc-title">目录</summary>
 <ol>
 <li><a href="#summary">版本总览</a></li>
+<li><a href="#v2026-12-31">Android 0.1.26 · iOS 1.0.24</a></li>
 <li><a href="#v2026-12-28">Android 0.1.25 · iOS 1.0.23</a></li>
 <li><a href="#v2026-12-26">iOS 1.0.22 · Android 0.1.24</a></li>
 <li><a href="#v2026-12-25">iOS 1.0.21 · Android 0.1.24</a></li>
@@ -64,7 +65,7 @@
 <h1>Roamtty 更新日志</h1>
 <p class="meta">iOS 16+ · Android 8.0+ · 支持连接 macOS 13+、Linux（X11 / Wayland）与 Windows 10/11 主机。</p>
 
-<p>这里记录 <strong>Roamtty iOS</strong> 与 <strong>Roamtty Android</strong> 的历次版本更新。最新版本（<strong>Android 0.1.25</strong> 已在 Google Play 上线，<strong>iOS 1.0.23</strong> 已在 App Store 正式上线）重点新增主机卡片保留上次远程桌面画面，大幅加快远程桌面连接速度并提升原画模式文字清晰度，修复 iPad 与安卓平板快捷按钮遮挡窗口关闭键的问题，并在 iOS 上适配 <strong>iPhone Duo</strong> 折叠形态与半折叠下半屏键盘布局；上一版 <strong>iOS 1.0.22 / Android 0.1.24</strong> 已全面支持外接鼠标、触控板、Apple Pencil / 安卓手写笔与单指双击拖拽。</p>
+<p>这里记录 <strong>Roamtty iOS</strong> 与 <strong>Roamtty Android</strong> 的历次版本更新。最新版本（<strong>Android 0.1.26</strong> 已在 Google Play 上线，<strong>iOS 1.0.24</strong> 已在 App Store 正式上线）新增离开终端时对“仍在等待回复”的 Agent 推送提醒，修复中断任务误报完成与等待耗时计入工作时间的问题，在首页加入可选新版本提示，并修复 Android 终端中文字符横向拉伸；上一版（<strong>Android 0.1.25 / iOS 1.0.23</strong>）带来了主机卡片保留上次桌面画面、原画文字清晰度提速与 <strong>iPhone Duo</strong> 折叠适配。</p>
 
 <h2 id="summary">版本总览</h2>
 <div class="table-wrap"><table data-cols="5">
@@ -72,6 +73,7 @@
 <tr><th>发布日期</th><th>iOS</th><th>Android</th><th>主机组件</th><th>核心变更</th></tr>
 </thead>
 <tbody>
+<tr><td data-label="发布日期">2026-12-31</td><td data-label="iOS"><code>1.0.24</code></td><td data-label="Android"><code>0.1.26</code></td><td data-label="主机组件"><code>v0.9.50</code></td><td data-label="核心变更">离开终端时若 Agent 仍在等你回复会发出提醒、取消任务不再误报完成且等待回复时间不计入工作耗时、首页提示有新版本可选择稍后更新、修复 Android 终端中文字符横向拉伸保持双列对齐</td></tr>
 <tr><td data-label="发布日期">2026-12-28</td><td data-label="iOS"><code>1.0.23</code></td><td data-label="Android"><code>0.1.25</code></td><td data-label="主机组件"><code>v0.9.50</code></td><td data-label="核心变更">主机卡片显示上次断开远程桌面时的画面、远程桌面连接提速与原画高刷文字更清晰、修复 iPad 与安卓平板快捷按钮遮挡窗口关闭键、iOS 适配 iPhone Duo 折叠形态（半折叠时键盘与快捷键固定在下半屏）</td></tr>
 <tr><td data-label="发布日期">2026-12-26</td><td data-label="iOS"><code>1.0.22</code></td><td data-label="Android"><code>0.1.24</code></td><td data-label="主机组件"><code>v0.9.49</code></td><td data-label="核心变更">原生外接鼠标（侧键 4/5 与 macOS 组合键滚轮）、iPad/MacBook 触控板、Apple Pencil 与安卓手写笔、单指双击拖拽、修复双指双击缩放回退与终端长按误弹键盘、Antigravity <code>⌥M</code>（<code>Alt+M</code>）、透明安装说明与一键清理、内存泄漏修复</td></tr>
 <tr><td data-label="发布日期">2026-12-25</td><td data-label="iOS"><code>1.0.21</code></td><td data-label="Android"><code>0.1.24</code></td><td data-label="主机组件"><code>v0.9.44</code></td><td data-label="核心变更">长断网可见终端自动恢复、切网即时唤醒与内嵌“立即重试”、Mosh 侧通道降级兜底、iPad 与安卓平板宽屏布局统一、<code>16:10</code> 拟真显示框主机卡与编辑风主机详情页、全屏桌面常驻窗口/键盘入口、终端鼠标感知点击与四方向键、macOS 权限预检与 KDE Plasma v1 授权保持</td></tr>
@@ -85,6 +87,15 @@
 </tbody>
 </table></div>
 <p>上一版 <code>1.0.12</code> / <code>0.1.14</code> 的架构改动与实机截图见《<a href="/zh/blog/roamtty-1-0-12-wayland-tmux-5g-update/">Roamtty 1.0.12 / 0.1.14 更新：桌面 tmux 续接、Wayland 与 5G 低延迟</a>》，外接键鼠/触控板/手写笔远程桌面实战见《<a href="/zh/blog/tablet-mouse-trackpad-stylus-remote-desktop/">iPad 与安卓平板外接鼠标、触控板与手写笔远程控电脑指南</a>》，也可以直接查看<a href="/zh/docs/">完整使用文档</a>和<a href="/zh/support/">支持与常见问题</a>。</p>
+
+<h2 id="v2026-12-31">Android 0.1.26 · iOS 1.0.24（2026-12-31）</h2>
+<p><strong>Android <code>0.1.26</code></strong> 已在 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 正式上线，<strong>iOS <code>1.0.24</code></strong> 已在 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a> 正式上线。</p>
+<ul>
+<li>离开终端界面时，如果 AI 助手仍在等你回复，切出后也会发出提醒。</li>
+<li>手动中断任务后不再误报“已完成”，等待你回复的时间也不再计入任务耗时。</li>
+<li>首页检测商店新版本并给出可选更新提示，支持选择稍后更新。</li>
+<li>Android <code>0.1.26</code> 修复终端中文字符横向拉伸问题，保持双列宽字符对齐。</li>
+</ul>
 
 <h2 id="v2026-12-28">Android 0.1.25 · iOS 1.0.23（2026-12-28）</h2>
 <p><strong>Android <code>0.1.25</code></strong> 已在 <a href="https://play.google.com/store/apps/details?id=com.roamtty.app&amp;referrer=utm_source%3Droamtty_web%26utm_medium%3Dsite%26utm_campaign%3Dzh_pages_changelog">Google Play</a> 正式上线，<strong>iOS <code>1.0.23</code></strong> 已在 <a href="https://apps.apple.com/app/apple-store/id6826986771?pt=128832418&amp;ct=zh_pages_changelog&amp;mt=8">App Store</a> 正式上线。</p>
@@ -273,7 +284,7 @@
 </main>
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="页脚"><a href="/zh/docs/">使用文档</a><a href="/zh/changelog/">更新日志</a><a href="/zh/blog/">博客</a><a href="/zh/alternatives/">客户端替代</a><a href="/zh/tools/mobile-ssh-setup/">SSH 配置工具</a><a href="/zh/tools/mosh-troubleshooter/">Mosh 排查工具</a><a href="/zh/support/">支持与联系</a><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="mailto:support@roamtty.com">support@roamtty.com</a></nav>
-<span>© 2026 Roamtty</span>
+<span>© 2027 Roamtty</span>
 <p class="tm">Claude Code、Codex、Grok、Antigravity、OpenCode、Pi、Oh My Pi、DeepSeek 是其各自所有者的商标，Roamtty 与这些公司或项目没有关联。Google Play 是 Google LLC 的商标；App Store、iPhone 是 Apple Inc. 的商标。</p>
 </div></footer>
 <script>(function(){function markTables(){var cardMode=window.matchMedia("(max-width: 680px)").matches;document.querySelectorAll(".table-wrap").forEach(function(w){var over=!cardMode&&w.scrollWidth>w.clientWidth+2;w.classList.toggle("is-scrollable",over);var prev=w.previousElementSibling;var hasHint=prev&&prev.classList.contains("table-hint");if(over&&!hasHint){var p=document.createElement("p");p.className="table-hint";p.setAttribute("aria-hidden","true");p.textContent="← 左右滑动查看完整表格 →";w.parentNode.insertBefore(p,w);}else if(!over&&hasHint){prev.remove();}});}markTables();window.addEventListener("resize",markTables);document.querySelectorAll(".docs-body pre").forEach(function(pre){if(pre.closest(".tool-out")||pre.querySelector(".pre-copy"))return;var code=pre.querySelector("code");if(!code)return;var wrap=document.createElement("div");wrap.className="pre-wrap";pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);var b=document.createElement("button");b.type="button";b.className="pre-copy";b.textContent="复制";b.addEventListener("click",function(){var t=code.textContent||"";var ok=function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制";},1400);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}});wrap.appendChild(b);});})();</script>

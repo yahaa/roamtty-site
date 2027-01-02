@@ -5,8 +5,16 @@
   <link href="https://roamtty.com/zh/feed.xml" rel="self"/>
   <link href="https://roamtty.com/zh/blog/"/>
   <id>https://roamtty.com/zh/blog/</id>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>用 Docker Sandbox（sbx）与 Devcontainer 隔离跑 AI 编程并用手机 SSH 监工</title>
+    <link href="https://roamtty.com/zh/blog/docker-sandbox-devcontainer-ai-coding-ssh-phone/"/>
+    <id>https://roamtty.com/zh/blog/docker-sandbox-devcontainer-ai-coding-ssh-phone/</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>在本机用 Docker Sandboxes（sbx）或 Devcontainer 隔离运行 Claude Code 与 Codex，并通过主机 tmux、SSH 与 mosh 在手机监工，容器内零 SSH 服务与密钥。</summary>
+  </entry>
   <entry>
     <title>防止 AI 编程工具上传 .env 与未提交代码：密钥隔离与零遥测 SSH 实战</title>
     <link href="https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/"/>

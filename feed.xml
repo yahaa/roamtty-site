@@ -5,8 +5,16 @@
   <link href="https://roamtty.com/feed.xml" rel="self"/>
   <link href="https://roamtty.com/blog/"/>
   <id>https://roamtty.com/blog/</id>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Roamtty</name></author>
+  <entry>
+    <title>Run Claude Code &amp; Codex in Docker Sandboxes (sbx) or Devcontainers from Your Phone</title>
+    <link href="https://roamtty.com/blog/docker-sandbox-devcontainer-ai-coding-ssh-phone/"/>
+    <id>https://roamtty.com/blog/docker-sandbox-devcontainer-ai-coding-ssh-phone/</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Run Claude Code and Codex inside Docker Sandboxes (sbx) or Devcontainers and steer them from your phone via host tmux and SSH without sshd in containers.</summary>
+  </entry>
   <entry>
     <title>Stop AI Coding Apps from Uploading .env Files and Uncommitted Diffs</title>
     <link href="https://roamtty.com/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/"/>

@@ -24,6 +24,7 @@
 - [Roamtty Changelog: iOS & Android Release Notes](https://roamtty.com/changelog/): Roamtty release notes (Android 0.1.26, iOS 1.0.24): pending-reply reminders, cancelled-task alert fix, home update notices, CJK alignment & iPhone Duo.
 - [Roamtty Support & FAQ: Direct CLI, Pricing & Setup](https://roamtty.com/support/): Roamtty help center: local-only CLI safety, iOS and Android download links, pricing FAQ, mosh/tmux troubleshooting, and contact details.
 - [Terms of Use · Roamtty](https://roamtty.com/terms/): Roamtty terms of use.
+- [Run Claude Code & Codex in Docker Sandboxes (sbx) or Devcontainers from Your Phone](https://roamtty.com/blog/docker-sandbox-devcontainer-ai-coding-ssh-phone/): Run Claude Code and Codex inside Docker Sandboxes (sbx) or Devcontainers and steer them from your phone via host tmux and SSH without sshd in containers.
 - [Stop AI Coding Apps from Uploading .env Files and Uncommitted Diffs](https://roamtty.com/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/): After the Dec 2026 ChatGPT Desktop local-code telemetry bug, keep .env secrets out of repo folders and drive plain CLIs over zero-telemetry SSH.
 - [Supervise Autonomous AI Coding Agents from Your Phone (Plan, Diff & Rollback)](https://roamtty.com/blog/supervise-autonomous-ai-coding-agents-on-phone/): Keep autonomous Claude Code, Codex, and OpenCode sessions in check from your phone using Plan mode, git checkpoints, live diff review, and rollback.
 - [Use Local MCP Servers & SKILL.md on Phone over SSH (Zero Open Ports)](https://roamtty.com/blog/local-mcp-servers-agent-skills-on-phone/): Use local stdio MCP servers, FastAPI 0.169 FastMCP on 127.0.0.1, and SKILL.md playbooks from your phone over SSH, tmux, and mosh without open ports.
@@ -84,6 +85,7 @@
 - [Roamtty 更新日志：iOS 与 Android 版本记录](https://roamtty.com/zh/changelog/): Roamtty 更新日志（Android 0.1.26、iOS 1.0.24）：离开终端待回复提醒、修复取消任务误报与等待耗时、首页更新提示、Android 中文双列对齐与 iPhone Duo 适配。
 - [Roamtty 支持与常见问题：防封号、价格与下载](https://roamtty.com/zh/support/): Roamtty 帮助中心：原机直连防封号原理、Android 与 iPhone 商店下载、买断定价说明、mosh/tmux 排错与联系方式。
 - [使用条款 · Roamtty](https://roamtty.com/zh/terms/): Roamtty 使用条款。
+- [用 Docker Sandbox（sbx）与 Devcontainer 隔离跑 AI 编程并用手机 SSH 监工](https://roamtty.com/zh/blog/docker-sandbox-devcontainer-ai-coding-ssh-phone/): 在本机用 Docker Sandboxes（sbx）或 Devcontainer 隔离运行 Claude Code 与 Codex，并通过主机 tmux、SSH 与 mosh 在手机监工，容器内零 SSH 服务与密钥。
 - [防止 AI 编程工具上传 .env 与未提交代码：密钥隔离与零遥测 SSH 实战](https://roamtty.com/zh/blog/stop-ai-coding-apps-leaking-env-uncommitted-diffs/): 针对 2026 年底桌面 AI 客户端静默上传未提交 diff 与 .env 密钥的漏洞，用工作区外密钥隔离、纯 CLI + tmux 和零遥测手机 SSH 守住本地代码边界。
 - [手机监督自主 AI 编程 Agent：Plan、Diff 审阅与回滚实操](https://roamtty.com/zh/blog/supervise-autonomous-ai-coding-agents-on-phone/): 外出时在手机上管住 Claude Code、Codex 与 OpenCode 自主编码：用 Plan 模式、git 检查点、实时 diff 审阅与一键中断回滚，防止 Agent 越界静默改代码。
 - [手机用本地 MCP 与 SKILL.md：免开公网端口实操](https://roamtty.com/zh/blog/local-mcp-servers-agent-skills-on-phone/): 在手机上通过 SSH、tmux 与 mosh 使用主机本地 stdio MCP、FastAPI 0.169 FastMCP 与 SKILL.md 技能包，不暴露 HTTP 端口，也能看上下文占比与画中画过 OAuth。
